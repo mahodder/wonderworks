@@ -16,3 +16,25 @@ Run `npm run build` followed by `node tests/dense.mjs` twice with other browser 
 The sensor board has 120 detectors and 20 marbles. The laser board has ten emitters, ten splitters, ten receivers and a falling crate. Ten chains serve as a control. Node measured 360 simulation steps after 60 warm-up steps. Chrome sampled animation callback intervals for three seconds after a half-second warm-up. The editor test sampled 60 synthetic pointer downs and 90 drag events.
 
 Sensor intervals fell 50% and laser intervals fell 67%. Reusing artwork helps both boards while shared candidate scans also reduce sensor tick time. Laser simulation and drag timing changed little. Chain ticks were slower in both runs despite steady frame intervals. Repeat on target hardware before drawing conclusions about the chain solver or physical display rates. The separate 150-ball smoke test recorded 60.3 callbacks per second after optimization.
+
+## Chain solver follow-up
+
+Repeating the original comparison with interleaved runs on the same Mac gave the following median tick times in ms. Each run used a fresh Node 24.11.1 process, the same 60 warm-up ticks and 360 timed ticks per scene. The earlier slowdown did not reproduce. The variation is consistent with timing noise, though the cause of those two slower runs is unknown.
+
+| Revision | Per-run chain medians (ms) |
+| --- | --- |
+| e29f408 | 1.23, 1.19, 1.18, 1.19 |
+| bddc617 | 1.26, 1.18, 1.18, 1.17 |
+
+A Node CPU profile identified Matter's Constraint.solve as the largest cost. Ten chains of 36 spans each require 3,600 joint solves per substep across two passes of five iterations. Of these, 3,400 join adjacent beads at their centres. The optimized solver skips rotation and temporary vectors for these joints while retaining damping, impulses, collisions and the full iteration count.
+
+Run `node tests/dense.mjs --ticks-only` for the simulation comparison. Six interleaved runs per build used the same fixture as above. The table gives the median of each run statistic, rounded to hundredths. All samples are included.
+
+| Build | Per-run chain medians (ms) | Median (ms) | Median p95 (ms) |
+| --- | --- | --- | --- |
+| bddc617 | 1.21, 1.17, 1.19, 1.17, 1.19, 1.27 | 1.19 | 1.53 |
+| Optimized | 0.92, 0.88, 0.89, 0.87, 0.93, 1.21 | 0.91 | 1.29 |
+
+Median tick time dropped about 24%. Slow ticks varied more, with per-run p95 values ranging from 1.45 to 2.23 ms before and 1.13 to 2.64 ms after. The change primarily frees simulation time on dense boards.
+
+A separate full benchmark in headless Chrome 159.0.8154.108 at 1280 × 800 recorded 180 chain frame intervals over three seconds in each build. Median and p95 were both 16.7 ms before and after. The corresponding Node chain medians were 1.27 ms before and 0.95 ms after.

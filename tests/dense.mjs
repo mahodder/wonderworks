@@ -49,6 +49,7 @@ for (const [name, parts] of Object.entries(scenes)) {
   }
   report(name + " tick", ticks);
 }
+if (process.argv.includes("--ticks-only")) process.exit(0);
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   console.log("Headless Chrome", browser.version(), "1280 × 800");

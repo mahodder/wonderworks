@@ -1,3 +1,4 @@
+import { withBeadSolver } from "./chain-solver.ts";
 import { buildWorld, removeBody } from "./world.ts";
 import { PartAnimation } from "./part-animation.ts";
 import { machinery } from "./interactions.ts";
@@ -361,13 +362,16 @@ export class Run {
       }
     }
     this.materials.before(this);
-    integrate(
-      this.engine,
-      dt,
-      this.chains.links.size || this.materials.shards.length
-        ? Math.min(5, this.travelLimit)
-        : this.travelLimit,
-    );
+    const advance = () =>
+      integrate(
+        this.engine,
+        dt,
+        this.chains.links.size || this.materials.shards.length
+          ? Math.min(5, this.travelLimit)
+          : this.travelLimit,
+      );
+    if (this.chains.links.size) withBeadSolver(advance);
+    else advance();
     this.holes.collect(this);
     this.science.transfer(this);
     bodies.forEach((b, i) => {

@@ -1,3 +1,4 @@
+import { beadJoint } from "./chain-solver.ts";
 import M from "matter-js";
 import type { Link, Part } from "./registry.ts";
 import { anchor, offset } from "./sockets.ts";
@@ -54,6 +55,7 @@ export class Chains {
             stiffness: flex ? 0.78 * (l.tension ?? 1) : 0.94,
             damping: 0.04,
           });
+          if (j > 0 && j < n - 1) Object.assign(joint, { [beadJoint]: true });
           joints.push(joint);
           M.Composite.add(world, joint);
         }
