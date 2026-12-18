@@ -418,6 +418,12 @@ examples.push(
   },
 );
 
+// Keep the invitation separate from the editable design and its saved copies.
+export const miloExperiment = {
+  index: examples.length,
+  question: "Can you wake Milo and keep the candle lit?",
+  hint: "Look where the air is blowing.",
+};
 examples.push({
   title: "Milo’s wake-up call",
   parts: [

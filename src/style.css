@@ -406,6 +406,118 @@ dialog img {
   width: 76px;
   border-radius: 8px;
 }
+dialog:has(.experiment) > .row {
+  margin-bottom: 14px;
+}
+dialog:has(.experiment) h2 {
+  font-size: clamp(21px, 6.5vw, 28px);
+}
+.experiment {
+  background: #102f30;
+  border: 2px solid #eda644;
+  border-radius: 17px;
+  box-shadow: 0 4px #482916, 0 7px 12px #0004;
+  margin-bottom: 16px;
+}
+.experiment button {
+  display: grid;
+  grid-template-columns: 36% 1fr auto;
+  width: 100%;
+  height: auto;
+  min-height: 118px;
+  padding: 10px;
+  gap: 12px;
+  text-align: left;
+  white-space: normal;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(140deg, #28706b, #164548);
+  box-shadow: inset 0 2px #fff4;
+}
+.experiment img {
+  width: 100%;
+  background: radial-gradient(ellipse 18% 21% at 81% 21%, #ffdf73da, transparent);
+  filter: drop-shadow(0 3px 2px #0b2026a6);
+}
+#experimentGoal,
+.experimentPrompt {
+  text-wrap: balance;
+}
+@media (max-height: 360px) {
+  #hint.experimentPrompt {
+    top: 2px;
+    padding-block: 4px;
+  }
+}
+.experiment strong {
+  display: block;
+  color: #ffda76;
+  font: 21px/1.15 Fredoka;
+  margin-bottom: 5px;
+}
+.experiment button > svg {
+  color: #ffda76;
+}
+.experimentHint summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  list-style: none;
+}
+.experimentHint summary::-webkit-details-marker {
+  display: none;
+}
+.experimentHint summary:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+.experimentHint summary svg {
+  width: 20px;
+}
+.experimentHint summary svg:last-child {
+  margin-left: auto;
+}
+.experimentHint[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.experimentHint p {
+  margin: 0 14px 12px;
+}
+.experimentHelp {
+  margin-bottom: 12px;
+  background: #102f30;
+  border-radius: 14px;
+}
+.experimentHelp h3 {
+  font: 20px Fredoka;
+  color: #ffda76;
+  padding: 14px 14px 0;
+  margin: 0;
+}
+.experimentHelp > p {
+  margin: 8px 14px 12px;
+}
+.experimentHelp details {
+  display: flow-root;
+}
+@media (max-width: 450px) {
+  .experiment button {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: 8px 12px 12px;
+  }
+  .experiment img {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 152px;
+  }
+  .experiment strong {
+    font-size: 19px;
+  }
+}
 dialog label {
   display: flex;
   align-items: center;

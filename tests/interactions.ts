@@ -4,6 +4,7 @@ import M from "matter-js";
 import { part as p, defs, type Part } from "../src/registry.ts";
 import { Run } from "../src/physics.ts";
 import { examples, wired } from "../src/levels.ts";
+import { miloExperiment } from "../src/machines-examples.ts";
 import { decode, encode } from "../src/share.ts";
 import { displaced } from "../src/water.ts";
 import { reconstruct } from "../src/timeline.ts";
@@ -332,11 +333,7 @@ test("The discovery audit covers each part once", async () => {
 });
 
 test("Milo wakes before the yarn drops into view and only bats after contact", () => {
-  const r = new Run(
-    structuredClone(
-      examples.find((e) => e.title === "Milo’s wake-up call")!.parts,
-    ),
-  );
+  const r = new Run(examples[miloExperiment.index].parts);
   advance(r, 60);
   assert(!r.circuit.active[0] && r.circuit.active[6]);
   advance(r, 50);
@@ -349,6 +346,21 @@ test("Milo wakes before the yarn drops into view and only bats after contact", (
   assert(r.circuit.hits.has(0) && r.living.poses.get(0)?.lastBat);
   assert(r.parts[5].x > 440 && r.parts[5].y < 540);
   assert(!r.actions.visual.has(6));
+});
+
+test("Milo can wake with the candle still lit by redirecting or blocking the air", () => {
+  const machine = examples[miloExperiment.index];
+  for (const edit of ["move jet", "add wall"]) {
+    const parts = structuredClone(machine.parts);
+    if (edit === "move jet") parts.find((q) => q.kind === "fan")!.y = 170;
+    else parts.push(p("wall", 715, 293));
+    const r = advance(new Run(parts), 110);
+    assert(r.rings.has(2) && r.circuit.active[0] && r.circuit.active[1], edit);
+    assert(r.circuit.active[7], "The air jet still starts");
+    advance(r, 130);
+    assert(r.living.poses.get(0)?.lastBat, edit);
+    assert(r.circuit.active[6] && !r.actions.extinguished.has(6), edit);
+  }
 });
 
 test("Nearby beats wake a cat temporarily even when silent and held high", () => {

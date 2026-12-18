@@ -15,7 +15,7 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 | Local preference | storage.ts defaults and read, main.ts config | [Storage](architecture.md#source-map) | browser.mjs, storage.mjs |
 | Portable part field | registry.ts part, inspector.ts controls, share.ts decode | [Import](architecture.md#advanced-systems) | advanced.ts, architecture.ts |
 | Custom rule | custom.ts rules and custom, main.ts savePuzzle | [Puzzles](architecture.md#living-machines) | phase4.ts, workshop.mjs |
-| Campaign or example | levels.ts, campaign.ts, lab-levels.ts, machines-examples.ts | [Content](architecture.md#content-and-editing) | game.ts, lab.ts, lab.mjs |
+| Campaign or example | levels.ts, campaign.ts, lab-levels.ts, machines-examples.ts, example-view.ts | [Content](architecture.md#content-and-editing) | game.ts, lab.ts, lab.mjs, play.mjs |
 | Simulation | physics.ts Run.step, world.ts, logic.ts Circuit.tick, timeline.ts reconstruct | [Physics](physics.md) | advanced.ts, phase4.ts, game.ts |
 | Optics | optics.ts, light.ts, beam-preview.ts previewLight | [Optics](physics.md#optical-paths) | science.ts, prism.ts, lab.ts |
 | Sound | audio.ts sound, score.ts, timbres.ts | [Audio](architecture.md#sound-and-illustration) | sound.ts, showcase.mjs |

@@ -46,6 +46,8 @@ import {
 } from "./storage.ts";
 import { defs, part, type Part } from "./registry.ts";
 import { levels, examples } from "./levels.ts";
+import { miloExperiment } from "./machines-examples.ts";
+import { exampleList, experimentHelp } from "./example-view.ts";
 import { fitsBoard, History, bound, clamp } from "./builder.ts";
 import { Run, dt } from "./physics.ts";
 import { canvas, view, draw } from "./render.ts";
@@ -260,7 +262,15 @@ async function seek(tick: number) {
 function editorFrame() {
   return frameRatio(canvas.clientWidth, canvas.clientHeight);
 }
-function start(d: Design, fresh = false) {
+let activeExample: number | undefined;
+const tryingMilo = () =>
+  activeExample === miloExperiment.index &&
+  !game.hidden &&
+  !branch &&
+  parts().some((q) => q.kind === "cat") &&
+  parts().some((q) => q.kind === "candle");
+function start(d: Design, options: { fresh?: boolean; example?: number } = {}) {
+  activeExample = options.example;
   $("#draftStatus").hidden = true;
   analysisView.ghost = [];
   analysisView.follow = -1;
@@ -306,7 +316,7 @@ function start(d: Design, fresh = false) {
   view.dx = view.dy = 0;
   reset();
   if (
-    fresh ||
+    options.fresh ||
     (d === data.draft &&
       !d.parts.length &&
       !d.puzzle &&
@@ -482,20 +492,23 @@ function renderControls() {
                   b("delete", "Trash2", "Delete") +
                   b("deselect", "X", "Done")
                 : "";
-  $("#hint").textContent =
+  const prompt = $("#hint");
+  const experiment = tryingMilo();
+  prompt.classList.toggle("experimentPrompt", experiment);
+  prompt.textContent =
     p || editor.run || editor.kind
       ? ""
-      : l
-        ? l.goal
-        : parts().length
-          ? ""
-          : "Drag a part here or tap a part, then tap the board";
+      : (l?.goal ??
+        challenge?.goal ??
+        (experiment
+          ? miloExperiment.question
+          : parts().length
+            ? ""
+            : "Drag a part here or tap a part, then tap the board"));
   if (pick.link && design.level !== 5)
     toast("Drag gold to green or tap a target");
   if (design.level === 5)
     $("#score").textContent = editor.run ? "" : lesson(parts(), p, !!pick.link);
-  if (!editor.run && !p && !editor.kind && challenge)
-    $("#hint").textContent = challenge.goal;
   if (!editor.run && branch)
     $("#score").textContent = "Paused copy · Reset restores original";
   tray.hidden = !!editor.run;
@@ -593,16 +606,7 @@ function list(mode: string) {
         )
         .join(""),
     );
-  else if (mode === "examples")
-    show(
-      "Example Machines",
-      examples
-        .map(
-          (e, i) =>
-            `<button class="wide" data-act="example:${i}"><img src="${thumbnail(e.parts)}">${e.title}</button>`,
-        )
-        .join(""),
-    );
+  else if (mode === "examples") show("Example Machines", exampleList());
   else show("My Creations", galleryView(data));
 }
 function config() {
@@ -1207,7 +1211,7 @@ function act(key: string) {
           title: "Creative Workshop",
           level: -1,
         },
-        true,
+        { fresh: true },
       );
     case "recovery":
       return show(
@@ -1240,7 +1244,7 @@ function act(key: string) {
       if (customStart) return start(customStart);
       return act("level:" + design.level);
     case "example":
-      start({ ...examples[i], level: -1 });
+      start({ ...examples[i], level: -1 }, { example: i });
       if (examples[i].title === "Construction crane")
         toast("Play to lift · Top toggle reverses · Bottom toggle holds");
       return;
@@ -1377,9 +1381,10 @@ function act(key: string) {
     case "help":
       return show(
         "How to play",
-        (level() && !game.hidden
-          ? `<p>${level().goal} Earn bonus stars with ${level().par} or fewer added parts and a time of ${level().bonus} seconds or less.</p>`
-          : "") +
+        (tryingMilo() ? experimentHelp() : "") +
+          (level() && !game.hidden
+            ? `<p>${level().goal} Earn bonus stars with ${level().par} or fewer added parts and a time of ${level().bonus} seconds or less.</p>`
+            : "") +
           (level() && !game.hidden && design.level >= 0
             ? b("clue", "Lightbulb", "Show a puzzle hint", "wide", true)
             : "") +

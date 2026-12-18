@@ -1,18 +1,16 @@
 # WonderWorks roadmap
 
-**Proposed Phase 10C — Can you wake Milo and keep the candle lit?**
+**Phase 10C is playable — Can you wake Milo and keep the candle lit?**
 
-WonderWorks already has 159 parts, 70 puzzles, 26 editable examples, seven Invention Challenges and ten workshops. The next question is whether a child who sees a working machine can change it on purpose. Start with one chain reaction that already works, has several solutions and needs no new controls. Keep Creative Workshop open for free play and every tool available to gifted builders aged 8–14.
+WonderWorks has 159 parts, 70 puzzles, 26 editable examples, seven Invention Challenges and ten workshops. Keep Creative Workshop open for free play and every tool available to gifted builders aged 8–14.
 
-## First experiment
+## Next playtest
 
-Open Example Machines → **Milo’s wake-up call** and press Play. The marble hits the bell. The sound wakes Milo, who switches on the lamp. The bell also opens the trapdoor under the yarn and starts an air jet that blows out the candle.
+Ask a child to find **Milo’s wake-up call** and run the machine. Can they change the result on purpose? The example now appears first. The question stays visible while the editor is idle. A hint is available in the list and in How to play.
 
-Two things make this easy to miss. On a 320 × 568 screen the first six examples include a different machine called **The wake-up call**. Milo’s is number 26. In the default simulation the lamp comes on and the candle goes out together about 0.7 seconds after Play.
-
-1. **Try it today.** Ask a child to find Milo, run the machine and keep the candle lit while still waking him. Ask for a prediction before the edit. Watch where they pause and what they try without coaching.
-2. **First proposed change.** Feature Milo at the top of Example Machines with the question and a picture of the cat and candle. Open the existing editable example. Keep its ID, the full list and direct access to a blank workshop. Offer one optional hint — “Look where the air is blowing.”
-3. **Check the second run.** Can a child find Milo, change one thing, run it again and explain what happened without adult help? Try it muted and on a phone. If the action is too quick, point to slow motion. If aiming is hard, fix selection or portrait framing at fixed touch scale before adding more prompts.
+1. **Watch the first run.** The bell wakes Milo and starts the jet. The lamp lights and the flame goes out about 0.7 seconds after Play. See which event the child notices first. Try it muted and on a phone.
+2. **Ask for a prediction.** What will happen if they change one thing? Let them find Reset and try their idea without coaching.
+3. **Compare the second run.** Can they explain the result or find another solution? If the action is too quick, try 0.25×. If aiming is hard, fix selection or portrait framing at fixed touch scale before adding more prompts.
 
 **Two solutions verified in the simulation.** After Reset, drag the air jet up until it blows above the flame, or place a Wall between the jet and the candle. In both cases Milo still wakes and bats the yarn. Reset keeps the edit. Undo reverses it.
 
@@ -28,11 +26,11 @@ Use observations from Milo to choose the next change. These are proposals in pri
 
 ## What shipped and what can wait
 
-The [feature inventory](features.md) covers the game through [10B](https://github.com/mahodder/wonderworks/commit/b167ca657a9d84510d27b1c2baeff2359cb991fc). Revisit the ideas on the right when a play session or a specific machine shows a need.
+The [feature inventory](features.md) covers the game through 10C. Revisit the ideas on the right when a play session or a specific machine shows a need.
 
 | Area | Already in the game | Later ideas |
 | --- | --- | --- |
-| Discovery | 10A simplified Properties with previews, defaults and Advanced. 10B added Milo’s responses to music and yarn, magnetic pull on the bot and jets that blow out candles. | More interactive lessons, character reactions, breakable crates and linked bursts |
+| Discovery | 10A simplified Properties. 10B added Milo’s responses to music and yarn, magnetic pull on the bot and jets that blow out candles. 10C features Milo’s experiment with an optional hint. | More interactive lessons, character reactions, breakable crates and linked bursts |
 | [Physics and motors](interactions.md) | Settling trampolines, plungers that respond to weight, flexible links, gear snapping, crank pins, belt ratios, motor stops and a working crane | Belt-driven fans, conveyors and pumps, wheel suspension, rope wrapping, pulley networks, continuous water and measured tension |
 | Art and sound | Animated parts, shadows, water, workshop atmosphere, editor feedback, material sounds, stereo and adaptive music | Compare lighting, impacts and connection motion on complete machines. Keep effects that clarify what happened. |
 | Science | Optics, power and 20 lab puzzles in 9A, 9B and 9F | Beam markings that work without colour, stored power comparisons, space experiments and measuring instruments |

@@ -28,6 +28,11 @@ try {
   console.log(await exec("return document.body.innerText.slice(0,160)"));
   for (const act of [
     "examples",
+    "example:25",
+    "play",
+    "reset",
+    "home",
+    "examples",
     "example:20",
     "play",
     "reset",

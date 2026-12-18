@@ -22,6 +22,8 @@ gallery.ts applies actions to full-list indices. gallery-view.ts escapes titles 
 
 levels.ts combines initial, campaign and lab puzzles in stable order. Each Puzzle carries its hint. machines-examples.ts holds playable examples. examples.ts holds guide pairings. The registry exports opticalBounds for inspector sliders and portable import clamps.
 
+example-view.ts displays Milo’s experiment first while retaining example index 25 and the other examples’ original indices. main.ts tracks the example only for the current session. Drafts, saved copies and WW1 files carry the ordinary editable design. No migration is needed.
+
 pointer.ts captures an undo snapshot on the first editing movement beyond the drag threshold. Cancellation restores that snapshot. builder.ts checks fitsBoard without moving parts. graph.ts has no Matter dependency.
 
 ## Advanced systems

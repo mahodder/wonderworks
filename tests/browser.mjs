@@ -232,6 +232,11 @@ try {
   await page.context().setOffline(true);
   await page.reload();
   console.log(await page.title(), await page.locator("body").innerText());
+  await click("examples");
+  await page.locator(".experiment img").evaluate((img) => img.decode());
+  await click("example:25");
+  assert((await page.innerText("#hint")).includes("Milo"));
+  await click("home");
   await click("puzzles");
   await click("level:0");
   assert(await page.locator("canvas").isVisible());

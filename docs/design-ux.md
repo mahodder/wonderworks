@@ -4,6 +4,8 @@
 
 WonderWorks is for gifted children aged 8–14. Let players try a working toy right away, change one thing, observe the result and undo it. Keep accurate terminology alongside everyday language. Make precise controls available without requiring them for a first experiment. Never gate tools by age.
 
+Lead Example Machines with Milo, the question and a close-up of the sleeping cat, yarn and candle. Keep Hint closed until requested, including in How to play. Repeat the question in the idle editor and clear it during selection, placement and Play. The lamp signals that Milo woke even with sound muted. Leave the experiment open to multiple solutions.
+
 Properties starts with a small independent preview and controls for the selected toy. The speed, weight and bounce scales show the direction of change in words. Advanced holds precision and material settings. Restore defaults prepares the part’s original size and behaviour, leaving placement, rotation, connections and group intact. Apply commits once. Closing discards the changes.
 
 Warm wood and brass frame a teal work surface. Use shared illustrations for tray, ghosts and world. Large controls, direct manipulation and forgiving reset. Never use touch zoom.
