@@ -69,6 +69,10 @@ The default profile and portable version remain unchanged. The new optional fiel
 
 ## Precision workshop
 
+layout-view.ts uses the same proposal for the thumbnail and the edit. It keeps the original indices, works on copies of the selected pieces and commits through one history entry. builder.ts supplies the same rotated half extents for board bounds, placement, arrangement and thumbnail outlines. precision.ts spaces clear gaps inside the selected span. It rejects negative gaps, protected moves and off-board results as a whole. Repeated sets use subset() and one distinct group per copy. Repeat limits complete sets to the existing 5,000-part import ceiling.
+
+graph.ts pairOptions checks both connection directions through possible(). It starts a winding rope at the winch or pulley and suppresses duplicate links. assembly.ts labels the choices. Both the pair shortcut and socket controls use the existing connect operation. Keyboard selection extends by unlocked groups. Project keys and versions stay unchanged.
+
 drives.ts builds signed gear and belt groups for both editor arrows and the simulation. New drive links store belt as open or crossed. Absent belt means direct 1∶1, including older v1 saves. Cranks use existing normalized rod from and end fields. A tap creates a 0.75 motor offset, while omitted offsets still mean centre. No migration is required.
 
 sockets.ts defines normalized positions along a part's major axis, world anchors, hit snapping and group transforms. drafting.ts renders the blueprint and socket controls. materials.ts manages short-lived fragments, droplets, force samples and water-wheel contact. finish.ts draws gears, wheel paddles, surfaces and diagnostics. The chain solver also handles flexible rope. Level and example IDs are append-only.

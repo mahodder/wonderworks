@@ -1,15 +1,9 @@
 import { meshPair } from "./drives.ts";
 import { endSnap } from "./precision.ts";
-import { bound, clamp } from "./builder.ts";
-import { defs, rad, zones, type Part } from "./registry.ts";
+import { bound, clamp, edges } from "./builder.ts";
+import { zones, type Part } from "./registry.ts";
 import { dimensions } from "./board.ts";
 type Board = ReturnType<typeof dimensions>;
-function edges(p: Part) {
-  if (defs[p.kind].round) return [p.w / 2, p.w / 2];
-  const c = Math.abs(Math.cos(rad(p.a))),
-    s = Math.abs(Math.sin(rad(p.a)));
-  return [(c * p.w + s * p.h) / 2, (c * p.h + s * p.w) / 2];
-}
 // Prefer a nearby exact join to the grid. Evaluate distances against the raw
 // pointer so a chain of near matches cannot drag the piece away from it.
 export function align(

@@ -236,6 +236,15 @@ try {
   assert.equal(await page.locator(".pageGoal").count(), 6);
   await click("discover:signal");
   assert.match(await page.innerText("#hint"), /wire/);
+  await page.keyboard.press("]");
+  await page.keyboard.press("Shift+BracketRight");
+  await click("pair");
+  assert.match(await page.innerText("dialog"), /Toggle → Bell/);
+  await click("close");
+  await click("layout");
+  await page.selectOption("#alignment", "miny");
+  await click("applyLayout");
+  await click("undo");
   await click("home");
   await click("examples");
   await page

@@ -1,5 +1,9 @@
 # Design
 
+## Building together
+
+When two parts are selected, offer **Connect pair** with named endpoints and show the direction of a wire or drive belt. Keep the original single-part socket controls. Show the whole board in **Arrange & repeat** with mint outlines around the selection. Let children switch tools without changing their machine. Explain how to fix an impossible layout before they press Apply. Space the edges or the centres independently. Show the preview beside the controls on short landscape screens.
+
 ## Discovery pages
 
 Offer every page immediately. Give each one a concrete goal and an optional clue in How to play. A stamp explains what happened while the machine keeps running. Mark earned pages with words, colour and a star. Keep the book accessible from Home and Invention Challenges.

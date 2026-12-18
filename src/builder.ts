@@ -1,11 +1,14 @@
 import { defs, rad, type Part } from "./registry.ts";
 export const clamp = (v: number, l: number, h: number) =>
   Math.max(l, Math.min(h, v));
-export function bound(p: Part, board: { width: number; height: number }) {
+export function edges(p: Part) {
+  if (defs[p.kind].round) return [p.w / 2, p.w / 2];
   const c = Math.abs(Math.cos(rad(p.a))),
     s = Math.abs(Math.sin(rad(p.a)));
-  const w = defs[p.kind].round ? p.w / 2 : (c * p.w + s * p.h) / 2,
-    h = defs[p.kind].round ? w : (s * p.w + c * p.h) / 2;
+  return [(c * p.w + s * p.h) / 2, (c * p.h + s * p.w) / 2];
+}
+export function bound(p: Part, board: { width: number; height: number }) {
+  const [w, h] = edges(p);
   p.x = clamp(p.x, w, board.width - w);
   p.y = clamp(p.y, h, board.height - h);
 }

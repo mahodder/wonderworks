@@ -138,6 +138,10 @@ Space toggles play and pause. Escape resets or deselects. Arrow keys nudge a sel
 
 ## Faster building
 
+Try **Discovery Book → Distant chime**. Tap the bell, tap **Select multiple** (layers), then tap the toggle. Choose **Connect pair → Wire**. The arrow shows which way the signal goes. Press Play and tap the toggle. Can you make the falling crate ring the bell instead?
+
+Select three different sizes of part and open **Arrange or repeat** (grid). Try **Line up bottoms**, then **Apply**. Open the grid again and try **Equal gaps across**. Compare it with spacing the centres evenly. The mint outlines show the parts that will move. **Turn & size** turns the set as one piece. **Repeat** copies the connections inside each set. Close the preview to cancel, or use Undo once after applying a change.
+
 - Press / or tap the magnifying glass for the illustrated parts library. Search by part name or category. Star a part to put it first in the All tray for your player.
 - Choose a part, tap Repeat and place a row of dominoes. R rotates the preview. Use Done or Escape to stop placing. The tray also supports one-off dragging.
 - With Snap enabled, nearby edges and centers take priority over the grid. Hold Alt or Option while moving to bypass snapping. Dragging, rotating and resizing show coordinates, angle or width and height.
@@ -164,7 +168,7 @@ Open Example Machines → Clockwork carnival to see a timer drive a motor, relea
 - To make a swinging weight, pin a plank above a steel ball. Select the plank and add a rope to the ball. To make a pulley, start two ropes on the pulley and connect each to a different movable load.
 - To make a circuit, wire a toggle to a motor. Press Play and tap the toggle. Put gears against the motor rim to turn them. Buttons send power only while held.
 - Select Layers or Shift-click to select multiple parts. Tap more parts to change the selection. Group to move, rotate or duplicate them together. To reuse an assembly, press the disk in multi-select mode, name it, then open the tray's library button. Internal links come along.
-- Select a part and open Properties for numeric angles, dimensions, weight, friction, bounce, paint, lock and additional machine settings. The square bracket keys cycle through editable parts. Activating a tray button from the keyboard places the part in the center.
+- Select a part and open Properties for numeric angles, dimensions, weight, friction, bounce, paint, lock and additional machine settings. The square bracket keys cycle through editable parts. Hold Shift with a bracket to add the next or previous part to the selection. Activating a tray button from the keyboard places the part in the center.
 - During a run, Replay starts over and reproduces recorded button and toggle events. In Creative Workshop, pause and press the pencil to edit a copy of the current arrangement. Save this copy if you want to keep it. Reset restores the pre-run original. Play from the copy preserves the captured linear and angular velocities. Select Start at rest in Properties to remove motion for a part. Circuit state, elapsed timers and emitted droplets restart.
 - Open Settings to switch environments or enable music and ambience. On the main menu, Settings also lets you add and switch local players. Each has separate drafts, saves, components, records and preferences. The original player keeps existing Phase 1 data. If a new player is saved but switching fails, select that name again when storage is available.
 

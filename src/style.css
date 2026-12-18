@@ -1558,3 +1558,87 @@ dialog:has(.bookPages) {
   #stamp .paper {font-size:13px;}
   #stamp strong {font-size:15px;}
 }
+
+/* Construction tools */
+.layoutTabs,
+.layoutTurns {
+  display: flex;
+  gap: 6px;
+}
+.layoutTurns button,
+.layoutTabs button {
+  flex: 1;
+  padding: 0 4px;
+  font-size: clamp(13px, 4.2vw, 16px);
+}
+.layoutTabs button[aria-pressed="true"] {
+  background: linear-gradient(#ffeb9c, #ffbc59);
+  color: #432512;
+}
+.layoutTools select {
+  width: 100%;
+  min-height: 44px;
+}
+.layoutTools small {
+  display: block;
+  margin-top: 10px;
+  color: #bfe7da;
+}
+.layoutTools label {
+  margin: 9px 0;
+}
+.layoutTools #fit {
+  margin: 12px 0 5px;
+  color: #ffe4a2;
+}
+.layoutTools .wide {
+  height: 46px;
+  justify-content: center;
+}
+dialog .pairLink {
+  height: auto;
+  min-height: 50px;
+  padding-block: 8px;
+  white-space: normal;
+  text-align: left;
+}
+dialog:has(.layoutTools) > .row {
+  margin-bottom: 12px;
+}
+@media (max-width: 420px) {
+  dialog:has(.layoutTools) h2 {
+    font-size: 22px;
+  }
+}
+@media (min-width: 550px) and (max-height: 480px) {
+  dialog:has(.layoutTools) {
+    width: min(96vw, 760px);
+    max-height: 94dvh;
+    padding: 10px 14px;
+  }
+  dialog:has(.layoutTools) > .row {
+    margin-bottom: 6px;
+  }
+  .layoutTools {
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    font-size: 14px;
+  }
+  .layoutTabs {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+  }
+  .layoutTools img.layoutPreview {
+    position: sticky;
+    top: 0;
+    margin: 0;
+    grid-row: span 3;
+  }
+  .layoutTools [data-pane],
+  .layoutTools .wide,
+  .layoutTools #fit {
+    grid-column: 2;
+  }
+}

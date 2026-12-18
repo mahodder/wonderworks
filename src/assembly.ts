@@ -6,7 +6,7 @@ import {
   type Part,
   type LinkType,
 } from "./registry.ts";
-import { possible } from "./graph.ts";
+import { pairOptions, possible } from "./graph.ts";
 import { btn } from "./icons.ts";
 export const names: Record<LinkType, string> = {
   wire: "Wire",
@@ -67,6 +67,30 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
           "X",
           "Remove " + names[l.type] + " · " + defs[ps[l.to].kind].name,
           "wide paper",
+          true,
+        ),
+      )
+      .join("")
+  );
+}
+export function pairMenu(ps: Part[], ids: number[]) {
+  const choices = pairOptions(ps, ids);
+  if (!choices.length)
+    return "<p>No new connections fit. Try another pair or unlock the parts in Properties.</p>";
+  const [a, b] = ids;
+  const label = (i: number) =>
+    defs[ps[i].kind].name +
+    (ps[a].kind === ps[b].kind ? (i === a ? " (first)" : " (second)") : "");
+  return (
+    "<p>Choose a connection. The arrow shows where it starts and ends.</p>" +
+    choices
+      .map(({ type, source, target }, index) =>
+        btn(
+          "join:" + index,
+          type === "wire" ? "Cable" : "Link",
+          names[type] + " · " + label(source) + " → " + label(target),
+          "wide pairLink" +
+            (type === "wire" || type === "drive" ? " mint" : ""),
           true,
         ),
       )

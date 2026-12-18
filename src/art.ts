@@ -5,6 +5,7 @@ import { machineArt } from "./machine-art.ts";
 import { workshopArt } from "./workshop-art.ts";
 import { labArt } from "./lab-art.ts";
 import { labParts } from "./registry.ts";
+import { edges } from "./builder.ts";
 import { miniView } from "./board.ts";
 import { scienceArt } from "./science-art.ts";
 import { pets, type Pose } from "./living.ts";
@@ -153,6 +154,7 @@ export function thumbnail(
   run?: import("./physics.ts").Run,
   scale = 1,
   frame?: number,
+  selected?: number[],
 ) {
   const el = document.createElement("canvas");
   el.width = single ? 168 : 360;
@@ -204,5 +206,19 @@ export function thumbnail(
     }
   cables(c, parts, run, true);
   if (run) drawCaptures(c, run);
+  if (selected) {
+    const { z } = miniView(portrait, scale, frame);
+    c.save();
+    c.strokeStyle = "#89ffdf";
+    c.lineWidth = 1.5 / z;
+    c.setLineDash([4 / z, 2 / z]);
+    for (const i of selected) {
+      const p = parts[i],
+        [w, h] = edges(p),
+        pad = 3 / z;
+      c.strokeRect(p.x - w - pad, p.y - h - pad, (w + pad) * 2, (h + pad) * 2);
+    }
+    c.restore();
+  }
   return el.toDataURL();
 }

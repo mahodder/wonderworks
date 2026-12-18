@@ -19,6 +19,8 @@ All 159 parts have illustrated instructions and two linked examples each. Follow
 
 ## Build and run
 
+- **Connect pair** offers compatible links for two selected parts, with arrows for each direction. Use Shift with a bracket key to extend the selection. **Arrange & repeat** previews edge or centre alignment, even gaps or centre spacing, quarter turns, exact angles, resizing and repeated sets. Each edit takes one Undo.
+
 - Properties includes a silent miniature preview, size sliders with exact values, illustrated speed controls and Restore defaults. Open Advanced for friction, rotation and motor torque.
 
 - Drag or tap placement, previews, keyboard placement, rotation and resize handles, numeric editing, alignment guides with grid snapping, multiple selection, groups and reusable components. Editor locks are separate from physical pinning. Paint, mirror or flip artwork and adjust material parameters. Mechanical power, direction, timer delays and pulse counts depend on part type.

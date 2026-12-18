@@ -2,14 +2,14 @@ import { editGallery, type GalleryAction } from "./gallery.ts";
 import { galleryView, manageView, filterGallery, esc } from "./gallery-view.ts";
 import { idleParts } from "./living.ts";
 import { partGuide } from "./part-guide.ts";
-import { transform, adjustable } from "./sockets.ts";
+import { adjustable } from "./sockets.ts";
 import { overlaps, previewRun } from "./preview.ts";
 import { clip, supported } from "./clips.ts";
 import { objectives, custom, rules, type Rules } from "./custom.ts";
 import type { Level } from "./levels.ts";
 import { chapters } from "./campaign.ts";
 import { analysisView, reconstruct } from "./timeline.ts";
-import { pattern, arrange } from "./precision.ts";
+import { layoutControls, bindLayout, proposeLayout } from "./layout-view.ts";
 import { captureMotion } from "./motion.ts";
 import { editorFx } from "./editor-fx.ts";
 import { copySelection, deleteSelection, stampBlock } from "./editor.ts";
@@ -21,9 +21,16 @@ import {
   clearSelection,
   members,
   linkMenu,
+  pairMenu,
   names,
 } from "./assembly.ts";
-import { subset, translate, possible, rotateGroup } from "./graph.ts";
+import {
+  subset,
+  translate,
+  possible,
+  pairOptions,
+  rotateGroup,
+} from "./graph.ts";
 import { tappable, type LinkType } from "./registry.ts";
 import {
   propertyPreview,
@@ -483,6 +490,9 @@ function renderControls() {
             ? b("group", "Group", "Group", "mint", true) +
               b("copy", "Copy", "Duplicate") +
               b("layout", "Grid2x2", "Arrange or repeat") +
+              (pick.ids.size === 2
+                ? b("pair", "Cable", "Connect pair", "mint")
+                : "") +
               b("kit", "Save", "Save component") +
               b("delete", "Trash2", "Delete") +
               b("deselect", "X", "Done")
@@ -651,18 +661,6 @@ function config() {
  ${document.fullscreenEnabled ? b("full", document.fullscreenElement ? "Minimize" : "Maximize", document.fullscreenElement ? "Exit fullscreen" : "Fullscreen", "wide", true) : ""}
  ${!game.hidden && !editor.run && !level() && design.challenge === undefined ? b("clear", "Trash2", "Clear board", "wide", true) : ""}
  ${b("help", "CircleHelp", "How to play", "wide", true)}`,
-  );
-}
-function buildPattern() {
-  const n = (key: string) => Number(($("#" + key) as HTMLInputElement).value);
-  return pattern(
-    parts(),
-    ids(),
-    editor.board,
-    clamp(Math.round(n("copies")), 2, 100),
-    clamp(n("gap"), 1, 1600),
-    n("heading") % 360,
-    n("bend") % 360,
   );
 }
 function properties() {
@@ -859,16 +857,15 @@ function step() {
     );
   }
 }
-function connect(id: number, from?: number, end?: number) {
-  const k = pick.link,
-    p = selected();
-  if (
-    !k ||
-    !p ||
-    id === editor.sel ||
-    !parts()[id] ||
-    !possible(p, parts()[id], k)
-  )
+function connect(
+  id: number,
+  from?: number,
+  end?: number,
+  source = editor.sel,
+  k = pick.link,
+) {
+  const p = parts()[source];
+  if (!k || !p || id === source || !parts()[id] || !possible(p, parts()[id], k))
     return;
   if (p.links?.some((l) => l.type === k && l.to === id))
     return toast("Already connected");
@@ -1182,6 +1179,22 @@ function act(key: string) {
       );
     case "end":
       return connect(i);
+    case "pair":
+      if (level() || editor.run || ids().length !== 2) return;
+      return show("Connect pair", pairMenu(parts(), ids()));
+    case "join": {
+      if (level() || editor.run) return;
+      const option = pairOptions(parts(), ids())[i];
+      if (option)
+        return connect(
+          option.target,
+          undefined,
+          undefined,
+          option.source,
+          option.type,
+        );
+      return;
+    }
     case "connections":
       return show(
         "Connect parts",
@@ -1204,7 +1217,7 @@ function act(key: string) {
     case "multi":
       pick.multi = true;
       pick.ids = new Set(members(parts(), editor.sel));
-      toast("Tap more parts, then Group or Save");
+      toast("Tap another part to line up or connect");
       break;
     case "group":
       if (pick.ids.size < 2) return toast("Select at least two parts");
@@ -1472,7 +1485,7 @@ function act(key: string) {
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
           "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
-          `<p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step forward. Reset brings every part back.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Wire and tap the bulb. Press Play to see it glow.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Layers to select parts, then group or save them. Find saved components with the library button. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
+          `<p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step forward. Reset brings every part back.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Wire and tap the bulb. Press Play to see it glow.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Group parts or save them to use again. Find saved components with the library button. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
           (game.hidden
             ? b(
                 "level:5",
@@ -1687,93 +1700,31 @@ function act(key: string) {
       return removeSelection();
     case "layout": {
       const chosen = ids();
-      if (!chosen.length || level()) return;
-      const a = parts()[chosen[0]];
+      if (!chosen.length || level() || editor.run) return;
       show(
         "Arrange & repeat",
-        (chosen.length > 1
-          ? '<label>Scale %<input type="number" id="percent" value="100" min="10" max="400"></label><label>Rotate °<input type="number" id="turn" value="0"></label>' +
-            b(
-              "transform",
-              "RotateCw",
-              "Transform selection",
-              "wide mint",
-              true,
-            ) +
-            ["linex", "liney", "spreadx", "spready"]
-              .map((key, j) =>
-                b(
-                  "arrange:" + key,
-                  "Grid2x2",
-                  [
-                    "Align centers vertically",
-                    "Align centers horizontally",
-                    "Space evenly across",
-                    "Space evenly down",
-                  ][j],
-                  "wide",
-                  true,
-                ),
-              )
-              .join("")
-          : "") +
-          `<img class="layoutPreview" alt="Pattern preview"><label>Total sets<input id="copies" type="number" min="2" max="100" value="${a.kind === "domino" ? 12 : 4}"></label><label>Spacing<input id="gap" type="number" value="${a.kind === "domino" ? 36 : Math.round(a.w + 8)}"></label><label>Direction °<input id="heading" type="number" value="${a.x > editor.board.width / 2 ? 180 : 0}"></label><label>Turn per copy °<input id="bend" type="number" value="0"></label><p id="fit"></p>` +
-          b("pattern", "Repeat", "Place copies", "wide mint", true),
+        layoutControls(
+          chosen.map((j) => parts()[j]),
+          editor.board,
+        ),
       );
-      const preview = () => {
-        const block = buildPattern();
-        modal.querySelector("img")!.src = thumbnail(
-          [...parts(), ...block],
-          false,
-          design.portrait,
-          undefined,
-          design.scale,
-          design.frame,
-        );
-        $("#fit").textContent = block.length
-          ? block.length + " new parts fit on the board"
-          : "No room. Change direction or spacing.";
-      };
-      modal
-        .querySelectorAll("input")
-        .forEach((el) => el.addEventListener("input", preview));
-      preview();
+      bindLayout(modal, design, chosen, editor.board);
       return;
     }
+    case "applyLayout":
     case "pattern": {
-      const extra = buildPattern();
-      if (!extra.length) return toast("No copies fit");
+      if (!ids().length || level() || editor.run) return;
+      const result = proposeLayout(modal, design, ids(), editor.board);
+      const proposal = result.parts;
+      if (!proposal) return toast(result.message);
       return change(() => {
-        parts().push(...extra);
-        clearSelection();
-        editor.sel = -1;
+        design.parts = proposal;
+        if (op === "pattern") {
+          clearSelection();
+          editor.sel = -1;
+        }
       });
     }
-    case "transform":
-      return change(() => {
-        if (
-          !transform(
-            parts(),
-            ids(),
-            clamp(Number(($("#percent") as HTMLInputElement).value), 10, 400) /
-              100,
-            Number(($("#turn") as HTMLInputElement).value) % 360,
-            editor.board,
-          )
-        )
-          toast("Check locked parts, size and board edges");
-      });
-    case "arrange":
-      return change(() => {
-        if (
-          !arrange(
-            ids().map((j) => parts()[j]),
-            arg,
-            editor.board,
-          )
-        )
-          toast("Move the first part away from the edge");
-      });
     case "props":
       return properties();
     case "apply":
@@ -2031,6 +1982,36 @@ window.addEventListener("keydown", (e) => {
     q.a += editor.angleOffset;
     place(q);
     return;
+  }
+  if (
+    e.shiftKey &&
+    !level() &&
+    p &&
+    !p.frozen &&
+    !pick.link &&
+    (k === "[" ||
+      k === "]" ||
+      e.code === "BracketRight" ||
+      e.code === "BracketLeft")
+  ) {
+    e.preventDefault();
+    const direction = k === "[" || e.code === "BracketLeft" ? -1 : 1;
+    const chosen = new Set(ids());
+    const ps = parts();
+    const start = [...chosen].at(-1) ?? editor.sel;
+    for (let step = 1; step < ps.length; step++) {
+      const next = (start + step * direction + ps.length) % ps.length;
+      if (chosen.has(next) || ps[next].locked || ps[next].frozen) continue;
+      const block = members(ps, next);
+      if (block.some((i) => ps[i].locked || ps[i].frozen)) continue;
+      pick.multi = true;
+      block.forEach((i) => chosen.add(i));
+      pick.ids = chosen;
+      toast(defs[ps[next].kind].name + " added · " + chosen.size + " selected");
+      refresh();
+      return;
+    }
+    return toast("All available parts selected");
   }
   if (k === "[" || k === "]") {
     clearSelection();

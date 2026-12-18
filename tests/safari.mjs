@@ -28,6 +28,12 @@ try {
   console.log(await exec("return document.body.innerText.slice(0,160)"));
   for (const act of [
     "book",
+    "discover:signal",
+    "layout",
+    "applyLayout",
+    "undo",
+    "home",
+    "book",
     "discover:flame",
     "play",
     "reset",
@@ -145,6 +151,18 @@ try {
     "puzzles",
     "level:0",
   ]) {
+    if (act === "layout") {
+      await exec(`for(const shiftKey of [false,true]){
+        window.dispatchEvent(new KeyboardEvent("keydown",{key:"]",code:"BracketRight",shiftKey}));
+      }`);
+    }
+    if (act === "applyLayout") {
+      assert(
+        await exec(
+          `return !!document.querySelector(".layoutPreview")?.src && !document.querySelector("[data-act=applyLayout]").disabled`,
+        ),
+      );
+    }
     if (act === "machineHint") {
       for (
         let i = 0;

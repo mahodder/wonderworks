@@ -10,6 +10,7 @@ import {
 import type { Design } from "./storage.ts";
 import { clamp, bound } from "./builder.ts";
 import { dimensions } from "./board.ts";
+export const maxProjectParts = 5000;
 export function portable(d: Design) {
   return JSON.stringify({
     version: 1,
@@ -41,7 +42,11 @@ export function decode(raw: string): Design {
         )
       : text,
   );
-  if (obj.version !== 1 || !Array.isArray(obj.parts) || obj.parts.length > 5000)
+  if (
+    obj.version !== 1 ||
+    !Array.isArray(obj.parts) ||
+    obj.parts.length > maxProjectParts
+  )
     invalid();
   const scale = [1, 1.5, 2].includes(obj.scale) ? obj.scale : undefined;
   const frame =

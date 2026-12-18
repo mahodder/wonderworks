@@ -16,6 +16,8 @@ Keep the original version 1 profile and import limits. Beam previews use initial
 
 ## Interaction checks
 
+In Distant chime select the bell before the toggle. Check **Connect pair** still offers the wire from toggle to bell and cannot repeat it. Trigger the bell, reset and select three different pieces. Compare the bottom edges, equal gaps and centre spacing. Preview a quarter turn and an invalid size. Close without applying, then repeat a connected pair. Verify one Undo restores the originals. Try Shift with a bracket key after an offline reload.
+
 Open the Discovery Book on a v1 profile. Try Find the missing colour, wait for the blocked red beam and tap the upper toggle. Check that a stamp appears only after the beam returns. Repeat, reload, switch players and return. Verify a single stamp on the original profile. Check a resumed draft opens as a free build.
 
 Run tests/cascades.ts with npm test. Try Crate cascade at half speed, then interrupt it with a wall. Check the four-second cleanup and replay. In Splash or pop? compare the default stream with the jet turned off early. Check that the countdown stops until Reset and the original design remains unchanged.
