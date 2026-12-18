@@ -238,8 +238,11 @@ export class Run {
             this.bursts.set(i, this.ticks);
             this.rings.add(i);
             sound(k, Math.min(1, 0.4 + severity * 0.12), b.position.x);
-          } else if (k === "glass" && severity > 3) {
-            this.materials.breakGlass(this, i);
+          } else if (
+            (k === "glass" && severity > 3) ||
+            (k === "crate" && this.materials.breakCrate(this, i, o, severity))
+          ) {
+            if (k === "glass") this.materials.breakGlass(this, i);
             this.bursts.set(i, this.ticks);
             this.gone.add(i);
             b.isSensor = true;

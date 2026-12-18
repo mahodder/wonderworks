@@ -35,6 +35,16 @@ function pop(r: Run, i: number) {
     b.position.x,
   );
 }
+function touchesWater(r: Run, point: M.Vector) {
+  return (
+    r.machines.drops.some((d) => V.magnitude(V.sub(d.position, point)) < 14) ||
+    r.parts.some((q, j) => {
+      if (q.kind !== "pool" || r.gone.has(j)) return false;
+      const [x, y] = local(q, point.x, point.y);
+      return Math.abs(x) < q.w / 2 && Math.abs(y) < q.h / 2;
+    })
+  );
+}
 export function plungerBody(p: Part) {
   const { x, y, w, h } = p,
     side = p.flip ? -1 : 1;
@@ -82,6 +92,8 @@ export class Actions {
   ids: number[];
   extinguished = new Map<number, number>();
   wet = new Set<number>();
+  // Absolute ticks keep cascades independent of part order and frame rate.
+  relayAt = new Map<number, number>();
   ropes = new Map<M.Constraint, Link>();
   balls: { body: M.Body; until: number }[] = [];
   start = new Map<number, number>();
@@ -200,17 +212,54 @@ export class Actions {
         }
         if (rise || age < 28) this.visual.set(i, 1);
       }
-      if (k === "dynamite" && on && !last) this.start.set(i, ticks);
+      if (k === "dynamite") {
+        if (!this.wet.has(i) && touchesWater(r, at(0, p.h / 2))) {
+          this.wet.add(i);
+          this.start.delete(i);
+          r.sound("splash", 1, p.x);
+        }
+        if (this.wet.has(i)) {
+          active[i] = false;
+          this.visual.set(i, -1);
+          continue;
+        }
+        if (on && !last) this.start.set(i, ticks);
+      }
+      const relay = this.relayAt.get(i);
+      if (relay !== undefined) this.visual.set(i, (relay - ticks) / 30);
       if (
-        (k === "tnt" && on) ||
+        (k === "tnt" && (on || relay === ticks)) ||
         (k === "dynamite" && age >= Math.round((p.delay ?? 1) * 120) && last)
       ) {
         pop(r, i);
+        this.relayAt.delete(i);
         for (const o of bodies) {
-          if (o === b || o.isStatic || o.isSensor) continue;
+          if (o === b || o.isSensor) continue;
           const d = V.sub(o.position, p),
             dist = V.magnitude(d);
-          if (dist < 185 && !shielded(bodies, b, o))
+          if (dist >= 185 || r.gone.has(o.plugin.index)) continue;
+          const j = o.plugin.index,
+            kind = parts[j].kind;
+          if (
+            (kind === "tnt" ||
+              kind === "balloon" ||
+              kind === "bubble" ||
+              kind === "bell") &&
+            dist < 155 &&
+            !shielded(bodies, b, o)
+          ) {
+            if (kind === "tnt") {
+              if (!this.relayAt.has(j)) this.relayAt.set(j, ticks + 30);
+            } else if (kind === "bell") {
+              if (!r.rings.has(j)) {
+                r.rings.add(j);
+                r.bursts.set(j, ticks);
+                r.sound("bell", 0.9, o.position.x);
+              }
+            } else pop(r, j);
+            continue;
+          }
+          if (!o.isStatic && !shielded(bodies, b, o))
             Body.setVelocity(
               o,
               V.add(
@@ -283,17 +332,7 @@ export class Actions {
       }
       if (k === "candle") {
         const wick = at(0, p.h / 2);
-        if (
-          !this.extinguished.has(i) &&
-          (r.machines.drops.some(
-            (d) => V.magnitude(V.sub(d.position, wick)) < 14,
-          ) ||
-            parts.some((q) => {
-              if (q.kind !== "pool") return false;
-              const [x, y] = local(q, wick.x, wick.y);
-              return Math.abs(x) < q.w / 2 && Math.abs(y) < q.h / 2;
-            }))
-        ) {
+        if (!this.extinguished.has(i) && touchesWater(r, wick)) {
           this.wet.add(i);
           r.sound("splash", 1, b.position.x);
         }

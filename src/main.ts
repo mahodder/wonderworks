@@ -756,7 +756,10 @@ function simulate() {
     );
     clearSelection();
     if (editor.record.playing) toast("Replaying your machine");
-    else if (parts().some((p) => tappable.includes(p.kind)))
+    else if (
+      !activeExperiment() &&
+      parts().some((p) => tappable.includes(p.kind))
+    )
       toast("Tap action toys or switches, or hold a button");
 
     editor.sel = -1;

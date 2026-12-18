@@ -34,7 +34,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Steel beam (`beam`) | Use this heavy bar as a fixed support. Unpin it to let it fall or swing. It conducts through touching copper or steel. | Can a magnet tip the end of a beam? | Highlight the pin when it prevents motion. |
 | Stone block (`stone`) | Stack these heavy blocks on a wide base. Pin a block if you need a solid stop. | Can it lift a lighter block on a seesaw? | Compare equal and unequal arms. |
 | Brick (`brick`) | Stack bricks with staggered joints to build a wall that can tumble. | Can the glove knock down a tower? | Suggest unpinning stuck bricks. |
-| Crate (`crate`) | Place this movable box on a surface or hang it from a rope. Adjust Weight to change the load. | Can a conveyor carry it up a slope? | Compare grip settings. |
+| Crate (`crate`) | Drop a bowling ball onto a loose crate. Pinned and connected crates stay whole. | Can a conveyor carry it up a slope? | Compare a high drop with a gentle tap. |
 | Domino (`domino`) | Stand several upright, less than one tile height apart. Nudge the first near its top. | How far apart can dominoes stand? | Show a gap where a chain stops. |
 | Glass panel (`glass`) | Use this clear panel as a fragile floor. It bends light. Heavy, direct impacts break it more easily than glancing blows. | How high must a ball fall to break it? | Show a crack on a near miss. |
 | Ice slide (`ice`) | Tilt this slippery surface slightly. Loose objects slide with very little resistance. | Can a car climb ice? | Draw spinning wheels when grip is low. |
@@ -59,7 +59,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Conveyor (`belt`) | Rest cargo on the top face. Slippery loads get less grip. Adjust Power for speed or use Reverse to change direction. | Which side carries a crate? | Show travel arrows on the top edge. |
 | Seesaw (`pivot`) | This board balances on its center. Put a load farther from the middle for more leverage. | Where should I put the heavy end? | Mark the balance point. |
 | Flywheel (`wheel`) | This smaller wheel turns around a fixed center. Use a drive belt to pass rotation to another axle. | Can it keep spinning without power? | Compare it with the larger flywheel. |
-| Air jet (`fan`) | Point the jet at a candle flame or lift a wide, light toy. A wall blocks the air. | Can I blow out a candle? | **New** Aim the jet at the wick. |
+| Air jet (`fan`) | Blow out a candle or bend a stream of drops. A wall blocks the air. | Can I blow out a candle? | **New** Aim the jet at the wick. |
 | Magnet (`magnet`) | Pulls steel more strongly up close. Reverse to push instead. Unpin the magnet to see both move. | Is the wind-up bot magnetic? | **New** Pull or push the bot. |
 | Bell (`bell`) | Hit the bell or wire a signal into it. Once rung, its output stays on until Reset. | Can the bell wake Milo? | **New** Sound wakes a nearby cat. |
 | Basket (`bin`) | Aim for the open top of this fixed container. Leave enough room for the falling part to fit. | Did the ball land inside? | Flash the rim once for a catch. |
@@ -166,8 +166,8 @@ We prioritised reactions that children can predict from the objects themselves a
 | Scissors (`scissors`) | Place the brass pivot over a rope. Tap during Play or send power to cut it. | Can I release a hanging load on cue? | Show the existing cut radius. |
 | Cage (`cage`) | Place a balloon inside. Tap or send power to open the hatch. Flip to release from below. | What changes if I turn the cage upside down? | Compare a balloon and a marble. |
 | Plunger (`plunger`) | Drop a ball or crate on the handle to press it. A resting load keeps power on. You can also tap it or wire a signal into it. | Can a falling crate press a switch? | Keep the cap travel easy to see. |
-| Dynamite (`dynamite`) | Starts a countdown on Play or when powered. Change Delay to time the confetti burst. | Will a wall protect the dominoes? | Compare two rows at the same distance. |
-| Remote TNT (`tnt`) | Wire a plunger or switch here for a one-time confetti burst that scatters nearby toys. | Can I trigger a burst from across the board? | Use the plunger as a remote. |
+| Dynamite (`dynamite`) | Aim water at the top to stop a confetti countdown. | Will a wall protect the dominoes? | Compare two rows at the same distance. |
+| Remote TNT (`tnt`) | A signal or a nearby burst can start this confetti toy. | Can I trigger a burst from across the board? | Use the plunger as a remote. |
 | Candle (`candle`) | The flame pops balloons and bubbles. Water or an air jet puts it out until Reset. | Can I put it out without water? | **New** Blow across the wick and watch for a puff. |
 | Star rocket (`rocket`) | Flies nose first on Play. Wire to a switch to wait for launch. | Can I launch on a countdown? | Wire a delayed pulse. |
 | Toy cannon (`cannon`) | Tap or send a pulse to bounce a big foam ball across the workshop. | Which angle reaches the bell? | Compare a level shot with a tilted one. |

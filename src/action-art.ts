@@ -288,7 +288,9 @@ export function actionArt(
     const remote = k === "tnt";
     if (!remote) {
       line("M50 29 Q43 5 68 8", ink, 6);
-      star(68, 9, 8);
+      if (v < 0) {
+        path("M68 0 Q52 18 68 19 Q84 18 68 0Z", "#57d8ff", 2);
+      } else star(68, 9, 8);
     }
     for (let i = 0; i < 3; i++)
       box(4 + 31 * i, remote ? 10 : 21, 30, remote ? 87 : 76, col, 12);
@@ -307,8 +309,9 @@ export function actionArt(
     c.fillText(remote ? "TNT" : "POP", 50, 70);
     if (remote) {
       box(34, 1, 32, 18, steel);
-      disc(50, 9, 6, "#7eff6d");
-    } else if (v) {
+      disc(50, 9, 6, v > 0 ? "#ffb63c" : "#7eff6d");
+    }
+    if (v > 0) {
       c.fillStyle = gold;
       c.fillRect(3, 77, 94 * v, 7);
     }

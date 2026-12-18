@@ -18,6 +18,10 @@ storage.ts reads and writes the original v1 keys through a storage interface. pl
 
 gallery.ts applies actions to full-list indices. gallery-view.ts escapes titles and folder names and filters rows without reindexing. main.ts owns dialog transitions and commits valid candidates through commitLibrary.
 
+## Chain reactions
+
+The run owns broken crates, temporary wooden pieces, wet countdowns and pending relays. materials.ts creates wooden pieces under the shared debris limit. interactions.ts applies jet forces. actions.ts schedules each relay at a simulation tick. A paused copy keeps the surviving parts through subset() and starts with fresh timers. No new save fields are required.
+
 ## Content and editing
 
 levels.ts combines initial, campaign and lab puzzles in stable order. Each Puzzle carries its hint. machines-examples.ts holds playable examples. examples.ts holds guide pairings. The registry exports opticalBounds for inspector sliders and portable import clamps.

@@ -16,6 +16,8 @@ Keep the original version 1 profile and import limits. Beam previews use initial
 
 ## Interaction checks
 
+Run tests/cascades.ts with npm test. Try Crate cascade at half speed, then interrupt it with a wall. Check the four-second cleanup and replay. In Splash or pop? compare the default stream with the jet turned off early. Check that the countdown stops until Reset and the original design remains unchanged.
+
 Check Candle rescue with the wall moved and with the pump over the wick. In Rainbow mystery, interrupt each colour and then restore the white beam. Check the wire arrow, rope, spring and motor cues with reduced motion on and off.
 
 At 1× gravity open Heavy lifting. The left crate should rise while the right winch shows Overload. With sound muted and reduced motion on, open Hint. Check the gold pointer marks the right winch, close with Escape and reopen. Try Reset & edit winch, set Spool diameter to 20 and Apply. Both bells should ring and both bulbs should glow on Play. Check Reset, Undo, replay and seeking before the stall. Repeat in a narrow portrait view and after an offline reload. Verify a windbreak in Milo’s experiment gives no suggestion to move it.

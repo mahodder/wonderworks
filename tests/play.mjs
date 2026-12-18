@@ -36,7 +36,7 @@ try {
   assert.deepEqual(ids.slice(0, 4), [25, 26, 27, 28]);
   assert.deepEqual(
     ids.slice(4),
-    examples.map((_, i) => i).filter((i) => i < 25),
+    examples.map((_, i) => i).filter((i) => i < 25 || i > 28),
   );
   const milo = page.getByRole("button", {
     name: "Milo’s wake-up call",

@@ -123,16 +123,25 @@ export function rim(c: C, p: Part, frame?: PartFrame) {
 }
 export function materials(c: C, r: Run, z: number, diagnostics: boolean) {
   c.save();
-  for (const { b, expires } of r.materials.shards) {
+  for (const { b, expires, wood } of r.materials.shards) {
     c.globalAlpha = Math.min(1, (expires - r.ticks) / 60);
     c.beginPath();
     for (const v of b.vertices) c.lineTo(v.x, v.y);
     c.closePath();
-    c.fillStyle = "#89d8efbd";
+    c.fillStyle = wood ? "#efad56" : "#89d8efbd";
     c.fill();
     c.lineWidth = 1.4;
-    c.strokeStyle = "#ecffff";
+    c.strokeStyle = wood ? "#6c351a" : "#ecffff";
     c.stroke();
+    if (wood) {
+      const dx = (Math.sin(b.angle) * b.area) / 38,
+        dy = (-Math.cos(b.angle) * b.area) / 38;
+      c.beginPath();
+      c.moveTo(b.position.x - dx, b.position.y - dy);
+      c.lineTo(b.position.x + dx, b.position.y + dy);
+      c.strokeStyle = "#ffe2a7";
+      c.stroke();
+    }
   }
   for (const p of r.materials.splashes) {
     const f = (r.ticks - p.t) / 40;

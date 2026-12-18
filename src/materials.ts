@@ -127,10 +127,60 @@ export class Materials {
     };
   }
 
-  shards: { b: M.Body; expires: number }[] = [];
+  shards: { b: M.Body; expires: number; wood?: boolean }[] = [];
   splashes: { x: number; y: number; t: number }[] = [];
   forces = new Map<number, M.Vector>();
   wheelHits = new Map<number, number>();
+  breakCrate(r: Run, index: number, striker: M.Body, severity: number) {
+    const p = r.parts[index],
+      ball = r.parts[striker.plugin.index];
+    if (
+      severity < 6 ||
+      !ball ||
+      !["bowl", "steel"].includes(ball.kind) ||
+      striker.isStatic ||
+      striker.speed < 6 ||
+      p.fixed ||
+      p.locked ||
+      p.frozen ||
+      p.links?.length ||
+      r.parts.some((q) => q.links?.some((l) => l.to === index))
+    )
+      return false;
+    // Keep the ball moving through the centre and scatter six wooden slats.
+    const b = r.bodies[index];
+    for (const side of [-1, 1])
+      for (const row of [-1, 0, 1]) {
+        if (this.shards.length >= 64) break;
+        const start = V.add(
+          b.position,
+          V.rotate({ x: side * p.w * 0.34, y: row * p.h * 0.29 }, b.angle),
+        );
+        const slat = M.Bodies.rectangle(
+          start.x,
+          start.y,
+          Math.min(12, p.w * 0.17),
+          Math.min(24, p.h * 0.24),
+          {
+            angle: b.angle,
+            density: 0.00045,
+            restitution: 0.32,
+            friction: 0.45,
+          },
+        );
+        Body.setVelocity(
+          slat,
+          V.add(
+            V.mult(b.velocity, 0.6),
+            V.rotate({ x: side * (3.2 + row), y: row * 2 - 3 }, b.angle),
+          ),
+        );
+        Body.setAngularVelocity(slat, side * (0.08 + 0.05 * row));
+        this.shards.push({ b: slat, expires: r.ticks + 480, wood: true });
+        Composite.add(r.engine.world, slat);
+      }
+    return true;
+  }
   breakGlass(r: Run, index: number) {
     const b = r.bodies[index],
       p = r.parts[index],

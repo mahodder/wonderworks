@@ -154,6 +154,14 @@ export function machinery(r: Run) {
     if (!magnets.has(k) && !["belt", "fan", "bin"].includes(k)) return;
     const axis = { x: Math.cos(b.angle), y: Math.sin(b.angle) },
       up = V.perp(axis, true);
+    if (k === "fan") {
+      const blow = (o: M.Body) => {
+        if (!inJet(bodies, b, p.w, o)) return;
+        Body.applyForce(o, o.position, V.mult(up, 0.0025 * factor * o.mass));
+      };
+      for (const { b: slat, wood } of r.materials.shards) if (wood) blow(slat);
+      for (const drop of r.machines.drops) blow(drop);
+    }
     if (k === "belt") {
       for (const { other: o, normal } of r.contacts.get(b) ?? []) {
         if (o.isStatic || V.dot(normal, up) > -0.75) continue;

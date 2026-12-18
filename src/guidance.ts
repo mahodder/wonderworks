@@ -84,7 +84,7 @@ export const tips: Record<string, string> = {
     "Stack these heavy blocks on a wide base. Pin a block if you need a solid stop.",
   brick: "Stack bricks with staggered joints to build a wall that can tumble.",
   crate:
-    "Place this movable box on a surface or hang it from a rope. Adjust Weight to change the load.",
+    "Carry a load on a rope or drop a bowling ball onto a loose crate to break it. Pinned and connected crates stay whole.",
   domino:
     "Stand several upright, less than one tile height apart. Nudge the first near its top.",
   glass:
@@ -100,7 +100,7 @@ export const tips: Record<string, string> = {
     "This board balances on its center. Put a load farther from the middle for more leverage.",
   wheel:
     "This smaller wheel turns around a fixed center. Use a drive belt to pass rotation to another axle.",
-  fan: "Point the jet at a candle flame or lift a wide, light toy. A wall blocks the air.",
+  fan: "Blow out a candle or bend a stream of water. A wall blocks the air. Try blowing wooden pieces from a broken crate.",
   bell: "Hit the bell or wire a signal into it. Once rung, its output stays on until Reset.",
   bin: "Aim for the open top of this fixed container. Leave enough room for the falling part to fit.",
   piston:
@@ -200,8 +200,8 @@ export const tips: Record<string, string> = {
   plunger:
     "Drop a ball or crate on the handle to press it. A resting load keeps power on. You can also tap it or wire a signal into it.",
   dynamite:
-    "Starts a countdown on Play or when powered. Change Delay to time the confetti burst.",
-  tnt: "Wire a plunger or switch here for a one-time confetti burst that scatters nearby toys.",
+    "Starts a countdown on Play or when powered. Land a water drop on top to stop the confetti until Reset.",
+  tnt: "Wire a plunger here for a burst of confetti. A nearby burst can set it off too. Try a wall between them.",
   rocket: "Flies nose first on Play. Wire to a switch to wait for launch.",
   candle:
     "The flame pops balloons and bubbles. Water or an air jet puts it out until Reset.",

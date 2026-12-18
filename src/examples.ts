@@ -251,7 +251,10 @@ export const interactions: Record<string, [Example, Example]> = {
     ["glove", "Aim the glove at the bottom brick and tap it during Play."],
   ],
   crate: [
-    ["belt", "Put the box on the belt to make a delivery line."],
+    [
+      "bowl",
+      "Drop the bowling ball from high above a loose crate. Try a lower drop.",
+    ],
     ["plate", "Drop the box onto a plate wired to a light."],
   ],
   domino: [
@@ -582,18 +585,12 @@ export const interactions: Record<string, [Example, Example]> = {
     ["crate", "Drop the crate onto the red handle to hold the plunger down."],
   ],
   dynamite: [
-    [
-      "domino",
-      "Stand a row near the confetti burst to start a chain reaction.",
-    ],
+    ["pump", "Aim the pump at the top of the countdown toy to stop the pop."],
     ["button", "Wire the button to start the countdown when pressed."],
   ],
   tnt: [
     ["plunger", "Wire the plunger to the TNT and tap it during Play."],
-    [
-      "beach",
-      "Arrange beach balls around the toy and watch the burst scatter them.",
-    ],
+    ["bell", "Place the bell close enough for the confetti burst to ring it."],
   ],
   candle: [
     ["bubble", "Aim the flame into the path of a drifting bubble."],

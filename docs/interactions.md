@@ -6,6 +6,9 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 
 ## Quick experiments
 
+- Open **Crate cascade**. Follow the bowling ball, plunger and four bursts at 0.25×. Try a tennis ball, a lower drop, moving one toy away or putting a wall between two bursts.
+- Open **Splash or pop?**. Follow the drops into the bucket. Reset and tap the left toggle just after Play. A blue drop replaces the spark when the countdown stops.
+
 - In **Candle rescue**, move the blue wall above the jet. Try again from the original setup and move the pump above the wick instead. Pin the crate to find out what starts both machines.
 - In **Rainbow mystery**, switch the upper field on to block red or the lower one to block blue. Switch both off to restore white. Slide the upside-down prism until it misses one beam and compare the result.
 
@@ -24,7 +27,7 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 | Family | Stable keys | Interaction and exceptions |
 |---|---|---|
 | Rolling bodies | marble steel rubber basket tennis wood bowl barrel beach golf poolball cork baseball yarn | Fall, collide, spin and lose energy. Steel also conducts and attracts magnets. Rolling drag applies during contact. |
-| Blocks and supports | plank beam stone brick crate domino ice wall grip rail platform ramp counterweight raft hay cube | Carry loads and redirect impacts. Beam conducts and feels off-centre magnetic pull. A raft can tip. |
+| Blocks and supports | plank beam stone brick crate domino ice wall grip rail platform ramp counterweight raft hay cube | Carry loads and redirect impacts. A hard bowling or steel ball strike breaks loose crates. Beam conducts and feels off-centre magnetic pull. A raft can tip. |
 | Elastic surfaces | foam spring | Foam is a rubber pad. Only the painted trampoline face has a special rebound. Powered mode supplies energy. |
 | Breakage and finishes | glass sticky paint | Glass refracts light and breaks on sufficiently energetic direct impact. Sticky bonds have a load limit. Paint changes only the running copy. |
 | Channels and filters | curve pipe mesh | Segmented walls guide loose bodies. Drops pass through mesh. |
@@ -43,7 +46,7 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 | Fields | gravity float drag orbit vortex repel planet | Directional acceleration, cancellation, damping, inward pull, swirl, outward push or local orbital gravity. Cancellation is applied once. |
 | Transport | portal blackhole whitehole wormhole | Portal follows placement order. Cores absorb or eject by channel. Paired wormholes preserve velocity. Attached ropes can pull loads back. |
 | Barriers | cage gate forcefield | Cage opens a hatch. Powered gate opens. Powered force field blocks bodies and light. |
-| Action toys | dynamite tnt rocket cannon popgun glove candle | Timed or wired bursts, powered flight, temporary shots, a striking surface or a flame. Fixed solids shield bursts. Water and forward air jets extinguish flames. |
+| Action toys | dynamite tnt rocket cannon popgun glove candle | Timed or wired bursts, powered flight, temporary shots, a striking surface or a flame. Fixed solids shield bursts. Nearby bursts can start waiting Remote TNT, ring bells and pop balloons or bubbles. A wet countdown stops. Water and forward air jets extinguish flames. |
 | Signals | timer counter and or not xor nand nor relay latch pulse toggle | One tick per wire edge. Timer and relay track time. Counter, latch, pulse and flip-flop retain state during the run. |
 | Electrical supply | battery cell capacitor resistor fuse transformer tesla copper voltmeter ammeter | Wire power, store charge, limit or convert voltage, transmit across gaps or metal contacts and measure the circuit. |
 | Indicators | lamp speaker party | Power controls light, sound or confetti. |

@@ -72,6 +72,24 @@ try {
   }
   await click("reset");
   await click("home");
+  await page.setViewportSize({ width: 1080, height: 720 });
+  await click("examples");
+  await click("example:29");
+  await page.selectOption("#speed", "0.5");
+  await click("play");
+  await page.waitForTimeout(1920);
+  await snap("cascade");
+  await click("reset");
+  await click("home");
+  await click("examples");
+  await click("example:30");
+  await click("play");
+  await page.waitForTimeout(450);
+  await page.touchscreen.tap(...(await at(149, 240)));
+  await page.waitForTimeout(2280);
+  await snap("splash");
+  await click("reset");
+  await click("home");
   assert.deepEqual(errors, []);
   console.log(
     "Air solution, optical toggles, live hints and phone controls passed",

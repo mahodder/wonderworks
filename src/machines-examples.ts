@@ -540,3 +540,39 @@ export const experiments = [
   candleExperiment,
   rainbowExperiment,
 ];
+
+// The first Remote TNT fires from the plunger. The others wait for a nearby
+// burst or the player's shortcut switch. All spacing is in workshop units.
+examples.push(
+  {
+    title: "Crate cascade",
+    parts: [
+      p("bowl", 150, 80),
+      p("crate", 150, 306, 0, 110, 86),
+      p("platform", 74, 360, 0, 80, 22),
+      p("platform", 226, 360, 0, 80, 22),
+      wired(p("plunger", 150, 505), 5),
+      p("tnt", 366, 436),
+      p("tnt", 485, 367),
+      p("tnt", 604, 298),
+      p("tnt", 723, 229),
+      wired(p("bell", 842, 160), 10),
+      p("lamp", 927, 280),
+      wired(p("switch", 716, 497), 6, 7, 8),
+    ],
+  },
+  {
+    title: "Splash or pop?",
+    parts: [
+      p("pump", 475, 108),
+      p("fan", 306, 240, 90),
+      { ...p("dynamite", 475, 400), delay: 2.5 },
+      wired(p("bell", 364, 328), 4),
+      p("lamp", 156, 396),
+      wired({ ...p("switch", 149, 240), reverse: true }, 1),
+      p("platform", 475, 453, 0, 126, 28),
+      { ...p("bucket", 636, 509, 0, 160, 115), fixed: true },
+      p("platform", 345, 423, 0, 144, 18),
+    ],
+  },
+);
