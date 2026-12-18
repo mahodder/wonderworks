@@ -1,6 +1,6 @@
 import { rad, defs, type Part } from "./registry.ts";
 import { bound, clamp } from "./builder.ts";
-import { subset } from "./connections.ts";
+import { subset } from "./graph.ts";
 type Board = { width: number; height: number };
 function fits(p: Part, b: Board) {
   const q = { ...p };

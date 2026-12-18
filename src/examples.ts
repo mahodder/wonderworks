@@ -1,4 +1,5 @@
-type Example = [partner: string, instruction: string];
+import type { PartKey } from "./registry.ts";
+type Example = [partner: PartKey, instruction: string];
 export const interactions: Record<string, [Example, Example]> = {
   concave: [
     ["laser", "Stack two lasers and aim at the upper and lower halves."],
@@ -849,4 +850,4 @@ export const interactions: Record<string, [Example, Example]> = {
     ],
     ["switch", "Wire a toggle to the rocker to bring it back toward level."],
   ],
-};
+} satisfies Record<PartKey, [Example, Example]>;

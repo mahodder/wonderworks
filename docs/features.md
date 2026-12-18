@@ -31,7 +31,7 @@ The Action category adds 13 toys and shares Balloon with Balls. Balloon breakout
 - Precision tools include angled endpoint snapping, alignment, distribution, repeated straight or curved assemblies with live preview, a domino tool, touch detail, overlap warnings and predicted paths.
 - Rope and spring controls, swinging chains, driven winches, steam and wind power, polarity, animal pursuit, optical signals, water extinguishing flames, contact switches, musical circuits and animated feedback.
 - Pause for timeline seeking, backward stepping, vectors, comparison ghosts, camera following and browser video export. Replay is computed locally.
-- Eight campaign chapters with optional hints and 50 tested solutions. A local editor supports seven goals, selectable supplies, star thresholds and portable puzzle codes. The gallery supports stars, folders and animated previews.
+- Thirteen campaign chapters with hints and 70 tested solutions. A local editor supports seven goals, selectable supplies, star thresholds and portable puzzle codes. The gallery supports stars, folders and animated previews.
 
 ## Precision, physics and illustration
 

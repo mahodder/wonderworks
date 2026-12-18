@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { Run } from "../src/physics.ts";
 import { part as p, type Part, defs, labParts } from "../src/registry.ts";
 import { wired as w, levels, examples } from "../src/levels.ts";
-import { possible } from "../src/connections.ts";
+import { possible } from "../src/graph.ts";
 import { decode, encode } from "../src/share.ts";
 import { previewLight } from "../src/beam-preview.ts";
 import { labAnswers } from "./lab-answers.ts";

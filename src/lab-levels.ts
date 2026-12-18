@@ -1,5 +1,5 @@
 import { part as p, type Part } from "./registry.ts";
-import type { Level } from "./levels.ts";
+import type { Level, Puzzle } from "./levels.ts";
 const wire = (a: Part, ...ids: number[]) => ({
   ...a,
   links: ids.map((to) => ({ type: "wire" as const, to })),
@@ -16,8 +16,7 @@ const powered =
   (...ids: number[]): Level["win"] =>
   (r) =>
     ids.every((i) => r.circuit.active[i]);
-const labs: Level[] = [];
-export const labHints: string[] = [];
+const labs: Puzzle[] = [];
 function lab(
   title: string,
   goal: string,
@@ -28,8 +27,7 @@ function lab(
   par = 1,
   bonus = 5,
 ) {
-  labs.push({ title, goal, setup, stock, win, par, bonus });
-  labHints.push(hint);
+  labs.push({ title, goal, hint, setup, stock, win, par, bonus });
 }
 lab(
   "Seeing red",

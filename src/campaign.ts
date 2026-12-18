@@ -1,4 +1,4 @@
-import type { Level } from "./levels.ts";
+import type { Level, Puzzle } from "./levels.ts";
 import { part as p, type Part } from "./registry.ts";
 export const chapters: Record<number, string> = {
   0: "The apprentice",
@@ -15,17 +15,18 @@ export const chapters: Record<number, string> = {
   60: "Power workshop",
   67: "Gravity and motion",
 };
-export const campaign: Level[] = [];
+export const campaign: Puzzle[] = [];
 function puzzle(
   title: string,
   goal: string,
+  hint: string,
   setup: Part[],
   stock: Level["stock"],
   win: Level["win"],
   par = 1,
   bonus = 4,
 ) {
-  campaign.push({ title, goal, setup, stock, win, par, bonus });
+  campaign.push({ title, goal, hint, setup, stock, win, par, bonus });
 }
 const bell = (x = 500, y = 520) => p("bell", x, y),
   lamp = () => p("lamp", 800, 240);
@@ -45,6 +46,7 @@ const bin = () => p("bin", 500, 530, 0, 170);
 puzzle(
   "Eight in the corner",
   "Roll the eight ball to the bell.",
+  "Lower the right edge of a plank.",
   [bell(530), p("poolball", 260, 80)],
   { plank: 2, rail: 1 },
   ring,
@@ -52,6 +54,7 @@ puzzle(
 puzzle(
   "Left field",
   "Send the baseball to the left bell.",
+  "Lower the left edge of a plank.",
   [bell(470), p("baseball", 740, 80)],
   { plank: 2, ice: 1 },
   ring,
@@ -59,6 +62,7 @@ puzzle(
 puzzle(
   "Hole in one",
   "Catch the golf ball in the basket.",
+  "Use the basket opening as your target.",
   [bin(), p("golf", 250, 90)],
   { plank: 2, foam: 1 },
   catchIt,
@@ -66,6 +70,7 @@ puzzle(
 puzzle(
   "Beach day",
   "Lift the beach ball above the top of the wall.",
+  "Aim an air jet straight up.",
   [p("beach", 260, 450), p("wall", 550, 300, 0, 28, 300)],
   { fan: 1, bumper: 1 },
   high,
@@ -73,6 +78,7 @@ puzzle(
 puzzle(
   "Pocket pair",
   "Catch both balls in the basket.",
+  "Try mirror-image slopes.",
   [bin(), p("marble", 250, 80), p("marble", 750, 80)],
   { plank: 3, foam: 1 },
   (r) => r.caught.has(1) && r.caught.has(2),
@@ -81,6 +87,7 @@ puzzle(
 puzzle(
   "Up on a string",
   "Free the balloon and sound the bell.",
+  "Power scissors when their ring turns green.",
   [bell(500, 80), tether(p("balloon", 500, 420), 2), p("platform", 500, 550)],
   { scissors: 1, battery: 1, timer: 1 },
   ring,
@@ -89,6 +96,7 @@ puzzle(
 puzzle(
   "Pendulum drop",
   "Cut the weight loose to strike the bell.",
+  "Cross the rope with scissors and wire a timer to them.",
   [bell(), tether(p("counterweight", 500, 300), 2), p("platform", 500, 95)],
   { scissors: 1, timer: 1 },
   ring,
@@ -97,6 +105,7 @@ puzzle(
 puzzle(
   "Double snip",
   "Free both loads from their ropes.",
+  "Use one battery with two output wires.",
   [
     p("platform", 500, 60, 0, 480),
     tether(p("wood", 300, 350), 0),
@@ -109,6 +118,7 @@ puzzle(
 puzzle(
   "Hoist away",
   "Start a rope on a winch. Raise the crate above the marker.",
+  "Place the winch high and connect its rope to the crate.",
   [p("crate", 460, 510), p("platform", 800, 150)],
   { winch: 1, plank: 1 },
   high,
@@ -118,6 +128,7 @@ puzzle(
 puzzle(
   "On the rebound",
   "Stretch a spring to lift the weight above the marker.",
+  "Put a beam overhead. Start a spring there and shorten its length in Properties.",
   [p("wood", 460, 500), p("platform", 800, 150)],
   { beam: 1 },
   high,
@@ -127,6 +138,7 @@ puzzle(
 puzzle(
   "Cheese delivery",
   "Drop the cheese on the cat.",
+  "Cheese can roll or slide down a ramp.",
   [p("cat", 510, 565), p("cheese", 220, 75)],
   { plank: 2, ice: 1 },
   (r) => r.circuit.hits.has(0),
@@ -134,6 +146,7 @@ puzzle(
 puzzle(
   "The mouse trail",
   "Bring the mouse to the pressure plate.",
+  "Lure the mouse past the plate.",
   [lamp(), wire(p("plate", 700, 585), 0), p("mouse", 120, 570)],
   { cheese: 1, rail: 1 },
   lit,
@@ -143,6 +156,7 @@ puzzle(
 puzzle(
   "Duck pond",
   "Keep the duck afloat in water for two seconds.",
+  "Place the surface of a pool below the duck.",
   [p("duck", 500, 250)],
   { pool: 1, raft: 1 },
   (r) =>
@@ -158,6 +172,7 @@ puzzle(
 puzzle(
   "A ball of yarn",
   "Deliver the yarn to the sleeping cat across the wall.",
+  "Use a matching pair of portals.",
   [p("cat", 815, 565), p("yarn", 150, 80), p("wall", 500, 300, 0, 30, 590)],
   { portal: 2, rail: 1 },
   (r) => r.circuit.hits.has(0),
@@ -166,6 +181,7 @@ puzzle(
 puzzle(
   "Duck lift",
   "Send the duck above the high shelf.",
+  "A tall gravity zone can reverse the fall.",
   [p("duck", 380, 440), p("platform", 780, 150)],
   { teapot: 1, gravity: 1 },
   high,
@@ -173,6 +189,7 @@ puzzle(
 puzzle(
   "Boiling point",
   "Turn the turbine to light the bulb.",
+  "Steam rises from the spout, right of center.",
   [lamp(), wire(p("turbine", 450, 240), 0)],
   { teapot: 1, plank: 1 },
   lit,
@@ -180,6 +197,7 @@ puzzle(
 puzzle(
   "Dry wick",
   "Extinguish the candle with falling water.",
+  "Place a pump directly over the candle.",
   [p("candle", 420, 460)],
   { pump: 1, pipe: 1 },
   (r) => r.actions.wet.has(0),
@@ -187,6 +205,7 @@ puzzle(
 puzzle(
   "Through the grate",
   "Fill the bucket below the mesh.",
+  "Water drops fall through mesh.",
   [{ ...p("bucket", 500, 515), fixed: true }, p("mesh", 500, 320)],
   { pump: 1, pipe: 1 },
   (r) => r.machines.buckets.has(0),
@@ -194,6 +213,7 @@ puzzle(
 puzzle(
   "Wind farm",
   "Spin the windmill to drive the generator.",
+  "Put wind across the vanes.",
   [
     lamp(),
     { ...p("windmill", 280, 240), links: [{ type: "drive", to: 2 }] },
@@ -205,6 +225,7 @@ puzzle(
 puzzle(
   "Steam bridge",
   "Link a turbine to a generator. Power the lamp.",
+  "Start a drive belt on the turbine, then wire the generator to the lamp.",
   [lamp(), p("teapot", 250, 480)],
   { turbine: 1, generator: 1 },
   (r) =>
@@ -215,6 +236,7 @@ puzzle(
 puzzle(
   "Light path",
   "Shine a laser on the eye to open the circuit.",
+  "Match the height of the eye.",
   [lamp(), wire(p("receiver", 600, 240), 0)],
   { laser: 1, plate: 1 },
   lit,
@@ -222,6 +244,7 @@ puzzle(
 puzzle(
   "Patience",
   "Keep the relay powered for two seconds.",
+  "A battery provides continuous power.",
   [lamp(), wire({ ...p("relay", 460, 240), delay: 2 }, 0)],
   { battery: 1, timer: 1 },
   lit,
@@ -231,6 +254,7 @@ puzzle(
 puzzle(
   "One or the other",
   "Power exactly one of the two relays.",
+  "Wire a single relay to a battery.",
   [
     lamp(),
     wire(p("xor", 615, 240), 0),
@@ -243,6 +267,7 @@ puzzle(
 puzzle(
   "Sticky signal",
   "Latch a short pulse to keep the lamp on.",
+  "Feed the pulse unit from a battery.",
   [
     lamp(),
     wire(p("latch", 590, 240), 0),
@@ -254,6 +279,7 @@ puzzle(
 puzzle(
   "After dark",
   "Block the beam to light the lamp.",
+  "A solid wall can interrupt the light.",
   [
     lamp(),
     wire(p("not", 650, 240), 0),
@@ -266,6 +292,7 @@ puzzle(
 puzzle(
   "Alternating current",
   "Switch the flip-flop on, off and on again. Count two rising edges.",
+  "Make the clock alternate fast enough for three rising edges.",
   [
     lamp(),
     wire({ ...p("counter", 600, 240), delay: 2 }, 0),
@@ -279,6 +306,7 @@ puzzle(
 puzzle(
   "Clock hands",
   "Turn the flywheel with a drive belt.",
+  "Connect a belt from the motor to the wheel.",
   [p("flywheel", 670, 285)],
   { motor: 1, gear: 2 },
   (r) => Math.abs(r.parts[0].a) > 360,
@@ -286,6 +314,7 @@ puzzle(
 puzzle(
   "One way",
   "Turn the ratchet clockwise.",
+  "Use a drive belt with forward motor power.",
   [p("ratchet", 660, 285)],
   { motor: 1, gear: 1 },
   (r) => r.parts[0].a > 210,
@@ -293,6 +322,7 @@ puzzle(
 puzzle(
   "Gear train",
   "Mesh a motor with the gear to spin it backwards.",
+  "Meshed rims reverse rotation.",
   [p("gear", 500, 300)],
   { motor: 1, gear: 2 },
   (r) => r.parts[0].a < -150,
@@ -300,6 +330,7 @@ puzzle(
 puzzle(
   "High wire",
   "Power the bulb using a spinning generator.",
+  "The generator needs a turning input.",
   [lamp(), wire(p("generator", 560, 240), 0)],
   { motor: 1, rotor: 1 },
   lit,
@@ -307,6 +338,7 @@ puzzle(
 puzzle(
   "Hammer time",
   "Drop a ball on the bass drum to ring the bell.",
+  "Drop a golf ball on the drum.",
   [bell(820, 200), wire(p("drum", 500, 485), 0)],
   { golf: 1, cork: 1, plank: 1 },
   (r) => ring(r) && r.circuit.echoes.has(1),
@@ -314,6 +346,7 @@ puzzle(
 puzzle(
   "Curtain call",
   "Strike the three chimes together.",
+  "Drop three matching balls from equal heights.",
   [
     wire(p("chimes", 320, 440), 3),
     wire(p("chimes", 500, 440), 3),
@@ -327,6 +360,7 @@ puzzle(
 puzzle(
   "Twin beams",
   "Illuminate both eyes to ring the bell.",
+  "Match one beam to each eye.",
   [
     bell(850, 300),
     wire(p("and", 710, 300), 0),
@@ -340,6 +374,7 @@ puzzle(
 puzzle(
   "The big splash",
   "Put out both candles with water pumps.",
+  "Center each pump above a wick.",
   [p("candle", 280, 490), p("candle", 720, 490)],
   { pump: 2, pipe: 2 },
   (r) => r.actions.wet.size === 2,
@@ -348,6 +383,7 @@ puzzle(
 puzzle(
   "Air mail",
   "Send a balloon through the wall to ring the bell.",
+  "Put a portal on the rising path and its partner below the bell.",
   [bell(800, 80), p("balloon", 150, 510), p("wall", 500, 300, 0, 28, 600)],
   { portal: 2, wind: 1 },
   ring,
@@ -356,6 +392,7 @@ puzzle(
 puzzle(
   "Power duet",
   "Spin the turbine and windmill to power both lights.",
+  "Steam turns one wheel and wind turns the other.",
   [
     p("lamp", 305, 90),
     p("lamp", 695, 90),
@@ -370,6 +407,7 @@ puzzle(
 puzzle(
   "Festival lights",
   "Power the relay and light both eyes at once.",
+  "Power the relay continuously while both eyes see light.",
   [
     lamp(),
     wire(p("and", 665, 240), 0),

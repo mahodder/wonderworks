@@ -1,7 +1,7 @@
 import { snapSocket, handle } from "./sockets.ts";
 import { align } from "./placement.ts";
 import { selection as pick, clearSelection, members, hit } from "./assembly.ts";
-import { translate, possible, rotateGroup } from "./connections.ts";
+import { translate, possible, rotateGroup } from "./graph.ts";
 import { tappable, defs, part, type Part } from "./registry.ts";
 import { bound, clamp, handles, local } from "./builder.ts";
 import { canvas, view, point } from "./render.ts";
@@ -136,7 +136,7 @@ export function bindPointer(
       mode === "rotate" ||
       mode === "size"
     ) {
-      if (cancel) restore(JSON.parse(before));
+      if (cancel && before) restore(JSON.parse(before));
       else if (moved) {
         if (mode === "move" && selected()) placeSound(selected().kind);
         if (mode === "length") feedback("rope");
@@ -185,7 +185,7 @@ export function bindPointer(
     sx = e.clientX;
     sy = e.clientY;
     moved = false;
-    before = JSON.stringify(parts());
+    before = "";
     if (item) {
       state.ghost = undefined;
       clearSelection();
@@ -359,6 +359,8 @@ export function bindPointer(
       dy = e.clientY - sy,
       p = selected();
     if (!moved && Math.hypot(dx, dy) < 5) return;
+    if (!moved && ["length", "move", "rotate", "size"].includes(drag))
+      before = JSON.stringify(parts());
     moved = true;
     pick.loupe =
       e.pointerType === "touch" &&

@@ -1,5 +1,12 @@
 import { rules } from "./custom.ts";
-import { channels, defs, isPartKey, type Part, type Link } from "./registry.ts";
+import {
+  opticalBounds,
+  channels,
+  defs,
+  isPartKey,
+  type Part,
+  type Link,
+} from "./registry.ts";
 import type { Design } from "./storage.ts";
 import { clamp, bound } from "./builder.ts";
 import { dimensions } from "./board.ts";
@@ -89,12 +96,10 @@ export function decode(raw: string): Design {
       p.band! <= (q.kind === "colorsensor" ? 6 : q.kind === "filter" ? 2 : 3)
     )
       q.band = p.band;
-    for (const [id, min, max] of [
-      ["intensity", 0.1, 3],
-      ["beamWidth", 1, 14],
-      ["split", 0.05, 0.95],
-      ["polar", 0, 180],
-    ] as const) {
+    for (const id of Object.keys(
+      opticalBounds,
+    ) as (keyof typeof opticalBounds)[]) {
+      const [min, max] = opticalBounds[id];
       if (Number.isFinite(p[id])) q[id] = clamp(p[id]!, min, max);
     }
     if (q.kind === "spring" && typeof p.powered === "boolean")

@@ -529,3 +529,10 @@ export const labStart = Object.keys(catalog).length - labParts.size;
 // Compatibility names refer to the input and output sides of a wire.
 export const inputs: string[] = sendsPower;
 export const outputs: string[] = takesPower;
+
+export const opticalBounds = {
+  intensity: [0.1, 3],
+  beamWidth: [1, 14],
+  split: [0.05, 0.95],
+  polar: [0, 180],
+} as const;

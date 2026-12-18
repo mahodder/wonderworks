@@ -62,6 +62,42 @@ try {
     ),
     undefined,
   );
+  await click("close");
+  await click("config");
+  await click("players");
+  await page.evaluate(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === window.block)
+        throw new DOMException("blocked", "QuotaExceededError");
+      return write.call(this, key, value);
+    };
+    window.block = "wonderworks.v1.profiles";
+  });
+  await page.fill("dialog input", "Ada");
+  await click("addplayer");
+  await page.waitForSelector("dialog [role=alert]");
+  assert.equal(await page.locator('[data-act="player:1"]').count(), 0);
+  await page.evaluate(() => (window.block = "wonderworks.v1.player"));
+  await page.fill("dialog input", "Ada");
+  await click("addplayer");
+  await page.waitForSelector("dialog [role=alert]");
+  assert.equal(await page.locator('[data-act="player:1"]').count(), 1);
+  await click("player:1");
+  await page.waitForSelector("dialog [role=alert]");
+  await page.evaluate(() => (window.block = ""));
+  await click("player:1");
+  await page.reload();
+  await click("config");
+  await click("players");
+  assert.equal(await page.locator('dialog [data-act^="player:"]').count(), 2);
+  assert(await page.locator('[data-act="player:1"].mint').isVisible());
+  await click("player:0");
+  await click("saves");
+  assert.deepEqual(await page.locator("[data-saved] span").allTextContents(), [
+    "Original",
+  ]);
+  console.log("Profile creation failure and activation retry passed");
   console.log("Gallery rollback, unsaved indicator and recovery passed");
 } finally {
   await browser.close();

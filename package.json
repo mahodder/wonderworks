@@ -6,7 +6,8 @@
     "dev": "vite",
     "test": "node --experimental-strip-types --test tests/*.ts",
     "build": "tsc && vite build && node package.mjs",
-    "check": "tsc -p tsconfig.tests.json && npm test && npm run build"
+    "check": "tsc -p tsconfig.tests.json && npm test && npm run build",
+    "find": "node navigate.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "^5.3.1",

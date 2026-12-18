@@ -69,3 +69,14 @@ export class History {
     return JSON.parse(entry) as Part[];
   }
 }
+
+export function fitsBoard(
+  parts: Part[],
+  board: { width: number; height: number },
+) {
+  return parts.every((p) => {
+    const q = { ...p };
+    bound(q, board);
+    return Math.hypot(q.x - p.x, q.y - p.y) <= 0.01;
+  });
+}

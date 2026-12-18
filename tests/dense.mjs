@@ -92,6 +92,32 @@ try {
       const x = rect.x + rect.width / 2,
         y = rect.y + rect.height / 2;
       await page.mouse.move(x, y);
+      const down = await page.evaluate(
+        ({ x, y }) => {
+          const canvas = document.querySelector("canvas");
+          const timings = [];
+          for (let i = 0; i < 60; i++) {
+            const init = {
+              pointerId: 51,
+              pointerType: "mouse",
+              buttons: 1,
+              bubbles: true,
+              clientX: x,
+              clientY: y,
+            };
+            const event = new PointerEvent("pointerdown", init);
+            const start = performance.now();
+            canvas.dispatchEvent(event);
+            timings.push(performance.now() - start);
+            canvas.dispatchEvent(
+              new PointerEvent("pointerup", { ...init, buttons: 0 }),
+            );
+          }
+          return timings;
+        },
+        { x, y },
+      );
+      report("laser pointer down dispatch", down);
       await page.mouse.down();
       const delays = await page.evaluate(
         () =>

@@ -1,4 +1,4 @@
-import { subset, translate } from "./connections.ts";
+import { subset, translate } from "./graph.ts";
 import { fitGroup } from "./placement.ts";
 import type { Part } from "./registry.ts";
 

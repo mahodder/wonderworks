@@ -1,10 +1,12 @@
+import { editGallery, type GalleryAction } from "./gallery.ts";
+import { galleryView, manageView, filterGallery, esc } from "./gallery-view.ts";
 import { idleParts } from "./living.ts";
 import { partGuide } from "./part-guide.ts";
 import { transform, adjustable } from "./sockets.ts";
 import { overlaps, previewRun } from "./preview.ts";
 import { clip, supported } from "./clips.ts";
 import { objectives, custom, rules, type Rules } from "./custom.ts";
-import { labHints } from "./lab-levels.ts";
+import type { Level } from "./levels.ts";
 import { chapters } from "./campaign.ts";
 import { analysisView, reconstruct } from "./timeline.ts";
 import { pattern, arrange } from "./precision.ts";
@@ -20,7 +22,7 @@ import {
   linkMenu,
   names,
 } from "./assembly.ts";
-import { subset, translate, possible, rotateGroup } from "./connections.ts";
+import { subset, translate, possible, rotateGroup } from "./graph.ts";
 import { tappable, type LinkType } from "./registry.ts";
 import { controls, update } from "./inspector.ts";
 import { challenges, Score } from "./challenges.ts";
@@ -33,13 +35,12 @@ import { btn as b, icon, home } from "./icons.ts";
 import {
   data,
   commitLibrary as writeLibrary,
-  type Save,
   checkpoint,
   type Design,
 } from "./storage.ts";
 import { defs, part, type Part } from "./registry.ts";
 import { levels, examples } from "./levels.ts";
-import { History, bound, clamp } from "./builder.ts";
+import { fitsBoard, History, bound, clamp } from "./builder.ts";
 import { Run, dt } from "./physics.ts";
 import { canvas, view, draw } from "./render.ts";
 import {
@@ -184,13 +185,11 @@ function players() {
 let timer = 0,
   carry = 0;
 let customStart: Design | undefined,
-  userLevel: (typeof levels)[number] | undefined,
+  userLevel: Level | undefined,
   recording = false;
 const level = () => (design.level === -2 ? userLevel! : levels[design.level]),
   parts = () => design.parts,
   selected = () => parts()[editor.sel];
-const esc = (s: string) =>
-  s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 function toast(s: string) {
   $("#toast").textContent = s;
   clearTimeout(timer);
@@ -205,7 +204,9 @@ function save() {
   if (!commitLibrary({}))
     toast("Storage unavailable or full. Keep this window open.");
 }
-function gallery(saves: Save[]) {
+function gallery(index: number, action: GalleryAction) {
+  const saves = editGallery(data.saves, index, action);
+  if (!saves) return list("saves");
   const saved = commitLibrary({ saves });
   list("saves");
   if (!saved)
@@ -557,61 +558,6 @@ function show(title: string, body: string) {
   modal.showModal();
   modal.scrollTop = 0;
 }
-function hintFor(id: number) {
-  const hints = [
-    "Tilt the right end of a plank down so the marble rolls toward the bell.",
-    "Start a moving belt beneath the crate.",
-    "This puzzle supplies powered trampolines. Tilt one toward the high bell.",
-    "Try a slippery ramp under the steel ball.",
-    "Mirror a pair of ramps around the center.",
-    "Start the wire on the battery.",
-    "Place a slope between the ball and the cat.",
-    "Start the wire on a pressure plate directly under the crate.",
-    "Combine constant power with a clock.",
-    "Use a short timer interval to reach the count sooner.",
-    "Point the pump outlet into the bucket.",
-    "Place one portal on each side.",
-    "The mouse runs toward cheese even from far away.",
-    "Lower the right edge of a plank.",
-    "Lower the left edge of a plank.",
-    "Use the basket opening as your target.",
-    "Aim an air jet straight up.",
-    "Try mirror-image slopes.",
-    "Power scissors when their ring turns green.",
-    "Cross the rope with scissors and wire a timer to them.",
-    "Use one battery with two output wires.",
-    "Place the winch high and connect its rope to the crate.",
-    "Put a beam overhead. Start a spring there and shorten its length in Properties.",
-    "Cheese can roll or slide down a ramp.",
-    "Lure the mouse past the plate.",
-    "Place the surface of a pool below the duck.",
-    "Use a matching pair of portals.",
-    "A tall gravity zone can reverse the fall.",
-    "Steam rises from the spout, right of center.",
-    "Place a pump directly over the candle.",
-    "Water drops fall through mesh.",
-    "Put wind across the vanes.",
-    "Start a drive belt on the turbine, then wire the generator to the lamp.",
-    "Match the height of the eye.",
-    "A battery provides continuous power.",
-    "Wire a single relay to a battery.",
-    "Feed the pulse unit from a battery.",
-    "A solid wall can interrupt the light.",
-    "Make the clock alternate fast enough for three rising edges.",
-    "Connect a belt from the motor to the wheel.",
-    "Use a drive belt with forward motor power.",
-    "Meshed rims reverse rotation.",
-    "The generator needs a turning input.",
-    "Drop a golf ball on the drum.",
-    "Drop three matching balls from equal heights.",
-    "Match one beam to each eye.",
-    "Center each pump above a wick.",
-    "Put a portal on the rising path and its partner below the bell.",
-    "Steam turns one wheel and wind turns the other.",
-    "Power the relay continuously while both eyes see light.",
-  ];
-  return hints[id] ?? labHints[id - 50] ?? "Try a different arrangement.";
-}
 function list(mode: string) {
   if (mode === "puzzles")
     show(
@@ -634,37 +580,7 @@ function list(mode: string) {
         )
         .join(""),
     );
-  else
-    show(
-      "My Creations",
-      (data.saves.length
-        ? `<label>Show<select id="shelfFilter"><option value="all">All creations</option><option value="fav">Starred</option><option value="puzzle">My puzzles</option>${Array.from(
-            new Set(data.saves.map((s) => s.folder).filter(Boolean)),
-          )
-            .map(
-              (f) =>
-                '<option value="f' + esc(f!) + '">' + esc(f!) + "</option>",
-            )
-            .join("")}</select></label>`
-        : "") +
-        (data.draft
-          ? b("resume", "Pencil", "Continue draft", "wide mint", true)
-          : "") +
-        (data.previous
-          ? b("recover", "RotateCcw", "Recover previous draft", "wide", true)
-          : "") +
-        (data.older.length
-          ? b("recovery", "BookOpen", "Draft history", "wide", true)
-          : "") +
-        b("import", "Upload", "Import file or code", "wide", true) +
-        data.saves
-          .map(
-            (s, i) =>
-              `<div class="row" data-saved="${i}"><button style="min-width:0" class="wide" data-act="load:${i}"><img src="${thumbnail(s.parts, false, s.portrait, undefined, s.scale, s.frame)}"><span>${s.favorite ? "★ " : ""}${s.puzzle ? "Puzzle · " : ""}${esc(s.title)}</span></button>${b("manage:" + i, "Settings", "Manage creation")}</div>`,
-          )
-          .join("") +
-        b("new", "Plus", "New creation", "wide paper", true),
-    );
+  else show("My Creations", galleryView(data));
 }
 function config() {
   show(
@@ -940,8 +856,19 @@ function act(key: string) {
     case "player": {
       const name = modal.querySelector("input")?.value.trim();
       if (op === "addplayer" && !name) return players();
-      if (!player(i, op === "addplayer" ? name : undefined))
-        toast("Storage unavailable");
+      const result = player(i, op === "addplayer" ? name : undefined);
+      if (result !== "active") {
+        players();
+        const alert = document.createElement("p");
+        alert.role = "alert";
+        alert.textContent =
+          result === "created"
+            ? "Player saved. Select the new player to try switching again."
+            : "Could not change players. Check local storage and try again.";
+        modal.prepend(alert);
+        return;
+      }
+      $("#draftStatus").hidden = true;
       design = { parts: [], title: "Creative Workshop", level: -1 };
       unlock();
       break;
@@ -984,22 +911,12 @@ function act(key: string) {
     case "share":
       return share(i >= 0 ? data.saves[i] : design);
     case "favSave":
-      return gallery(
-        data.saves.map((item, j) =>
-          j === i ? { ...item, favorite: !item.favorite } : item,
-        ),
-      );
+      return gallery(i, { type: "favorite" });
     case "folder":
-      return gallery(
-        data.saves.map((item, j) =>
-          j === i
-            ? {
-                ...item,
-                folder: ($("#folderName") as HTMLInputElement).value.trim(),
-              }
-            : item,
-        ),
-      );
+      return gallery(i, {
+        type: "folder",
+        value: ($("#folderName") as HTMLInputElement).value,
+      });
     case "remix": {
       const d = structuredClone(data.saves[i]);
       delete d.puzzle;
@@ -1037,52 +954,14 @@ function act(key: string) {
       return;
     }
     case "manage":
-      return show(
-        "Manage creation",
-        '<input type="text" maxlength="50" value="' +
-          esc(data.saves[i].title) +
-          '">' +
-          b("previewSave:" + i, "Play", "Preview machine", "wide", true) +
-          b("rename:" + i, "Pencil", "Rename", "wide", true) +
-          b(
-            "favSave:" + i,
-            "Star",
-            data.saves[i].favorite ? "Unstar" : "Star creation",
-            "wide",
-            true,
-          ) +
-          '<div class="row"><input type="text" id="folderName" maxlength="28" placeholder="Folder name" aria-label="Folder name" value="' +
-          esc(data.saves[i].folder ?? "") +
-          '">' +
-          b("folder:" + i, "FolderOpen", "Move", "mint", true) +
-          "</div>" +
-          (data.saves[i].puzzle
-            ? b("remix:" + i, "Pencil", "Edit as creation", "wide", true)
-            : "") +
-          b("clone:" + i, "Copy", "Duplicate", "wide", true) +
-          b("share:" + i, "Share2", "Share", "wide mint", true) +
-          b("remove:" + i, "Trash2", "Delete", "wide", true),
-      );
+      return show("Manage creation", manageView(data.saves[i], i));
     case "rename":
-      return gallery(
-        data.saves.map((item, j) =>
-          j === i
-            ? {
-                ...item,
-                title: modal.querySelector("input")!.value.trim() || item.title,
-              }
-            : item,
-        ),
-      );
+      return gallery(i, {
+        type: "rename",
+        value: modal.querySelector("input")!.value,
+      });
     case "clone":
-      return gallery([
-        {
-          ...structuredClone(data.saves[i]),
-          title: data.saves[i].title + " copy",
-          id: Date.now(),
-        },
-        ...data.saves,
-      ]);
+      return gallery(i, { type: "duplicate", id: Date.now() });
     case "timeline":
       data.timelineHidden = !data.timelineHidden;
       save();
@@ -1299,7 +1178,7 @@ function act(key: string) {
           b("saves", "X", "Keep it", "wide", true),
       );
     case "confirm":
-      return gallery(data.saves.filter((_, j) => j !== i));
+      return gallery(i, { type: "delete" });
     case "save":
       show(
         "Save a copy",
@@ -1416,7 +1295,7 @@ function act(key: string) {
         "<p>" +
           level().goal +
           "</p><p>" +
-          hintFor(design.level) +
+          (levels[design.level]?.hint ?? "Try a different arrangement.") +
           "</p>" +
           b("close", "Lightbulb", "Try it", "wide mint", true),
       );
@@ -1571,13 +1450,7 @@ function act(key: string) {
       }
       const frame = editorFrame();
       const next = dimensions(design.portrait, design.scale, frame);
-      if (
-        parts().some((p) => {
-          const q = { ...p };
-          bound(q, next);
-          return Math.hypot(q.x - p.x, q.y - p.y) > 0.01;
-        })
-      )
+      if (!fitsBoard(parts(), next))
         return toast("Move parts inside the new bounds first");
       history.fit(frame);
       design.frame = frame;
@@ -1840,16 +1713,7 @@ document.addEventListener("change", (e) => {
       unlock();
       break;
     case "shelfFilter":
-      modal.querySelectorAll<HTMLElement>("[data-saved]").forEach((row) => {
-        const s = data.saves[+row.dataset.saved!];
-        row.hidden = !(
-          el.value === "all" ||
-          (el.value === "fav" && s.favorite) ||
-          (el.value === "puzzle" && s.puzzle) ||
-          el.value === "f" + s.folder
-        );
-      });
-      return;
+      return filterGallery(modal, data.saves, el.value);
     case "seek":
       return void seek(+el.value);
     case "follow":
@@ -1858,13 +1722,7 @@ document.addEventListener("change", (e) => {
       return;
     case "boardSize": {
       const next = dimensions(design.portrait, +el.value, design.frame);
-      if (
-        parts().some((p) => {
-          const q = { ...p };
-          bound(q, next);
-          return Math.hypot(q.x - p.x, q.y - p.y) > 0.01;
-        })
-      ) {
+      if (!fitsBoard(parts(), next)) {
         el.value = String(design.scale ?? 1);
         modal.close();
         toast("Move parts inside the smaller board first");

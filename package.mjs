@@ -62,6 +62,7 @@ for (const [archive, cwd, files] of [
       "package.json",
       "package-lock.json",
       "package.mjs",
+      "navigate.mjs",
       "vite.config.js",
       "tsconfig.json",
       "tsconfig.tests.json",

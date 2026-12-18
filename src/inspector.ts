@@ -1,5 +1,5 @@
 import { surfaces } from "./materials.ts";
-import { channels, bands, defs, type Part } from "./registry.ts";
+import { opticalBounds, channels, bands, defs, type Part } from "./registry.ts";
 import { clamp } from "./builder.ts";
 const labControls: Record<string, [string, number]> = {
   claw: ["Grip strength ×", 1],
@@ -87,21 +87,38 @@ export function controls(p: Part) {
         "</select></label>"
       : "") +
     (["laser", "flashlight"].includes(p.kind)
-      ? slider("intensity", "Intensity ×", p.intensity ?? 1, 0.1, 3, 0.1) +
+      ? slider(
+          "intensity",
+          "Intensity ×",
+          p.intensity ?? 1,
+          ...opticalBounds.intensity,
+          0.1,
+        ) +
         slider(
           "beamWidth",
           "Beam width",
           p.beamWidth ?? (p.kind === "laser" ? 4 : 8),
-          1,
-          14,
+          ...opticalBounds.beamWidth,
           1,
         )
       : "") +
     (p.kind === "polarizer"
-      ? slider("polar", "Polarisation °", p.polar ?? 0, 0, 180, 1)
+      ? slider(
+          "polar",
+          "Polarisation °",
+          p.polar ?? 0,
+          ...opticalBounds.polar,
+          1,
+        )
       : "") +
     (p.kind === "splitter"
-      ? slider("split", "Reflected share", p.split ?? 0.5, 0.05, 0.95, 0.05)
+      ? slider(
+          "split",
+          "Reflected share",
+          p.split ?? 0.5,
+          ...opticalBounds.split,
+          0.05,
+        )
       : "") +
     (p.kind === "planet"
       ? check("assist", "Start in orbit", p.assist ?? true)

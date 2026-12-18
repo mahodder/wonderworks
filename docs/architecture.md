@@ -12,9 +12,21 @@ Keep editable parts serializable. Build a disposable Matter world on Play. Rende
 - storage.ts stores version 1 JSON at wonderworks.v1 with settings, stars, drafts and named snapshots. Each design includes title, level, parts and an optional portrait flag. An absent flag means landscape. commitLibrary publishes proposed galleries and component lists only after a successful write. Quota retries discard the oldest extra draft first. An unsaved draft stays in memory with a visible warning until persistence succeeds. No schema migration is required.
 - package.mjs inlines Vite assets for file launch and generates a scoped service worker and two zip archives. Keep fonts and illustrations below the inline limit. The worker preloads the static app, versions caches by content and cleans earlier caches for its own scope on activation.
 
+## Profiles and gallery
+
+storage.ts reads and writes the original v1 keys through a storage interface. player() stages a new name, writes the list and then activates the target. An activation failure leaves the saved name selectable and the previous player active. Invalid indexes fall back to player zero on startup. Malformed name lists and occupied orphan slots block new names to preserve existing data. No migration runs.
+
+gallery.ts applies actions to full-list indices. gallery-view.ts escapes titles and folder names and filters rows without reindexing. main.ts owns dialog transitions and commits valid candidates through commitLibrary.
+
+## Content and editing
+
+levels.ts combines initial, campaign and lab puzzles in stable order. Each Puzzle carries its hint. machines-examples.ts holds playable examples. examples.ts holds guide pairings. The registry exports opticalBounds for inspector sliders and portable import clamps.
+
+pointer.ts captures an undo snapshot on the first editing movement beyond the drag threshold. Cancellation restores that snapshot. builder.ts checks fitsBoard without moving parts. graph.ts has no Matter dependency.
+
 ## Advanced systems
 
-- assembly.ts contains selection state, hit testing, compatibility prompts and guides. connections.ts handles graph remapping, rotations, translations, constraints and drive transmission. Part.links stores directed references into the current parts array. Use subset to reindex surviving endpoints when copying or filtering.
+- assembly.ts contains selection state, hit testing, compatibility prompts and guides. graph.ts handles graph remapping, rotations, translations and endpoint compatibility. connections.ts handles Matter constraints and drive transmission. Part.links stores directed references into the current parts array. Use subset to reindex surviving endpoints when copying or filtering.
 - inspector.ts and guidance.ts supply conditional property controls, tips and the wiring lesson. advanced-art.ts draws the additional toys and cables. animation.ts uses simulation time for effects. sprites.ts caps cached static illustrations at 72 variants on boards with at least 40 parts.
 - Run owns a Circuit, Fields and Machines. logic.ts samples the previous signal tick before physics. machines.ts constructs tracks and manages drops, grabs and autonomous toys. effects.ts handles volumes, transports and powered movement. replay.ts stores input transitions by tick. challenges.ts evaluates records separately from puzzle predicates.
 - storage.ts reads the old default key with additive defaults. New players use wonderworks.v1.N with a separate names list and current index. Optional per-part attributes and links are absent in old designs. No destructive migration runs.

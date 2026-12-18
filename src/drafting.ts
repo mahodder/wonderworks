@@ -1,7 +1,7 @@
 import { defs, rad, type Part } from "./registry.ts";
 import { anchor, slots, handle } from "./sockets.ts";
 import { selection } from "./assembly.ts";
-import { possible } from "./connections.ts";
+import { possible } from "./graph.ts";
 type C = CanvasRenderingContext2D;
 export function paper(c: C, w: number, h: number, z: number) {
   const g = c.createLinearGradient(0, 0, 0, h);

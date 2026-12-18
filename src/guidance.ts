@@ -1,4 +1,6 @@
-import type { Part } from "./registry.ts";
+import type { Part, PartKey } from "./registry.ts";
+const instrumentTip =
+  "Drop a ball on it or send a wire pulse. Connect its output to make a musical chain.";
 export const tips: Record<string, string> = {
   concave:
     "Aim at the hollow side from the left. Parallel beams converge. Raise Curvature to bring the focus nearer.",
@@ -185,12 +187,11 @@ export const tips: Record<string, string> = {
     "Hold power for the delay in Properties. Releases immediately when power stops.",
   latch: "A single pulse keeps the output on until Reset.",
   xor: "Sends power when exactly one wire is active.",
-  ...Object.fromEntries(
-    ["drum", "chimes", "snare", "gong", "cymbal"].map((k) => [
-      k,
-      "Drop a ball on it or send a wire pulse. Connect its output to make a musical chain.",
-    ]),
-  ),
+  drum: instrumentTip,
+  chimes: instrumentTip,
+  snare: instrumentTip,
+  gong: instrumentTip,
+  cymbal: instrumentTip,
   balloon:
     "Larger balloons lift more weight. Add a rope below to tether one. A slack rope allows it to rise.",
   scissors:
@@ -252,7 +253,7 @@ export const tips: Record<string, string> = {
   sticky:
     "Lay this pad across the end of a route. A strong pull or heavy impact can overcome its grip.",
   fish: "Place the fish inside water to make it swim. Outside the water it falls like a loose toy.",
-};
+} satisfies Record<PartKey, string>;
 export function lesson(ps: Part[], p: Part | undefined, link: boolean) {
   if (ps.some((q) => q.links?.some((l) => l.to === 0)))
     return "3 of 3 · Press Play. Tap a switch if you used one.";

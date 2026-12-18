@@ -6,7 +6,7 @@ import {
   type Part,
   type LinkType,
 } from "./registry.ts";
-import { possible } from "./connections.ts";
+import { possible } from "./graph.ts";
 import { btn } from "./icons.ts";
 export const names: Record<LinkType, string> = {
   wire: "Wire",

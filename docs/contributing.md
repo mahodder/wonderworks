@@ -38,3 +38,13 @@ Run npm test for tests/lab.ts and the campaign solutions in tests/lab-answers.ts
 ## Interaction changes
 
 Add each stable registry key to exactly one row in interactions.md and describe exceptions to the shared rules. tests/interactions.ts enforces coverage and exercises isolated contacts, fields, loads, replay and legacy launches. Run node --experimental-strip-types tests/pairs.mjs for the longer smoke sweep. Keep positive and negative behavioural tests in npm test. After building, run node tests/contact.mjs to import the Bounce and press fixture in Chrome, verify the crate position from a paused copy and check the Powered trampoline control at 320 pixels.
+
+## Source lookup
+
+Run from the project root with dependencies installed. The tool parses source and tests locally without executing game code or writing an index.
+
+- `npm run -s find -- symbol Run.step` locates a method. Use an unqualified name to see ambiguous matches.
+- `npm run -s find -- action rename --show` prints a dispatcher branch.
+- `npm run -s find -- part laser --file=src/registry.ts --show` selects the catalog entry and lists literal references in that file.
+
+Line ranges are inclusive. Test suggestions use text matches and can miss indirect coverage. Follow the task index for regression requirements. Unknown names exit with status 1. Use node tests/gestures.mjs for pointer cancellation. The dense benchmark measures initial pointer dispatch separately from dragging. Keep the source lookup script in the source archive.

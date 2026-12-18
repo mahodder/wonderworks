@@ -1,21 +1,21 @@
 # Task index
 
-Paths below are relative to src and tests. These checks help during development. Run npm run check for type checks, Node tests and packaging. Run node tests/browser.mjs for standalone, touch and offline checks. See AGENTS.md for rendering checks.
+Start with `npm run -s find -- symbol subset`, `action rename` or `part laser` using the same command prefix. Add `--show` for definitions or `--file=src/graph.ts` to narrow results. [Commands and limits](contributing.md#source-lookup).
 
-| Task | Start with | Read | Focused checks |
+Files below are relative to src and tests. Follow the relevant guide section. Run npm run check and node tests/browser.mjs, plus the required rendering checks in AGENTS.md.
+
+| Task | Entry points | Guide | Focused tests |
 |---|---|---|---|
-| Add a part | registry.ts, guidance.ts, examples.ts, art.ts and the behavior owner | [Adding a part](interactions.md#adding-a-part), [Object library](object-library.md) | guides.ts, interactions.ts, guides.mjs |
-| Change copy, delete or undo | editor.ts, pointer.ts → end, main.ts → commitEdit, connections.ts → subset, builder.ts → History | [Architecture](architecture.md#advanced-systems), [Design](design-ux.md) | architecture.ts, advanced.ts, browser.mjs, studio.mjs |
-| Change a saved field | registry.ts, storage.ts → read and commitLibrary, share.ts → decode, inspector.ts | [Architecture](architecture.md) sections for the affected field | architecture.ts, advanced.ts, storage.mjs and the feature suite |
-| Change tick order or replay | physics.ts → Run.step, logic.ts, replay.ts, timeline.ts → reconstruct | [Physics](physics.md), [Interaction rules](interactions.md#rules-shared-across-families) | advanced.ts, phase4.ts, game.ts, lab.ts |
-| Change board layout | board.ts → boardLayout, render.ts → draw and point, main.ts → editorFrame | [Design](design-ux.md) | frame.ts, frame.mjs, browser.mjs |
-| Change packaging | package.mjs, vite.config.js, main.ts worker registration | [Distribution](../README.md#distribution), [Contributing](contributing.md) | browser.mjs and both archive checks |
-
-## Source map
-
-- main.ts composes the application. editor.ts handles graph edits, pointer.ts handles gestures, builder.ts owns undo. Keep graph indices consistent with subset().
-- registry.ts defines parts. levels.ts assembles campaign and example content. Preserve append order.
-- physics.ts owns the disposable Run and tick order. world.ts builds bodies and cleans up removals. Never write simulation state into the design.
-- render.ts, art.ts and audio.ts present the run. board.ts owns coordinate transforms.
-- storage.ts manages profiles and drafts. share.ts validates portable designs independently. Document missing-field defaults.
-- For audio see docs/architecture.md under Sound and illustration and tests/sound.ts and showcase.mjs. For optics see docs/physics.md under Science and Optical paths and tests/science.ts, prism.ts and lab.ts.
+| Part | registry.ts, guidance.ts, examples.ts, art.ts and behavior owner | [Checklist](interactions.md#adding-a-part), matching [library row](object-library.md) | guides.ts, interactions.ts, guides.mjs |
+| Clipboard or gestures | editor.ts, graph.ts subset, pointer.ts end, main.ts commitEdit, builder.ts History | [Editing](architecture.md#content-and-editing) | architecture.ts, advanced.ts, gestures.mjs, studio.mjs |
+| Profiles | storage.ts profileIndex, player | [Profiles](architecture.md#profiles-and-gallery) | profiles.ts, storage.mjs |
+| Gallery | gallery.ts editGallery, gallery-view.ts, main.ts gallery, storage.ts commitLibrary | [Gallery](architecture.md#profiles-and-gallery) | architecture.ts, storage.mjs, workshop.mjs |
+| Local preference | storage.ts defaults and read, main.ts config | [Storage](architecture.md#source-map) | browser.mjs, storage.mjs |
+| Portable part field | registry.ts part, inspector.ts controls, share.ts decode | [Import](architecture.md#advanced-systems) | advanced.ts, architecture.ts |
+| Custom rule | custom.ts rules and custom, main.ts savePuzzle | [Puzzles](architecture.md#living-machines) | phase4.ts, workshop.mjs |
+| Campaign or example | levels.ts, campaign.ts, lab-levels.ts, machines-examples.ts | [Content](architecture.md#content-and-editing) | game.ts, lab.ts, lab.mjs |
+| Simulation | physics.ts Run.step, world.ts, logic.ts Circuit.tick, timeline.ts reconstruct | [Physics](physics.md) | advanced.ts, phase4.ts, game.ts |
+| Optics | optics.ts, light.ts, beam-preview.ts previewLight | [Optics](physics.md#optical-paths) | science.ts, prism.ts, lab.ts |
+| Sound | audio.ts sound, score.ts, timbres.ts | [Audio](architecture.md#sound-and-illustration) | sound.ts, showcase.mjs |
+| Layout | board.ts boardLayout, render.ts draw and point, builder.ts fitsBoard | [Design](design-ux.md) | frame.ts, frame.mjs |
+| Packaging | package.mjs, vite.config.js, main.ts worker | [Distribution](../README.md#distribution) | browser.mjs, both ZIPs |

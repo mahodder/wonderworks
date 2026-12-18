@@ -5,7 +5,7 @@ import { Run } from "../src/physics.ts";
 import { wired } from "../src/levels.ts";
 import { Score, challenges } from "../src/challenges.ts";
 import { decode, encode, portable } from "../src/share.ts";
-import { subset } from "../src/connections.ts";
+import { subset } from "../src/graph.ts";
 import { Recording } from "../src/replay.ts";
 function advance(r: Run, n = 120) {
   for (let i = 0; i < n; i++) r.step();
