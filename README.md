@@ -8,6 +8,8 @@ With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `
 
 ## Play and discovery
 
+**Can you lift the big crate without more motor power?** Open **Example Machines → Heavy lifting** and press **Play** at 1× gravity. Watch the two crates. Which bell rings first? Tap **Hint** for a clue about the stalled winch. **Reset & edit winch** opens its settings. Change one thing, choose **Apply** and play again. Can you light both bulbs?
+
 **Can you wake Milo and keep the candle lit?** Open **Example Machines → Milo’s wake-up call** at the top of the list. Press Play. Watch the lamp on the left and the candle on the right. Try 0.25× speed to catch what happens when the marble hits the bell. Press Reset, change one thing and play again. For a clue, open **How to play → Hint**. Reset keeps your changes. Undo takes back the last edit.
 
 WonderWorks is designed for gifted children aged 8–14. Select a toy and open **Properties**. Try changing a ball’s bounce or a motor’s speed. The little test area uses a separate copy, so nothing on the board moves. Choose **Advanced** for precise settings like friction and torque. **Restore defaults** brings back the original size, colour and behaviour while keeping placement, angle and connections. Choose **Apply** to keep the changes or close to cancel.

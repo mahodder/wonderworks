@@ -46,7 +46,8 @@ import {
 } from "./storage.ts";
 import { defs, part, type Part } from "./registry.ts";
 import { levels, examples } from "./levels.ts";
-import { miloExperiment } from "./machines-examples.ts";
+import { experiments, miloExperiment } from "./machines-examples.ts";
+import { HintView } from "./hint-view.ts";
 import { exampleList, experimentHelp } from "./example-view.ts";
 import { fitsBoard, History, bound, clamp } from "./builder.ts";
 import { Run, dt } from "./physics.ts";
@@ -91,6 +92,7 @@ let score = new Score(),
   branch: Design | undefined,
   originalHistory: History | undefined;
 const held = new Map<number, number>();
+const guide = new HintView();
 function ids() {
   return pick.multi ? [...pick.ids] : members(parts(), editor.sel);
 }
@@ -263,12 +265,10 @@ function editorFrame() {
   return frameRatio(canvas.clientWidth, canvas.clientHeight);
 }
 let activeExample: number | undefined;
-const tryingMilo = () =>
-  activeExample === miloExperiment.index &&
-  !game.hidden &&
-  !branch &&
-  parts().some((q) => q.kind === "cat") &&
-  parts().some((q) => q.kind === "candle");
+const activeExperiment = () =>
+  game.hidden || branch
+    ? undefined
+    : experiments.find((e) => e.index === activeExample && e.matches(parts()));
 function start(d: Design, options: { fresh?: boolean; example?: number } = {}) {
   activeExample = options.example;
   $("#draftStatus").hidden = true;
@@ -381,6 +381,7 @@ function options(
 }
 function refresh() {
   editor.dirty = true;
+  if (!editor.run) guide.clear();
   game.classList.toggle("focusMode", collapsed && !editor.run);
   $("#scenery").dataset.scene = String(environments.indexOf(data.environment));
   editor.ghost = undefined;
@@ -493,18 +494,17 @@ function renderControls() {
                   b("deselect", "X", "Done")
                 : "";
   const prompt = $("#hint");
-  const experiment = tryingMilo();
-  prompt.classList.toggle("experimentPrompt", experiment);
+  const experiment = activeExperiment();
+  prompt.classList.toggle("experimentPrompt", !!experiment);
   prompt.textContent =
     p || editor.run || editor.kind
       ? ""
       : (l?.goal ??
         challenge?.goal ??
-        (experiment
-          ? miloExperiment.question
-          : parts().length
-            ? ""
-            : "Drag a part here or tap a part, then tap the board"));
+        experiment?.question ??
+        (parts().length
+          ? ""
+          : "Drag a part here or tap a part, then tap the board"));
   if (pick.link && design.level !== 5)
     toast("Drag gold to green or tap a target");
   if (design.level === 5)
@@ -910,6 +910,27 @@ function act(key: string) {
   }
   modal.close();
   switch (op) {
+    case "machineHint":
+      guide.toggle();
+      editor.dirty = true;
+      return;
+    case "editSpool": {
+      const target = guide.winch;
+      if (
+        target === undefined ||
+        !editor.run ||
+        branch ||
+        parts()[target]?.kind !== "winch"
+      )
+        return;
+      reset();
+      editor.sel = target;
+      refresh();
+      properties();
+      $("#spool").focus();
+      $("#spool").scrollIntoView({ block: "center" });
+      return;
+    }
     case "close":
       return;
     case "home":
@@ -1381,7 +1402,7 @@ function act(key: string) {
     case "help":
       return show(
         "How to play",
-        (tryingMilo() ? experimentHelp() : "") +
+        experimentHelp(activeExperiment()) +
           (level() && !game.hidden
             ? `<p>${level().goal} Earn bonus stars with ${level().par} or fewer added parts and a time of ${level().bonus} seconds or less.</p>`
             : "") +
@@ -1389,6 +1410,7 @@ function act(key: string) {
             ? b("clue", "Lightbulb", "Show a puzzle hint", "wide", true)
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
+          "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
           `<p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step forward. Reset brings every part back.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Wire and tap the bulb. Press Play to see it glow.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Layers to select parts, then group or save them. Find saved components with the library button. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
           (game.hidden
             ? b(
@@ -1923,6 +1945,7 @@ window.addEventListener("keydown", (e) => {
     return;
   }
   if (k === "escape") {
+    if (guide.target !== undefined) return act("machineHint");
     act(editor.run ? "reset" : "deselect");
     return;
   }
@@ -2022,6 +2045,15 @@ function frame(now: number) {
         editor.dirty = true;
     }
     if (editor.dirty || editorFx.pending) {
+      if (editor.run)
+        guide.update(editor.run, {
+          paused,
+          width: editor.board.width,
+          keepCandleLit:
+            activeExample === miloExperiment.index &&
+            activeExperiment() === miloExperiment,
+          canEdit: !branch && !level() && design.challenge === undefined,
+        });
       draw(
         parts(),
         editor.run,
@@ -2030,6 +2062,7 @@ function frame(now: number) {
         editor.board,
         editor.ghost,
         !!design.frame,
+        guide.target,
       );
       audioView(view.x, view.z, canvas.clientWidth);
       editor.dirty = false;

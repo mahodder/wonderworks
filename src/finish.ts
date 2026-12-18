@@ -278,6 +278,8 @@ export function motorBadges(
   c.font = "800 12px Nunito";
   c.textAlign = "center";
   c.textBaseline = "middle";
+  const labels: { left: number; top: number; half: number; text: string }[] =
+    [];
   function badge(i: number, state: { label: string; warning: boolean }) {
     if (!state.label || run.gone.has(i)) return;
     const p = run.parts[i],
@@ -299,6 +301,17 @@ export function motorBadges(
     c.lineWidth =
       state.warning && !reduced ? 3 + Math.sin(run.ticks * 0.12) : 2;
     c.stroke();
+    // Closely spaced shafts can share a label on a phone. Keep both rings.
+    if (
+      labels.some(
+        (a) =>
+          a.text === text &&
+          Math.abs(top - a.top) < 22 &&
+          Math.abs(left - a.left) < half + a.half + 3,
+      )
+    )
+      return;
+    labels.push({ left, top, half, text });
     c.beginPath();
     c.roundRect(left - half, top - 10, half * 2, 20, 8);
     c.fillStyle = "#102938";
@@ -308,9 +321,9 @@ export function motorBadges(
     c.fillStyle = tone;
     c.fillText(text, left, top + 0.5);
   }
-  for (const [i, state] of run.motors.states) badge(i, state);
   for (const [i, drum] of run.drums)
     if (drum.status)
       badge(i, { label: drum.status, warning: drum.status === "Overload" });
+  for (const [i, state] of run.motors.states) badge(i, state);
   c.restore();
 }

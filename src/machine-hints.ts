@@ -1,0 +1,227 @@
+import { local } from "./builder.ts";
+import { balloonLift } from "./interactions.ts";
+import type { Run } from "./physics.ts";
+
+export type MachineHint = {
+  target: number;
+  title: string;
+  advice: string;
+  spool?: boolean;
+};
+
+function driveHint(r: Run): MachineHint | undefined {
+  for (const [motor, state] of r.motors.states) {
+    const ratios = state.train;
+    if (!state.warning || !ratios || r.gone.has(motor)) continue;
+    const train = [...ratios.keys()].filter((i) => !r.gone.has(i));
+    const kind = (name: string) => train.find((i) => r.parts[i].kind === name);
+    switch (state.label) {
+      case "Overload": {
+        const target = train.find((i) => {
+          const drum = r.drums.get(i);
+          return (
+            drum?.status === "Overload" &&
+            drum.load(r.actions.ropes, r.engine.gravity.y) > 0
+          );
+        });
+        if (target === undefined) continue;
+        const small = r.drums.get(target)!.radius <= 5;
+        return {
+          target,
+          title: "That’s heavy!",
+          advice: small
+            ? "This spool is already as small as it goes. Try a lighter load."
+            : "Try a smaller spool. It winds less rope per turn, so the same motor can lift more.",
+          spool: !small,
+        };
+      }
+      case "Jammed":
+        return {
+          target: kind("gear") ?? motor,
+          title: "These parts are fighting each other!",
+          advice:
+            kind("gear") !== undefined
+              ? "Touching gears turn opposite ways. Try moving one gear out of the loop."
+              : "The belts disagree about which way to turn. Try removing one belt from the loop.",
+        };
+      case "Fixed":
+        return {
+          target:
+            train.find((i) => r.bodies[i].isStatic && !r.drums.has(i)) ?? motor,
+          title: "A part is pinned still",
+          advice: "Reset and tap the gold pin to let this part turn.",
+        };
+      case "Ratchet":
+        return {
+          target: kind("ratchet") ?? motor,
+          title: "This ratchet only turns one way",
+          advice: "Try reversing the motor so it turns the other way.",
+        };
+      case "Locked":
+        return {
+          target:
+            train.find(
+              (i) => !r.circuit.active[i] && r.parts[i].stopMode === "lock",
+            ) ?? motor,
+          title: "A motor is holding the belt still",
+          advice:
+            "Try switching this motor on, or set it to coast when the power is off.",
+        };
+      case "Blocked": {
+        const target = train.find(
+          (i) =>
+            r.drums.get(i)?.load(r.actions.ropes, r.engine.gravity.y) ===
+            Infinity,
+        );
+        return target !== undefined
+          ? {
+              target,
+              title: "The rope is tied to a fixed part",
+              advice: "Try tying the rope to a crate that can move.",
+            }
+          : {
+              target: motor,
+              title: "Something is in the way",
+              advice:
+                "Check the parts this motor turns. Try leaving more room around them.",
+            };
+      }
+      case "Stalled": {
+        const direction = (i: number) =>
+          Math.sign(ratios.get(i)!) * (r.parts[i].reverse ? -1 : 1);
+        const opposed = train.some(
+          (i) =>
+            r.motors.states.has(i) &&
+            r.circuit.active[i] &&
+            direction(i) !== direction(motor),
+        );
+        return opposed
+          ? {
+              target: motor,
+              title: "The motors are pulling against each other",
+              advice: "Try reversing one motor so they work together.",
+            }
+          : {
+              target: motor,
+              title: "This motor can’t turn",
+              advice: "Try taking one part off the motor. Can it turn now?",
+            };
+      }
+    }
+  }
+}
+
+function cargoHint(r: Run): MachineHint | undefined {
+  const g = r.engine.gravity.y;
+  if (g <= 0) return;
+  for (const joint of r.actions.ropes.keys()) {
+    let a = joint.bodyA!,
+      b = joint.bodyB!;
+    if (r.parts[b.plugin.index].kind === "balloon") [a, b] = [b, a];
+    const i = a.plugin.index,
+      target = b.plugin.index;
+    if (
+      r.parts[i].kind !== "balloon" ||
+      r.parts[target].kind === "balloon" ||
+      a.isStatic ||
+      b.isStatic ||
+      b.plugin.axle ||
+      r.gone.has(i) ||
+      r.gone.has(target) ||
+      r.fields.weightless.has(a) ||
+      r.fields.weightless.has(b) ||
+      a.velocity.y < -0.1 ||
+      b.position.y <= a.position.y
+    )
+      continue;
+    const dx =
+        joint.bodyA!.position.x +
+        joint.pointA.x -
+        joint.bodyB!.position.x -
+        joint.pointB.x,
+      dy =
+        joint.bodyA!.position.y +
+        joint.pointA.y -
+        joint.bodyB!.position.y -
+        joint.pointB.y;
+    if (Math.hypot(dx, dy) + 1 < joint.length) continue;
+    const lift = balloonLift(r.parts[i], a, g);
+    if (lift > a.mass * g * 0.001 && lift < (a.mass + b.mass) * g * 0.001)
+      return {
+        target,
+        title: "Too heavy for one balloon?",
+        advice:
+          "Try making the cargo lighter or the balloon bigger. Watch what happens to the rope.",
+      };
+  }
+}
+
+function lampHint(r: Run): MachineHint | undefined {
+  for (let i = 0; i < r.parts.length; i++) {
+    if (r.parts[i].kind !== "lamp" || r.circuit.active[i] || r.gone.has(i))
+      continue;
+    const sources = r.circuit.sources[i].filter((j) => !r.gone.has(j));
+    if (!sources.length)
+      return {
+        target: i,
+        title: "Want this bulb to glow?",
+        advice:
+          "It has no wire bringing power in. Reset and connect a wire from a battery to the bulb.",
+      };
+    // A sensor, timer or puzzle sequence can be waiting for its cue.
+    if (sources.length !== 1 || r.circuit.active[sources[0]]) continue;
+    const target = sources[0];
+    if (r.power.blown.has(target))
+      return {
+        target,
+        title: "The fuse blew",
+        advice:
+          "Too much current stopped power reaching the bulb. Try adding a resistor before the fuse.",
+      };
+    if (r.parts[target].kind === "switch")
+      return {
+        target,
+        title: "Want this bulb to glow?",
+        advice:
+          "Follow its wire to this toggle. Tap the toggle to send power to the bulb.",
+      };
+  }
+}
+
+// One suggestion at a time. Read only the live run, including after a seek.
+export function machineHint(
+  r: Run,
+  keepCandleLit = false,
+): MachineHint | undefined {
+  if (r.ticks < 30) return;
+  const drive = driveHint(r);
+  if (drive) return drive;
+  if (!keepCandleLit) {
+    for (const [i, target] of r.actions.sheltered)
+      if (!r.gone.has(i) && !r.gone.has(target))
+        return {
+          target,
+          title: "This part blocks the air",
+          advice:
+            "Want the candle to go out? Move this part so the air jet can reach the flame.",
+        };
+  }
+  if (r.nearMiss) {
+    const { ball, bin } = r.nearMiss;
+    const p = r.parts[ball],
+      basket = r.parts[bin];
+    if (
+      !r.caught.has(ball) &&
+      !r.gone.has(ball) &&
+      !r.gone.has(bin) &&
+      local(basket, p.x, p.y)[1] > -basket.h / 2
+    )
+      return {
+        target: bin,
+        title: "Just missed the basket!",
+        advice:
+          "Turn on motion trails to see the ball’s path. Try moving the basket or changing the ramp angle.",
+      };
+  }
+  if (r.ticks >= 120) return cargoHint(r) ?? lampHint(r);
+}

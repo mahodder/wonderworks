@@ -1,4 +1,4 @@
-import { inJet, shielded } from "./interactions.ts";
+import { inJetPath, shield, shielded } from "./interactions.ts";
 import { fibreLinks, mix, right as heading } from "./light.ts";
 import { type Ray, traceLaser } from "./optics.ts";
 import M from "matter-js";
@@ -47,6 +47,7 @@ export function plungerBody(p: Part) {
   return body;
 }
 export class Actions {
+  sheltered = new Map<number, number>();
   // Hold through the short gap while the cap descends beneath a falling load.
   pressedUntil = new Map<number, number>();
   press(r: Run, pair: M.Pair) {
@@ -106,6 +107,7 @@ export class Actions {
         Body.setStatic(r.bodies[i], true);
   }
   step(r: Run) {
+    this.sheltered.clear();
     r.holes.lit.clear();
     this.beams.clear();
     this.rays.length = 0;
@@ -299,19 +301,26 @@ export class Actions {
           !this.extinguished.has(i) &&
           (this.wet.has(i) ||
             (on &&
-              parts.some(
-                (q, j) =>
-                  q.kind === "fan" &&
-                  active[j] &&
-                  !r.gone.has(j) &&
-                  !q.reverse &&
-                  (q.strength ?? 1) > 0 &&
-                  inJet(bodies, bodies[j], q.w, b, wick),
-              )))
+              parts.some((q, j) => {
+                if (
+                  q.kind !== "fan" ||
+                  !active[j] ||
+                  r.gone.has(j) ||
+                  q.reverse ||
+                  (q.strength ?? 1) <= 0 ||
+                  !inJetPath(bodies[j], q.w, wick)
+                )
+                  return false;
+                const block = shield(bodies, bodies[j], b, wick);
+                if (!block) return true;
+                this.sheltered.set(i, block.plugin.index);
+                return false;
+              })))
         )
           this.extinguished.set(i, ticks);
         const out = this.extinguished.get(i);
         if (out !== undefined) {
+          this.sheltered.delete(i);
           if (ticks - out < 72) this.visual.set(i, (ticks - out + 1) / 72);
           active[i] = false;
           continue;

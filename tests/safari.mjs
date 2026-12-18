@@ -28,6 +28,13 @@ try {
   console.log(await exec("return document.body.innerText.slice(0,160)"));
   for (const act of [
     "examples",
+    "example:26",
+    "play",
+    "machineHint",
+    "editSpool",
+    "close",
+    "home",
+    "examples",
     "example:25",
     "play",
     "reset",
@@ -133,7 +140,23 @@ try {
     "puzzles",
     "level:0",
   ]) {
+    if (act === "machineHint") {
+      for (
+        let i = 0;
+        i < 40 &&
+        !(await exec(
+          "return !!document.querySelector('[data-act=machineHint]')",
+        ));
+        i++
+      )
+        await wait(100);
+    }
     await exec("document.querySelector('[data-act=\"" + act + "\"]').click()");
+    if (act === "editSpool")
+      assert.equal(
+        await exec("return document.querySelector('#spool').value"),
+        "50",
+      );
     await wait(act === "example:10" ? 300 : 120);
   }
   assert(

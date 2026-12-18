@@ -5,7 +5,7 @@ import { defs, type Part } from "./registry.ts";
 const { Body, Vector: V } = M;
 
 // Only solid, active scenery between the source and target can shield a ray.
-export function shielded(
+export function shield(
   bs: M.Body[],
   source: M.Body,
   target: M.Body,
@@ -19,7 +19,17 @@ export function shielded(
       !o.isSensor &&
       o.collisionFilter.mask,
   );
-  return M.Query.ray(obstacles, source.position, point).length > 0;
+  // A hit on one side of a compound basket belongs to the whole toy.
+  return M.Query.ray(obstacles, source.position, point)[0]?.bodyA.parent;
+}
+
+export function shielded(...args: Parameters<typeof shield>) {
+  return !!shield(...args);
+}
+
+export function inJetPath(fan: M.Body, width: number, point: M.Vector) {
+  const d = V.rotate(V.sub(point, fan.position), -fan.angle);
+  return d.y < 0 && d.y > -260 && Math.abs(d.x) <= width / 2;
 }
 
 export function inJet(
@@ -29,13 +39,7 @@ export function inJet(
   target: M.Body,
   point = target.position,
 ) {
-  const d = V.rotate(V.sub(point, fan.position), -fan.angle);
-  return (
-    d.y < 0 &&
-    d.y > -260 &&
-    Math.abs(d.x) <= width / 2 &&
-    !shielded(bs, fan, target, point)
-  );
+  return inJetPath(fan, width, point) && !shielded(bs, fan, target, point);
 }
 
 export function exposure(p: Part, b: M.Body, axis: M.Vector) {
@@ -122,6 +126,15 @@ export function magnetic(r: Run, i: number, j: number) {
   if (!b.isStatic) Body.applyForce(b, point, V.neg(f));
 }
 
+export function balloonLift(p: Part, b: M.Body, gravity: number) {
+  const lift =
+    defs.balloon.density *
+    b.area *
+    (p.w / 56) *
+    Math.max(0.00145, gravity * 0.001 + 0.00045);
+  return Math.min(lift, b.mass * 0.007);
+}
+
 export function machinery(r: Run) {
   const { parts, bodies } = r;
   parts.forEach((p, i) => {
@@ -129,15 +142,9 @@ export function machinery(r: Run) {
     const b = bodies[i],
       k = p.kind;
     if (k === "balloon" && !b.isStatic && !r.fields.weightless.has(b)) {
-      const g = r.engine.gravity.y;
-      const lift =
-        defs.balloon.density *
-        b.area *
-        (p.w / 56) *
-        Math.max(0.00145, g * 0.001 + 0.00045);
       Body.applyForce(b, b.position, {
         x: 0,
-        y: -Math.min(lift, b.mass * 0.007),
+        y: -balloonLift(p, b, r.engine.gravity.y),
       });
     }
     if (!r.circuit.active[i]) return;
@@ -174,12 +181,28 @@ export function machinery(r: Run) {
       const d = V.sub(o.position, b.position),
         x = V.dot(d, axis),
         height = V.dot(d, up);
-      if (
-        k === "bin" &&
-        Math.abs(x) < p.w / 2 - 10 &&
-        Math.abs(height) < p.h / 2 - 4
-      )
-        r.caught.add(j);
+      if (k === "bin") {
+        if (Math.abs(x) < p.w / 2 - 10 && Math.abs(height) < p.h / 2 - 4)
+          r.caught.add(j);
+        // A ball must actually descend past the lip. A ball resting beside
+        // the basket, or passing underneath it, isn't an attempted catch.
+        else if (
+          b.isStatic &&
+          height > 0 &&
+          height < p.h / 2 &&
+          Math.abs(x) > p.w / 2 &&
+          Math.abs(x) < p.w / 2 + parts[j].w &&
+          V.dot(o.velocity, up) < 0 &&
+          !r.caught.has(j) &&
+          defs[parts[j].kind].group === "Balls" &&
+          parts[j].kind !== "balloon"
+        ) {
+          const first = r.trails.paths.get(j)?.[0];
+          if (first && V.dot(V.sub(first, b.position), up) > p.h / 2)
+            r.nearMiss = { ball: j, bin: i };
+        }
+        return;
+      }
       if (k !== "fan" || !inJet(bodies, b, p.w, o)) return;
       const air =
         factor * (1.3 - (0.7 * height) / 260) * exposure(parts[j], o, up);

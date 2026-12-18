@@ -42,6 +42,7 @@ export function draw(
   { width: W, height: H }: { width: number; height: number },
   ghost?: Part,
   fitted = false,
+  hintTarget?: number,
 ) {
   const w = canvas.clientWidth,
     h = canvas.clientHeight,
@@ -269,6 +270,50 @@ export function draw(
       c.stroke();
       c.restore();
     });
+    c.restore();
+  }
+  if (run && hintTarget !== undefined && !run.gone.has(hintTarget)) {
+    const p = run.parts[hintTarget];
+    c.save();
+    c.translate(p.x, p.y);
+    c.rotate(rad(p.a));
+    const pad = 8 / z;
+    c.beginPath();
+    c.roundRect(
+      -p.w / 2 - pad,
+      -p.h / 2 - pad,
+      p.w + 2 * pad,
+      p.h + 2 * pad,
+      defs[p.kind].round ? p.w / 2 + pad : pad,
+    );
+    c.lineWidth = 6 / z;
+    c.strokeStyle = "#173331";
+    c.stroke();
+    c.lineWidth = 3 / z;
+    c.strokeStyle = "#ffdf68";
+    c.stroke();
+    // Keep the pointer legible even when a warning already rings the shaft.
+    c.rotate(-rad(p.a));
+    const edge = defs[p.kind].round
+      ? p.w / 2
+      : (Math.abs(p.w * Math.cos(rad(p.a))) +
+          Math.abs(p.h * Math.sin(rad(p.a)))) /
+        2;
+    c.scale(p.x + edge + 34 / z < W ? 1 / z : -1 / z, 1 / z);
+    c.translate(edge * z + 9, 0);
+    const pointer = clamp(z * 2.2, 0.6, 1);
+    c.scale(pointer, pointer);
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(18, -10);
+    c.lineTo(18, 10);
+    c.closePath();
+    c.lineJoin = "round";
+    c.lineWidth = 3;
+    c.strokeStyle = "#173331";
+    c.stroke();
+    c.fillStyle = "#ffdf68";
+    c.fill();
     c.restore();
   }
   if (run) motorBadges(c, run, z, W, H, reduce);

@@ -335,6 +335,62 @@ canvas {
 #hint:empty {
   display: none;
 }
+#machineGuide {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+}
+#machineGuide.right {
+  left: auto;
+  right: max(12px, env(safe-area-inset-right));
+}
+#machineGuide > [aria-expanded="true"] {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+}
+#machineAdvice {
+  width: min(314px, 100vw - 24px);
+  padding: 12px 14px;
+  border: 2px solid #ffcd66;
+  border-radius: 18px;
+  background: #103235fa;
+  box-shadow: 0 4px 10px #1a100b66;
+  font-size: 16px;
+  line-height: 1.3;
+}
+#machineAdvice strong {
+  display: block;
+  color: #ffda76;
+  font: 20px/1.2 Fredoka;
+  margin: 0 36px 6px 0;
+  min-height: 27px;
+}
+#machineAdvice button {
+  margin-top: 10px;
+  width: 100%;
+}
+@media (max-height: 440px), (max-width: 460px) {
+  #machineAdvice {
+    width: min(290px, 100vw - 24px);
+    padding: 10px;
+    font-size: 14px;
+  }
+  #machineAdvice strong {
+    font-size: 18px;
+  }
+  #machineAdvice button {
+    margin-top: 5px;
+  }
+}
+@media (max-height: 440px) {
+  #machineAdvice {
+    width: min(240px, 100vw - 24px);
+  }
+}
 footer {
   border-top: 2px solid #e2a448;
   border-bottom: none;
@@ -439,7 +495,13 @@ dialog:has(.experiment) h2 {
   background: radial-gradient(ellipse 18% 21% at 81% 21%, #ffdf73da, transparent);
   filter: drop-shadow(0 3px 2px #0b2026a6);
 }
-#experimentGoal,
+.experiment.lifting button {
+  background: linear-gradient(140deg, #345e7d, #1b3d58);
+}
+.experiment.lifting img {
+  background: none;
+}
+.experiment strong + span,
 .experimentPrompt {
   text-wrap: balance;
 }
@@ -512,7 +574,7 @@ dialog:has(.experiment) h2 {
   .experiment img {
     grid-column: 1 / -1;
     justify-self: center;
-    width: 152px;
+    width: clamp(100px, 19vh, 152px);
   }
   .experiment strong {
     font-size: 19px;

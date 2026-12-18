@@ -29,6 +29,7 @@ export class Run {
   gone = new Set<number>();
   rings = new Set<number>();
   caught = new Set<number>();
+  nearMiss?: { ball: number; bin: number };
   bursts = new Map<number, number>();
   ticks = 0;
   distance: number[] = [];

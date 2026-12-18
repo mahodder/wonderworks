@@ -423,6 +423,11 @@ export const miloExperiment = {
   index: examples.length,
   question: "Can you wake Milo and keep the candle lit?",
   hint: "Look where the air is blowing.",
+  instructions:
+    "Press Play and watch the lamp and candle. Try 0.25× for a closer look. Press Reset, change one thing and play again.",
+  matches: (parts: Part[]) =>
+    parts.some((p) => p.kind === "cat") &&
+    parts.some((p) => p.kind === "candle"),
 };
 examples.push({
   title: "Milo’s wake-up call",
@@ -439,3 +444,42 @@ examples.push({
     p("plank", 500, 580, 0, 950),
   ],
 });
+
+export const liftingExperiment = {
+  index: examples.length,
+  question: "Can you lift the big crate without more motor power?",
+  hint: "Look at the winch above the big crate. How much rope does its spool pull in with each turn?",
+  instructions:
+    "Press Play at 1× gravity. Both motors are equally strong. Watch which crate reaches its sensor and rings the bell. Reset, change one thing and try to ring both bells.",
+  matches: (parts: Part[]) =>
+    parts.some((p) => p.kind === "winch") &&
+    parts.some((p) => p.kind === "crate"),
+};
+export const experiments = [miloExperiment, liftingExperiment];
+
+// The same motor and gearing on both sides. Doubling the side of the
+// square crate gives it four times the mass in our two-dimensional world.
+const hoists: Part[] = [];
+for (const x of [0, 500]) {
+  const i = hoists.length,
+    size = x ? 128 : 64;
+  hoists.push(
+    {
+      ...p("motor", x + 108, 155),
+      links: [{ type: "drive", to: i + 1, belt: "open" }],
+    },
+    {
+      ...p("winch", x + 258, 155),
+      spool: 50,
+      minRope: 150,
+      maxRope: 340,
+      links: [{ type: "rope", to: i + 2 }],
+    },
+    p("crate", x + 258, 495, 0, size, size),
+    wired({ ...p("sensor", x + 423, 305, -90), strength: 0.9 }, i + 4, i + 5),
+    p("bell", x + 423, 155),
+    p("lamp", x + 423, 432),
+    p("platform", x + 258, 574, 0, 224, 26),
+  );
+}
+examples.push({ title: "Heavy lifting", parts: hoists });

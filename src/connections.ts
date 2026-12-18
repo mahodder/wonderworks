@@ -117,6 +117,8 @@ export function mechanics(
   const trains = groups.map((group) => {
     const reels = [];
     for (const [i, f] of group.members) {
+      const state = motors.states.get(i);
+      if (state) state.train = group.members;
       const drum = drums.get(i);
       if (drum) {
         standalone.delete(i);

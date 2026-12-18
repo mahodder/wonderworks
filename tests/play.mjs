@@ -1,7 +1,11 @@
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-import { examples, miloExperiment } from "../src/machines-examples.ts";
+import {
+  examples,
+  miloExperiment,
+  liftingExperiment,
+} from "../src/machines-examples.ts";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({
@@ -29,10 +33,10 @@ try {
     .evaluateAll((buttons) =>
       buttons.map((b) => Number(b.dataset.act.split(":")[1])),
     );
-  assert.equal(ids[0], 25);
+  assert.deepEqual(ids.slice(0, 2), [25, 26]);
   assert.deepEqual(
-    ids.slice(1),
-    examples.map((_, i) => i).filter((i) => i !== 25),
+    ids.slice(2),
+    examples.map((_, i) => i).filter((i) => i !== 25 && i !== 26),
   );
   const milo = page.getByRole("button", {
     name: "Milo’s wake-up call",
@@ -40,12 +44,12 @@ try {
   });
   assert.equal(await milo.getAttribute("data-act"), "example:25");
   assert.equal(
-    await page.innerText("#experimentGoal"),
+    await page.innerText("#experimentGoal25"),
     miloExperiment.question,
   );
   assert(await milo.locator("img").evaluate((img) => img.naturalWidth > 0));
   assert(!(await clue.isVisible()));
-  await page.locator("summary").press("Enter");
+  await page.locator(".experiment summary").first().press("Enter");
   assert(await clue.isVisible());
   for (const [width, height] of [
     [320, 568],
@@ -116,9 +120,96 @@ try {
   await click("example:4");
   assert.equal((await draft()).title, "The wake-up call");
   assert(!(await question.isVisible()));
+  await click("home");
+  await click("examples");
+  const liftClue = page.getByText(liftingExperiment.hint, { exact: true });
+  assert(!(await liftClue.isVisible()));
+  await page.locator(".lifting summary").tap();
+  assert(await liftClue.isVisible());
+  await page.getByRole("button", { name: "Heavy lifting", exact: true }).tap();
+  const lift = await draft();
+  assert.deepEqual(lift, { ...examples[26], level: -1 });
+  assert.equal(await question.innerText(), liftingExperiment.question);
+  await click("help");
+  assert(!(await liftClue.isVisible()));
+  await page.locator(".experimentHint summary").tap();
+  assert(await liftClue.isVisible());
+  await click("close");
+  await click("play");
+  const hint = page.locator('[data-act="machineHint"]');
+  const advice = page.locator("#machineAdvice");
+  await hint.waitFor();
+  assert(!(await advice.isVisible()));
+  const board = await page.locator("canvas").boundingBox();
+  await hint.tap();
+  assert.match(await advice.innerText(), /smaller spool/);
+  assert.deepEqual(await page.locator("canvas").boundingBox(), board);
+  assert.deepEqual(await draft(), lift);
+  await page.keyboard.press("Escape");
+  assert(!(await advice.isVisible()) && (await hint.isVisible()));
+  await click("play"); // Pause, open a hint, rewind to before the stall.
+  await hint.press("Enter");
+  assert(await advice.isVisible());
+  await page.locator("#seek").press("Home");
+  await hint.waitFor({ state: "hidden" });
+  await click("replay");
+  await hint.waitFor();
+  assert(!(await advice.isVisible()));
+  await hint.tap();
+  for (const [width, height] of [
+    [568, 320],
+    [390, 844],
+    [320, 568],
+  ]) {
+    await page.setViewportSize({ width, height });
+    const rect = await advice.boundingBox();
+    assert(
+      rect.x >= 0 &&
+        rect.y > 0 &&
+        rect.x + rect.width <= width &&
+        rect.y + rect.height <= height,
+    );
+  }
+  await click("editSpool");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "spool");
+  assert.equal(await page.inputValue("#spool"), "50");
+  assert.deepEqual(await draft(), lift);
+  const spool = page.locator("#spool");
+  await spool.press("Home");
+  for (let i = 0; i < 10; i++) await spool.press("ArrowRight");
+  await click("apply");
+  const solved = await draft();
+  assert.equal(solved.parts[8].spool, 20);
+  assert.equal(solved.parts[1].spool, 50);
+  assert.deepEqual(solved.parts[7], lift.parts[7]);
+  await page.selectOption("#speed", "4");
+  await click("play");
+  await page.waitForTimeout(2100);
+  assert(!(await hint.isVisible()));
+  await click("reset");
+  assert.deepEqual(await draft(), solved);
+  await click("undo");
+  assert.deepEqual(await draft(), lift);
+  await click("home");
+  await click("creative");
+  await click("resume");
+  assert(!(await question.isVisible()));
+  // The same overload is meaningful in a free build. A paused copy has
+  // different indices and Reset would discard its work.
+  await click("play");
+  await hint.waitFor();
+  await click("play");
+  await click("branch");
+  assert(!(await hint.isVisible()));
+  await click("play");
+  await hint.tap();
+  assert.match(await advice.innerText(), /smaller spool/);
+  assert.equal(await page.locator('[data-act="editSpool"]').count(), 0);
+  await click("reset");
+  assert.deepEqual(await draft(), lift);
   assert.deepEqual(errors, []);
   console.log(
-    "Milo feature, optional hints, original IDs, phone edits and draft isolation passed",
+    "Milo, Heavy lifting, optional hints, replay, phone edits, Undo and draft isolation passed",
   );
 } finally {
   await browser.close();

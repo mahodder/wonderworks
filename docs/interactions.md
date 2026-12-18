@@ -6,6 +6,8 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 
 ## Quick experiments
 
+- Open **Heavy lifting** at 1× gravity. Both spools start at 50. Try 20 on the right and watch the second bulb. Predict what will change if you try 30 instead. Can you find the largest spool that lifts the big crate?
+
 - Open **Milo’s wake-up call**. Watch the lamp before the yarn reaches Milo. Move the bell and marble together to the far side of the board and compare the timing.
 
 - Drop a tennis ball on a fresh trampoline. Watch the peaks shrink and the ball settle. In Properties enable **Powered trampoline** and repeat. A lightning bolt marks a launcher.

@@ -7,6 +7,8 @@ Run advances at 120 ticks per simulated second, using nine position and seven ve
 
 Contact events use closing speed at the point of impact, including spin. Glass uses a mass-weighted threshold. Balloon and bubble skins use half-speed thresholds of 2.5 and 0.6 respectively. Removed parts remain in the design. Basket capture checks a body's centre in local coordinates. A goal latches on first success.
 
+Live hints use observations from this run. The basket checks for a descending ball passing just outside a fixed rim with an earlier trail sample above the opening. A catch suppresses the miss. The candle records a fixed blocker only when a working jet is aimed at the wick and the flame stays lit. A balloon hint needs a taut rope to movable cargo and enough lift for the balloon alone. A dark bulb can suggest a missing input, an off toggle or a blown fuse. Waiting for a sensor or timer is normal. None of these observations change forces, goals or recorded inputs.
+
 ## Connections and power
 
 A rope limits separation, a rod keeps its two rotating anchors a fixed distance apart and a spring seeks its initial length with damping. A hinge joins midpoint anchors. Two ropes from one pulley share a length budget adjusted by load and velocity. Spinners, mixers and motors accelerate under torque limits. Drive belts transmit motion in both directions. Open and crossed belts use the source-to-target diameter ratio (width for non-round parts), with a negative sign for crossed belts. Direct belts have ratio +1. These ideal ratios apply before individual air drag and contacts. Neighboring gears within 12 units of rim contact transmit inverse diameter ratios and reverse rotation. These are game models with simplified energy transfer.

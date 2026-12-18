@@ -12,6 +12,7 @@ export type StopCause =
   | "Overload"
   | "Held";
 type MotorState = {
+  train?: ReadonlyMap<number, number>;
   label: StopCause | "Coasting" | "Braking" | "Braked" | "Stalled" | "";
   warning: boolean;
   slow: number;

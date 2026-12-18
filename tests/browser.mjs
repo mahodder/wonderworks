@@ -233,9 +233,20 @@ try {
   await page.reload();
   console.log(await page.title(), await page.locator("body").innerText());
   await click("examples");
-  await page.locator(".experiment img").evaluate((img) => img.decode());
+  await page
+    .locator(".experiment img")
+    .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
   await click("example:25");
   assert((await page.innerText("#hint")).includes("Milo"));
+  await click("home");
+  await click("examples");
+  await click("example:26");
+  await click("play");
+  await click("machineHint");
+  assert.match(await page.innerText("#machineAdvice"), /smaller spool/);
+  await click("editSpool");
+  assert.equal(await page.inputValue("#spool"), "50");
+  await click("close");
   await click("home");
   await click("puzzles");
   await click("level:0");

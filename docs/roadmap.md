@@ -1,36 +1,36 @@
 # WonderWorks roadmap
 
-**Phase 10C is playable — Can you wake Milo and keep the candle lit?**
+**Phase 10D has begun. Can you lift the big crate without more motor power?**
 
-WonderWorks has 159 parts, 70 puzzles, 26 editable examples, seven Invention Challenges and ten workshops. Keep Creative Workshop open for free play and every tool available to gifted builders aged 8–14.
+WonderWorks has 159 parts, 70 puzzles, 27 editable examples, seven Invention Challenges and ten workshops. Keep Creative Workshop open for free play and every tool available to gifted builders aged 8–14.
 
 ## Next playtest
 
-Ask a child to find **Milo’s wake-up call** and run the machine. Can they change the result on purpose? The example now appears first. The question stays visible while the editor is idle. A hint is available in the list and in How to play.
+Ask a child to open **Example Machines → Heavy lifting** at 1× gravity. Let them try it muted and on a phone. There are two clues to discover. The one in the list asks a question. The one during Play points at a part.
 
-1. **Watch the first run.** The bell wakes Milo and starts the jet. The lamp lights and the flame goes out about 0.7 seconds after Play. See which event the child notices first. Try it muted and on a phone.
-2. **Ask for a prediction.** What will happen if they change one thing? Let them find Reset and try their idea without coaching.
-3. **Compare the second run.** Can they explain the result or find another solution? If the action is too quick, try 0.25×. If aiming is hard, fix selection or portrait framing at fixed touch scale before adding more prompts.
+1. **Watch the first run.** Which crate moved? Can the child tell what Overload means from the two machines?
+2. **Let them try a change.** Do they notice Hint? If they open it, can they find the right winch, predict what will happen and make the edit themselves?
+3. **Compare the second run.** Which crate reaches its sensor first? Can they make the big crate rise faster without changing the motor?
 
-**Two solutions verified in the simulation.** After Reset, drag the air jet up until it blows above the flame, or place a Wall between the jet and the candle. In both cases Milo still wakes and bats the yarn. Reset keeps the edit. Undo reverses it.
+**For the observer.** Both motors and spools start alike. The right crate has four times the mass. Changing just its spool diameter from 50 to 20 lifts it and rings the second bell. A smaller spool winds less rope per turn and needs less turning force. Try 30 next.
 
 ## What follows
 
-Use observations from Milo to choose the next change. These are proposals in priority order.
+Use observations from these experiments to choose the next change.
 
 | Priority | Experiment | What to look for |
 | --- | --- | --- |
-| 1. Help a stuck builder | In **Construction crane**, set the crate’s Weight to 4× under Advanced and play. When the winch shows Overload, suggest “Try a smaller spool.” Reset and reduce Spool diameter from 50 to 20 to lift the crate. | Can a player recover without a guide? Tie sound and visual cues to the actual motor state. Keep the cause visible when muted or using reduced motion. |
+| 1. Test the idea on another machine | In **Construction crane**, set the crate’s Weight to 4× under Advanced and play. Try the same trick on its winch. In **Milo’s wake-up call**, move the jet above the flame or add a Wall to shelter it. | Can a player reuse the spool idea without prompting? Can they keep Milo’s candle lit without being asked to remove their windbreak? |
 | 2. Invite another solution | “Can a falling crate put out a candle without touching it?” Wire a plunger to an air jet or a water pump. In **Back to white**, try turning off the lamp by moving just one prism. | Can a player invent a different solution or reuse the idea in a blank workshop? Use the [part audit](interaction-audit.md) to investigate missing reactions. |
 | 3. Help players keep discoveries | Try saving a useful assembly and reusing it in a new machine. Test the existing part guides, component shelf and local sharing first. | If children struggle to find an idea again, try a small Discovery Book with a replayable experiment. |
 
 ## What shipped and what can wait
 
-The [feature inventory](features.md) covers the game through 10C. Revisit the ideas on the right when a play session or a specific machine shows a need.
+The [feature inventory](features.md) includes the first part of 10D. Revisit the ideas on the right when a play session or a specific machine shows a need.
 
 | Area | Already in the game | Later ideas |
 | --- | --- | --- |
-| Discovery | 10A simplified Properties. 10B added Milo’s responses to music and yarn, magnetic pull on the bot and jets that blow out candles. 10C features Milo’s experiment with an optional hint. | More interactive lessons, character reactions, breakable crates and linked bursts |
+| Discovery | 10A simplified Properties. 10B added Milo’s responses to music and yarn, magnetic pull on the bot and jets that blow out candles. 10C featured Milo’s experiment. 10D adds Heavy lifting and optional hints based on what the machine is doing. | Candle rescue, Rainbow mystery, character reactions, breakable crates and linked bursts |
 | [Physics and motors](interactions.md) | Settling trampolines, plungers that respond to weight, flexible links, gear snapping, crank pins, belt ratios, motor stops and a working crane | Belt-driven fans, conveyors and pumps, wheel suspension, rope wrapping, pulley networks, continuous water and measured tension |
 | Art and sound | Animated parts, shadows, water, workshop atmosphere, editor feedback, material sounds, stereo and adaptive music | Compare lighting, impacts and connection motion on complete machines. Keep effects that clarify what happened. |
 | Science | Optics, power and 20 lab puzzles in 9A, 9B and 9F | Beam markings that work without colour, stored power comparisons, space experiments and measuring instruments |
