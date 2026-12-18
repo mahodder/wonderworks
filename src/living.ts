@@ -1,8 +1,11 @@
+import M from "matter-js";
 import type { Run } from "./physics.ts";
-import type { Part } from "./registry.ts";
+import { instruments, type Part } from "./registry.ts";
 export const pets = new Set(["mouse", "fish", "cat", "duck"]);
 export const idleParts = new Set([...pets, "balloon", "blackhole", "candle"]);
 export type Pose = {
+  listenUntil?: number;
+  lastBat?: number;
   offset?: number;
   facing: number;
   stride: number;
@@ -13,9 +16,16 @@ export type Pose = {
 };
 export class Living {
   poses = new Map<number, Pose>();
+  music: number[] = [];
   pools: number[] = [];
   constructor(ps: Part[]) {
     ps.forEach((p, i) => {
+      if (
+        p.kind === "bell" ||
+        p.kind === "keys" ||
+        Object.hasOwn(instruments, p.kind)
+      )
+        this.music.push(i);
       if (p.kind === "pool") this.pools.push(i);
       if (pets.has(p.kind) || ["robot", "train"].includes(p.kind))
         this.poses.set(i, {
@@ -28,6 +38,39 @@ export class Living {
           running: false,
         });
     });
+  }
+  react(r: Run, prev: boolean[]) {
+    for (const [i, a] of this.poses) {
+      if (r.parts[i].kind !== "cat" || r.gone.has(i)) continue;
+      const b = r.bodies[i];
+      // Listen to simulation events even when muted. Only a real bump counts as a puzzle hit.
+      if (
+        this.music.some(
+          (j) =>
+            !r.gone.has(j) &&
+            ((r.parts[j].kind !== "keys" && r.circuit.active[j] && !prev[j]) ||
+              r.bursts.get(j) === r.ticks - 1 ||
+              r.notes.get(j)?.at === r.ticks - 1) &&
+            Math.hypot(
+              r.parts[j].x - b.position.x,
+              r.parts[j].y - b.position.y,
+            ) < 240,
+        )
+      )
+        a.listenUntil = r.ticks + 180;
+      if ((a.listenUntil ?? 0) > r.ticks) r.circuit.active[i] = true;
+      if (b.isStatic || r.ticks - (a.lastBat ?? -1000) < 90) continue;
+      for (const { other } of r.contacts.get(b) ?? []) {
+        const j = other.plugin.index;
+        if (other.isStatic || r.gone.has(j) || r.parts[j]?.kind !== "yarn")
+          continue;
+        const dir = Math.sign(other.position.x - b.position.x) || a.facing;
+        M.Body.setVelocity(other, { x: dir * 5, y: -4 });
+        M.Body.setAngularVelocity(other, dir * 0.16);
+        a.lastBat = r.ticks;
+        break;
+      }
+    }
   }
   update(r: Run) {
     for (const [i, a] of this.poses) {

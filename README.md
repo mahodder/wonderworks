@@ -42,7 +42,7 @@ Wire a **Plunger** to a light bulb. Drop a crate or ball on the red handle to pu
 
 Try slack rope on a winch, a heavy weight on a lift, a car on ice or a bucket dipped into water. A stalled spinner needs clearance. Older saves still open, but check timing-sensitive machines after the change. Paused copies restart the water fill and moving controls.
 
-[How parts interact](docs/interactions.md) covers every part family, shared rules and how to test new items.
+[How parts interact](docs/interactions.md) covers every part family, shared rules and how to test new items. The [interaction audit](docs/interaction-audit.md) records a question and an experiment for each part.
 
 ## Try the light and power labs
 

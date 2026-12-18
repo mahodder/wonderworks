@@ -2,7 +2,11 @@
 
 Use this page when changing an existing part or adding one. [Object library](object-library.md) lists sizes and default coefficients. [Physics](physics.md) describes integration, signal timing, optics and limits. The table below assigns **every stable registry key to one primary family**. The regression suite checks that no key is missing or duplicated. A part can use several rules, for example a steel ball rolls, conducts, responds to magnets and depresses a plunger.
 
+See the [part-by-part audit](interaction-audit.md) for discovery questions and follow-up ideas.
+
 ## Quick experiments
+
+- Open **Milo’s wake-up call**. Watch the lamp before the yarn reaches Milo. Move the bell and marble together to the far side of the board and compare the timing.
 
 - Drop a tennis ball on a fresh trampoline. Watch the peaks shrink and the ball settle. In Properties enable **Powered trampoline** and repeat. A lightning bolt marks a launcher.
 - Wire a plunger to a lamp and a counter. Drop a crate onto the centre of the red handle. The lamp stays lit under load and the counter advances once. Move the load away with a claw. A hit on the housing should do nothing.
@@ -20,8 +24,8 @@ Use this page when changing an existing part or adding one. [Object library](obj
 | Breakage and finishes | glass sticky paint | Glass refracts light and breaks on sufficiently energetic direct impact. Sticky bonds have a load limit. Paint changes only the running copy. |
 | Channels and filters | curve pipe mesh | Segmented walls guide loose bodies. Drops pass through mesh. |
 | Open containers | bucket bin cart | Three solid walls. Movable vessels can flood. A basket latches a catch by centre entry. |
-| Ground transport | car robot train skate | Car, robot and train require support to drive. Skateboard rolls passively. Wheels are illustrated on the chassis. |
-| Living toys | cat mouse cheese fish duck toy | Cat pursues mouse, mouse seeks cheese, fish swims in pools, duck floats and the wind-up toy supplies its own hops. |
+| Ground transport | car robot train skate | Car, robot and train require support to drive. Magnets pull the bot. Skateboard rolls passively. Wheels are illustrated on the chassis. |
+| Living toys | cat mouse cheese fish duck toy | Cat wakes to nearby bells and instruments, chases loose yarn and prefers a mouse. The mouse seeks cheese, fish swims in pools, duck floats and the wind-up toy supplies its own hops. |
 | Light bodies | balloon bubble | Rise and pop on contact or heat. Balloon lift scales with size and the cage protects balloons. |
 | Contact controls | plunger button switch plate sensor | Cap contact holds the plunger. Button pulses and switch toggles on impact. Plate and sensor sample local bounds. |
 | Sound sources | bell keys drum chimes gong snare cymbal | Bell latches. Xylophone chooses a bar by position. Other instruments send impact pulses. |
@@ -34,7 +38,7 @@ Use this page when changing an existing part or adding one. [Object library](obj
 | Fields | gravity float drag orbit vortex repel planet | Directional acceleration, cancellation, damping, inward pull, swirl, outward push or local orbital gravity. Cancellation is applied once. |
 | Transport | portal blackhole whitehole wormhole | Portal follows placement order. Cores absorb or eject by channel. Paired wormholes preserve velocity. Attached ropes can pull loads back. |
 | Barriers | cage gate forcefield | Cage opens a hatch. Powered gate opens. Powered force field blocks bodies and light. |
-| Action toys | dynamite tnt rocket cannon popgun glove candle | Timed or wired bursts, powered flight, temporary shots, a striking surface or a flame. Fixed solids shield bursts. Water extinguishes flame. |
+| Action toys | dynamite tnt rocket cannon popgun glove candle | Timed or wired bursts, powered flight, temporary shots, a striking surface or a flame. Fixed solids shield bursts. Water and forward air jets extinguish flames. |
 | Signals | timer counter and or not xor nand nor relay latch pulse toggle | One tick per wire edge. Timer and relay track time. Counter, latch, pulse and flip-flop retain state during the run. |
 | Electrical supply | battery cell capacitor resistor fuse transformer tesla copper voltmeter ammeter | Wire power, store charge, limit or convert voltage, transmit across gaps or metal contacts and measure the circuit. |
 | Indicators | lamp speaker party | Power controls light, sound or confetti. |

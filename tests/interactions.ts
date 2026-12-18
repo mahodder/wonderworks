@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import M from "matter-js";
 import { part as p, defs, type Part } from "../src/registry.ts";
 import { Run } from "../src/physics.ts";
-import { wired } from "../src/levels.ts";
+import { examples, wired } from "../src/levels.ts";
 import { decode, encode } from "../src/share.ts";
 import { displaced } from "../src/water.ts";
 import { reconstruct } from "../src/timeline.ts";
@@ -317,4 +317,103 @@ test("Every stable part key has exactly one interaction family", async () => {
     .slice(1)
     .flatMap((row) => row.split("|")[2].trim().split(/\s+/));
   assert.deepEqual(keys.sort(), Object.keys(defs).sort());
+});
+
+test("The discovery audit covers each part once", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const audit = await readFile(
+    new URL("../docs/interaction-audit.md", import.meta.url),
+    "utf8",
+  );
+  assert.deepEqual(
+    [...audit.matchAll(/\(`(\w+)`\) \|/g)].map((m) => m[1]).sort(),
+    Object.keys(defs).sort(),
+  );
+});
+
+test("Milo wakes before the yarn drops into view and only bats after contact", () => {
+  const r = new Run(
+    structuredClone(
+      examples.find((e) => e.title === "Milo’s wake-up call")!.parts,
+    ),
+  );
+  advance(r, 60);
+  assert(!r.circuit.active[0] && r.circuit.active[6]);
+  advance(r, 50);
+  assert(r.rings.has(2) && r.circuit.active[0] && r.circuit.active[1]);
+  assert(!r.circuit.hits.has(0));
+  assert(
+    !r.circuit.active[6] && !r.actions.wet.has(6) && r.actions.visual.has(6),
+  );
+  advance(r, 130);
+  assert(r.circuit.hits.has(0) && r.living.poses.get(0)?.lastBat);
+  assert(r.parts[5].x > 440 && r.parts[5].y < 540);
+  assert(!r.actions.visual.has(6));
+});
+
+test("Nearby beats wake a cat temporarily even when silent and held high", () => {
+  for (const kind of ["bell", "drum", "chimes", "gong", "cymbal", "snare"]) {
+    const r = advance(
+      new Run([
+        { ...p("cat", 300, 200), fixed: true },
+        p(kind, 430, 200),
+        wired({ ...p("switch", 650, 200), reverse: true }, 1),
+        { ...p("cat", 820, 200), fixed: true },
+      ]),
+      5,
+    );
+    assert(r.circuit.active[0] && !r.circuit.active[3], kind);
+    advance(r, 190);
+    assert(!r.circuit.active[0] && !r.circuit.hits.has(0), kind);
+  }
+  const r = advance(
+    new Run([
+      { ...p("cat", 300, 300), fixed: true },
+      p("keys", 450, 300),
+      p("marble", 450, 140),
+    ]),
+    15,
+  );
+  assert(!r.circuit.active[0]);
+  advance(r, 90);
+  assert(r.notes.has(1) && r.circuit.active[0]);
+});
+
+test("Milo ignores blocked and pinned yarn, and prefers a mouse", () => {
+  const chase = (...items: Part[]) =>
+    advance(new Run([p("cat", 300, 300), ...items]), 4).bodies[0].velocity.x;
+  const yarn = p("yarn", 450, 300);
+  assert(chase(yarn) > 0);
+  assert.equal(chase({ ...yarn, fixed: true }), 0);
+  assert.equal(chase(yarn, p("wall", 380, 300)), 0);
+  assert(chase(yarn, p("mouse", 150, 300)) < 0);
+});
+
+test("Air must reach a burning wick, and Reset restores the candle", () => {
+  const jet = p("fan", 300, 263, 90),
+    candle = p("candle", 500, 300);
+  const lit = (...parts: Part[]) =>
+    advance(new Run([candle, ...parts]), 6).circuit.active[0];
+  assert(!lit(jet));
+  assert(lit({ ...jet, reverse: true }));
+  assert(lit({ ...jet, y: 320 }));
+  assert(lit({ ...jet, x: 220 }));
+  assert(lit(jet, p("wall", 400, 260)));
+  assert(lit(jet, wired(p("switch", 120, 120), 1)));
+  assert(lit());
+  const water = advance(new Run([candle, p("pool", 500, 260)]), 5);
+  assert(water.actions.wet.has(0) && water.actions.visual.has(0));
+});
+
+test("Bot responds to poles, reverse and powered electromagnets", () => {
+  const move = (m: Part, ...sources: Part[]) =>
+    advance(new Run([p("robot", 300, 300), m, ...sources]), 10).bodies[0]
+      .velocity.x;
+  for (const kind of ["north", "south", "magnet"])
+    assert(move(p(kind, 440, 300)) > 0);
+  assert(move({ ...p("magnet", 440, 300), reverse: true }) < 0);
+  assert.equal(move(p("magnet", 600, 300)), 0);
+  const electro = p("electro", 440, 300);
+  assert.equal(move(electro), 0);
+  assert(move(electro, wired(p("battery", 600, 200), 1)) > 0);
 });

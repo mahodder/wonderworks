@@ -1,6 +1,6 @@
 import type { Part, PartKey } from "./registry.ts";
 const instrumentTip =
-  "Drop a ball on it or send a wire pulse. Connect its output to make a musical chain.";
+  "Drop a ball on it or send a wire pulse. Try a beat near the sleepy cat.";
 export const tips: Record<string, string> = {
   concave:
     "Aim at the hollow side from the left. Parallel beams converge. Raise Curvature to bring the focus nearer.",
@@ -100,7 +100,7 @@ export const tips: Record<string, string> = {
     "This board balances on its center. Put a load farther from the middle for more leverage.",
   wheel:
     "This smaller wheel turns around a fixed center. Use a drive belt to pass rotation to another axle.",
-  fan: "Aim the jet from below. Wide, light parts respond most. Fixed obstacles shield the airflow.",
+  fan: "Point the jet at a candle flame or lift a wide, light toy. A wall blocks the air.",
   bell: "Hit the bell or wire a signal into it. Once rung, its output stays on until Reset.",
   bin: "Aim for the open top of this fixed container. Leave enough room for the falling part to fit.",
   piston:
@@ -112,8 +112,7 @@ export const tips: Record<string, string> = {
   drag: "Place this area across a fast route. Moving parts lose speed while they are inside.",
   wind: "Place this area over a route to blow parts sideways. Rotate it to aim or use Reverse.",
   duck: "Float this light toy in water. Leave room above the surface for it to bob.",
-  robot:
-    "The bot needs a surface beneath its feet to walk. Change Power or Reverse in Properties.",
+  robot: "Give the bot a road to walk on. Can a magnet pull it backwards?",
   car: "Give the car a road with grip. It coasts in the air. Wire a control to start it.",
   bubble:
     "This fragile bubble drifts upward and pops on a bump. Leave a clear path above it.",
@@ -143,7 +142,7 @@ export const tips: Record<string, string> = {
   cork: "This light ball floats easily. Drop it into deep water to see it rise back up.",
   baseball:
     "Use this medium-sized ball for a bouncing target game. Tilt its landing surface to aim the next hop.",
-  yarn: "This soft ball has little bounce. Drop it close to where you want it to settle.",
+  yarn: "Roll this soft ball near Milo. Watch the cat chase it and bat it away.",
   counterweight:
     "Hang this dense load from a rope. Adjust Weight to balance the other side.",
   raft: "Lay this wide float flat on water. Keep cargo near the middle to avoid tipping.",
@@ -204,7 +203,8 @@ export const tips: Record<string, string> = {
     "Starts a countdown on Play or when powered. Change Delay to time the confetti burst.",
   tnt: "Wire a plunger or switch here for a one-time confetti burst that scatters nearby toys.",
   rocket: "Flies nose first on Play. Wire to a switch to wait for launch.",
-  candle: "The flame pops balloons and bubbles. Wire to switch it on and off.",
+  candle:
+    "The flame pops balloons and bubbles. Water or an air jet puts it out until Reset.",
   cannon: "Tap or send a pulse to bounce a big foam ball across the workshop.",
   popgun: "Tap or send a pulse for a tiny bouncing cork.",
   glove:
@@ -241,7 +241,7 @@ export const tips: Record<string, string> = {
     "Pulls steel more strongly up close. Reverse to push instead. Unpin the magnet to see both move.",
   pump: "Releases drops from the nozzle. Rotate to aim or wire a timer to pulse.",
   claw: "Grabs a loose load below it. Raise Grip strength for heavier cargo. Switch off to release.",
-  cat: "Wakes on impact. Wire it to a bell to sound the alarm.",
+  cat: "Wake Milo with a bump or nearby music. Try a mouse or loose yarn for a chase.",
   mouse: "Moves toward the first piece of cheese on the board.",
   portal:
     "Use at least two. Loose parts exit through the next portal in placement order.",

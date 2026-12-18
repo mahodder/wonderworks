@@ -341,6 +341,20 @@ export function actionArt(
       } else c.translate(3 * Math.sin(Math.abs(t) * 0.2), 0);
       path("M50 25 Q21 21 53 0 Q84 22 50 25Z", "#ff9623", 0, 34);
       shape("M50 23Q39 22 51 9Q62 23 50 23", ivory);
+    } else if (frame && v > 0) {
+      c.save();
+      for (let n = 0; n < 3; n++) {
+        const age = v - n * 0.14;
+        if (age <= 0) continue;
+        c.globalAlpha = (1 - v) * 0.72;
+        disc(
+          50 + Math.sin(age * 8) * 10,
+          17 - 65 * age,
+          5 + age * 10,
+          "#a7b1bf",
+        );
+      }
+      c.restore();
     }
   } else if (k === "rocket") {
     if (v) {

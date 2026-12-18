@@ -60,3 +60,5 @@ Run tests/winch.ts through npm test, then node tests/winch.mjs after packaging. 
 ## Play and discovery
 
 Run tests/properties.ts with npm test and node tests/properties.mjs after building. Check a 320-pixel screen, cancel, undo, reduced motion and retained connections. Check that changing a preview never starts the board.
+
+Run `node tests/play.mjs` after building to check the standalone Milo example. Pass a screenshot path as an optional argument. Keep the discovery questions in [the interaction audit](interaction-audit.md) in sync with part changes.

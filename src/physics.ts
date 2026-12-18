@@ -334,6 +334,7 @@ export class Run {
       this.gone,
       this.sound,
     );
+    this.living.react(this, prev);
     this.mechanics(
       this.circuit.active,
       this.engine.gravity.y,

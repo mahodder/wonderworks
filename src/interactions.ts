@@ -5,7 +5,12 @@ import { defs, type Part } from "./registry.ts";
 const { Body, Vector: V } = M;
 
 // Only solid, active scenery between the source and target can shield a ray.
-export function shielded(bs: M.Body[], source: M.Body, target: M.Body) {
+export function shielded(
+  bs: M.Body[],
+  source: M.Body,
+  target: M.Body,
+  point = target.position,
+) {
   const obstacles = bs.filter(
     (o) =>
       o !== source &&
@@ -14,7 +19,23 @@ export function shielded(bs: M.Body[], source: M.Body, target: M.Body) {
       !o.isSensor &&
       o.collisionFilter.mask,
   );
-  return M.Query.ray(obstacles, source.position, target.position).length > 0;
+  return M.Query.ray(obstacles, source.position, point).length > 0;
+}
+
+export function inJet(
+  bs: M.Body[],
+  fan: M.Body,
+  width: number,
+  target: M.Body,
+  point = target.position,
+) {
+  const d = V.rotate(V.sub(point, fan.position), -fan.angle);
+  return (
+    d.y < 0 &&
+    d.y > -260 &&
+    Math.abs(d.x) <= width / 2 &&
+    !shielded(bs, fan, target, point)
+  );
 }
 
 export function exposure(p: Part, b: M.Body, axis: M.Vector) {
@@ -54,7 +75,7 @@ export function traction(r: Run, i: number, target: number) {
 }
 
 const magnets = new Set(["magnet", "electro", "north", "south"]);
-const steel = new Set(["beam", "steel", "wheel", "flywheel", "gear"]);
+const steel = new Set(["beam", "steel", "wheel", "flywheel", "gear", "robot"]);
 function pole(p: Part) {
   return p.kind === "south" || p.reverse ? -1 : 1;
 }
@@ -159,14 +180,7 @@ export function machinery(r: Run) {
         Math.abs(height) < p.h / 2 - 4
       )
         r.caught.add(j);
-      if (
-        k !== "fan" ||
-        Math.abs(x) > p.w / 2 ||
-        height <= 0 ||
-        height >= 260 ||
-        shielded(bodies, b, o)
-      )
-        return;
+      if (k !== "fan" || !inJet(bodies, b, p.w, o)) return;
       const air =
         factor * (1.3 - (0.7 * height) / 260) * exposure(parts[j], o, up);
       if (parts[j].kind === "windmill")

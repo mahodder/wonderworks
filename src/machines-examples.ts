@@ -417,3 +417,19 @@ examples.push(
     ],
   },
 );
+
+examples.push({
+  title: "Milo’s wake-up call",
+  parts: [
+    wired(p("cat", 265, 540), 1),
+    p("lamp", 70, 490),
+    wired(p("bell", 140, 410), 4, 7),
+    p("marble", 140, 130),
+    p("gate", 430, 245),
+    p("yarn", 430, 211),
+    p("candle", 805, 330),
+    p("fan", 620, 293, 90),
+    p("plank", 805, 378, 0, 120),
+    p("plank", 500, 580, 0, 950),
+  ],
+});

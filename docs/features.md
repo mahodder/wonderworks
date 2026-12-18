@@ -5,7 +5,7 @@ See [How parts interact](interactions.md) for the part families, collision and p
 ## Play
 
 - Creative Workshop with 159 illustrated parts across Balls, Build, Machines, Power, Effects, Toys, Action and Science. The seven connection types are additional tools. A complete table is in object-library.md.
-- Puzzle Workshop has 70 levels with limited stock, protected starting parts and three stars for completion, parts and time. Help includes a guided wiring puzzle. Twenty-four editable example machines demonstrate motion, power, water, optics and gravity.
+- Puzzle Workshop has 70 levels with limited stock, protected starting parts and three stars for completion, parts and time. Help includes a guided wiring puzzle. Twenty-six editable example machines demonstrate motion, power, water, optics and gravity. In **Milo’s wake-up call**, move the bell further away or aim the air jet above the candle and predict what changes.
 - Invention Challenges stores personal bests for tower height, colliding parts, marble distance, crate elevation, sustained motion, marble sprint and wheel turns. Challenges use normal gravity. See challenges.ts for the exact scoring rules.
 - Ten environments including the Inventor’s Workshop, Backyard Treehouse, Toy Factory, Science Laboratory, Clockwork Tower, Underwater Laboratory, Space Station, Candy Factory, Jungle Workshop and Steampunk Airship.
 

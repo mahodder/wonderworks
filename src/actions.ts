@@ -1,4 +1,4 @@
-import { shielded } from "./interactions.ts";
+import { inJet, shielded } from "./interactions.ts";
 import { fibreLinks, mix, right as heading } from "./light.ts";
 import { type Ray, traceLaser } from "./optics.ts";
 import M from "matter-js";
@@ -79,6 +79,7 @@ export class Actions {
   }
 
   ids: number[];
+  extinguished = new Map<number, number>();
   wet = new Set<number>();
   ropes = new Map<M.Constraint, Link>();
   balls: { body: M.Body; until: number }[] = [];
@@ -281,7 +282,7 @@ export class Actions {
       if (k === "candle") {
         const wick = at(0, p.h / 2);
         if (
-          !this.wet.has(i) &&
+          !this.extinguished.has(i) &&
           (r.machines.drops.some(
             (d) => V.magnitude(V.sub(d.position, wick)) < 14,
           ) ||
@@ -294,7 +295,24 @@ export class Actions {
           this.wet.add(i);
           r.sound("splash", 1, b.position.x);
         }
-        if (this.wet.has(i)) {
+        if (
+          !this.extinguished.has(i) &&
+          (this.wet.has(i) ||
+            (on &&
+              parts.some(
+                (q, j) =>
+                  q.kind === "fan" &&
+                  active[j] &&
+                  !r.gone.has(j) &&
+                  !q.reverse &&
+                  (q.strength ?? 1) > 0 &&
+                  inJet(bodies, bodies[j], q.w, b, wick),
+              )))
+        )
+          this.extinguished.set(i, ticks);
+        const out = this.extinguished.get(i);
+        if (out !== undefined) {
+          if (ticks - out < 72) this.visual.set(i, (ticks - out + 1) / 72);
           active[i] = false;
           continue;
         }

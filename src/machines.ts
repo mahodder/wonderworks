@@ -1,3 +1,4 @@
+import { shielded } from "./interactions.ts";
 import M from "matter-js";
 import { type Part } from "./registry.ts";
 import { local } from "./builder.ts";
@@ -148,10 +149,21 @@ export class Machines {
             !gone.has(id) &&
             Math.hypot(m.x - p.x, m.y - p.y) < 320,
         );
-        if (mouse) {
+        const target =
+          mouse ??
+          ps.find(
+            (q, j) =>
+              q.kind === "yarn" &&
+              !gone.has(j) &&
+              !bs[j].isStatic &&
+              Math.hypot(q.x - p.x, q.y - p.y) < 240 &&
+              !shielded(bs, b, bs[j]),
+          );
+        if (target) {
           on[i] = true;
           Body.applyForce(b, b.position, {
-            x: b.mass * 0.002 * (Math.sign(mouse.x - p.x) * 3.5 - b.velocity.x),
+            x:
+              b.mass * 0.002 * (Math.sign(target.x - p.x) * 3.5 - b.velocity.x),
             y: 0,
           });
         }

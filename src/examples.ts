@@ -299,7 +299,7 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   fan: [
     ["beach", "Center the ball just above the nozzle for a lift."],
-    ["windmill", "Point the jet at the windmill to spin its blades."],
+    ["candle", "Turn the jet sideways and aim at the wick."],
   ],
   magnet: [
     ["steel", "Position a steel ball a short distance away to draw it in."],
@@ -439,11 +439,11 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   robot: [
     ["switch", "Wire the toggle to the bot for a remote start."],
-    ["plate", "Put a plate in its path and connect the plate to a light."],
+    ["magnet", "Put a magnet behind the bot and try Reverse."],
   ],
   cat: [
     ["mouse", "Place a mouse nearby to start a chase."],
-    ["bell", "Wire the cat to a bell and bump the cat with a rolling ball."],
+    ["bell", "Ring a bell nearby to wake Milo. Wire Milo to a lamp."],
   ],
   car: [
     ["sensor", "Drive above a sensor to trigger a finish signal."],
@@ -723,7 +723,7 @@ export const interactions: Record<string, [Example, Example]> = {
     ["bin", "Put a basket at the landing spot and try to score."],
   ],
   yarn: [
-    ["bin", "Roll the ball into the basket for a soft landing."],
+    ["cat", "Drop the yarn beside Milo on a long plank."],
     ["pivot", "Balance two yarn balls on opposite ends."],
   ],
   counterweight: [
