@@ -4,19 +4,45 @@ import {
   examples,
   experiments,
   liftingExperiment,
+  candleExperiment,
+  rainbowExperiment,
 } from "./machines-examples.ts";
-import { part } from "./registry.ts";
+import { part, spectrum } from "./registry.ts";
 
 type Experiment = (typeof experiments)[number];
 
 // A close-up at menu scale. Draw the workshop toys without starting a Run.
-function picture(lifting: boolean) {
+function picture(experiment: Experiment) {
   const canvas = document.createElement("canvas");
   canvas.width = 400;
   canvas.height = 224;
   const c = canvas.getContext("2d")!;
   c.scale(2, 2);
-  if (lifting) {
+  if (experiment === candleExperiment) {
+    toy(c, part("crate", 40, 28, 0, 48, 48));
+    toy(c, part("plunger", 40, 84, 0, 47, 54));
+    toy(c, part("fan", 95, 75, 90, 56, 35));
+    toy(c, part("candle", 164, 62, 0, 47, 80));
+    toy(c, part("plank", 164, 105, 0, 71, 12));
+  } else if (experiment === rainbowExperiment) {
+    c.lineWidth = 4;
+    c.lineCap = "round";
+    for (const [band, x, y, xx, yy] of [
+      [3, 4, 37, 51, 37],
+      [0, 51, 37, 147, 43],
+      [1, 51, 37, 147, 60],
+      [2, 51, 37, 147, 77],
+      [3, 147, 60, 196, 60],
+    ]) {
+      c.strokeStyle = spectrum[band];
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(xx, yy);
+      c.stroke();
+    }
+    toy(c, part("prism", 51, 37, 0, 67, 67));
+    toy(c, { ...part("prism", 147, 61, 0, 74, 74), flip: true });
+  } else if (experiment === liftingExperiment) {
     c.strokeStyle = "#ffdb85";
     c.lineWidth = 4;
     c.beginPath();
@@ -53,10 +79,17 @@ export function experimentHelp(experiment?: Experiment) {
 
 function featured(experiment: Experiment) {
   const { index, question } = experiment;
-  const lifting = experiment === liftingExperiment;
-  return `<section class="experiment${lifting ? " lifting" : ""}">
+  const theme =
+    experiment === liftingExperiment
+      ? "lifting"
+      : experiment === candleExperiment
+        ? "candle"
+        : experiment === rainbowExperiment
+          ? "rainbow"
+          : "milo";
+  return `<section class="experiment ${theme}">
     <button data-act="example:${index}" aria-labelledby="experimentTitle${index}" aria-describedby="experimentGoal${index}">
-      <img src="${picture(lifting)}" alt="">
+      <img src="${picture(experiment)}" alt="">
       <span><strong id="experimentTitle${index}">${examples[index].title}</strong>
       <span id="experimentGoal${index}">${question}</span></span>
       ${icon("ChevronRight")}
@@ -67,7 +100,7 @@ function featured(experiment: Experiment) {
 
 export function exampleList() {
   return (
-    experiments.map(featured).join("") +
+    `<div class="experiments">${experiments.map(featured).join("")}</div>` +
     examples
       .map((e, i) =>
         experiments.some(({ index }) => i === index)

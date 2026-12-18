@@ -223,5 +223,30 @@ export function machineHint(
           "Turn on motion trails to see the ball’s path. Try moving the basket or changing the ramp angle.",
       };
   }
+  for (const ray of r.actions.rays) {
+    const target = ray.target;
+    if (
+      r.parts[target]?.kind !== "forcefield" ||
+      r.gone.has(target) ||
+      !r.circuit.active[target] ||
+      ray.band > 2 ||
+      !r.actions.rays.some(
+        (other) =>
+          other.source === ray.source &&
+          other.band === 3 &&
+          r.parts[other.target]?.kind === "prism",
+      )
+    )
+      continue;
+    const toggle = r.circuit.sources[target].find(
+      (i) => r.parts[i].kind === "switch" && r.circuit.active[i],
+    );
+    if (toggle !== undefined)
+      return {
+        target: toggle,
+        title: "A colour is missing",
+        advice: `The force field blocks the ${["red", "green", "blue"][ray.band]} beam. Tap this toggle to let it through.`,
+      };
+  }
   if (r.ticks >= 120) return cargoHint(r) ?? lampHint(r);
 }

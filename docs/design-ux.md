@@ -10,6 +10,8 @@ During Play, offer one optional hint when the simulation shows a likely obstacle
 
 Properties starts with a small independent preview and controls for the selected toy. The speed, weight and bounce scales show the direction of change in words. Advanced holds precision and material settings. Restore defaults prepares the part’s original size and behaviour, leaving placement, rotation, connections and group intact. Apply commits once. Closing discards the changes.
 
+Show cause and effect in place. The powered wire arrow moves from source to target, a taut rope brightens, a compressed spring widens and lines mark a motor under strain. Keep directional arrows still with reduced motion. In Rainbow mystery the live hint names the missing colour and points at its toggle.
+
 Warm wood and brass frame a teal work surface. Use shared illustrations for tray, ghosts and world. Large controls, direct manipulation and forgiving reset. Never use touch zoom.
 
 The main menu uses original robot artwork, Fredoka lettering and Nunito body text. Preserve contrast on the shaded side. Maintain clear focus indicators and reduced-motion support. Avoid external font requests.

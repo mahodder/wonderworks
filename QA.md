@@ -16,6 +16,8 @@ Keep the original version 1 profile and import limits. Beam previews use initial
 
 ## Interaction checks
 
+Check Candle rescue with the wall moved and with the pump over the wick. In Rainbow mystery, interrupt each colour and then restore the white beam. Check the wire arrow, rope, spring and motor cues with reduced motion on and off.
+
 At 1× gravity open Heavy lifting. The left crate should rise while the right winch shows Overload. With sound muted and reduced motion on, open Hint. Check the gold pointer marks the right winch, close with Escape and reopen. Try Reset & edit winch, set Spool diameter to 20 and Apply. Both bells should ring and both bulbs should glow on Play. Check Reset, Undo, replay and seeking before the stall. Repeat in a narrow portrait view and after an offline reload. Verify a windbreak in Milo’s experiment gives no suggestion to move it.
 
 Run npm test and node --experimental-strip-types tests/pairs.mjs. The sweep uses one orientation and 120 ticks per unordered pair, including identical parts. Review any extreme speed or escaped centre. Follow the experiments in docs/interactions.md. Verify a resting crate depresses the plunger once, lifting it releases the lamp, rotating the cap changes the active face and a hit on the base has no effect. Check new and imported trampoline settings, the Up and away solution, Marble symphony, Boardwalk rally and Cosmic cleanup. Repeat the standalone, small-screen, offline, Safari and benchmark checks after building.

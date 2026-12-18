@@ -468,6 +468,17 @@ dialog:has(.experiment) > .row {
 dialog:has(.experiment) h2 {
   font-size: clamp(21px, 6.5vw, 28px);
 }
+@media (min-width: 880px) {
+  dialog:has(.experiments) {
+    width: min(94vw, 954px);
+  }
+  .experiments {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 16px;
+    align-items: start;
+  }
+}
 .experiment {
   background: #102f30;
   border: 2px solid #eda644;
@@ -498,7 +509,13 @@ dialog:has(.experiment) h2 {
 .experiment.lifting button {
   background: linear-gradient(140deg, #345e7d, #1b3d58);
 }
-.experiment.lifting img {
+.experiment.candle button {
+  background: linear-gradient(140deg, #874941, #542f38);
+}
+.experiment.rainbow button {
+  background: linear-gradient(140deg, #544285, #322e5c);
+}
+.experiment:not(.milo) img {
   background: none;
 }
 .experiment strong + span,

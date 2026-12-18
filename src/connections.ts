@@ -76,6 +76,8 @@ export function mechanics(
           : 0.02,
       });
       M.Composite.add(world, joint);
+      // Keep the original spring length on the run copy for the strain cue.
+      if (coil && length >= 1) link.length ??= length;
       if (type === "rope") {
         ropeMap.set(joint, link);
         link.length ??= length;

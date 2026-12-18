@@ -301,6 +301,17 @@ export function motorBadges(
     c.lineWidth =
       state.warning && !reduced ? 3 + Math.sin(run.ticks * 0.12) : 2;
     c.stroke();
+    if (state.warning && p.kind === "motor" && r >= 15) {
+      const reach = reduced ? 7 : 7 + 2 * Math.sin(run.ticks * 0.12);
+      c.beginPath();
+      for (const a of [0.8, 1.06, 2.08, 2.34]) {
+        const dx = Math.cos(a),
+          dy = Math.sin(a);
+        c.moveTo(x + dx * (r + 5), y + dy * (r + 5));
+        c.lineTo(x + dx * (r + 5 + reach), y + dy * (r + 5 + reach));
+      }
+      c.stroke();
+    }
     // Closely spaced shafts can share a label on a phone. Keep both rings.
     if (
       labels.some(

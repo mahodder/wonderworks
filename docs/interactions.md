@@ -6,6 +6,9 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 
 ## Quick experiments
 
+- In **Candle rescue**, move the blue wall above the jet. Try again from the original setup and move the pump above the wick instead. Pin the crate to find out what starts both machines.
+- In **Rainbow mystery**, switch the upper field on to block red or the lower one to block blue. Switch both off to restore white. Slide the upside-down prism until it misses one beam and compare the result.
+
 - Open **Heavy lifting** at 1× gravity. Both spools start at 50. Try 20 on the right and watch the second bulb. Predict what will change if you try 30 instead. Can you find the largest spool that lifts the big crate?
 
 - Open **Milo’s wake-up call**. Watch the lamp before the yarn reaches Milo. Move the bell and marble together to the far side of the board and compare the timing.

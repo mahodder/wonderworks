@@ -8,6 +8,10 @@ With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `
 
 ## Play and discovery
 
+Try **Example Machines → Candle rescue**. A falling crate starts an air jet and a water pump. Can you put out the flame by moving just one part? Try a second solution using the other machine.
+
+In **Rainbow mystery**, follow the colours between the prisms. Press Play and tap either toggle. Predict what will happen to the bulb before you tap it again.
+
 **Can you lift the big crate without more motor power?** Open **Example Machines → Heavy lifting** and press **Play** at 1× gravity. Watch the two crates. Which bell rings first? Tap **Hint** for a clue about the stalled winch. **Reset & edit winch** opens its settings. Change one thing, choose **Apply** and play again. Can you light both bulbs?
 
 **Can you wake Milo and keep the candle lit?** Open **Example Machines → Milo’s wake-up call** at the top of the list. Press Play. Watch the lamp on the left and the candle on the right. Try 0.25× speed to catch what happens when the marble hits the bell. Press Reset, change one thing and play again. For a clue, open **How to play → Hint**. Reset keeps your changes. Undo takes back the last edit.

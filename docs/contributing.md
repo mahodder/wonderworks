@@ -1,5 +1,7 @@
 # Contributing
 
+Run `node tests/discovery.mjs` after building for the air solution and the red and blue switches on desktop and phone. An optional argument gives the screenshot path prefix. tests/experiments.ts checks portable copies, water, air, replay and restoring white light.
+
 See [How parts interact](interactions.md) for the part families, collision and power rules, worked examples and tests for future additions.
 Start with AGENTS.md and [the task index](tasks.md). Run npm run check to type-check both source and TypeScript fixtures, run all Node tests and package the app. Run node tests/storage.mjs to simulate quota failures in a temporary Chrome profile. Extend the registry, artwork and physics together. Include deterministic tests for new objectives, then run the release checks in QA.md.
 

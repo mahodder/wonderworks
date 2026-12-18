@@ -144,7 +144,7 @@ export function draw(
   const preview =
     !run && !blue && data.beamPreview ? previewLight(shown, W, H) : undefined;
   labWires(c, shown, run ?? preview);
-  cables(c, run?.parts || ps, run);
+  cables(c, run?.parts || ps, run, false, reduce);
   if (preview) {
     c.save();
     c.setLineDash([10, 5]);

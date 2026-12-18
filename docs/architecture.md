@@ -22,7 +22,7 @@ gallery.ts applies actions to full-list indices. gallery-view.ts escapes titles 
 
 levels.ts combines initial, campaign and lab puzzles in stable order. Each Puzzle carries its hint. machines-examples.ts holds playable examples. examples.ts holds guide pairings. The registry exports opticalBounds for inspector sliders and portable import clamps.
 
-example-view.ts features Milo at index 25 and Heavy lifting at index 26. Earlier examples keep their indices. main.ts tracks the experiment only for the current session. Drafts, saved copies and WW1 files carry the ordinary editable design. No migration is needed.
+example-view.ts features Milo at index 25, Heavy lifting at 26, Candle rescue at 27 and Rainbow mystery at 28. Earlier examples keep their indices. main.ts tracks the experiment only for the current session. Drafts, saved copies and WW1 files carry the ordinary editable design. No migration is needed.
 
 machine-hints.ts reads one suggestion from the live Run. Motor states reference their drive group. The air jet records the part shielding the wick, and the basket records a nearby downward miss. A seek reconstructs these observations with the simulation. hint-view.ts checks at intervals of 12 ticks during playback and on paused updates. Changing the run or cause closes the suggestion. render.ts draws its marker in board coordinates while the panel is open. The winch shortcut resets before opening ordinary Properties and is unavailable for paused copies, puzzles, challenges and protected parts.
 

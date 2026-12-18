@@ -33,10 +33,10 @@ try {
     .evaluateAll((buttons) =>
       buttons.map((b) => Number(b.dataset.act.split(":")[1])),
     );
-  assert.deepEqual(ids.slice(0, 2), [25, 26]);
+  assert.deepEqual(ids.slice(0, 4), [25, 26, 27, 28]);
   assert.deepEqual(
-    ids.slice(2),
-    examples.map((_, i) => i).filter((i) => i !== 25 && i !== 26),
+    ids.slice(4),
+    examples.map((_, i) => i).filter((i) => i < 25),
   );
   const milo = page.getByRole("button", {
     name: "Milo’s wake-up call",

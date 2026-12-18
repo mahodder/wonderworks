@@ -455,7 +455,6 @@ export const liftingExperiment = {
     parts.some((p) => p.kind === "winch") &&
     parts.some((p) => p.kind === "crate"),
 };
-export const experiments = [miloExperiment, liftingExperiment];
 
 // The same motor and gearing on both sides. Doubling the side of the
 // square crate gives it four times the mass in our two-dimensional world.
@@ -483,3 +482,61 @@ for (const x of [0, 500]) {
   );
 }
 examples.push({ title: "Heavy lifting", parts: hoists });
+
+export const candleExperiment = {
+  index: examples.length,
+  question: "Can the falling crate put out the candle without touching it?",
+  hint: "Follow the wires from the red plunger. What stops the air? Where does the water land?",
+  instructions:
+    "Press Play and watch the crate hit the plunger. Reset and move just one part to put out the flame. Can you find a second way?",
+  matches: (parts: Part[]) =>
+    parts.some((p) => p.kind === "candle") &&
+    parts.some((p) => p.kind === "plunger"),
+};
+examples.push({
+  title: "Candle rescue",
+  parts: [
+    p("crate", 138, 145, 0, 88, 88),
+    wired(p("plunger", 138, 475), 2, 3, 4),
+    p("bell", 324, 478),
+    p("fan", 424, 319, 90),
+    p("pump", 859, 149),
+    p("wall", 526, 323, 0, 26, 154),
+    p("candle", 640, 356),
+    p("plank", 640, 404, 0, 136),
+    { ...p("bucket", 859, 466), fixed: true },
+    p("platform", 138, 530, 0, 177, 28),
+  ],
+});
+
+export const rainbowExperiment = {
+  index: examples.length,
+  question: "Can you split white light and bring it back together?",
+  hint: "The upside-down prism needs all three colours. Try turning off both force fields.",
+  instructions:
+    "Press Play. Follow the white beam to the first prism. Tap a toggle to block one colour. Can you light the bulb again? Try moving just the second prism after Reset.",
+  matches: (parts: Part[]) =>
+    parts.some((p) => p.kind === "laser") &&
+    parts.some((p) => p.kind === "prism"),
+};
+examples.push({
+  title: "Rainbow mystery",
+  parts: [
+    { ...p("laser", 84, 218), beamWidth: 8 },
+    p("prism", 224, 218, 0, 136, 136),
+    { ...p("prism", 634, 293, 0, 156, 156), flip: true },
+    wired({ ...p("colorsensor", 781, 293), band: 3 }, 4, 5),
+    p("bell", 910, 164),
+    p("lamp", 910, 420),
+    wired(p("switch", 427, 122), 7),
+    p("forcefield", 470, 234, 90, 32, 18),
+    wired(p("switch", 436, 477), 9),
+    p("forcefield", 475, 294, 90, 32, 18),
+  ],
+});
+export const experiments = [
+  miloExperiment,
+  liftingExperiment,
+  candleExperiment,
+  rainbowExperiment,
+];

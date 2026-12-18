@@ -452,7 +452,13 @@ export function special(
 import { anchor } from "./sockets.ts";
 import { chainArt } from "./chain.ts";
 import { ropePath } from "./precision.ts";
-export function cables(c: C, ps: Part[], run?: Run, front = false) {
+export function cables(
+  c: C,
+  ps: Part[],
+  run?: Run,
+  front = false,
+  reduced = false,
+) {
   c.save();
   ps.forEach((owner, i) =>
     owner.links?.forEach((link) => {
@@ -476,6 +482,10 @@ export function cables(c: C, ps: Part[], run?: Run, front = false) {
       c.translate(p.x, p.y);
       if (type !== "rope") c.rotate(Math.atan2(q.y - p.y, q.x - p.x));
       const len = Math.hypot(q.y - p.y, q.x - p.x);
+      const taut =
+        type === "rope" && run && length !== undefined && len + 1 >= length;
+      const compressed =
+        type === "coil" && run && length !== undefined && len < length * 0.95;
       c.beginPath();
       c.moveTo(0, 0);
       if (type === "drive" && link.belt) {
@@ -490,22 +500,28 @@ export function cables(c: C, ps: Part[], run?: Run, front = false) {
           c.lineTo(v.x - p.x, v.y - p.y);
       } else if (wire) c.bezierCurveTo(len * 0.35, 40, len * 0.65, 40, len, 0);
       else if (type === "coil") {
-        for (let j = 1; j < 28; j++) c.lineTo((j * len) / 28, j % 2 ? -7 : 7);
+        const width = compressed ? 10 : 7;
+        for (let j = 1; j < 28; j++)
+          c.lineTo((j * len) / 28, j % 2 ? -width : width);
         c.lineTo(len, 0);
       } else c.lineTo(len, 0);
       c.lineWidth = 7;
       c.strokeStyle = "#221828";
       c.stroke();
-      c.lineWidth = 4;
+      c.lineWidth = taut ? 5 : 4;
       c.strokeStyle = wire
         ? lit
           ? "#fff476"
           : "#27ccc9"
         : type === "rope"
-          ? "#d99542"
+          ? taut
+            ? "#ffca57"
+            : "#d99542"
           : type === "drive"
             ? "#ff6940"
-            : "#a2b6d3";
+            : compressed
+              ? "#ffb35a"
+              : "#a2b6d3";
       c.stroke();
       if (type === "drive") {
         c.setLineDash([4, 6]);
@@ -533,8 +549,30 @@ export function cables(c: C, ps: Part[], run?: Run, front = false) {
         c.setLineDash([4, 9]);
         c.lineWidth = 2;
         c.strokeStyle = lit ? "#fff" : "#fffa";
-        c.lineDashOffset = lit ? -run!.ticks * 0.5 : 0;
+        c.lineDashOffset = lit && !reduced ? -run!.ticks * 0.5 : 0;
         c.stroke();
+        // Follow the cable's cubic curve. Direction stays visible when still.
+        if (lit && len > 95) {
+          const t = reduced ? 0.5 : (run!.ticks % 108) / 108;
+          const u = 1 - t;
+          c.translate(
+            len * (3 * u * u * t * 0.35 + 3 * u * t * t * 0.65 + t * t * t),
+            120 * t * u,
+          );
+          c.rotate(Math.atan2(120 * (1 - 2 * t), len * (1.05 - 0.3 * t * u)));
+          c.setLineDash([]);
+          c.beginPath();
+          c.moveTo(-7, -6);
+          c.lineTo(6, 0);
+          c.lineTo(-7, 6);
+          c.lineJoin = "round";
+          c.lineWidth = 6;
+          c.strokeStyle = "#553414";
+          c.stroke();
+          c.lineWidth = 3;
+          c.strokeStyle = "#fff995";
+          c.stroke();
+        }
       }
       c.restore();
     }),
