@@ -10,6 +10,7 @@ export type Part = {
   motion?: import("./motion.ts").Motion;
   links?: Link[];
   group?: number;
+  stopMode?: "coast" | "brake" | "lock";
   torque?: number;
   accel?: number;
   rolling?: number;

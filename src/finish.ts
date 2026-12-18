@@ -262,3 +262,51 @@ export function surface(c: C, p: Part) {
   }
   c.restore();
 }
+
+// Screen-sized text stays readable on fitted phone boards and at high zoom.
+export function motorBadges(
+  c: C,
+  run: Run,
+  z: number,
+  W: number,
+  H: number,
+  reduced: boolean,
+) {
+  if (!run.motors.states.size) return;
+  c.save();
+  c.scale(1 / z, 1 / z);
+  c.font = "800 12px Nunito";
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  for (const [i, state] of run.motors.states) {
+    if (!state.label || run.gone.has(i)) continue;
+    const p = run.parts[i],
+      x = p.x * z,
+      y = p.y * z,
+      r = (p.w * z) / 2;
+    const tone = state.warning
+      ? "#ff866c"
+      : state.label === "Coasting"
+        ? "#80e8ff"
+        : "#ffda7b";
+    const text = (state.warning ? "!  " : "") + state.label;
+    const half = Math.ceil(c.measureText(text).width / 2) + 9;
+    const left = Math.max(half, Math.min(W * z - half, x));
+    const top = y - r >= 26 ? y - r - 14 : Math.min(H * z - 11, y + r + 14);
+    c.beginPath();
+    c.arc(x, y, r + 1, 0, Math.PI * 2);
+    c.strokeStyle = tone;
+    c.lineWidth =
+      state.warning && !reduced ? 3 + Math.sin(run.ticks * 0.12) : 2;
+    c.stroke();
+    c.beginPath();
+    c.roundRect(left - half, top - 10, half * 2, 20, 8);
+    c.fillStyle = "#102938";
+    c.fill();
+    c.lineWidth = 1.5;
+    c.stroke();
+    c.fillStyle = tone;
+    c.fillText(text, left, top + 0.5);
+  }
+  c.restore();
+}

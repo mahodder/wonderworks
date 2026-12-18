@@ -10,6 +10,16 @@ With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `
 - Select the Motor, choose **Connect parts → Rigid rod** and tap a loose block. The pin starts at 75% of the radius. Drag from a gold socket instead to choose the centre or either side. In the source part’s **Properties**, try −75%, 0% and 100%. Guide the block between two parallel rails for a piston.
 - Connect a **Drive belt** from a Motor to a distant Flywheel. Set the motor diameter to 100 and the wheel to 50 for twice the speed. Choose **Crossed** in the source’s Properties to reverse the wheel. **Direct** keeps the original 1∶1 speed. An open belt between already meshing gears jams them.
 
+### Stop a motor
+
+Wire a Toggle to a Motor and connect a Drive belt to a Flywheel. Open the Motor’s **Properties → Power off**. Press Play and tap the toggle twice, allowing time for the wheel to spin up between taps.
+
+- **Coast** lets the flywheel keep spinning or another motor turn the shaft.
+- **Brake** slows the drive using motor torque. Try a low torque with a large flywheel for a longer stop. This is the default.
+- **Lock** holds the connected axles immediately until power returns.
+
+Blue means coasting and gold shows braking or a lock. A red warning with a low hum means a powered motor cannot turn. For **Jammed**, remove a conflicting belt or check for a closed loop of three gears. For **Ratchet**, reverse the motor or cross the belt. For **Stalled**, check the load and look for opposing motors.
+
 ## Try the new physics
 
 In My Creations choose Import file or code and open [Bounce and press](WonderWorks-Bounce-and-press.json) from the source package. Press Play to compare the two pads and see the plunger count a single hit.

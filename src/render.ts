@@ -5,7 +5,7 @@ import { boardLayout, usableWidth, usableHeight } from "./board.ts";
 import { planetReach } from "./science.ts";
 import { idleParts } from "./living.ts";
 import { reach } from "./black-hole.ts";
-import { materials, surface } from "./finish.ts";
+import { materials, surface, motorBadges } from "./finish.ts";
 import { analysisView } from "./timeline.ts";
 import { paper, sketch, sockets, rotationArrows } from "./drafting.ts";
 import { overlaps } from "./preview.ts";
@@ -285,6 +285,7 @@ export function draw(
     });
     c.restore();
   }
+  if (run) motorBadges(c, run, z, W, H, reduce);
   if (ghost) {
     c.globalAlpha = 0.65;
     toy(c, ghost);

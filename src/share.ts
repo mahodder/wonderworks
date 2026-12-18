@@ -80,6 +80,13 @@ export function decode(raw: string): Design {
           k === "bounce" || k === "friction" ? 0 : 0.1,
           k === "delay" ? 30 : k === "bounce" || k === "friction" ? 1 : 4,
         );
+    if (
+      q.kind === "motor" &&
+      (p.stopMode === "coast" ||
+        p.stopMode === "brake" ||
+        p.stopMode === "lock")
+    )
+      q.stopMode = p.stopMode;
     for (const key of ["torque", "accel", "rolling"] as const)
       if (Number.isFinite(p[key])) q[key] = clamp(p[key]!, 0, 4);
     if (

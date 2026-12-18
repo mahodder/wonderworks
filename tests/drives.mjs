@@ -40,6 +40,8 @@ try {
   await page.mouse.click(450, 310);
   await click("props");
   await page.setViewportSize({ width: 320, height: 568 });
+  assert.equal(await page.inputValue("#stopMode"), "brake");
+  await page.selectOption("#stopMode", "coast");
   await page.fill("#width", "184");
   assert.match(await page.locator("#belt1").innerText(), /Open · 2×/);
   await page.fill("#width", "82");
@@ -51,6 +53,7 @@ try {
       .evaluate((el) => el.getBoundingClientRect().right <= innerWidth),
   );
   await click("apply");
+  assert.equal((await parts())[2].stopMode, "coast");
   const links = (await parts())[2].links;
   assert.equal(links[0].from, -0.65);
   assert.equal(links[1].belt, "crossed");
@@ -67,9 +70,31 @@ try {
   await page.waitForTimeout(900);
   await click("reset");
   assert.deepEqual((await parts())[2].links, links);
+  await page.mouse.click(450, 310);
+  await click("props");
+  await page.selectOption("#stopMode", "lock");
+  await click("apply");
+  assert.equal((await parts())[2].stopMode, "lock");
+  await page.mouse.click(450, 310);
+  await click("connections");
+  await click("link:drive");
+  await page.mouse.click(450 - 85 * z, 310);
+  assert.equal((await parts())[2].links[2].belt, "open");
+  await page.evaluate(() => {
+    const draw = CanvasRenderingContext2D.prototype.fillText;
+    window.badges = [];
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+      if (text.includes("Jammed")) window.badges.push(text);
+      return draw.call(this, text, ...args);
+    };
+  });
+  await click("play");
+  await page.waitForFunction(() => window.badges.length > 0);
+  await page.screenshot({ path: "/private/tmp/ww-motor-jam.png" });
+  await click("reset");
   assert.deepEqual(errors, []);
   console.log(
-    "Gear snap, crank, crossed belt, narrow properties and reset passed",
+    "Gear snap, crank, crossed belt, narrow properties, stop modes, jam warning and reset passed",
   );
 } finally {
   await browser.close();

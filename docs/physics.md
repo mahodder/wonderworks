@@ -80,3 +80,7 @@ Laser and flashlight sources start white. Width affects drawing. Intensity affec
 Wires are directional. Each 120 Hz tick samples the strongest active input. Digital power is nominally 10 V. Output is limited to 40 V. Each stage estimates current with a local 10 Ω test load. This teaching model omits full network load balancing. Resistance is ten times Strength in ohms. Transformer Strength scales voltage. Fuses latch open on excess current. Capacitors approach input exponentially and switch at 5 V. Rechargeable cells store running time.
 
 Generator rotation above 0.012 produces 2–40 V. Powered electromagnets attract metal. Like poles repel and opposite poles attract. Copper and steel conduct across contacts within 0.6 units. Lightning pulses to the nearest eligible conductor within 230 times Strength during the first 12 ticks of each 60-tick cycle.
+
+## Motor stops and stalls
+
+Drive supply samples the previous tick’s source voltage with its signal. Coast contributes inertia and drag with no commanded torque. Brake applies the combined braking capacity of unpowered motors, capped at the remaining shared speed to prevent reversal. Lock holds each connected body’s angle after every integration substep, leaving translation free. A fixed member, contradictory ratio, ratchet, lock or projected obstruction gives an immediate warning under power. Otherwise 30 consecutive ticks of negligible angular travel trigger Stalled. The threshold scales down with the commanded speed and available acceleration. This is a motion estimate, not a torque measurement.

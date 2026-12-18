@@ -12,6 +12,7 @@ import { Actions } from "./actions.ts";
 import { Trails } from "./motion.ts";
 import { integrate } from "./integration.ts";
 import { Machines } from "./machines.ts";
+import { Motors } from "./motor.ts";
 import { mechanics } from "./connections.ts";
 import { Circuit } from "./logic.ts";
 import { Fields } from "./effects.ts";
@@ -44,6 +45,7 @@ export class Run {
   trails: Trails;
   machines: Machines;
   fields: Fields;
+  motors: Motors;
   mechanics: ReturnType<typeof mechanics>;
   sound: (k: string, p: number, x?: number, mass?: number) => void;
   bonds = new Map<M.Body, M.Constraint>();
@@ -100,10 +102,14 @@ export class Run {
     this.travelLimit = built.travelLimit;
     this.chains = new Chains(this.parts, this.bodies, world);
     this.actions = new Actions(this);
+    this.motors = new Motors(this.parts);
+    if (this.motors.states.size)
+      Events.on(this.engine, "afterUpdate", () => this.motors.holdAngles());
     this.mechanics = mechanics(
       this.parts,
       this.bodies,
       world,
+      this.motors,
       this.actions.ropes,
     );
     // Test extension after free motion on every adaptive substep.
@@ -311,6 +317,8 @@ export class Run {
     const prev = this.circuit.active;
     this.actions.sample(this);
     this.circuit.tick(parts, this.gone, this.rings, this.sound);
+    // Circuit inputs and their voltages must come from the same tick.
+    const sourceVolts = this.power.volts;
     this.power.tick(this, prev);
     this.science.prepare(this);
     this.actions.step(this);
@@ -326,7 +334,7 @@ export class Run {
     this.mechanics(
       this.circuit.active,
       this.engine.gravity.y,
-      this.power.volts,
+      sourceVolts,
       this.circuit.sources,
     );
     this.fields.step(
@@ -372,6 +380,7 @@ export class Run {
       );
     if (this.chains.links.size) withBeadSolver(advance);
     else advance();
+    this.motors.read(parts, bodies, this.circuit.active, this.gone);
     this.holes.collect(this);
     this.science.transfer(this);
     bodies.forEach((b, i) => {

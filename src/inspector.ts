@@ -164,6 +164,9 @@ export function controls(p: Part) {
     (p.kind === "spring"
       ? check("powered", "Powered trampoline", p.powered !== false)
       : "") +
+    (p.kind === "motor"
+      ? `<label>Power off<select id="stopMode"><option value="brake">Brake</option><option value="coast" ${p.stopMode === "coast" ? "selected" : ""}>Coast</option><option value="lock" ${p.stopMode === "lock" ? "selected" : ""}>Lock</option></select></label><p>Brake slows the drive using motor torque. Coast lets it spin freely. Lock holds every connected axle.</p>`
+      : "") +
     (["motor", "rotor", "mixer"].includes(p.kind)
       ? slider("torque", "Torque ×", p.torque ?? 1, 0.05, 4) +
         slider("accel", "Acceleration ×", p.accel ?? 1, 0.05, 4)
@@ -215,6 +218,10 @@ export function update(p: Part) {
     if (input(k)) p[k] = clamp(+input(k).value, +input(k).min, +input(k).max);
   for (const k of ["mirror", "flip", "reverse", "frozen"] as const)
     if (input(k)) p[k] = input(k).checked;
+  if (p.kind === "motor") {
+    const mode = input("stopMode").value;
+    p.stopMode = mode === "coast" || mode === "lock" ? mode : "brake";
+  }
   if (input("channel")) p.channel = +input("channel").value;
   if (input("band")) p.band = +input("band").value;
   if (input("powered")) p.powered = input("powered").checked;

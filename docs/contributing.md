@@ -37,7 +37,7 @@ Run npm test for tests/lab.ts and the campaign solutions in tests/lab-answers.ts
 
 ## Motor checks
 
-Run `node tests/drives.mjs` after building to check gear snap, crank editing, live belt ratios, narrow Properties and Reset. The Node suite includes tests/drives.ts for rotation previews, loads, speed ratios and sharing.
+Run `node tests/drives.mjs` after building to check gear snap, crank editing, live belt ratios, narrow Properties and Reset. The Node suite includes tests/drives.ts for rotation previews, loads, speed ratios and sharing. tests/motor.ts covers stopping, restart, stall detection, hum and saved settings. tests/drives.mjs also checks the stop selector and a live jam warning.
 
 ## Interaction changes
 

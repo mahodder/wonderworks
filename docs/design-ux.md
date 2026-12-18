@@ -56,3 +56,7 @@ Across the library, use motion to explain a physical event. Soft parts compress.
 ## Mechanical previews
 
 With Snap on, a single moving gear or compatible wheel can join at any angle. Select or place a part to see the connected train. Mint arrows assume motor power. Dashed gold arrows assume a clockwise turn of the selected passive axle. Coral crosses warn about inconsistent ratios, fixed members, opposing motor directions or a blocked ratchet. The preview omits circuit timing and scene collisions. Brass pins keep crank attachments visible over the motor during play.
+
+## Motor feedback
+
+A blue ring and Coasting label follow a freewheeling motor. Gold labels indicate braking, a short Braked confirmation or a lock. A powered motor that cannot turn shows a coral ring and a cause label with an exclamation mark. Reduced motion keeps the ring steady. A low hum uses the machine sound channel. Warnings clear when motion resumes or power switches off.

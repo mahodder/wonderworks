@@ -1,3 +1,4 @@
+import type { Motors, StopCause } from "./motor.ts";
 import { driveGroups } from "./drives.ts";
 import M from "matter-js";
 import type { Part } from "./registry.ts";
@@ -6,6 +7,7 @@ export function mechanics(
   ps: Part[],
   bs: M.Body[],
   world: M.World,
+  motors: Motors,
   ropeMap = new Map<M.Constraint, import("./registry.ts").Link>(),
 ) {
   const pulleys: {
@@ -200,28 +202,40 @@ export function mechanics(
       }
     });
     phase++;
+    motors.held.clear();
     for (const { members, jam } of groups) {
       let inertia = 0,
         momentum = 0,
-        limit = Infinity,
-        locked = jam;
+        limit = Infinity;
+      let cause: StopCause | undefined = jam ? "Jammed" : undefined;
+      let hold = false;
       for (const [i, f] of members) {
         const b = bs[i];
         if (b.isStatic) {
-          locked = true;
+          cause ??= "Fixed";
           continue;
         }
         if (!b.collisionFilter.mask) continue;
+        if (ps[i].kind === "motor" && !on[i] && ps[i].stopMode === "lock") {
+          hold = true;
+          cause ??= "Locked";
+        }
         inertia += b.inertia * f * f;
         momentum += b.inertia * b.angularVelocity * f;
         limit = Math.min(limit, 0.3 / Math.abs(f));
       }
-      if (!inertia) continue;
-      const shared = momentum / inertia;
-      let delta = 0;
+      const shared = inertia ? momentum / inertia : 0;
+      let delta = 0,
+        braking = 0;
       for (const [i, f] of members) {
         if (!motorIds.has(i) || !bs[i].collisionFilter.mask) continue;
         const p = ps[i];
+        if (
+          !on[i] &&
+          p.kind === "motor" &&
+          (p.stopMode === "coast" || p.stopMode === "lock")
+        )
+          continue;
         const supply =
           volts && sources?.[i]?.length
             ? Math.min(
@@ -234,18 +248,35 @@ export function mechanics(
           : 0;
         const cap = Math.min(
           (0.008 * (p.accel ?? 1)) / Math.abs(f),
-          (500 * (p.torque ?? 1) * Math.abs(f)) / inertia,
+          (500 * (p.torque ?? 1) * Math.abs(f)) / (inertia || Infinity),
         );
-        delta += Math.max(-cap, Math.min(cap, goal - shared));
+        const state = motors.states.get(i);
+        if (state)
+          state.threshold = Math.max(
+            1e-9,
+            Math.min(0.00025, Math.abs(goal * f) * 0.05, cap * Math.abs(f)),
+          );
+        if (!on[i] && state) {
+          braking += cap;
+          if (Math.abs(shared * f) > 0.0001) state.flash = 48;
+        } else delta += Math.max(-cap, Math.min(cap, goal - shared));
       }
-      const w = Math.max(-limit, Math.min(limit, shared + delta));
+      const driven = shared + delta;
+      const w =
+        Math.sign(driven) *
+        Math.min(limit, Math.max(0, Math.abs(driven) - braking));
       for (const [i, f] of members) {
-        if ((ps[i].kind === "ratchet" && w * f < 0) || blocked(bs[i], w * f))
-          locked = true;
+        if (ps[i].kind === "ratchet" && w * f < 0) cause ??= "Ratchet";
+        else if (blocked(bs[i], w * f)) cause ??= "Blocked";
       }
-      for (const [i, f] of members)
-        if (!bs[i].isStatic && bs[i].collisionFilter.mask)
-          M.Body.setAngularVelocity(bs[i], locked ? 0 : w * f);
+      for (const [i, f] of members) {
+        const state = motors.states.get(i);
+        if (state) state.cause = cause;
+        if (!bs[i].isStatic && bs[i].collisionFilter.mask) {
+          if (hold) motors.held.set(bs[i], bs[i].angle);
+          M.Body.setAngularVelocity(bs[i], cause ? 0 : w * f);
+        }
+      }
     }
   };
 }

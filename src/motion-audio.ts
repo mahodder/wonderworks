@@ -50,6 +50,10 @@ export function motionLayers(r: Run) {
       x = r.bodies[i].position.x,
       on = r.circuit.active[i];
     if (k === "motor" || k === "gear" || k === "generator") {
+      if (k === "motor" && r.motors.states.get(i)?.warning) {
+        add("motorLoop", 0.039, 0.48, x);
+        return;
+      }
       const speed = Math.abs(r.bodies[i].angularVelocity) * 75;
       add(
         "motorLoop",
