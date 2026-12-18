@@ -1642,3 +1642,175 @@ dialog:has(.layoutTools) > .row {
     grid-column: 2;
   }
 }
+
+/* Local inventions and reusable components */
+.coverEditor, .inventionCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(188px, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.coverEditor strong, .inventionCard strong {
+  display: block;
+  font: 21px Fredoka;
+  overflow-wrap: anywhere;
+}
+dialog .coverEditor img, dialog .inventionCard img {
+  width: 100%;
+  border-radius: 13px;
+  border: 2px solid #ffcd78;
+  box-shadow: 0 3px #071e20;
+}
+.inkChoices {
+  display: flex;
+  gap: 6px;
+  margin: 9px 0 11px;
+}
+.inkChoices button {
+  height: 42px;
+  min-width: 40px;
+  flex: 1;
+  border-color: #ccf6e577;
+  border-radius: 12px;
+}
+.inkChoices button[aria-pressed="true"] {
+  border-color: #ffe694;
+  color: #ffdf71;
+}
+.inkChoices button[aria-pressed="true"] svg {
+  fill: currentColor;
+  width: 19px;
+}
+.inkChoices button[aria-pressed="false"] svg {
+  visibility: hidden;
+}
+.coverEditor select {
+  width: 100%;
+  min-height: 39px;
+  font-size: 15px;
+}
+.inventionCard {
+  grid-template-columns: 48% minmax(0, 1fr);
+  padding: 12px;
+  border: 1px solid #ffe9af55;
+  background: #08272b9e;
+  border-radius: 18px;
+}
+.sharePanel small, .importPanel small, .remixSource {
+  display: block;
+  line-height: 1.35;
+  color: #b7eadf;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.nameEditor .remixSource {
+  margin: -4px 0 10px;
+}
+dialog .sharePanel textarea, dialog .importPanel textarea {
+  min-height: 56px;
+  resize: vertical;
+  margin-top: 7px;
+  font-size: 13px;
+}
+dialog .sharePanel textarea {
+  background: #143634;
+  color: #c7f9ee;
+  border: 1px solid #89cbc580;
+}
+dialog .importPanel label {
+  margin: 8px 0 3px;
+}
+.importPanel input[type="file"] {
+  padding: 10px;
+  width: 100%;
+}
+#incoming:not(:empty) {
+  margin-top: 12px;
+}
+dialog .kitItem {
+  min-width: 0;
+}
+dialog .kitItem img, dialog [data-saved] img {
+  flex-shrink: 0;
+  border: 1px solid #f8d69880;
+}
+@media (max-width: 490px) {
+  dialog:has(.nameEditor) h2, dialog:has(.importPanel) h2 {
+    font-size: 22px;
+  }
+  .coverEditor {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .coverEditor > div {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .coverEditor .inkChoices {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+  }
+  dialog .coverEditor img {
+    width: min(100%, 155px);
+    justify-self: center;
+  }
+  .inventionCard {
+    grid-template-columns: 40% minmax(0, 1fr);
+    padding: 8px;
+    gap: 10px;
+  }
+  .inventionCard strong {
+    font-size: 17px;
+  }
+  .inventionCard small {
+    font-size: 12px;
+  }
+  #shelfFilter {
+    min-width: 0;
+  }
+}
+.galleryTools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 8px;
+}
+dialog .galleryTools button {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.15;
+  padding-inline: 8px;
+  gap: 5px;
+}
+dialog #folderName {
+  flex: 1;
+  margin: 0;
+}
+dialog .row:has(#folderName) button {
+  flex: none;
+}
+dialog:has(.nameEditor, .importPanel, .sharePanel) > .row {
+  margin-bottom: 12px;
+}
+@media (max-width: 490px) {
+  dialog .galleryTools button {
+    padding-inline: 4px;
+    gap: 3px;
+    font-size: 13px;
+  }
+  .galleryTools svg { width: 18px; }
+  dialog:has(.nameEditor, .importPanel, .sharePanel) .wide {
+    min-height: 44px;
+    height: auto;
+    padding-block: 8px;
+    margin: 4px 0;
+  }
+  .nameEditor input[type="text"] { margin-bottom: 8px; }
+  .coverEditor { margin-bottom: 6px; }
+  .importPanel .inventionCard { margin-bottom: 6px; }
+  .importPanel label:first-child { margin-top: 0; }
+  dialog:has(.kitItem) h2, dialog:has(.sharePanel) h2 { font-size: 22px; }
+}

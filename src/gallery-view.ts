@@ -1,9 +1,6 @@
 import type { Save, Design } from "./storage.ts";
-import { btn as b } from "./icons.ts";
-import { thumbnail } from "./art.ts";
-export const esc = (s: string) =>
-  s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
-
+import { btn as b, esc } from "./icons.ts";
+import { coverImage, nameEditor } from "./invention-view.ts";
 export function galleryView(data: {
   saves: Save[];
   draft?: Design;
@@ -12,7 +9,7 @@ export function galleryView(data: {
 }) {
   return (
     (data.saves.length
-      ? `<label>Show<select id="shelfFilter"><option value="all">All creations</option><option value="fav">Starred</option><option value="puzzle">My puzzles</option>${Array.from(
+      ? `<label>Show<select id="shelfFilter"><option value="all">All creations</option><option value="fav">Starred</option><option value="puzzle">My puzzles</option><option value="remix">Remixes</option>${Array.from(
           new Set(data.saves.map((s) => s.folder).filter(Boolean)),
         )
           .map(
@@ -33,7 +30,7 @@ export function galleryView(data: {
     data.saves
       .map(
         (s, i) =>
-          `<div class="row" data-saved="${i}"><button style="min-width:0" class="wide" data-act="load:${i}"><img src="${thumbnail(s.parts, false, s.portrait, undefined, s.scale, s.frame)}"><span>${s.favorite ? "★ " : ""}${s.puzzle ? "Puzzle · " : ""}${esc(s.title)}</span></button>${b("manage:" + i, "Settings", "Manage creation")}</div>`,
+          `<div class="row" data-saved="${i}"><button style="min-width:0" class="wide" data-act="load:${i}"><img alt="" src="${coverImage(s)}"><span>${s.favorite ? "★ " : ""}${s.puzzle ? "Puzzle · " : ""}${esc(s.title)}</span></button>${b("manage:" + i, "Settings", "Manage creation")}</div>`,
       )
       .join("") +
     b("new", "Plus", "New creation", "wide paper", true)
@@ -41,11 +38,16 @@ export function galleryView(data: {
 }
 export function manageView(item: Save, i: number) {
   return (
-    '<input type="text" maxlength="50" value="' +
-    esc(item.title) +
-    '">' +
+    nameEditor(item) +
+    b("rename:" + i, "Pencil", "Update name & picture", "wide", true) +
+    '<div class="galleryTools">' +
+    b("remix:" + i, "Layers", "Remix a copy", "wide mint", true) +
+    b("share:" + i, "Share2", "Share", "wide paper", true) +
     b("previewSave:" + i, "Play", "Preview machine", "wide", true) +
-    b("rename:" + i, "Pencil", "Rename", "wide", true) +
+    (item.parts.length
+      ? b("keepKit:" + i, "Boxes", "Add to components", "wide", true)
+      : "") +
+    "</div>" +
     b(
       "favSave:" + i,
       "Star",
@@ -58,11 +60,7 @@ export function manageView(item: Save, i: number) {
     '">' +
     b("folder:" + i, "FolderOpen", "Move", "mint", true) +
     "</div>" +
-    (item.puzzle
-      ? b("remix:" + i, "Pencil", "Edit as creation", "wide", true)
-      : "") +
     b("clone:" + i, "Copy", "Duplicate", "wide", true) +
-    b("share:" + i, "Share2", "Share", "wide mint", true) +
     b("remove:" + i, "Trash2", "Delete", "wide", true)
   );
 }
@@ -77,6 +75,7 @@ export function filterGallery(
       value === "all" ||
       (value === "fav" && s.favorite) ||
       (value === "puzzle" && s.puzzle) ||
+      (value === "remix" && s.remixOf) ||
       value === "f" + s.folder
     );
   });

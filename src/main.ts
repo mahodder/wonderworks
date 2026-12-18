@@ -1,5 +1,5 @@
 import { editGallery, type GalleryAction } from "./gallery.ts";
-import { galleryView, manageView, filterGallery, esc } from "./gallery-view.ts";
+import { galleryView, manageView, filterGallery } from "./gallery-view.ts";
 import { idleParts } from "./living.ts";
 import { partGuide } from "./part-guide.ts";
 import { adjustable } from "./sockets.ts";
@@ -40,11 +40,22 @@ import {
 import { controls, update } from "./inspector.ts";
 import { challenges, Score } from "./challenges.ts";
 import { player, profiles, current } from "./storage.ts";
-import { download, encode, decode } from "./share.ts";
+import { download, maxProjectParts } from "./share.ts";
+import { component, remix, readCover } from "./inventions.ts";
+import {
+  nameEditor,
+  bindCover,
+  coverImage,
+  named,
+  pictureChoice,
+  importView,
+  bindImport,
+  shareView,
+} from "./invention-view.ts";
 import { environments } from "./animation.ts";
 import { Recording } from "./replay.ts";
 import "./style.css";
-import { btn as b, icon, home } from "./icons.ts";
+import { btn as b, icon, home, esc } from "./icons.ts";
 import {
   data,
   commitLibrary as writeLibrary,
@@ -111,6 +122,8 @@ function ids() {
 }
 function stamp(block: Part[], center = false) {
   if (!block.length) return;
+  if (center && parts().length + block.length > maxProjectParts)
+    return toast("Not enough room. Try a smaller component or a new board.");
   const result = stampBlock(
     parts(),
     block,
@@ -148,32 +161,36 @@ function finishScore() {
     save();
   }
 }
+let incoming: Design | undefined;
+modal.addEventListener("cancel", () => {
+  incoming = undefined;
+});
 function share(d: Design) {
-  show(
-    "Share creation",
-    '<p>Send this code or save a file. Open it from My Creations → Import.</p><textarea aria-label="Creation code" readonly>' +
-      encode(d) +
-      "</textarea>" +
-      b("code", "Copy", "Copy code", "wide mint", true) +
-      b("export", "Download", "Save file", "wide", true),
-  );
+  show("Share creation", shareView(d));
   modal
-    .querySelector("[data-act=export]")!
-    .addEventListener("click", () => download(d));
+    .querySelector("[data-act=export]")
+    ?.addEventListener("click", () => download(d));
 }
-function receive(text: string) {
-  try {
-    const imported = decode(text);
-    modal.close();
-    start(imported);
-    toast("Opened " + imported.title);
-  } catch {
-    show(
-      "Cannot open creation",
-      "<p>Choose a WonderWorks JSON file or paste a full WW1 code.</p>" +
-        b("import", "Upload", "Try again", "wide", true),
-    );
-  }
+function storageError(message: string) {
+  if (!modal.open) modal.showModal();
+  modal.querySelector("[role=alert]")?.remove();
+  const alert = document.createElement("p");
+  alert.role = "alert";
+  alert.textContent = message + " Storage is full or unavailable.";
+  modal.prepend(alert);
+  modal.scrollTop = 0;
+}
+function selectionKit() {
+  return {
+    ...component(design, ids()),
+    title: "Assembly " + (data.kits.length + 1),
+  };
+}
+function keepKit(d: Design) {
+  if (!d.parts.length) return toast("Select at least one part");
+  if (!commitLibrary({ kits: [...data.kits, d] }))
+    return storageError("Component not saved.");
+  toast("Saved to components. Open the library in the parts tray to add it.");
 }
 function components() {
   show(
@@ -182,7 +199,8 @@ function components() {
       .map(
         (kit, i) =>
           '<div class="row">' +
-          b("insert:" + i, "Boxes", esc(kit.title), "wide", true) +
+          `<button class="wide kitItem" data-act="insert:${i}"><img src="${coverImage(kit)}" alt=""><span>${esc(kit.title)}</span></button>` +
+          b("shareKit:" + i, "Share2", "Share component") +
           b("forget:" + i, "Trash2", "Delete") +
           "</div>",
       )
@@ -969,6 +987,7 @@ function act(key: string) {
       return;
     }
     case "close":
+      incoming = undefined;
       return;
     case "home":
       analysisView.ghost = [];
@@ -1047,18 +1066,42 @@ function act(key: string) {
       });
     }
     case "import":
-      show(
-        "Import a creation",
-        '<input id="file" type="file" accept=".json,application/json"><p>Or paste a share code</p><textarea aria-label="Paste a share code"></textarea>' +
-          b("receive", "Upload", "Open code", "wide mint", true),
-      );
+      incoming = undefined;
+      show("Import a creation", importView());
+      bindImport(modal, (d) => (incoming = d));
       return;
     case "receive":
-      return receive(modal.querySelector("textarea")!.value);
+    case "keepRemix": {
+      if (!incoming) return;
+      const original = incoming;
+      if (
+        op === "keepRemix" &&
+        !commitLibrary({
+          saves: [{ ...original, id: Date.now() }, ...data.saves],
+        })
+      )
+        return storageError("Original not saved. Your draft is unchanged.");
+      incoming = undefined;
+      start(op === "receive" ? original : remix(original));
+      toast(
+        op === "receive"
+          ? "Opened " + original.title
+          : "Original saved. Try changing one part in your copy.",
+      );
+      return;
+    }
+    case "keepKit": {
+      const d = i >= 0 ? named(modal, data.saves[i]) : incoming;
+      if (d) keepKit(component(d));
+      if (!modal.open) incoming = undefined;
+      return;
+    }
     case "export":
       return;
     case "share":
-      return share(i >= 0 ? data.saves[i] : design);
+      return share(named(modal, i >= 0 ? data.saves[i] : design));
+    case "shareKit":
+      return share(i >= 0 ? data.kits[i] : named(modal, selectionKit()));
     case "favSave":
       return gallery(i, { type: "favorite" });
     case "folder":
@@ -1066,13 +1109,10 @@ function act(key: string) {
         type: "folder",
         value: ($("#folderName") as HTMLInputElement).value,
       });
-    case "remix": {
-      const d = structuredClone(data.saves[i]);
-      delete d.puzzle;
-      delete d.favorite;
-      delete d.folder;
-      return start(d);
-    }
+    case "remix":
+      start(remix(data.saves[i]));
+      toast("Your original is safe. Save this copy to keep both.");
+      return;
     case "path":
     case "previewSave": {
       const d = op === "path" ? design : data.saves[i];
@@ -1105,10 +1145,12 @@ function act(key: string) {
       return;
     }
     case "manage":
-      return show("Manage creation", manageView(data.saves[i], i));
+      show("Manage creation", manageView(data.saves[i], i));
+      return bindCover(modal, data.saves[i]);
     case "rename":
       return gallery(i, {
         type: "rename",
+        cover: pictureChoice(modal),
         value: modal.querySelector("input")!.value,
       });
     case "clone":
@@ -1231,30 +1273,20 @@ function act(key: string) {
         ids().forEach((id) => delete parts()[id].group);
         clearSelection();
       });
-    case "kit":
-      return show(
+    case "kit": {
+      const kit = selectionKit();
+      show(
         "Save component",
-        '<input type="text" maxlength="30" value="Assembly ' +
-          (data.kits.length + 1) +
-          '">' +
-          b("storekit", "Save", "Save component", "wide mint", true),
+        nameEditor(kit, "Component name") +
+          b("storekit", "Save", "Save component", "wide mint", true) +
+          b("shareKit", "Share2", "Share selection", "wide", true),
       );
+      bindCover(modal, kit);
+      return;
+    }
     case "storekit":
-      if (
-        !commitLibrary({
-          kits: [
-            ...data.kits,
-            {
-              title: modal.querySelector("input")!.value.trim() || "Assembly",
-              level: -1,
-              parts: copySelection(parts(), ids()),
-            },
-          ],
-        })
-      )
-        return toast("Component could not be saved");
-      toast("Saved to components");
-      clearSelection();
+      keepKit(named(modal, selectionKit()));
+      if (!modal.open) clearSelection();
       break;
     case "kits":
       return components();
@@ -1352,13 +1384,20 @@ function act(key: string) {
     case "save":
       show(
         "Save a copy",
-        `<input type="text" maxlength="50" aria-label="Creation name" value="${esc(design.title === "Creative Workshop" ? "Machine " + (data.saves.length + 1) : design.title)}">` +
+        nameEditor({
+          ...design,
+          title:
+            design.title === "Creative Workshop"
+              ? "Machine " + (data.saves.length + 1)
+              : design.title,
+        }) +
           b("store", "Save", "Save creation", "wide mint", true) +
           b("share", "Share2", "Share file or code", "wide", true) +
           (design.challenge === undefined
             ? b("makePuzzle", "Puzzle", "Create a puzzle", "wide", true)
             : ""),
       );
+      bindCover(modal, design);
       modal.querySelector("input")!.select();
       return;
     case "makePuzzle": {
@@ -1370,7 +1409,7 @@ function act(key: string) {
           "Add a target",
           "<p>Place a bell, lamp, balloon, glass panel, cat, bucket or basket first.</p>",
         );
-      const title = modal.querySelector("input")!.value;
+      const { title, cover } = named(modal, design);
       show(
         "Create a puzzle",
         `<input type="text" aria-label="Puzzle title" maxlength="50" id="puzzleTitle" value="${esc(title)}"><label>Goal<select id="objective">${goals.map((k) => '<option value="' + k + '">' + objectives[k] + "</option>").join("")}</select></label><label>Parts bonus<input type="number" id="par" value="3" min="1" max="100"></label><label>Seconds bonus<input type="number" id="bonus" value="10" min="1" max="120"></label><p>The board stays locked. Choose a supply for the player, then test your puzzle. Set quantities to zero to remove parts.</p><div class="stock">${Object.keys(
@@ -1384,6 +1423,7 @@ function act(key: string) {
           .join("")}</div>` +
           b("savePuzzle", "Puzzle", "Save and test", "wide mint", true),
       );
+      $("#puzzleTitle").dataset.cover = JSON.stringify(cover);
       return;
     }
     case "savePuzzle": {
@@ -1415,6 +1455,8 @@ function act(key: string) {
       }
       const d = {
         title: get("puzzleTitle").trim() || "My puzzle",
+        cover: readCover(JSON.parse($("#puzzleTitle").dataset.cover!)),
+        remixOf: design.remixOf,
         parts: structuredClone(parts()),
         level: -1,
         portrait: design.portrait,
@@ -1423,18 +1465,18 @@ function act(key: string) {
         puzzle,
       };
       if (!commitLibrary({ saves: [{ ...d, id: Date.now() }, ...data.saves] }))
-        return toast("Puzzle could not be saved");
+        return storageError("Puzzle not saved.");
       return start(d);
     }
     case "store": {
-      const title = modal.querySelector("input")!.value.trim() || "My machine";
-      const snapshot = { ...structuredClone(design), title, id: Date.now() };
-      const previousTitle = design.title;
-      design.title = title;
-      if (!commitLibrary({ saves: [snapshot, ...data.saves] })) {
-        design.title = previousTitle;
-        return toast("Storage unavailable or full");
-      }
+      const next = named(modal, design);
+      const snapshot = { ...structuredClone(next), id: Date.now() };
+      const changes = {
+        saves: [snapshot, ...data.saves],
+        ...(data.draft === design ? { draft: next } : {}),
+      };
+      if (!commitLibrary(changes)) return storageError("Creation not saved.");
+      design = next;
       toast("Saved to My Creations");
       break;
     }
@@ -1485,7 +1527,7 @@ function act(key: string) {
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
           "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
-          `<p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step forward. Reset brings every part back.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Wire and tap the bulb. Press Play to see it glow.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Group parts or save them to use again. Find saved components with the library button. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
+          `<p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step forward. Reset brings every part back.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Wire and tap the bulb. Press Play to see it glow.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
           (game.hidden
             ? b(
                 "level:5",
@@ -1809,15 +1851,6 @@ document.addEventListener("click", (e) => {
 document.addEventListener("change", (e) => {
   const el = e.target as HTMLInputElement;
   switch (el.id) {
-    case "file":
-      if (el.files?.[0]) {
-        if (el.files[0].size > 4000000) return receive("");
-        void el.files[0]
-          .text()
-          .then(receive)
-          .catch(() => receive(""));
-      }
-      return;
     case "environment":
       data.environment = el.value;
       unlock();

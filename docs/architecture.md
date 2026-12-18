@@ -18,6 +18,12 @@ storage.ts reads and writes the original v1 keys through a storage interface. pl
 
 gallery.ts applies actions to full-list indices. gallery-view.ts escapes titles and folder names and filters rows without reindexing. main.ts owns dialog transitions and commits valid candidates through commitLibrary.
 
+## Sharing and remixing
+
+inventions.ts builds a creative copy with subset(), keeping the board, physical pins, groups and internal links. It clears editor locks and leaves puzzle rules, challenge state and gallery fields on the original. Component insertion offsets the local endpoints once in stampBlock(). Reusing a project on a smaller board may scale it down. The project stays at version 1. Two optional fields are cover (a palette key and whole-board flag) and remixOf (the immediate source title, up to 50 characters). Missing or invalid choices use Lagoon and fit the parts. There is no image data, external resource, player identity or nested design history in these fields. Older readers may omit them. No migration runs.
+
+invention-view.ts draws the thumbnail from editable parts, cables and board dimensions without starting a simulation. It decodes before showing import actions. Closing the preview leaves the gallery and draft untouched. Late file reads cannot replace a newer choice. Keep original & remix commits the received snapshot before opening the editable draft. If that write fails the preview remains available. Saving a named copy publishes the gallery and active draft together. The existing size and link limits still apply.
+
 ## Discovery Book
 
 discoveries.ts defines six stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
@@ -45,7 +51,7 @@ pointer.ts captures an undo snapshot on the first editing movement beyond the dr
 - Motion detectors share a list of movable, present parts for one logic tick. The editor reuses tray buttons while the category, collapsed state, selected tool, visible keys and stock stay unchanged.
 - Run owns a Circuit, Fields and Machines. logic.ts samples the previous signal tick before physics. machines.ts constructs tracks and manages drops, grabs and autonomous toys. effects.ts handles volumes, transports and powered movement. replay.ts stores input transitions by tick. challenges.ts evaluates records separately from puzzle predicates.
 - storage.ts reads the old default key with additive defaults. New players use wonderworks.v1.N with a separate names list and current index. Optional per-part attributes and links are absent in old designs. No destructive migration runs.
-- share.ts exports version 1 JSON or base64 UTF-8 with WW1- prefix. The reader checks types, registry keys, dimensions, colors and endpoints and opens a creative copy. Files and codes are bounded at four million input characters and 5000 parts. Files also have a four million byte picker limit. Do not use imported text as HTML.
+- share.ts exports version 1 JSON or base64 UTF-8 with WW1- prefix. The reader checks types, registry keys, dimensions, colors and endpoints before offering a preview. The player can open the original, remix it or reuse its parts. Files and codes are bounded at four million input characters and 5000 parts. Files also have a four million byte picker limit. Do not use imported text as HTML.
 
 ## Builder and solver polish
 

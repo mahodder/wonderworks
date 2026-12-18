@@ -1,6 +1,6 @@
 import { meshPair } from "./drives.ts";
 import { endSnap } from "./precision.ts";
-import { bound, clamp, edges } from "./builder.ts";
+import { bound, clamp, edges, partBounds } from "./builder.ts";
 import { zones, type Part } from "./registry.ts";
 import { dimensions } from "./board.ts";
 type Board = ReturnType<typeof dimensions>;
@@ -136,14 +136,7 @@ export function align(
 }
 export function fitGroup(ps: Part[], board: Board) {
   if (!ps.length) return;
-  const boxes = ps.map((p) => {
-    const [w, h] = edges(p);
-    return [p.x - w, p.y - h, p.x + w, p.y + h];
-  });
-  const x = Math.min(...boxes.map((b) => b[0])),
-    y = Math.min(...boxes.map((b) => b[1]));
-  const w = Math.max(...boxes.map((b) => b[2])) - x,
-    h = Math.max(...boxes.map((b) => b[3])) - y;
+  const { x, y, w, h } = partBounds(ps);
   const scale = Math.min(1, board.width / w, board.height / h);
   for (const p of ps) {
     p.x = (p.x - x - w / 2) * scale + board.width / 2;

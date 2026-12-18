@@ -245,6 +245,19 @@ try {
   await page.selectOption("#alignment", "miny");
   await click("applyLayout");
   await click("undo");
+  await click("save");
+  await page.fill("#inventionName", "Offline chime");
+  await page.click("[data-ink=Plum]");
+  await click("share");
+  const offlineCode = await page.inputValue("textarea");
+  await click("close");
+  await click("home");
+  await click("saves");
+  await click("import");
+  await page.fill("#pasteCode", offlineCode);
+  assert.equal(await page.innerText(".inventionCard strong"), "Offline chime");
+  await click("keepRemix");
+  assert.equal(await page.innerText("header strong"), "Remix of Offline chime");
   await click("home");
   await click("examples");
   await page

@@ -1,5 +1,9 @@
 # Design
 
+## Sharing an invention
+
+Let the child see the name and picture that will travel with the project. Default to a close view of the parts and offer a whole-board view. Show a star on the selected colour. Draw from the editable design so playback cannot change the picture. Preview an incoming design before switching boards. Make it clear which action plays a puzzle and which creates an editable copy. Keep the original title visible on a remix. A component can be collected without leaving the current draft.
+
 ## Building together
 
 When two parts are selected, offer **Connect pair** with named endpoints and show the direction of a wire or drive belt. Keep the original single-part socket controls. Show the whole board in **Arrange & repeat** with mint outlines around the selection. Let children switch tools without changing their machine. Explain how to fix an impossible layout before they press Apply. Space the edges or the centres independently. Show the preview beside the controls on short landscape screens.

@@ -32,6 +32,9 @@ try {
     "layout",
     "applyLayout",
     "undo",
+    "save",
+    "share",
+    "close",
     "home",
     "book",
     "discover:flame",
@@ -151,6 +154,10 @@ try {
     "puzzles",
     "level:0",
   ]) {
+    if (act === "share") {
+      await exec(`document.querySelector("#inventionName").value="Safari chime";
+      document.querySelector("[data-ink=Forest]").click();`);
+    }
     if (act === "layout") {
       await exec(`for(const shiftKey of [false,true]){
         window.dispatchEvent(new KeyboardEvent("keydown",{key:"]",code:"BracketRight",shiftKey}));
@@ -175,6 +182,12 @@ try {
         await wait(100);
     }
     await exec("document.querySelector('[data-act=\"" + act + "\"]').click()");
+    if (act === "share") {
+      assert(
+        await exec(`return document.querySelector(".inventionCard strong").textContent==="Safari chime" &&
+        document.querySelector("textarea").value.startsWith("WW1-") && !!document.querySelector(".inventionCard img").src`),
+      );
+    }
     if (act === "editSpool")
       assert.equal(
         await exec("return document.querySelector('#spool').value"),

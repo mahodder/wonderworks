@@ -12,6 +12,7 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 | Construction tools | layout-view.ts, precision.ts, builder.ts, sockets.ts, graph.ts pairOptions, assembly.ts, main.ts | [Precision workshop](architecture.md#precision-workshop) | construction.ts, construction.mjs, workshop.mjs, studio.mjs |
 | Clipboard or gestures | editor.ts, graph.ts subset, pointer.ts end, main.ts commitEdit, builder.ts History | [Editing](architecture.md#content-and-editing) | architecture.ts, advanced.ts, gestures.mjs, studio.mjs |
 | Profiles | storage.ts profileIndex, player | [Profiles](architecture.md#profiles-and-gallery) | profiles.ts, storage.mjs |
+| Sharing and remixing | inventions.ts, invention-view.ts, share.ts, gallery-view.ts, main.ts | [Sharing](architecture.md#sharing-and-remixing) | inventions.ts, inventions.mjs, advanced.ts, storage.mjs, workshop.mjs |
 | Gallery | gallery.ts editGallery, gallery-view.ts, main.ts gallery, storage.ts commitLibrary | [Gallery](architecture.md#profiles-and-gallery) | architecture.ts, storage.mjs, workshop.mjs |
 | Local preference | storage.ts defaults and read, main.ts config | [Storage](architecture.md#source-map) | browser.mjs, storage.mjs |
 | Portable part field | registry.ts part, inspector.ts controls, share.ts decode | [Import](architecture.md#advanced-systems) | advanced.ts, architecture.ts |

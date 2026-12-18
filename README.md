@@ -178,7 +178,17 @@ Seven challenges track personal bests as you build. Try Going up with an elevato
 
 ## Sharing
 
-Save → Share file or code exports a creation. To share a saved item, open its settings under My Creations. Use My Creations → Import file or code to load a JSON file or paste a WW1 code. A shared creation opens for free editing. Only the design travels with it. No upload, player details, score or server are involved.
+Try passing a machine back and forth. Open **Example Machines → Heavy lifting**. Tap **Save**, name it and pick a picture colour. **Fit the parts** zooms in on your invention. **Whole board** shows where it sits. Choose **Share file or code**, then **Save file** or **Copy code**. The name and picture you chose travel with the creation, even if you haven't saved it yet.
+
+In **My Creations → Import file or code**, choose the JSON file or paste a WW1 code. Check the picture, name and number of parts. Closing this preview leaves your draft alone.
+
+- **Open creation** starts a free build. **Play puzzle** keeps the puzzle rules.
+- **Keep original & remix** saves the original in My Creations and opens an editable copy. Can you make both crates rise? Save your version with a new name and share it back. Use **Show → Remixes** to find saved copies.
+- **Add to components** keeps the parts in the tray's library without changing your board. Tap the component in a free build to add the group. Undo removes it in one step.
+
+To pass on just one working section, use **Select multiple → Save component → Share selection**. Connections between the chosen parts travel with them. Saved components also have a Share button. Under **My Creations**, use the gear on any saved machine or puzzle to change its picture, remix it, share it or add it to components.
+
+WonderWorks works locally. You choose how to pass on the file or code. A remix includes the original creation's title under **Based on**. Keep personal details out of titles. Player profiles, records, stamps, stars and folders stay on this device. Older files and codes still open.
 
 ## Try the Action parts
 
@@ -205,7 +215,7 @@ Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and
 
 Place a bell and a ball in Creative Workshop. Choose **Save → Create a puzzle**. Select a goal, star thresholds and quantities of available parts. A new puzzle starts with three planks in stock. **Save and test** locks the setup and opens the puzzle. Test that it can be solved before you share. You can also target bulbs, balloons, glass, cats, buckets or baskets.
 
-In **My Creations**, open a saved item's settings to star it, move it to a named folder, preview it or share a code or file. Edit a saved puzzle as a creation to revise it. Save the revised setup as a new puzzle. Custom puzzle results are shown after success and stay separate from campaign stars.
+In **My Creations**, open a saved item's settings to star it, move it to a named folder, preview it or share a code or file. Choose **Remix a copy** to revise a saved puzzle. Save the revised setup as a new puzzle. Custom puzzle results are shown after success and stay separate from campaign stars.
 
 ## Precision workshop
 

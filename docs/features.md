@@ -31,7 +31,7 @@ All 159 parts have illustrated instructions and two linked examples each. Follow
 
 ## Local data
 
-Autosave, up to five previous drafts, named snapshots, illustrated thumbnails, rename, duplicate, delete, local profiles, component shelves, share codes and JSON files. Web and standalone distributions run offline after initial installation or download. See QA.md for limits.
+Autosave, up to five previous drafts, named snapshots, rename, duplicate, delete and local profiles. Shared inventions have a picture drawn from the parts with four colours and two framing options. Preview a JSON file or WW1 code, open it, keep the original and remix a copy, or add it to components. Saved remixes show the source title and have their own gallery filter. Share a whole project, a working selection or a saved component. Web and standalone distributions run offline after initial installation or download. See QA.md for limits.
 
 The Action category adds 13 toys and shares Balloon with Balls. Balloon breakout demonstrates timed scissors, a cage hatch, a balloon bell and a plunger with two outputs. Quick taps survive between simulation steps and replay. See README.md for the controls.
 

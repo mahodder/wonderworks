@@ -1,5 +1,7 @@
 import type { Part } from "./registry.ts";
 export type Design = {
+  cover?: import("./inventions.ts").Cover;
+  remixOf?: string;
   puzzle?: import("./custom.ts").Rules;
   scale?: number;
   frame?: number;
@@ -115,7 +117,7 @@ export function read(store: Store = browserStore): Data {
 export const data = read();
 // Write a candidate snapshot first. Failed retries must not change the live gallery or recovery ring.
 export function commitLibrary(
-  changes: Partial<Pick<Data, "saves" | "kits" | "discoveries">>,
+  changes: Partial<Pick<Data, "saves" | "kits" | "discoveries" | "draft">>,
   store: Store = browserStore,
 ) {
   const candidate = { ...data, ...changes, older: data.older.slice() };

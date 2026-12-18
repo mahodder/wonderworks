@@ -154,3 +154,6 @@ export function home(muted: boolean) {
  ${btn("examples", "Lightbulb", "Example Machines", "link", true)}
  </div>${btn("help", "CircleHelp", "How to play", "help")}`;
 }
+
+export const esc = (s: string) =>
+  s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");

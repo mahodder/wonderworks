@@ -1,3 +1,4 @@
+import { readCover, sourceTitle } from "./inventions.ts";
 import { rules } from "./custom.ts";
 import {
   opticalBounds,
@@ -11,10 +12,13 @@ import type { Design } from "./storage.ts";
 import { clamp, bound } from "./builder.ts";
 import { dimensions } from "./board.ts";
 export const maxProjectParts = 5000;
+export const maxProjectSize = 4_000_000;
 export function portable(d: Design) {
   return JSON.stringify({
     version: 1,
     puzzle: d.puzzle,
+    cover: readCover(d.cover),
+    remixOf: sourceTitle(d.remixOf),
     scale: d.scale,
     frame: d.frame,
     title: d.title,
@@ -33,7 +37,7 @@ export function decode(raw: string): Design {
   const invalid = () => {
     throw Error("Invalid creation");
   };
-  if (raw.length > 4_000_000) invalid();
+  if (raw.length > maxProjectSize) invalid();
   const text = raw.trim();
   const obj = JSON.parse(
     text.startsWith("WW1-")
@@ -188,7 +192,11 @@ export function decode(raw: string): Design {
     bound(q, board);
     return q;
   });
+  const cover = readCover(obj.cover),
+    remixOf = sourceTitle(obj.remixOf);
   return {
+    ...(cover ? { cover } : {}),
+    ...(remixOf ? { remixOf } : {}),
     ...(scale ? { scale } : {}),
     ...(frame ? { frame } : {}),
     ...(obj.puzzle ? { puzzle: rules(obj.puzzle, parts) } : {}),

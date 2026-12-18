@@ -16,6 +16,8 @@ Keep the original version 1 profile and import limits. Beam previews use initial
 
 ## Interaction checks
 
+Try **Heavy lifting** at normal gravity with two local players. Share a named machine with a custom thumbnail. Preview the file and code separately, cancel once and verify the draft. Try Keep original & remix with storage blocked, then retry. Fix the right spool on the copy and share it back. Verify both bells ring while the original still has a size-50 spool. Check a custom puzzle still has its supplies after remixing. Import a two-part selection as a component and undo its insertion. Check the name, picture, source title and folder controls at 320 pixels.
+
 In Distant chime select the bell before the toggle. Check **Connect pair** still offers the wire from toggle to bell and cannot repeat it. Trigger the bell, reset and select three different pieces. Compare the bottom edges, equal gaps and centre spacing. Preview a quarter turn and an invalid size. Close without applying, then repeat a connected pair. Verify one Undo restores the originals. Try Shift with a bracket key after an offline reload.
 
 Open the Discovery Book on a v1 profile. Try Find the missing colour, wait for the blocked red beam and tap the upper toggle. Check that a stamp appears only after the beam returns. Repeat, reload, switch players and return. Verify a single stamp on the original profile. Check a resumed draft opens as a free build.

@@ -7,6 +7,17 @@ export function edges(p: Part) {
     s = Math.abs(Math.sin(rad(p.a)));
   return [(c * p.w + s * p.h) / 2, (c * p.h + s * p.w) / 2];
 }
+export function partBounds(ps: Part[]) {
+  const boxes = ps.map((p) => {
+    const [w, h] = edges(p);
+    return [p.x - w, p.y - h, p.x + w, p.y + h];
+  });
+  const x = Math.min(...boxes.map((b) => b[0])),
+    y = Math.min(...boxes.map((b) => b[1]));
+  const w = Math.max(...boxes.map((b) => b[2])) - x,
+    h = Math.max(...boxes.map((b) => b[3])) - y;
+  return { x, y, w, h };
+}
 export function bound(p: Part, board: { width: number; height: number }) {
   const [w, h] = edges(p);
   p.x = clamp(p.x, w, board.width - w);

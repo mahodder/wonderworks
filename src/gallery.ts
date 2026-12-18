@@ -1,6 +1,8 @@
+import type { Cover } from "./inventions.ts";
 import type { Save } from "./storage.ts";
 export type GalleryAction =
-  | { type: "rename" | "folder"; value: string }
+  | { type: "rename"; value: string; cover?: Cover }
+  | { type: "folder"; value: string }
   | { type: "favorite" | "delete" }
   | { type: "duplicate"; id: number };
 
@@ -25,7 +27,11 @@ export function editGallery(
       });
       break;
     case "rename":
-      next[index] = { ...item, title: action.value.trim() || item.title };
+      next[index] = {
+        ...item,
+        title: action.value.trim() || item.title,
+        ...(action.cover ? { cover: action.cover } : {}),
+      };
       break;
     case "folder":
       next[index] = { ...item, folder: action.value.trim() };

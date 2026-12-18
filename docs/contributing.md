@@ -1,5 +1,7 @@
 # Contributing
 
+Run node tests/inventions.mjs after building to check naming, picture choices, sharing a selection, project download, invalid files, import previews, storage failure, puzzle remixes and a two-player Heavy lifting exchange. An optional path prefix saves screenshots. tests/inventions.ts covers metadata, graph remapping, picture framing and legacy imports. Run tests/storage.mjs and tests/workshop.mjs too.
+
 Run node tests/construction.mjs after building. It opens the standalone file, wires a bell from a reversed selection, checks a stamp and exercises previews, touch, cancellation, alignment, turns, linked copies and Undo. Pass an optional screenshot path prefix. tests/construction.ts covers geometry, graph direction, history and portable copies. The offline browser and Safari checks include keyboard selection.
 
 Run node tests/book.mjs for the six pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
