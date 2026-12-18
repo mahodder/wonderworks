@@ -1,3 +1,6 @@
+import { editorGuide, editorFx } from "./editor-fx.ts";
+import { shadePart } from "./depth.ts";
+import { dropArt } from "./water-art.ts";
 import { labWires } from "./lab-art.ts";
 import { previewLight } from "./beam-preview.ts";
 import { labParts } from "./registry.ts";
@@ -92,9 +95,9 @@ export function draw(
     c.restore();
   }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (run) animate(c, run, W, H);
   if (!blue) {
     c.save();
-    c.fillStyle = "#06182055";
     for (const [i, p] of (run?.parts ?? ps).entries()) {
       if (run?.gone.has(i)) continue;
       const heat =
@@ -126,24 +129,13 @@ export function draw(
         c.fillRect(x - r, y - r, r * 2, r * 2);
         c.restore();
       }
-      if (
-        ps.length < 70 &&
-        [
-          "motor",
-          "waterwheel",
-          "gear",
-          "turbine",
-          "timer",
-          "generator",
-          "pulley",
-          "fan",
-          "lamp",
-        ].includes(p.kind)
-      ) {
-        c.beginPath();
-        c.ellipse(p.x + 3, p.y + 6, p.w * 0.49, p.h * 0.46, rad(p.a), 0, 7);
-        c.fill();
-      }
+      shadePart(
+        c,
+        p,
+        ps.length >= 48,
+        !run && sel === i && !!selection.readout,
+        run?.circuit.active[i],
+      );
     }
     c.restore();
   }
@@ -160,17 +152,8 @@ export function draw(
   }
   if (run) {
     if (!blue) drawBeams(c, run);
-    animate(c, run, W, H);
     if (data.trails) run.trails.draw(c, run.ticks, z);
-    for (const d of run.machines.drops) {
-      c.beginPath();
-      c.arc(d.position.x, d.position.y, 6, 0, 7);
-      c.fillStyle = "#60dfff";
-      c.fill();
-      c.strokeStyle = "#c6fffa";
-      c.lineWidth = 1.5;
-      c.stroke();
-    }
+    for (const drop of run.machines.drops) dropArt(c, drop, reduce);
   }
 
   (run?.parts || ps).forEach((p, i) => {
@@ -239,7 +222,10 @@ export function draw(
       c.restore();
     }
   });
-  if (run && !reduce && !blue) drawCaptures(c, run);
+  if (run && !reduce && !blue) {
+    run.animation.water.draw(c, run);
+    drawCaptures(c, run);
+  }
   if (run)
     for (const { body: b } of run.actions.balls) {
       const { x, y } = b.position,
@@ -287,12 +273,15 @@ export function draw(
   }
   if (run) motorBadges(c, run, z, W, H, reduce);
   if (ghost) {
-    c.globalAlpha = 0.65;
+    if (!blue) shadePart(c, ghost, false, true);
+    c.globalAlpha = 0.76;
     toy(c, ghost);
     c.globalAlpha = 1;
   }
   const p = ps[sel];
   const cutter = ghost ?? p;
+  if (run || blue || reduce) editorFx.clear();
+  else editorFx.draw(c, z);
   if (!run && (cutter?.kind === "blackhole" || cutter?.kind === "planet")) {
     c.save();
     c.beginPath();
@@ -368,6 +357,16 @@ export function draw(
     if (cutter && !selection.link && !selection.multi)
       rotationArrows(c, shown, ghost ? ps.length : sel, z);
     hints(c, ps, sel, z);
+    if (cutter && !selection.link && !selection.multi)
+      editorGuide(
+        c,
+        cutter,
+        z,
+        !!ghost,
+        selection.readout.endsWith("°"),
+        selection.guideX,
+        selection.guideY,
+      );
     sockets(c, ps, sel, z, blue);
     if (
       cutter &&

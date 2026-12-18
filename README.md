@@ -196,3 +196,7 @@ Start with **Example Machines → Millpond music**. Water falling on one side of
 - Connect two pulleys with a rope and hang one movable load from each. Use a heavier load on one side. Try attaching a flywheel to a motor and changing torque and acceleration.
 - Use Layers → Arrange or repeat for group scale and rotation about the selection center. Snap suggests repeated spacing for matching parts. An overlap warning appears during placement. The up arrow collapses the parts tray for more workspace. Recent lists your last 18 distinct parts. Use the library stars to customize Favorites.
 - A paused simulation can display rotation rates, kinetic energy in game units, orange applied-force arrows and rope spans. These readings are for comparing designs. They are not calibrated engineering measurements.
+
+## Board details
+
+Turn on Snap to see mint diamonds where parts line up. Drag the rotation handle to reveal angle marks. In Play, try a pump above Water or drop a ball beside a raft to see ripples, spray and wakes. Choose a different workshop in Settings to change the background and its ambient motion. The system reduced-motion preference keeps the alignment guides and hides decorative effects.

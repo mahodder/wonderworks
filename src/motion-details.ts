@@ -337,7 +337,11 @@ export function details(
       const col = j % 3 ? mint : cream;
       if (k === "pool") {
         const px = 41 * Math.sin(31 * j) + 2 * Math.sin(v * 10 + j);
-        arc(c, px, 40 - 80 * v, 1.2 + v * 1.6, 0, tau, col, 0.56);
+        c.save();
+        c.translate(px, 40 - 80 * v);
+        c.scale(r / x, r / y);
+        arc(c, 0, 0, 1.2 + v * 1.6, 0, tau, col, 0.56);
+        c.restore();
       } else if (k === "gravity" || k === "wind" || k === "drag") {
         const d = k === "drag" ? 1 - (1 - v) ** 3 : v,
           along = (d - 0.5) * 88 * (p.reverse ? -1 : 1),

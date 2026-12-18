@@ -1,9 +1,16 @@
+import { surfaceProfile } from "./water-art.ts";
 import { defs, zones, type Part } from "./registry.ts";
 import type { Run } from "./physics.ts";
 import { palette } from "./palette.ts";
 type C = CanvasRenderingContext2D;
 
-function field(c: C, p: Part, t: number, color: string) {
+function field(
+  c: C,
+  p: Part,
+  t: number,
+  color: string,
+  frame?: import("./part-animation.ts").PartFrame,
+) {
   const k = p.kind;
   const { dot, box, line, shade, stroke, cream, brass, stops } = palette(
     c,
@@ -56,10 +63,22 @@ function field(c: C, p: Part, t: number, color: string) {
   c.stroke();
   c.clip();
   if (k === "pool") {
+    const wave = frame?.waves?.length
+      ? surfaceProfile(p, frame.waves, frame.clock ?? 0)
+      : undefined;
     for (let j = 0; j < 3; j++) {
       c.beginPath();
       for (let i = -50; i <= 50; i++)
-        c.lineTo(i, -44 + j * 3 + 2 * Math.sin(i * 0.24 + t * 0.05 + j * 2));
+        c.lineTo(
+          i,
+          Math.max(
+            -48,
+            -44 +
+              j * 3 +
+              2 * Math.sin(i * 0.24 + t * 0.05 + j * 2) +
+              (wave?.[i + 50] ?? 0) * (1 - j * 0.22),
+          ),
+        );
       c.strokeStyle = j ? "#baffff6e" : "#dfffff";
       c.lineWidth = 1.6;
       c.stroke();
@@ -74,10 +93,14 @@ function field(c: C, p: Part, t: number, color: string) {
     for (let i = 0; i < 14; i++) {
       const u = -45 + i * 7,
         v = 43 - ((i * 39 + Math.abs(t) * 0.2) % 80);
-      dot(u, v, 1 + (i % 3), "#ecffff45");
+      c.save();
+      c.translate(u + Math.sin(v * 0.17 + i) * 1.25, v);
+      c.scale(Math.min(1, p.h / p.w), Math.min(1, p.w / p.h));
+      dot(0, 0, 1 + (i % 3), "#ecffff45");
       c.strokeStyle = "#daffffae";
       c.lineWidth = 0.7;
       c.stroke();
+      c.restore();
     }
     return;
   }
@@ -147,7 +170,7 @@ export function special(
   const k = p.kind,
     d = defs[k],
     color = p.color ?? d.color;
-  if (zones.includes(k) || k === "bubble") return field(c, p, t, color);
+  if (zones.includes(k) || k === "bubble") return field(c, p, t, color, frame);
   const {
     dot,
     box,

@@ -1,3 +1,4 @@
+import { editorFx } from "./editor-fx.ts";
 import { snapSocket, handle } from "./sockets.ts";
 import { align } from "./placement.ts";
 import { selection as pick, clearSelection, members, hit } from "./assembly.ts";
@@ -96,8 +97,14 @@ export function bindPointer(
       (result.rim === -1 || result.rim !== lastRim) &&
       ((Number.isFinite(result.guideX) && result.guideX !== pick.guideX) ||
         (Number.isFinite(result.guideY) && result.guideY !== pick.guideY))
-    )
+    ) {
       feedback("snap", 0.42);
+      editorFx.signal("snap", {
+        ...p,
+        x: Number.isFinite(result.guideX) ? result.guideX : result.part.x,
+        y: Number.isFinite(result.guideY) ? result.guideY : result.part.y,
+      });
+    }
     lastRim = result.rim;
     pick.guideX = result.guideX;
     pick.guideY = result.guideY;
@@ -110,6 +117,7 @@ export function bindPointer(
   }
   function end(cancel = false) {
     if (!drag) return;
+    if (cancel) editorFx.clear();
     lastRim = -1;
     pick.guideX = pick.guideY = NaN;
     pick.loupe = false;
@@ -142,7 +150,12 @@ export function bindPointer(
     ) {
       if (cancel && before) restore(JSON.parse(before));
       else if (moved) {
-        if (mode === "move" && selected()) placeSound(selected().kind);
+        if (mode === "move" && selected()) {
+          placeSound(selected().kind);
+          editorFx.signal("place", selected());
+        }
+        if (mode === "rotate" && selected())
+          editorFx.signal("turn", selected());
         if (mode === "length") feedback("rope");
         return commit(before);
       }
@@ -324,7 +337,10 @@ export function bindPointer(
         }
       }
     drag = state.sel < 0 || selected()?.frozen ? "pan" : "move";
-    if (drag === "move") feedback("pickup");
+    if (drag === "move") {
+      feedback("pickup");
+      editorFx.signal("select", selected());
+    }
     if (drag === "pan") {
       ox = view.dx;
       oy = view.dy;

@@ -1,9 +1,11 @@
+import { WaterArt, type Wave } from "./water-art.ts";
 import { defs, instruments, rad, type Part } from "./registry.ts";
 import type { Run } from "./physics.ts";
 
 // Each Run owns these transients. They never alter bodies or project data.
 type Splash = { age: number; angle: number; spin: number; rotation: number };
 export type PartFrame = {
+  waves?: Wave[];
   contact?: { x: number; y: number };
   light?: { x: number; y: number; band: number };
   clock?: number;
@@ -36,8 +38,10 @@ const dedicatedTracks = new Set([
   "belt",
 ]);
 export class PartAnimation {
+  readonly water: WaterArt;
   private states = new Map<number, State>();
   constructor(parts: Part[]) {
+    this.water = new WaterArt(parts);
     parts.forEach((p, i) => {
       this.states.set(i, {
         last: -1000,
@@ -46,6 +50,7 @@ export class PartAnimation {
         angle: 0,
         level: 0,
         travel: 0,
+        ...(p.kind === "pool" ? { waves: this.water.pools.get(i)!.waves } : {}),
         mount: p.a,
         speed: 0,
       });
@@ -69,6 +74,7 @@ export class PartAnimation {
     s.contact = contact;
   }
   step(r: Run, prev: boolean[]) {
+    this.water.step(r);
     for (const s of this.states.values()) if (s.light) s.light = undefined;
     for (const ray of r.actions.rays) {
       const s = this.states.get(ray.target);

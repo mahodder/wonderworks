@@ -126,3 +126,9 @@ Motor stopMode is optional in v1 profiles and WW1 projects. Missing or unrecogni
 ## Winch projects
 
 Each Run owns the drum angle, wound length, live rope references and status in winch.ts. The solver updates only the run’s link lengths. A fixed housing accepts incoming drive links without fixing the shaft. The optional winch fields spool (10–60), minRope and maxRope (1–3200) stay in v1 and WW1. Missing fields use 40, 1 and 3200 respectively. Reversed limits are sorted. No migration is required. Construction crane is appended at example index 24.
+
+## Board presentation
+
+depth.ts caches up to 96 small paint masks, with a single ellipse for round parts on dense boards. The renderer draws the shadows behind cables and artwork. atmosphere.ts derives workshop details from the run clock. PartAnimation owns WaterArt, which samples bodies, pellets and pump drops after integration. Each pool retains up to 20 local disturbances for 96 ticks. The rear water surface and foreground crests use the same wave records. These visual samples never feed back into the solver.
+
+editor-fx.ts keeps up to 12 temporary marks separate from selection and history. The editor repaints while a mark is pending and clears marks on reset, cancellation and undo. No profile, import or project migration is required.

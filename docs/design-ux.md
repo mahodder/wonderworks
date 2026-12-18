@@ -64,3 +64,9 @@ A blue ring and Coasting label follow a freewheeling motor. Gold labels indicate
 ## Winch controls
 
 With separately wired coasting motors, dashed arrows preview the selected motor driving alone. The spool and rope coils track simulated turns. A gold label marks a hold or travel limit. Red Overload and the motor hum warn about excess lifting demand. Construction crane uses the upper toggle for direction and the lower toggle to hold or release the load.
+
+## Depth and feedback
+
+Keep shadows behind the artwork and clear of transparent zones. A raised placement preview has corner marks. Mint diamonds identify alignment guides, and the rotate handle has a tick scale during rotation. A brief outline confirms a selection or placement. Deleted parts shrink away without delaying the edit. Blueprint and reduced motion omit these transient marks. Keep the handles and touch targets at the existing scale.
+
+In Play, each workshop has its own ambient detail, from Treehouse leaves to Airship steam. Moving objects make wakes and falling objects kick up spray at the waterline. Pump droplets stretch in flight. Pause freezes workshop motion, and reduced motion retains still drops and the water fill indicator.

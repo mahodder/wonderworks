@@ -11,6 +11,7 @@ import { chapters } from "./campaign.ts";
 import { analysisView, reconstruct } from "./timeline.ts";
 import { pattern, arrange } from "./precision.ts";
 import { captureMotion } from "./motion.ts";
+import { editorFx } from "./editor-fx.ts";
 import { copySelection, deleteSelection, stampBlock } from "./editor.ts";
 import { stopPlacement, bindPointer, type PointerState } from "./pointer.ts";
 import { catalogue } from "./catalogue.ts";
@@ -102,12 +103,16 @@ function stamp(block: Part[], center = false) {
     stopPlacement(editor);
     editor.sel = result.selection;
     design.parts = result.parts;
+    for (const p of parts().slice(result.selection, result.selection + 12))
+      editorFx.signal("place", p);
   });
 }
 function removeSelection() {
   const selected = new Set(ids());
   if (!branch && selected.size === parts().length) checkpoint(design);
   const result = deleteSelection(parts(), selected);
+  for (const i of Array.from(selected).slice(0, 12))
+    editorFx.signal("remove", parts()[i]);
   change(() => {
     design.parts = result.parts;
     clearSelection();
@@ -308,6 +313,7 @@ function start(d: Design, fresh = false) {
   draft();
 }
 function reset() {
+  editorFx.clear();
   analysisView.follow = -1;
   editor.record = new Recording();
   finishScore();
@@ -848,6 +854,7 @@ function place(p: Part) {
           ...data.recent.filter((k) => k !== p.kind),
         ].slice(0, 18);
       editor.sel = parts().push(p) - 1;
+      editorFx.signal("place", p);
       if (editor.repeat && left(p.kind) > 0) {
         editor.sel = -1;
         editor.kind = p.kind;
@@ -1546,6 +1553,7 @@ function act(key: string) {
       return;
     case "undo":
     case "redo":
+      editorFx.clear();
       design.parts = history.move(parts(), op === "redo");
       if (
         !branch &&
@@ -1570,6 +1578,7 @@ function act(key: string) {
       feedback("turn");
       return change(() => {
         rotateGroup(parts(), ids(), p, 15, editor.board);
+        editorFx.signal("turn", p);
         bound(p, editor.board);
       });
     case "pin":
@@ -1942,6 +1951,7 @@ window.addEventListener("keydown", (e) => {
         parts().length;
       if (!parts()[id].locked) {
         editor.sel = id;
+        editorFx.signal("select", selected());
         toast(defs[selected().kind].name + " · " + (editor.sel + 1));
         refresh();
         break;
@@ -2003,7 +2013,7 @@ function frame(now: number) {
       if (parts().length < 100 && parts().some((p) => idleParts.has(p.kind)))
         editor.dirty = true;
     }
-    if (editor.dirty) {
+    if (editor.dirty || editorFx.pending) {
       draw(
         parts(),
         editor.run,

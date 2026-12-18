@@ -23,3 +23,7 @@ Run npm test and node --experimental-strip-types tests/pairs.mjs. The sweep uses
 For listening checks, compare the rolling toys in Boardwalk rally with the impacts in Domino express. Try the instrument previews with music enabled, then listen for its return. Pause, reset and reopen Settings during sustained motor sounds. Check the retry cue on an unfinished puzzle, one note per earned star and the extra fanfare when the last unsolved puzzle in a chapter is completed.
 
 Run a ball into an angled rail and watch for a local contact accent. Pause during a chime strike, then step and reset. Check a switch feeding a meter and a laser illuminating a curved mirror. The digits should update before the needle settles and the light contact should disappear when power drops. Repeat with reduced motion and with at least 40 parts to exercise the sprite cache. Verify the design and its saved copy are unchanged.
+
+### Board presentation
+
+Compare shadows under a crate, open track and moving wheel in a small machine and a dense scene. Switch through all ten workshops in Play and check the ambient details stop on pause. Drop a steel ball into Water and send a raft along the surface. Seek back to the entry and check that the same splash appears. Try a pump above the pool. With Snap on, place, select, align, rotate and delete a plank, then undo once. Check reduced motion and Blueprint for clean guides without animated marks.
