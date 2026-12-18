@@ -266,6 +266,7 @@ export const rad = (a: number) => (a * Math.PI) / 180;
 export type LinkType =
   "chain" | "wire" | "rope" | "coil" | "rod" | "hinge" | "drive";
 export type Link = {
+  belt?: "open" | "crossed";
   from?: number;
   end?: number;
   damping?: number;

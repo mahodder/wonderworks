@@ -1,3 +1,4 @@
+import { meshPair } from "./drives.ts";
 import { endSnap } from "./precision.ts";
 import { bound, clamp } from "./builder.ts";
 import { defs, rad, zones, type Part } from "./registry.ts";
@@ -102,11 +103,39 @@ export function align(
     guideX = end.ex;
     guideY = end.ey;
   }
+  let rim = -1;
+  if (grid && skip.length <= 1) {
+    let best = clamp(12 / z, 6, 18);
+    ps.forEach((other, i) => {
+      if (skip.includes(i) || !meshPair(p, other)) return;
+      const dx = x - other.x,
+        dy = y - other.y,
+        d = Math.hypot(dx, dy),
+        radius = (p.w + other.w) / 2;
+      const gap = Math.abs(d - radius);
+      if (!d || gap >= best) return;
+      const trial = {
+        ...q,
+        x: other.x + (dx * radius) / d,
+        y: other.y + (dy * radius) / d,
+      };
+      const { x: tx, y: ty } = trial;
+      bound(trial, board);
+      if (trial.x !== tx || trial.y !== ty) return;
+      rim = i;
+      best = gap;
+      q.x = tx;
+      q.y = ty;
+      guideX = other.x + (dx * other.w) / (2 * d);
+      guideY = other.y + (dy * other.w) / (2 * d);
+    });
+  }
   const tx = q.x,
     ty = q.y;
   bound(q, board);
   return {
     part: q,
+    rim,
     guideX: q.x === tx ? guideX : NaN,
     guideY: q.y === ty ? guideY : NaN,
   };

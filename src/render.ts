@@ -7,7 +7,7 @@ import { idleParts } from "./living.ts";
 import { reach } from "./black-hole.ts";
 import { materials, surface } from "./finish.ts";
 import { analysisView } from "./timeline.ts";
-import { paper, sketch, sockets } from "./drafting.ts";
+import { paper, sketch, sockets, rotationArrows } from "./drafting.ts";
 import { overlaps } from "./preview.ts";
 import { anchor } from "./sockets.ts";
 import { closeTo } from "./actions.ts";
@@ -261,6 +261,7 @@ export function draw(
       if (!run?.gone.has(i) && (p.kind === "plank" || p.kind === "beam"))
         surface(c, p);
     });
+  cables(c, run?.parts ?? ps, run, true);
   if (run) materials(c, run, z, analysisView.diagnostics);
   if (run && analysisView.vectors) {
     c.save();
@@ -363,6 +364,8 @@ export function draw(
     c.restore();
   }
   if (!run) {
+    if (cutter && !selection.link && !selection.multi)
+      rotationArrows(c, shown, ghost ? ps.length : sel, z);
     hints(c, ps, sel, z);
     sockets(c, ps, sel, z, blue);
     if (

@@ -656,11 +656,30 @@ function properties() {
           )
         : "") +
       (p.links ?? [])
-        .map((l, i) =>
-          adjustable(l.type)
-            ? `<details><summary>${names[l.type]} · ${defs[parts()[l.to].kind].name} · Sockets</summary>${(["from", "end"] as const).map((key) => `<label>${key === "from" ? "Start" : "End"} %<input id="${key}${i}" type="number" min="-100" max="100" placeholder="Auto" value="${l[key] === undefined ? "" : Math.round(l[key]! * 100)}"></label>`).join("")}<p>Use −100 to 100 along the long axis. Zero is the center.</p></details>`
-            : "",
-        )
+        .map((l, i) => {
+          const target = parts()[l.to];
+          const title = names[l.type] + " · " + defs[target.kind].name;
+          if (l.type === "drive") {
+            return `<label>${title}<select id="belt${i}">
+            <option value="open" ${l.belt === "open" ? "selected" : ""}>Open</option>
+            <option value="crossed" ${l.belt === "crossed" ? "selected" : ""}>Crossed</option>
+            <option value="direct" ${!l.belt ? "selected" : ""}>Direct · 1×</option></select></label>`;
+          }
+          if (!adjustable(l.type)) return "";
+          const crank =
+            l.type === "rod" && (p.kind === "motor" || target.kind === "motor");
+          return `<details ${crank ? "open" : ""}><summary>${title} · ${crank ? "Crank" : "Sockets"}</summary>${(
+            ["from", "end"] as const
+          )
+            .map((key) => {
+              const start = key === "from",
+                pin = crank && (start ? p : target).kind === "motor";
+              return `<label>${start ? "Start" : "End"}${pin ? " crank" : ""} %<input id="${key}${i}" type="number" min="-100" max="100" placeholder="Auto" value="${l[key] === undefined ? "" : Math.round(l[key]! * 100)}"></label>`;
+            })
+            .join(
+              "",
+            )}<p>${crank ? "100 reaches the rim. Negative values put the pin on the opposite side." : "Use −100 to 100 along the long axis."} Zero is the center.</p></details>`;
+        })
         .join("") +
       (p.links ?? [])
         .map((l, i) =>
@@ -683,6 +702,23 @@ function properties() {
  ${defs[p.kind].round ? "" : '<label>Height<input id="height" type="number" value="' + Math.round(p.h) + '"></label>'}
  <label>Fixed in place<input id="fixed" type="checkbox" ${p.fixed ? "checked" : ""}></label><details open><summary>Materials and behaviour</summary>${controls(p)}</details>${b("apply", "SlidersHorizontal", "Apply", "wide mint", true)}`,
   );
+  const width = $("#width") as HTMLInputElement;
+  const updateRatios = () => {
+    const size = clamp(
+      +width.value,
+      12,
+      defs[p.kind].round ? 200 : Math.max(500, p.w),
+    );
+    p.links?.forEach((l, i) => {
+      if (l.type !== "drive") return;
+      const options = ($("#belt" + i) as HTMLSelectElement).options;
+      const ratio = +(size / parts()[l.to].w).toFixed(2);
+      options[0].text = "Open · " + ratio + "×";
+      options[1].text = "Crossed · −" + ratio + "×";
+    });
+  };
+  width.addEventListener("input", updateRatios);
+  updateRatios();
 }
 function simulate() {
   feedback(editor.run && !paused ? "reset" : "start");
@@ -782,7 +818,15 @@ function connect(id: number, from?: number, end?: number) {
     p.links.push({
       type: k,
       to: id,
-      ...(from !== undefined && adjustable(k) ? { from, end } : {}),
+      ...(k === "drive" ? { belt: "open" as const } : {}),
+      ...(from !== undefined && adjustable(k)
+        ? { from, end }
+        : k === "rod"
+          ? {
+              ...(p.kind === "motor" ? { from: 0.75 } : {}),
+              ...(parts()[id].kind === "motor" ? { end: 0.75 } : {}),
+            }
+          : {}),
     });
     clearSelection();
     editor.sel = -1;
@@ -1643,6 +1687,11 @@ function act(key: string) {
         p.fixed = ($("#fixed") as HTMLInputElement).checked;
         update(p);
         p.links?.forEach((l, i) => {
+          if (l.type === "drive") {
+            const mode = ($("#belt" + i) as HTMLSelectElement).value;
+            if (mode === "open" || mode === "crossed") l.belt = mode;
+            else delete l.belt;
+          }
           if (adjustable(l.type))
             for (const key of ["from", "end"] as const) {
               const val = ($("#" + key + i) as HTMLInputElement).value;

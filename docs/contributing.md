@@ -35,6 +35,10 @@ Run tests/prism.ts through npm test. Verify successive monochromatic bends, full
 
 Run npm test for tests/lab.ts and the campaign solutions in tests/lab-answers.ts. Keep the stock, hint, par and time checks aligned with lab-levels.ts. After npm run build, run node tests/lab.mjs to exercise the new examples, preview toggle, puzzle placement and wiring, hints and narrow screens. Include tests/science.mjs, tests/guides.mjs and the standard browser and Safari checks.
 
+## Motor checks
+
+Run `node tests/drives.mjs` after building to check gear snap, crank editing, live belt ratios, narrow Properties and Reset. The Node suite includes tests/drives.ts for rotation previews, loads, speed ratios and sharing.
+
 ## Interaction changes
 
 Add each stable registry key to exactly one row in interactions.md and describe exceptions to the shared rules. tests/interactions.ts enforces coverage and exercises isolated contacts, fields, loads, replay and legacy launches. Run node --experimental-strip-types tests/pairs.mjs for the longer smoke sweep. Keep positive and negative behavioural tests in npm test. After building, run node tests/contact.mjs to import the Bounce and press fixture in Chrome, verify the crate position from a paused copy and check the Powered trampoline control at 320 pixels.

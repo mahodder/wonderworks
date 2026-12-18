@@ -1,3 +1,4 @@
+import { rotationPreview } from "./drives.ts";
 import { defs, rad, type Part } from "./registry.ts";
 import { anchor, slots, handle } from "./sockets.ts";
 import { selection } from "./assembly.ts";
@@ -111,4 +112,47 @@ export function sockets(
       c.fillText("↕", h.x, h.y + 5 / z);
     }
   c.restore();
+}
+
+export function rotationArrows(c: C, ps: Part[], id: number, z: number) {
+  const preview = rotationPreview(ps, id);
+  if (!preview) return;
+  const { members, blocked, direction, relative } = preview;
+  for (const [i, f] of members) {
+    const p = ps[i];
+    c.save();
+    c.translate(p.x, p.y);
+    const r = Math.max(8 / z, Math.min(p.w, p.h) * 0.34);
+    c.scale(r * (direction * Math.sign(f) || 1), r);
+    c.lineJoin = c.lineCap = "round";
+    c.beginPath();
+    if (blocked || !direction) {
+      c.moveTo(-0.42, -0.42);
+      c.lineTo(0.42, 0.42);
+      c.moveTo(-0.42, 0.42);
+      c.lineTo(0.42, -0.42);
+    } else {
+      if (relative) c.setLineDash([0.32, 0.18]);
+      c.arc(0, 0, 1, -Math.PI, 0);
+    }
+    const ink = () => {
+      c.strokeStyle = "#102938";
+      c.lineWidth = 0.28;
+      c.stroke();
+      c.strokeStyle =
+        blocked || !direction ? "#ff805c" : relative ? "#fff2b1" : "#66ffcc";
+      c.lineWidth = 0.14;
+      c.stroke();
+    };
+    ink();
+    if (!blocked && direction) {
+      c.setLineDash([]);
+      c.beginPath();
+      c.moveTo(0.64, -0.25);
+      c.lineTo(1, 0.13);
+      c.lineTo(1.25, -0.31);
+      ink();
+    }
+    c.restore();
+  }
 }

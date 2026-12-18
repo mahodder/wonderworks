@@ -55,6 +55,8 @@ The default profile and portable version remain unchanged. The new optional fiel
 
 ## Precision workshop
 
+drives.ts builds signed gear and belt groups for both editor arrows and the simulation. New drive links store belt as open or crossed. Absent belt means direct 1∶1, including older v1 saves. Cranks use existing normalized rod from and end fields. A tap creates a 0.75 motor offset, while omitted offsets still mean centre. No migration is required.
+
 sockets.ts defines normalized positions along a part's major axis, world anchors, hit snapping and group transforms. drafting.ts renders the blueprint and socket controls. materials.ts manages short-lived fragments, droplets, force samples and water-wheel contact. finish.ts draws gears, wheel paddles, surfaces and diagnostics. The chain solver also handles flexible rope. Level and example IDs are append-only.
 
 Saves retain version 1 and existing profile keys. Design.scale defaults to 1 and accepts 1.5 or 2. Numeric entries in History undo board sizes alongside part snapshots. Part torque, accel and rolling, and Link from, end, damping and flex, are optional. Unspecified sockets retain the previous hinge midpoint or center attachment. Absent flex keeps the direct rope. Recent and blueprint use per-profile defaults. Thumbnails, motion previews, imports, puzzles and replays use the design's board scale. Older readers can lose larger coordinates or new attributes. No destructive migration runs.

@@ -120,7 +120,17 @@ export function decode(raw: string): Design {
       if (!Array.isArray(p.links) || p.links.length > obj.parts.length * 6)
         invalid();
       q.links = p.links.map(
-        ({ type, to, length, tension, from, end, damping, flex }: Link) => {
+        ({
+          type,
+          to,
+          length,
+          tension,
+          from,
+          end,
+          damping,
+          flex,
+          belt,
+        }: Link) => {
           if (
             ![
               "chain",
@@ -138,6 +148,8 @@ export function decode(raw: string): Design {
           )
             invalid();
           const link: Link = { type, to };
+          if (type === "drive" && (belt === "open" || belt === "crossed"))
+            link.belt = belt;
           if (["rope", "chain", "coil", "rod", "hinge"].includes(type)) {
             if (Number.isFinite(from)) link.from = clamp(from!, -1, 1);
             if (Number.isFinite(end)) link.end = clamp(end!, -1, 1);

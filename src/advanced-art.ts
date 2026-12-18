@@ -429,11 +429,14 @@ export function special(
 import { anchor } from "./sockets.ts";
 import { chainArt } from "./chain.ts";
 import { ropePath } from "./precision.ts";
-export function cables(c: C, ps: Part[], run?: Run) {
+export function cables(c: C, ps: Part[], run?: Run, front = false) {
   c.save();
   ps.forEach((owner, i) =>
     owner.links?.forEach((link) => {
       const { type, to, length } = link;
+      const crank =
+        type === "rod" && (owner.kind === "motor" || ps[to]?.kind === "motor");
+      if (front !== crank) return;
       const p = anchor(owner, link.from),
         q = ps[to] && anchor(ps[to], link.end);
       if (!q || run?.gone.has(i) || run?.gone.has(to)) return;
@@ -452,7 +455,14 @@ export function cables(c: C, ps: Part[], run?: Run) {
       const len = Math.hypot(q.y - p.y, q.x - p.x);
       c.beginPath();
       c.moveTo(0, 0);
-      if (type === "rope") {
+      if (type === "drive" && link.belt) {
+        const a = owner.w * 0.33,
+          b = ps[to].w * 0.33 * (link.belt === "crossed" ? -1 : 1);
+        c.moveTo(0, -a);
+        c.lineTo(len, -b);
+        c.moveTo(len, b);
+        c.lineTo(0, a);
+      } else if (type === "rope") {
         for (const v of points ?? ropePath(p, q, length))
           c.lineTo(v.x - p.x, v.y - p.y);
       } else if (wire) c.bezierCurveTo(len * 0.35, 40, len * 0.65, 40, len, 0);
@@ -480,6 +490,21 @@ export function cables(c: C, ps: Part[], run?: Run) {
         c.strokeStyle = "#ffe490";
         c.lineWidth = 2.2;
         c.stroke();
+      }
+      if (crank) {
+        for (const x of [0, len]) {
+          c.beginPath();
+          c.arc(x, 0, 6, 0, 7);
+          c.fillStyle = "#ffca55";
+          c.fill();
+          c.lineWidth = 2;
+          c.strokeStyle = "#442c1a";
+          c.stroke();
+          c.beginPath();
+          c.arc(x, 0, 2, 0, 7);
+          c.fillStyle = "#65361c";
+          c.fill();
+        }
       }
       if (wire || type === "rope") {
         c.setLineDash([4, 9]);

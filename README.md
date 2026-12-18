@@ -4,6 +4,12 @@ WonderWorks is an offline physics sandbox where you build imaginative machines, 
 
 With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `npm test` and `npm run build` to check the game and create the release files. Open the generated `WonderWorks.html` directly or serve the unpacked web archive over HTTPS and install from the browser after first load.
 
+## Try the motor
+
+- Turn on **Snap** and drag a Gear near a Motor at any angle. Mint arrows show which way the connected parts would turn under power. Dashed arrows show relative direction without a motor. A red cross warns of a conflict. Hold Alt to bypass snapping.
+- Select the Motor, choose **Connect parts → Rigid rod** and tap a loose block. The pin starts at 75% of the radius. Drag from a gold socket instead to choose the centre or either side. In the source part’s **Properties**, try −75%, 0% and 100%. Guide the block between two parallel rails for a piston.
+- Connect a **Drive belt** from a Motor to a distant Flywheel. Set the motor diameter to 100 and the wheel to 50 for twice the speed. Choose **Crossed** in the source’s Properties to reverse the wheel. **Direct** keeps the original 1∶1 speed. An open belt between already meshing gears jams them.
+
 ## Try the new physics
 
 In My Creations choose Import file or code and open [Bounce and press](WonderWorks-Bounce-and-press.json) from the source package. Press Play to compare the two pads and see the plunger count a single hit.

@@ -12,6 +12,7 @@ export function anchor(p: Part, f = 0) {
   return { x: p.x + v.x, y: p.y + v.y };
 }
 export function slots(p: Part, type: LinkType) {
+  if (type === "rod" && p.kind === "motor") return [-0.75, 0, 0.75];
   return adjustable(type) && !defs[p.kind].round && Math.max(p.w, p.h) >= 80
     ? [-1, -0.5, 0, 0.5, 1]
     : [0];

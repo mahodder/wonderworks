@@ -1,3 +1,4 @@
+import { driveGroups } from "./drives.ts";
 import M from "matter-js";
 import type { Part } from "./registry.ts";
 import { offset, anchor } from "./sockets.ts";
@@ -16,13 +17,6 @@ export function mechanics(
   const spans = new Map<number, M.Constraint>();
   const bridges: M.Constraint[] = [];
   const ropes: { joint: M.Constraint; length: number; winch?: number }[] = [];
-  const drivesMap = new Map<number, [number, number][]>();
-  function couple(i: number, j: number, ratio: number) {
-    if (!drivesMap.has(j)) drivesMap.set(j, []);
-    drivesMap.get(j)!.push([i, 1 / ratio]);
-    if (!drivesMap.has(i)) drivesMap.set(i, []);
-    drivesMap.get(i)!.push([j, ratio]);
-  }
   ps.forEach((p, i) => {
     const loads =
       p.kind === "pulley"
@@ -43,10 +37,7 @@ export function mechanics(
         !ps[j]
       )
         continue;
-      if (type === "drive") {
-        couple(i, j, 1);
-        continue;
-      }
+      if (type === "drive") continue;
       const left = anchor(p, link.from),
         right = anchor(ps[j], link.end);
       const dx = right.x - left.x,
@@ -110,18 +101,6 @@ export function mechanics(
         b: joints[1],
         total: joints[0].length + joints[1].length,
       });
-    if (["gear", "motor", "ratchet", "turbine", "waterwheel"].includes(p.kind))
-      ps.forEach((q, j) => {
-        if (
-          j === i ||
-          q.kind !== "gear" ||
-          q.fixed ||
-          (p.kind === "gear" && j < i)
-        )
-          return;
-        if (Math.abs(Math.hypot(p.x - q.x, p.y - q.y) - (p.w + q.w) / 2) < 12)
-          couple(i, j, -p.w / q.w);
-      });
   });
   const paired = new Set(pulleys.flatMap((p) => [p.a, p.b]));
   for (const bridge of bridges) {
@@ -133,30 +112,7 @@ export function mechanics(
       paired.add(b);
     }
   }
-  const motorIds = new Set(
-    ps.flatMap((p, i) =>
-      p.kind === "motor" || p.kind === "rotor" || p.kind === "mixer" ? [i] : [],
-    ),
-  );
-  for (const i of motorIds) if (!drivesMap.has(i)) drivesMap.set(i, []);
-  const groups: { members: Map<number, number>; jam: boolean }[] = [];
-  const seen = new Set<number>();
-  for (const root of [...drivesMap.keys()].sort(
-    (a, b) => ps[a].x - ps[b].x || ps[a].y - ps[b].y,
-  )) {
-    if (seen.has(root)) continue;
-    const members = new Map([[root, 1]]);
-    let jam = false;
-    for (const [i, ratio] of members) {
-      seen.add(i);
-      for (const [j, f] of drivesMap.get(i) ?? []) {
-        if (members.has(j)) {
-          if (Math.abs(members.get(j)! - ratio * f) > 1e-6) jam = true;
-        } else members.set(j, ratio * f);
-      }
-    }
-    groups.push({ members, jam });
-  }
+  const { groups, motorIds } = driveGroups(ps);
   const walls = M.Composite.allBodies(world).filter((b) => b.isStatic);
   function blocked(b: M.Body, w: number) {
     if (b.circleRadius || !w || !b.plugin.axle) return false;

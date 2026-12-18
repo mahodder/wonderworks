@@ -63,7 +63,8 @@ export function bindPointer(
     toast: (s: string) => void;
   },
 ) {
-  let drag = "",
+  let lastRim = -1,
+    drag = "",
     before = "",
     sx = 0,
     sy = 0,
@@ -92,10 +93,12 @@ export function bindPointer(
     );
     if (
       drag &&
+      (result.rim === -1 || result.rim !== lastRim) &&
       ((Number.isFinite(result.guideX) && result.guideX !== pick.guideX) ||
         (Number.isFinite(result.guideY) && result.guideY !== pick.guideY))
     )
       feedback("snap", 0.42);
+    lastRim = result.rim;
     pick.guideX = result.guideX;
     pick.guideY = result.guideY;
     return result.part;
@@ -107,6 +110,7 @@ export function bindPointer(
   }
   function end(cancel = false) {
     if (!drag) return;
+    lastRim = -1;
     pick.guideX = pick.guideY = NaN;
     pick.loupe = false;
     pick.readout = "";

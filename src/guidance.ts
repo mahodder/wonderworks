@@ -214,8 +214,8 @@ export const tips: Record<string, string> = {
     "New lasers shine white. Adjust Intensity and Beam width in Properties. Aim through a prism to split the beam or pick a colour in Properties. A single colour bends without splitting. Pops bubbles and balloons. Aim past a black hole to bend the beam. Pair two wormholes or a black and white hole to send beams across the board. Wire to control it.",
   teapot: "Steam lifts objects above the spout. Wire to switch it on and off.",
   motor:
-    "Place a gear against the rim or add a drive belt to turn another part. A wire lets you switch the motor on and off.",
-  gear: "Mesh with another gear to share rotation. Smaller gears spin faster. An odd closed loop jams.",
+    "Wire a switch for power. Snap a gear to the rim or add a drive belt. A rigid rod uses a rotating pin. Adjust the crank or cross the belt in source Properties.",
+  gear: "Turn on Snap and bring the rim near a motor or gear. Arrows show direction. Smaller gears spin faster. A red cross warns of a conflict.",
   switch:
     "Wire this to a lamp or machine. Tap the toggle during Play to change its state.",
   button: "Hold this button down during Play to power its wires.",

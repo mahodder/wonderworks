@@ -202,6 +202,7 @@ export function thumbnail(
       c.arc(b.position.x, b.position.y, b.circleRadius ?? 5, 0, 7);
       c.fill();
     }
+  cables(c, parts, run, true);
   if (run) drawCaptures(c, run);
   return el.toDataURL();
 }
