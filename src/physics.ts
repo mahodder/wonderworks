@@ -12,6 +12,7 @@ import { Actions } from "./actions.ts";
 import { Trails } from "./motion.ts";
 import { integrate } from "./integration.ts";
 import { Machines } from "./machines.ts";
+import { Drum } from "./winch.ts";
 import { Motors } from "./motor.ts";
 import { mechanics } from "./connections.ts";
 import { Circuit } from "./logic.ts";
@@ -45,6 +46,7 @@ export class Run {
   trails: Trails;
   machines: Machines;
   fields: Fields;
+  drums = new Map<number, Drum>();
   motors: Motors;
   mechanics: ReturnType<typeof mechanics>;
   sound: (k: string, p: number, x?: number, mass?: number) => void;
@@ -110,6 +112,7 @@ export class Run {
       this.bodies,
       world,
       this.motors,
+      this.drums,
       this.actions.ropes,
     );
     // Test extension after free motion on every adaptive substep.

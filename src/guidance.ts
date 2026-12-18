@@ -158,7 +158,8 @@ export const tips: Record<string, string> = {
   nor: "Connect several controls. Power flows only when every control is off.",
   waterwheel:
     "Aim a pump at either side of the rim to turn it. Add a drive belt to a generator.",
-  winch: "Start a rope here. Power reels in the load. Reverse lets rope out.",
+  winch:
+    "Start a rope here and attach a load. Connect a drive belt from a motor, or use the built-in drive. Reverse pays out rope. Set spool size and rope limits in Properties.",
   swing: "Rocks from side to side. Adjust Power for speed.",
   bumper:
     "Place this round bumper in a moving toy’s path. A hit gives the toy an extra push away from the center.",

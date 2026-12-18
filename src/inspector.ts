@@ -140,7 +140,14 @@ export function controls(p: Part) {
     (["blackhole", "planet", "whitehole", "lens", "prism"].includes(p.kind)
       ? slider("strength", "Strength ×", p.strength ?? 1, 0.1, 4, 0.1)
       : adjustable.includes(p.kind)
-        ? slider("strength", "Power ×", p.strength ?? 1, 0.1, 4, 0.1)
+        ? slider(
+            "strength",
+            p.kind === "winch" ? "Built-in speed ×" : "Power ×",
+            p.strength ?? 1,
+            0.1,
+            4,
+            0.1,
+          )
         : "") +
     ((adjustable.includes(p.kind) &&
       !["swing", "sensor", "pump", "teapot"].includes(p.kind)) ||
@@ -163,6 +170,10 @@ export function controls(p: Part) {
       : "") +
     (p.kind === "spring"
       ? check("powered", "Powered trampoline", p.powered !== false)
+      : "") +
+    (p.kind === "winch"
+      ? slider("spool", "Spool diameter", p.spool ?? 40, 10, 60, 1) +
+        `<label>Shortest rope<input id="minRope" type="number" min="1" max="3200" value="${p.minRope ?? 1}"></label><label>Longest rope<input id="maxRope" type="number" min="1" max="3200" value="${p.maxRope ?? 3200}"></label><p>A smaller spool lifts more slowly and carries more. A drive belt replaces the built-in motor. Wire the winch to release it when powered.</p>`
       : "") +
     (p.kind === "motor"
       ? `<label>Power off<select id="stopMode"><option value="brake">Brake</option><option value="coast" ${p.stopMode === "coast" ? "selected" : ""}>Coast</option><option value="lock" ${p.stopMode === "lock" ? "selected" : ""}>Lock</option></select></label><p>Brake slows the drive using motor torque. Coast lets it spin freely. Lock holds every connected axle.</p>`
@@ -218,6 +229,13 @@ export function update(p: Part) {
     if (input(k)) p[k] = clamp(+input(k).value, +input(k).min, +input(k).max);
   for (const k of ["mirror", "flip", "reverse", "frozen"] as const)
     if (input(k)) p[k] = input(k).checked;
+  if (p.kind === "winch") {
+    p.spool = clamp(+input("spool").value, 10, 60);
+    const a = clamp(+input("minRope").value, 1, 3200),
+      b = clamp(+input("maxRope").value || 3200, 1, 3200);
+    p.minRope = Math.min(a, b);
+    p.maxRope = Math.max(a, b);
+  }
   if (p.kind === "motor") {
     const mode = input("stopMode").value;
     p.stopMode = mode === "coast" || mode === "lock" ? mode : "brake";

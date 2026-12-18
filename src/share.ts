@@ -62,6 +62,13 @@ export function decode(raw: string): Design {
       fixed: !!p.fixed,
     };
     if (defs[p.kind].round) q.h = q.w = Math.min(200, q.w);
+    if (q.kind === "winch") {
+      if (Number.isFinite(p.spool)) q.spool = clamp(p.spool!, 10, 60);
+      if (Number.isFinite(p.minRope)) q.minRope = clamp(p.minRope!, 1, 3200);
+      if (Number.isFinite(p.maxRope)) q.maxRope = clamp(p.maxRope!, 1, 3200);
+      if (q.minRope && q.maxRope && q.minRope > q.maxRope)
+        [q.minRope, q.maxRope] = [q.maxRope, q.minRope];
+    }
     if (Number.isSafeInteger(p.group) && p.group! > 0) q.group = p.group;
     if (typeof p.color === "string" && /^#[a-f\d]{6}$/i.test(p.color))
       q.color = p.color;

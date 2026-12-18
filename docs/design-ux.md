@@ -60,3 +60,7 @@ With Snap on, a single moving gear or compatible wheel can join at any angle. Se
 ## Motor feedback
 
 A blue ring and Coasting label follow a freewheeling motor. Gold labels indicate braking, a short Braked confirmation or a lock. A powered motor that cannot turn shows a coral ring and a cause label with an exclamation mark. Reduced motion keeps the ring steady. A low hum uses the machine sound channel. Warnings clear when motion resumes or power switches off.
+
+## Winch controls
+
+With separately wired coasting motors, dashed arrows preview the selected motor driving alone. The spool and rope coils track simulated turns. A gold label marks a hold or travel limit. Red Overload and the motor hum warn about excess lifting demand. Construction crane uses the upper toggle for direction and the lower toggle to hold or release the load.

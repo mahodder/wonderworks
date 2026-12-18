@@ -52,3 +52,7 @@ Run from the project root with dependencies installed. The tool parses source an
 - `npm run -s find -- part laser --file=src/registry.ts --show` selects the catalog entry and lists literal references in that file.
 
 Line ranges are inclusive. Test suggestions use text matches and can miss indirect coverage. Follow the task index for regression requirements. Unknown names exit with status 1. Use node tests/gestures.mjs for pointer cancellation. The dense benchmark measures initial pointer dispatch separately from dragging. Keep the source lookup script in the source archive.
+
+## Winch checks
+
+Run tests/winch.ts through npm test, then node tests/winch.mjs after packaging. Check the two crane toggles, travel stops, overload feedback and 320-pixel Properties. Keep the standalone winch solution and the earlier example order intact.

@@ -84,3 +84,11 @@ Generator rotation above 0.012 produces 2–40 V. Powered electromagnets attract
 ## Motor stops and stalls
 
 Drive supply samples the previous tick’s source voltage with its signal. Coast contributes inertia and drag with no commanded torque. Brake applies the combined braking capacity of unpowered motors, capped at the remaining shared speed to prevent reversal. Lock holds each connected body’s angle after every integration substep, leaving translation free. A fixed member, contradictory ratio, ratchet, lock or projected obstruction gives an immediate warning under power. Otherwise 30 consecutive ticks of negligible angular travel trigger Stalled. The threshold scales down with the commanded speed and available acceleration. This is a motion estimate, not a torque measurement.
+
+## Motor-driven winches
+
+A belt turns the drum inside the winch housing. The belt ratio uses the housing diameter. Rope travel per tick is signed shaft velocity × spool radius / 2, converting Matter’s 60 Hz velocity to 120 Hz ticks. A positive turn winds in unless Reverse is enabled. A standalone winch turns 0.05 radians per tick times Built-in speed, preserving one unit per tick at diameter 40.
+
+For taut direct ropes, the toy load estimate adds each attached body’s mass times the component of gravity along its line times spool radius. Slack and cut lines contribute nothing. A motor supplies 240 game units of torque times its Torque setting and voltage factor. Both values are scaled by their signed shaft ratios before comparison. Excess lifting demand stops the train with Overload. This estimate excludes friction, impacts and indirect loads such as cargo resting on a platform. A coasting shaft can unwind under gravity. Brake arrests the shaft and Lock holds it immediately.
+
+The first rope to reach a configured limit stops all linked drums in that direction. A line starting outside the interval can move back toward it without jumping. A wire to a belted winch holds the drive while low. The housing stays fixed by default.

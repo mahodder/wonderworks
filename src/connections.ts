@@ -1,3 +1,4 @@
+import { Drum } from "./winch.ts";
 import type { Motors, StopCause } from "./motor.ts";
 import { driveGroups } from "./drives.ts";
 import M from "matter-js";
@@ -8,6 +9,7 @@ export function mechanics(
   bs: M.Body[],
   world: M.World,
   motors: Motors,
+  drums: Map<number, Drum>,
   ropeMap = new Map<M.Constraint, import("./registry.ts").Link>(),
 ) {
   const pulleys: {
@@ -18,8 +20,9 @@ export function mechanics(
   }[] = [];
   const spans = new Map<number, M.Constraint>();
   const bridges: M.Constraint[] = [];
-  const ropes: { joint: M.Constraint; length: number; winch?: number }[] = [];
+
   ps.forEach((p, i) => {
+    if (p.kind === "winch") drums.set(i, new Drum(p));
     const loads =
       p.kind === "pulley"
         ? (p.links
@@ -90,12 +93,7 @@ export function mechanics(
         loads.some((l) => l.to === j)
       )
         joints.push(joint);
-      else if (type === "rope")
-        ropes.push({
-          joint,
-          length,
-          winch: p.kind === "winch" ? i : undefined,
-        });
+      else if (type === "rope") drums.get(i)?.lines.push({ joint, link });
     }
     if (joints.length === 2)
       pulleys.push({
@@ -115,6 +113,18 @@ export function mechanics(
     }
   }
   const { groups, motorIds } = driveGroups(ps);
+  const standalone = new Map(drums);
+  const trains = groups.map((group) => {
+    const reels = [];
+    for (const [i, f] of group.members) {
+      const drum = drums.get(i);
+      if (drum) {
+        standalone.delete(i);
+        reels.push({ i, f, drum });
+      }
+    }
+    return { ...group, reels };
+  });
   const walls = M.Composite.allBodies(world).filter((b) => b.isStatic);
   function blocked(b: M.Body, w: number) {
     if (b.circleRadius || !w || !b.plugin.axle) return false;
@@ -173,22 +183,12 @@ export function mechanics(
       ropeMap.get(a)!.length = a.length;
       ropeMap.get(b)!.length = b.length;
     }
-    for (const rope of ropes) {
-      const { joint, winch } = rope;
-      if (paired.has(joint)) continue;
-      if (winch !== undefined && on[winch]) {
-        const p = ps[winch];
-        rope.length = Math.max(
-          1,
-          Math.min(
-            3200,
-            rope.length + (p.reverse ? 1 : -1) * (p.strength ?? 1),
-          ),
-        );
-        const link = ropeMap.get(joint);
-        if (link) link.length = rope.length;
+    for (const [i, drum] of standalone) {
+      drum.status = "";
+      if (on[i]) {
+        const turn = drum.allowed((ps[i].strength ?? 1) / 20, ropeMap);
+        drum.move(turn, ropeMap);
       }
-      joint.length = rope.length;
     }
     ps.forEach((p, i) => {
       if (p.kind === "swing" && !bs[i].isStatic) {
@@ -203,7 +203,7 @@ export function mechanics(
     });
     phase++;
     motors.held.clear();
-    for (const { members, jam } of groups) {
+    for (const { members, jam, reels } of trains) {
       let inertia = 0,
         momentum = 0,
         limit = Infinity;
@@ -211,6 +211,10 @@ export function mechanics(
       let hold = false;
       for (const [i, f] of members) {
         const b = bs[i];
+        if (drums.has(i)) {
+          limit = Math.min(limit, 0.3 / Math.abs(f));
+          continue;
+        }
         if (b.isStatic) {
           cause ??= "Fixed";
           continue;
@@ -225,7 +229,8 @@ export function mechanics(
         limit = Math.min(limit, 0.3 / Math.abs(f));
       }
       const shared = inertia ? momentum / inertia : 0;
-      let delta = 0,
+      let torque = 0,
+        delta = 0,
         braking = 0;
       for (const [i, f] of members) {
         if (!motorIds.has(i) || !bs[i].collisionFilter.mask) continue;
@@ -246,6 +251,9 @@ export function mechanics(
         const goal = on[i]
           ? ((p.reverse ? -1 : 1) * 0.045 * (p.strength ?? 1) * supply) / f
           : 0;
+        if (on[i])
+          torque +=
+            Math.sign(goal) * 240 * (p.torque ?? 1) * Math.abs(f) * supply;
         const cap = Math.min(
           (0.008 * (p.accel ?? 1)) / Math.abs(f),
           (500 * (p.torque ?? 1) * Math.abs(f)) / (inertia || Infinity),
@@ -261,15 +269,48 @@ export function mechanics(
           if (Math.abs(shared * f) > 0.0001) state.flash = 48;
         } else delta += Math.max(-cap, Math.min(cap, goal - shared));
       }
+      let demand = 0;
+      for (const { i, f, drum } of reels) {
+        drum.status = "";
+        if (!on[i]) {
+          cause ??= "Held";
+          drum.status = "Held";
+          continue;
+        }
+        const load = drum.load(ropeMap, gravity);
+        if (Number.isFinite(load)) demand += load * f * drum.sign;
+        else if ((shared + delta) * f * drum.sign > 0) cause ??= "Blocked";
+      }
+      // Load torque and motor capacity are both reflected to the group's root.
+      // A released shaft can be back-driven by a hanging load.
+      if (demand && !cause) {
+        if (torque * demand > 0 && Math.abs(torque) < Math.abs(demand)) {
+          cause = "Overload";
+          for (const { drum } of reels) drum.status = "Overload";
+        } else if (!torque && !braking && inertia) {
+          const unwind = Math.sign(demand);
+          const room = Math.max(0, 0.09 + shared * unwind);
+          delta -= unwind * Math.min(room, 0.003, Math.abs(demand) / inertia);
+        }
+      }
       const driven = shared + delta;
-      const w =
+      let w =
         Math.sign(driven) *
         Math.min(limit, Math.max(0, Math.abs(driven) - braking));
+      if (!cause)
+        for (const { f, drum } of reels) {
+          const turn = drum.allowed((w * f) / 2, ropeMap);
+          w = (turn * 2) / f;
+          if (drum.status) cause = drum.status;
+        }
       for (const [i, f] of members) {
         if (ps[i].kind === "ratchet" && w * f < 0) cause ??= "Ratchet";
         else if (blocked(bs[i], w * f)) cause ??= "Blocked";
       }
+      if (!cause)
+        for (const { f, drum } of reels) drum.move((w * f) / 2, ropeMap);
       for (const [i, f] of members) {
+        if (drums.has(i)) continue;
         const state = motors.states.get(i);
         if (state) state.cause = cause;
         if (!bs[i].isStatic && bs[i].collisionFilter.mask) {

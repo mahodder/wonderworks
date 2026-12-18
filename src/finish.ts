@@ -272,14 +272,14 @@ export function motorBadges(
   H: number,
   reduced: boolean,
 ) {
-  if (!run.motors.states.size) return;
+  if (!run.motors.states.size && !run.drums.size) return;
   c.save();
   c.scale(1 / z, 1 / z);
   c.font = "800 12px Nunito";
   c.textAlign = "center";
   c.textBaseline = "middle";
-  for (const [i, state] of run.motors.states) {
-    if (!state.label || run.gone.has(i)) continue;
+  function badge(i: number, state: { label: string; warning: boolean }) {
+    if (!state.label || run.gone.has(i)) return;
     const p = run.parts[i],
       x = p.x * z,
       y = p.y * z,
@@ -308,5 +308,9 @@ export function motorBadges(
     c.fillStyle = tone;
     c.fillText(text, left, top + 0.5);
   }
+  for (const [i, state] of run.motors.states) badge(i, state);
+  for (const [i, drum] of run.drums)
+    if (drum.status)
+      badge(i, { label: drum.status, warning: drum.status === "Overload" });
   c.restore();
 }

@@ -9,6 +9,7 @@ export type PartFrame = {
   clock?: number;
   progress?: number;
   edge?: number;
+  wound?: number;
   ropeLength?: number;
   needle?: number;
   count?: number;
@@ -115,6 +116,11 @@ export class PartAnimation {
         if (k === "voltmeter" || k === "ammeter") {
           const val = r.power.reading(i, k);
           s.needle = (s.needle ?? 0) + (val - (s.needle ?? 0)) * 0.12;
+        }
+        if (k === "winch") {
+          const drum = r.drums.get(i)!;
+          s.travel = drum.angle;
+          s.wound = drum.wound;
         }
         if (k === "pulley") {
           const rope = p.links?.find(

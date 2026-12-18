@@ -77,20 +77,30 @@ export function rotationPreview(ps: Part[], id: number) {
   const motors = [...members.keys()].filter((i) => motorIds.has(i));
   const sign = (i: number) =>
     Math.sign(members.get(i)!) * (ps[i].reverse ? -1 : 1);
+  // Independently switched freewheeling motors can take turns driving a hoist.
+  // Preview the selected input without assuming both switches are on.
+  const alternating =
+    motors.length > 1 &&
+    motors.every(
+      (i) =>
+        ps[i].stopMode === "coast" &&
+        ps.some((p) => p.links?.some((l) => l.type === "wire" && l.to === i)),
+    );
   const direction = motors.length
-    ? sign(motors[0])
+    ? sign(motors.includes(id) ? id : motors[0])
     : Math.sign(members.get(id)!);
   const blocked =
     jam ||
     [...members].some(
       ([i, f]) =>
-        ps[i].fixed ||
+        (ps[i].fixed && ps[i].kind !== "winch") ||
         (motors.length && ps[i].kind === "ratchet" && direction * f < 0),
     );
   return {
     members,
     blocked,
-    relative: !motors.length,
-    direction: motors.some((i) => sign(i) !== direction) ? 0 : direction,
+    relative: !motors.length || alternating,
+    direction:
+      !alternating && motors.some((i) => sign(i) !== direction) ? 0 : direction,
   };
 }

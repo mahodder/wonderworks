@@ -122,3 +122,7 @@ The remaining parts use the same per-run animation map. Local contact points com
 ## Motor stop settings
 
 Motor stopMode is optional in v1 profiles and WW1 projects. Missing or unrecognised values use brake. Other options are coast and lock. No migration is required. Each Run owns its Motors readings and locked angles. The solver records mechanical causes, then motor.ts samples motion after integration. Reset and timeline reconstruction rebuild these readings.
+
+## Winch projects
+
+Each Run owns the drum angle, wound length, live rope references and status in winch.ts. The solver updates only the run’s link lengths. A fixed housing accepts incoming drive links without fixing the shaft. The optional winch fields spool (10–60), minRope and maxRope (1–3200) stay in v1 and WW1. Missing fields use 40, 1 and 3200 respectively. Reversed limits are sorted. No migration is required. Construction crane is appended at example index 24.

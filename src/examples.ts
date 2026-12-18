@@ -831,7 +831,10 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   winch: [
     ["crate", "Start a rope at the winch and end it on the crate below."],
-    ["button", "Wire a button to the winch to lift only while pressed."],
+    [
+      "motor",
+      "Belt a motor to the winch. Increase torque or reduce spool diameter if it overloads.",
+    ],
   ],
   bumper: [
     [

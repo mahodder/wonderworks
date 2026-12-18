@@ -1,7 +1,16 @@
 import M from "matter-js";
 import type { Part } from "./registry.ts";
 
-export type StopCause = "Jammed" | "Fixed" | "Ratchet" | "Blocked" | "Locked";
+export type StopCause =
+  | "Jammed"
+  | "Fixed"
+  | "Ratchet"
+  | "Blocked"
+  | "Locked"
+  | "Upper limit"
+  | "Lower limit"
+  | "Overload"
+  | "Held";
 type MotorState = {
   label: StopCause | "Coasting" | "Braking" | "Braked" | "Stalled" | "";
   warning: boolean;
@@ -59,7 +68,9 @@ export class Motors {
       state.slow =
         !state.cause && travel < state.threshold ? state.slow + 1 : 0;
       state.label = state.cause ?? (state.slow >= 30 ? "Stalled" : "");
-      state.warning = !!state.label;
+      state.warning =
+        !!state.label &&
+        !["Upper limit", "Lower limit", "Held"].includes(state.label);
     }
   }
 }

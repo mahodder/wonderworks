@@ -4,6 +4,14 @@ WonderWorks is an offline physics sandbox where you build imaginative machines, 
 
 With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `npm test` and `npm run build` to check the game and create the release files. Open the generated `WonderWorks.html` directly or serve the unpacked web archive over HTTPS and install from the browser after first load.
 
+## Operate the construction crane
+
+Open **Example Machines → Construction crane → Play**. The crate rises until the sensor rings the bell and lights the bulb near the top. The upper toggle on the left switches between raising and lowering. Turn the lower toggle off to hold the crate and back on to resume.
+
+To build your own, connect a **Drive belt** from a Motor to a Winch. Start a **Rope** at the Winch and tap a movable load below. In Winch Properties set **Spool diameter**, **Shortest rope** and **Longest rope**. A wider spool lifts faster. If you see **Overload**, shrink the spool, increase motor torque or use a reduction gear. Reverse the motor or cross the belt to lower the load.
+
+Wire a toggle to the motor to compare Brake, Coast and Lock. Coast allows a suspended load to pull rope back out. A separate toggle wired to the winch can hold the entire drive. Without a belt, the winch uses its built-in drive.
+
 ## Try the motor
 
 - Turn on **Snap** and drag a Gear near a Motor at any angle. Mint arrows show which way the connected parts would turn under power. Dashed arrows show relative direction without a motor. A red cross warns of a conflict. Hold Alt to bypass snapping.

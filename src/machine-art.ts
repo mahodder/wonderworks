@@ -226,10 +226,35 @@ export function machineArt(
     } else if (k === "winch" || k === "pulley") {
       dot(0, 0, 37, recess, 2);
       if (k === "winch") {
-        for (let i = 0; i < 5; i++) {
-          dot(0, 0, 34 - i * 4, bronze, 1.7);
+        dot(0, 0, 34, bronze, 1.7);
+        const core = 9 + (p.spool ?? 40) * 0.2;
+        dot(0, 0, core, metal, 1.5);
+        c.rotate((frame?.travel ?? 0) * (!!p.mirror !== !!p.flip ? -1 : 1));
+        const wraps = Math.max(
+          0.35,
+          Math.min(
+            (33 - core) / 3,
+            2 + (frame?.wound ?? 0) / (Math.PI * (p.spool ?? 40)),
+          ),
+        );
+        c.beginPath();
+        for (let j = 0; j <= Math.ceil(wraps * 40); j++) {
+          const turn = Math.min(wraps, j / 40),
+            r = core + 3 * turn,
+            a = -2 * Math.PI * turn;
+          c.lineTo(r * Math.cos(a), r * Math.sin(a));
         }
-        c.rotate(frame ? frame.travel * 0.026 : on ? t * 0.04 : 0);
+        c.lineWidth = 3.6;
+        c.strokeStyle = ink;
+        c.stroke();
+        c.lineWidth = 2.3;
+        c.strokeStyle = "#ffbe62";
+        c.stroke();
+        c.setLineDash([2, 4]);
+        c.lineWidth = 1.25;
+        c.strokeStyle = cream;
+        c.stroke();
+        c.setLineDash([]);
         box(-5, -37, 10, 40, 3, rim, 2);
         screw(0, -33, 6);
       } else {

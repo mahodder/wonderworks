@@ -221,7 +221,7 @@ export function draw(
         run?.currentNote(i),
         reduce ? undefined : run?.living.poses.get(i),
         reduce
-          ? motion && p.kind === "motor"
+          ? motion && (p.kind === "motor" || p.kind === "winch")
             ? { ...motion, reduced: true }
             : undefined
           : motion,

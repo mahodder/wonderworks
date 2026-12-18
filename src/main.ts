@@ -1224,7 +1224,10 @@ function act(key: string) {
       if (customStart) return start(customStart);
       return act("level:" + design.level);
     case "example":
-      return start({ ...examples[i], level: -1 });
+      start({ ...examples[i], level: -1 });
+      if (examples[i].title === "Construction crane")
+        toast("Play to lift · Top toggle reverses · Bottom toggle holds");
+      return;
     case "load":
       return start(data.saves[i]);
     case "remove":

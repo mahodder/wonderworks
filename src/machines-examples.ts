@@ -377,4 +377,43 @@ examples.push(
       p("platform", 827, 452),
     ],
   },
+  {
+    title: "Construction crane",
+    parts: [
+      wired(p("switch", 105, 340), 1, 3),
+      wired(p("not", 250, 340), 2),
+      {
+        ...p("motor", 255, 110),
+        stopMode: "coast",
+        links: [{ type: "drive", to: 4, belt: "open" }],
+      },
+      {
+        ...p("motor", 255, 224),
+        reverse: true,
+        stopMode: "coast",
+        links: [{ type: "drive", to: 4, belt: "open" }],
+      },
+      {
+        ...p("winch", 745, 129),
+        spool: 50,
+        minRope: 130,
+        maxRope: 380,
+        links: [{ type: "rope", to: 5 }],
+      },
+      p("crate", 745, 509),
+      wired({ ...p("switch", 105, 450), reverse: true }, 4),
+      wired({ ...p("sensor", 899, 260, -90), strength: 0.9 }, 8, 9),
+      p("bell", 897, 137),
+      p("lamp", 898, 391),
+      p("beam", 468, 558, 0, 290, 42),
+      p("beam", 426, 300, 90, 474, 32),
+      p("beam", 510, 300, 90, 474, 32),
+      ...[0, 1, 2, 3, 4].map((i) =>
+        p("beam", 468, 139 + i * 88, i % 2 ? 53 : -53, 108, 16),
+      ),
+      p("beam", 495, 50, 0, 605, 26),
+      p("beam", 602, 194, -55, 335, 22),
+      p("platform", 745, 556, 0, 181, 28),
+    ],
+  },
 );

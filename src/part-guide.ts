@@ -19,7 +19,11 @@ export function partGuide(
     const links = [
       sendsPower.includes(current) ? "Sends power" : "",
       takesPower.includes(current) ? "Takes power" : "",
-      drives.includes(current) ? "Drives a belt" : "",
+      current === "winch"
+        ? "Accepts a drive belt"
+        : drives.includes(current)
+          ? "Drives a belt"
+          : "",
     ].filter(Boolean);
     dialog.innerHTML = `
  <div class="row">

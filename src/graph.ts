@@ -13,7 +13,8 @@ export function possible(p: Part, q: Part, type: LinkType) {
   if (type === "chain" || type === "rope") return true;
   if (type === "wire")
     return sendsPower.includes(p.kind) && takesPower.includes(q.kind);
-  if (type === "drive") return drives.includes(p.kind) && !q.fixed;
+  if (type === "drive")
+    return drives.includes(p.kind) && (!q.fixed || q.kind === "winch");
   return !p.fixed || !q.fixed;
 }
 // Preserve only internal endpoints when copying a subset or removing parts.
