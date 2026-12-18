@@ -1,5 +1,7 @@
 # Task index
 
+For project priorities and the next experiment, start with the [roadmap](roadmap.md). See [features](features.md) for what already works.
+
 Start with `npm run -s find -- symbol subset`, `action rename` or `part laser` using the same command prefix. Add `--show` for definitions or `--file=src/graph.ts` to narrow results. [Commands and limits](contributing.md#source-lookup).
 
 Files below are relative to src and tests. Follow the relevant guide section. Run npm run check and node tests/browser.mjs, plus the required rendering checks in AGENTS.md.

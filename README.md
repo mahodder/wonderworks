@@ -2,6 +2,8 @@
 
 WonderWorks is an offline physics sandbox where you build imaginative machines, create chain reactions, experiment with electricity and light, and solve mechanical puzzles. Built with TypeScript, HTML5 Canvas, and Matter.js.
 
+Explore the [current features](docs/features.md) or read the [roadmap](docs/roadmap.md) for the next play experiment and development priorities.
+
 With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `npm test` and `npm run build` to check the game and create the release files. Open the generated `WonderWorks.html` directly or serve the unpacked web archive over HTTPS and install from the browser after first load.
 
 ## Play and discovery
