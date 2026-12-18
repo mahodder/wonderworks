@@ -1,5 +1,5 @@
-import { instruments, type Part } from "./registry.ts";
-import { local } from "./builder.ts";
+import { instruments, rad, type Part } from "./registry.ts";
+
 export class Circuit {
   sources: number[][];
   active: boolean[];
@@ -29,6 +29,7 @@ export class Circuit {
     rings: Set<number>,
     sound: (k: string, p: number, x?: number, mass?: number) => void,
   ) {
+    let targets: number[] | undefined;
     const prev = this.active;
     this.active = parts.map((p, i) => {
       if (gone.has(i)) return false;
@@ -76,19 +77,28 @@ export class Circuit {
           this.elapsed[i] = free || any ? this.elapsed[i] + 1 : 0;
           return Math.floor(this.elapsed[i] / period) % 2 === 1;
         case "plate":
-        case "sensor":
-          return parts.some((q, j) => {
-            if (i === j || q.fixed || gone.has(j)) return false;
-            const [x, y] = local(p, q.x, q.y);
-            return (
-              Math.abs(x) < (p.w + q.w) / 2 &&
-              y < 0 &&
-              -y <
-                p.h / 2 +
-                  q.h / 2 +
-                  (p.kind === "plate" ? 5 : 180 * (p.strength ?? 1))
-            );
-          });
+        case "sensor": {
+          // All detectors sample the same live candidates, in design order.
+          if (!targets) {
+            targets = [];
+            for (let j = 0; j < parts.length; j++)
+              if (!parts[j].fixed && !gone.has(j)) targets.push(j);
+          }
+          const angle = rad(p.a),
+            cos = Math.cos(angle),
+            sin = Math.sin(angle);
+          const reach = p.kind === "plate" ? 5 : 180 * (p.strength ?? 1);
+          for (const j of targets) {
+            if (i === j) continue;
+            const q = parts[j];
+            const dx = q.x - p.x,
+              dy = q.y - p.y;
+            if (Math.abs(dx * cos + dy * sin) >= (p.w + q.w) / 2) continue;
+            const y = dy * cos - dx * sin;
+            if (y < 0 && -y < p.h / 2 + q.h / 2 + reach) return true;
+          }
+          return false;
+        }
         case "nand":
           return !ins.length || !ins.every((j) => prev[j]);
         case "nor":

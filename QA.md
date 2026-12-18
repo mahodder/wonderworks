@@ -5,7 +5,7 @@ See [contributing](docs/contributing.md) for commands and [release history](docs
 1. Run npm run check with Node 24. Verify all campaign solutions, example launches, challenges, guide coverage, portable round trips, replay and graph operations. Use the pair sweep after interaction changes.
 2. Run node tests/browser.mjs against the build. Verify standalone launch, offline reload, touch at 320 and 390 CSS pixels, landscape, keyboard input, drag, placement, handles, undo, save, pause and reset. Use tests/gestures.mjs for cancellation, blur, second touch and one undo per drag.
 3. Run tests/storage.mjs and tests/workshop.mjs with Node for old saves, profile switching, failed writes, gallery filters, custom puzzles and clips. Check the original player's stars, settings, saved machines, components and draft after switching back. Exercise failed name creation, failed activation, retry and reload.
-4. For rendering changes run Safari, performance and relevant feature scripts. Check all ten environments in both builds. Measure dense scenes separately from other browser tests.
+4. For rendering changes run Safari, performance and relevant feature scripts. Check all ten environments in both builds. Measure dense scenes separately from other browser tests. See the [dense benchmark comparison](docs/history/dense-performance.md) for timings and test conditions.
 5. Run unzip -t on both ZIPs. Verify index.html at web root, standalone assets and credits, and source inclusion of navigate.mjs and both TypeScript configurations. Exclude node_modules. Test an installation after the first online load where supported.
 
 ## Current known limits

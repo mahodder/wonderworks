@@ -365,6 +365,7 @@ function refresh() {
   editor.ghost = undefined;
   renderControls();
 }
+let traySignature = "";
 function renderControls() {
   if (!menu.hidden) {
     menu.innerHTML = home(
@@ -521,6 +522,17 @@ function renderControls() {
                 defs[k].group === category ||
                 (category === "Action" && k === "balloon"),
             );
+  // Selection and pointer changes often leave the entire illustrated tray intact.
+  const stock = l ? keys.map(left) : undefined;
+  const signature = JSON.stringify([
+    collapsed,
+    category,
+    editor.kind,
+    keys,
+    stock,
+  ]);
+  if (tray.firstChild && signature === traySignature) return;
+  traySignature = signature;
   tray.innerHTML =
     b(
       "collapse",
@@ -537,8 +549,8 @@ function renderControls() {
         '<div id="tray">' +
         keys
           .map(
-            (k) =>
-              `<button class="part paper ${editor.kind === k ? "on" : ""}" data-kind="${k}" ${left(k) <= 0 ? "disabled" : ""}><img draggable="false" src="${images[k]}" alt="">${defs[k].name}${l ? " ×" + left(k) : ""}</button>`,
+            (k, i) =>
+              `<button class="part paper ${editor.kind === k ? "on" : ""}" data-kind="${k}" ${stock && stock[i] <= 0 ? "disabled" : ""}><img draggable="false" src="${images[k]}" alt="">${defs[k].name}${stock ? " ×" + stock[i] : ""}</button>`,
           )
           .join("") +
         "</div>" +

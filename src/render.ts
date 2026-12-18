@@ -178,7 +178,16 @@ export function draw(
     if (blue) return sketch(c, p, z, i === sel);
     const still = reduce && !!run;
     const motion = run?.animation.get(i);
-    if (!(ps.length >= 40 && sprite(c, p, reduce ? undefined : motion)))
+    if (!(
+      ps.length >= 24 &&
+      sprite(
+        c,
+        p,
+        ps.length,
+        reduce ? undefined : motion,
+        run?.circuit.active[i],
+      )
+    ))
       toy(
         c,
         p,
