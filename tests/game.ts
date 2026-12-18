@@ -1,0 +1,155 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { Run } from "../src/physics.ts";
+import { levels, examples, wired } from "../src/levels.ts";
+import { part as p, defs, type Part } from "../src/registry.ts";
+import { History } from "../src/builder.ts";
+const answers: Part[][] = [
+  [p("plank", 300, 210, 35)],
+  [p("belt", 390, 300, 20)],
+  [{ ...p("spring", 270, 460, 25), powered: true }],
+  [p("ice", 375, 170, 35)],
+  [p("plank", 245, 210, 45), p("plank", 755, 210, -45)],
+  [wired(p("battery", 240, 245), 0)],
+  [p("plank", 260, 190, 35)],
+  [wired(p("plate", 335, 410), 0)],
+  [
+    wired(p("battery", 170, 100), 3),
+    wired(p("timer", 170, 380), 3),
+    wired(p("and", 465, 240), 0),
+  ],
+  [wired(p("timer", 230, 240), 2), wired(p("counter", 450, 240), 0)],
+  [p("pump", 750, 120)],
+  [p("portal", 160, 190), p("portal", 820, 210)],
+  [p("cheese", 920, 568)],
+  [p("plank", 270, 210, 35)],
+  [p("plank", 700, 210, -35)],
+  [p("plank", 290, 210, 35)],
+  [p("fan", 260, 540, 0, 150)],
+  [p("plank", 290, 210, 35), p("plank", 710, 210, -35)],
+  [p("scissors", 500, 485), wired(p("battery", 240, 420), 3)],
+  [p("scissors", 500, 195), wired(p("timer", 250, 325), 3)],
+  [
+    p("scissors", 400, 205),
+    p("scissors", 600, 205),
+    wired(p("battery", 500, 430), 3, 4),
+  ],
+  [{ ...p("winch", 460, 65), links: [{ type: "rope", to: 0 }] }],
+  [{ ...p("beam", 460, 65), links: [{ type: "coil", to: 0, length: 45 }] }],
+  [p("plank", 260, 190, 35)],
+  [p("cheese", 920, 568)],
+  [p("pool", 500, 435)],
+  [p("portal", 150, 240), p("portal", 815, 180)],
+  [p("gravity", 380, 310, 0, 180, 400)],
+  [p("teapot", 410, 410)],
+  [p("pump", 420, 160)],
+  [p("pump", 500, 120)],
+  [p("wind", 280, 240)],
+  [
+    { ...p("turbine", 290, 300), links: [{ type: "drive", to: 3 }] },
+    wired(p("generator", 500, 240), 0),
+  ],
+  [p("laser", 200, 240)],
+  [wired(p("battery", 210, 240), 1)],
+  [wired(p("battery", 180, 150), 2)],
+  [wired(p("battery", 150, 240), 2)],
+  [p("wall", 300, 240)],
+  [wired(p("timer", 180, 240), 2)],
+  [{ ...p("motor", 335, 285), links: [{ type: "drive", to: 0 }] }],
+  [{ ...p("motor", 335, 285), links: [{ type: "drive", to: 0 }] }],
+  [p("motor", 411, 300)],
+  [{ ...p("motor", 335, 285), links: [{ type: "drive", to: 1 }] }],
+  [p("golf", 500, 100)],
+  [320, 500, 680].map((x) => p("marble", x, 120)),
+  [p("laser", 200, 155), p("laser", 200, 445)],
+  [p("pump", 280, 120), p("pump", 720, 120)],
+  [p("portal", 150, 345), p("portal", 800, 380)],
+  [p("teapot", 265, 440), p("wind", 695, 280)],
+  [
+    p("laser", 160, 120),
+    p("laser", 160, 360),
+    wired(p("battery", 155, 500), 4),
+  ],
+];
+import { labAnswers } from "./lab-answers.ts";
+answers.push(...labAnswers);
+levels.forEach((l, i) =>
+  test(l.title, () => {
+    const empty = new Run(l.setup),
+      r = new Run([...l.setup, ...answers[i]]);
+    for (let t = 0; t < 600; t++) {
+      empty.step();
+      assert(!l.win(empty));
+    }
+    for (const [j, q] of answers[i].entries()) {
+      assert(
+        l.stock[q.kind] >= answers[i].filter((a) => a.kind === q.kind).length,
+      );
+    }
+    for (let t = 0; t < l.bonus * 120 && !l.win(r); t++) r.step();
+    assert(l.win(r));
+    assert(answers[i].length <= l.par);
+  }),
+);
+examples.forEach((e) =>
+  test(e.title, () => {
+    const original = structuredClone(e.parts),
+      r = new Run(e.parts);
+    for (let i = 0; i < 1500; i++) r.step();
+    assert(r.rings.size);
+    assert.deepEqual(e.parts, original);
+    if (e.title.startsWith("Domino"))
+      assert(
+        r.parts.filter((p) => p.kind === "domino" && p.a > 15).length >= 15,
+      );
+  }),
+);
+test("registry and undo", () => {
+  const h = new History(),
+    ps = Object.keys(defs).map((k) => p(k, 500, 300));
+  assert(ps.length >= 25);
+  for (const q of ps) {
+    const r = new Run([q]);
+    for (let i = 0; i < 160; i++) r.step();
+    assert(Number.isFinite(r.parts[0].y));
+  }
+  h.record("[]", ps);
+  assert.deepEqual(h.move(ps, false), []);
+  assert.deepEqual(h.move([], true), ps);
+});
+test("portrait board keeps its floor", () => {
+  const r = new Run([p("crate", 300, 710)], 1, undefined, {
+    width: 600,
+    height: 1000,
+  });
+  for (let i = 0; i < 360; i++) r.step();
+  assert(Math.abs(r.parts[0].y - 968) < 1);
+});
+test("magnet only attracts steel", () => {
+  const r = new Run(
+    [p("magnet", 500, 300), p("steel", 340, 300), p("wood", 660, 300)],
+    0,
+  );
+  for (let i = 0; i < 30; i++) r.step();
+  assert(r.parts[1].x > 370);
+  assert.equal(r.parts[2].x, 660);
+});
+test("air jet lifts and pivot holds", () => {
+  const r = new Run([
+    p("fan", 300, 500),
+    p("marble", 300, 400),
+    p("pivot", 600, 400),
+    p("steel", 660, 200),
+  ]);
+  for (let i = 0; i < 120; i++) r.step();
+  assert(r.parts[1].y < 350);
+  assert(Math.abs(r.parts[2].y - 400) < 2);
+  assert(Math.abs(r.parts[2].a) > 1);
+});
+test("balloon rises then pops without destroying its design", () => {
+  const ps = [p("balloon", 300, 450)];
+  const r = new Run(ps);
+  for (let i = 0; i < 400; i++) r.step();
+  assert(r.gone.has(0));
+  assert.equal(ps[0].y, 450);
+});

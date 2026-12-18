@@ -1,2 +1,174 @@
-# wonderworks
+# WonderWorks
+
 WonderWorks is an offline physics sandbox where you build imaginative machines, create chain reactions, experiment with electricity and light, and solve mechanical puzzles. Built with TypeScript, HTML5 Canvas, and Matter.js.
+
+With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `npm test` and `npm run build` to check the game and create the release files. Open the generated `WonderWorks.html` directly or serve the unpacked web archive over HTTPS and install from the browser after first load.
+
+## Try the new physics
+
+In My Creations choose Import file or code and open [Bounce and press](WonderWorks-Bounce-and-press.json) from the source package. Press Play to compare the two pads and see the plunger count a single hit.
+
+Drop a tennis ball on a trampoline. Each bounce gets smaller until the ball rests. To keep launching it, open Properties and enable **Powered trampoline**. A lightning bolt marks powered pads. Older saved trampolines, Air circus and the Up and away puzzle keep the boost. Turn it off in an older creation to try passive bounces.
+
+Wire a **Plunger** to a light bulb. Drop a crate or ball on the red handle to push it down. The lamp stays on under load. The handle rises when the load leaves. Taps and wires still work.
+
+Try slack rope on a winch, a heavy weight on a lift, a car on ice or a bucket dipped into water. A stalled spinner needs clearance. Older saves still open, but check timing-sensitive machines after the change. Paused copies restart the water fill and moving controls.
+
+[How parts interact](docs/interactions.md) covers every part family, shared rules and how to test new items.
+
+## Try the light and power labs
+
+Open Example Machines and play Colour orchestra. Switch off one colour at a time and watch the mixed beam change. Try Light in a loop for optical fibre and polarisation. The charging bench shows how stored power changes over time. Lightning lift sends power across a gap.
+
+Find Laser under Action and the new optics under Science. Select a source and open Properties to adjust intensity and width. Use Settings → Preview beams to hide or restore the dashed aiming paths. For circuits, select a source, choose Connect parts → Wire and tap the receiving part. Find the new meters and magnets under Power.
+
+Puzzle Workshop levels 51–70 each have an optional hint. Earlier saves still open. Check old laser routes through Glass panel and Water because both now refract light.
+
+## Experiment with two prisms
+
+Open **Example Machines → Newton’s single colour**. Red and green end at sensors. Only blue reaches the second prism. Watch it bend again and stay blue.
+
+In **Back to white**, an inverted prism catches all three colours and powers a white sensor. Reset and move the second prism up until blue misses. Press Play to see which colours remain.
+
+New lasers shine white by default. Use **Properties → Light colour** to choose red, green or blue. Place a prism in the beam. Duplicate it, check **Invert prism**, and place it downstream across all three rays. Keep both Strength settings equal. Move the second prism closer if the fan is too wide.
+
+Older saves load with their existing parts and colours. Lasers without a saved colour are red. If a machine depended on a coloured beam splitting, change the laser to White and realign its targets. The simulation uses three ideal colours. It omits slight spreading within a colour band.
+
+## Route a laser through holes
+
+Open **Example Machines → Rainbow wormholes** and press Play. The prism sends green and blue straight to their targets. Red travels through two wormholes on channel 1, enters a black hole and emerges from the white hole on channel 2. All three sensors must agree to ring the bell. Reset and rotate the white hole to see how the last beam changes.
+
+In **Science**, place two wormholes with matching channel numbers. Aim a laser at the centre of one. Light keeps its colour and travel direction through the jump. For a turn, pair a black hole and a white hole on the same channel. Rotate the white hole to point its arrow at the target. Each prism branch can take a different path.
+
+## Workshop space and timeline
+
+New Creative boards fit the wooden frame with the parts tray open. For a current draft or older machine, return to construction and choose **Settings → Fit board to frame**. This changes the physics boundaries while keeping part coordinates. Use Undo to restore the previous floor. The saved shape stays the same when you resize the window. Hiding the tray or pressing Play enlarges the framed surface without moving the walls. If a refit would cut off parts, move them inside the new bounds first.
+
+During Pause, use **×** on the time slider to hide it. The **Show timeline** clock in the header brings it back. Each local player keeps their preference.
+
+## Phase 8 · Science Workshop
+
+Choose **Example Machines → Rainbow relay → Play**. A prism lights three colour sensors. Reset, change one sensor's Light colour in Properties, and see what happens to the bell. Try these three machines next.
+
+- **Solar switchyard** uses one laser to power two solar panels. Slide the lens up and down to tune the beam and watch the force field.
+- **Through the cosmos** sends balls from a black hole through a white hole and paired wormholes. Change the white hole's rotation or Strength to aim.
+- **Orbital chimes** lets three satellites circle a gravity planet. Try disabling Start in orbit before pressing Play.
+
+Find all 21 Science parts together, including Black hole. Laser is under Action. Set Channel in Properties to pair transport parts. Black holes still swallow objects when no white hole matches. Old creations open without conversion.
+
+## Try the black hole
+
+Open **Example Machines → Cosmic cleanup** and press Play. The train rings a bell to start a conveyor, a pump and the black hole. Tap the cannon to send a foam ball after the cargo. Reset restores the original machine.
+
+In Creative Workshop choose **Science → Black hole**. Select the hole and open **Properties → Strength ×** to change the pull from 0.1× to 4×. Drag the size handle or change Diameter to adjust the dotted circle showing its reach. Press Apply after editing Properties. The hole starts on Play unless you wire a control to it. Try a Toggle for manual control. Loose parts vanish when their centers reach the core. Fixed scenery, mounted wheels and effect zones stay in place.
+
+Uncheck **Fixed in place** to let the black hole drift. It ignores ordinary gravity and stops at the board edges. Try blowing it sideways with a wind tunnel.
+
+For a light trap, line up a laser, an unpaired black hole and a laser eye. Wire a Toggle to the black hole. When you switch it on, the core absorbs the beam and the eye goes dark. Switch it off and the beam passes through again.
+
+### Bend a laser
+
+Choose **Example Machines → Light around the bend → Play**. The hole starts at 2× Strength. The beam curves under the wall and hits the eye. Tap the toggle to send the beam straight into the wall instead. Watch the bulb to see whether the eye is receiving light. Press Reset and try 1× or 3× in the black hole’s Properties to see how the aim changes.
+
+For your own machine, aim past the core but inside the dotted circle. A closer pass or higher Strength produces a tighter curve. A beam entering the core leaves through the first matching white hole. Without one, it is absorbed.
+
+## Hear the workshop
+
+Choose **Example Machines → Boardwalk rally → Play**. Watch the skateboard, racer and locomotive roll into a bell, drum and chimes. Try moving the bell farther up the track to change the rhythm. Try headphones to follow the rolling toys across the board. Open **Settings → Try the sounds** to sample 18 parts, including the cannon, glove and laser. Audio starts after an interaction and works offline.
+
+**Machine sounds** controls movement, collisions, instruments, previews and victory music. **Interface sounds** controls tools, placement and buttons. Turn on **Ambience** and switch workshops to compare the Clockwork Tower with the Underwater Laboratory. Turn on **Music** to hear three rotating pieces. Play adds percussion and picks up the pace. The backing music quiets down when your instruments play.
+
+Each player keeps all four levels. The main menu speaker mutes and restores the mix. Existing players start with their old effects level on both machine and interface sliders, including a saved mute. No project conversion is needed.
+
+## Learn a part
+
+Open the magnifier or press / in Creative Workshop. Choose **Info** under any part to see how it works and two ideas to try. Tap an illustrated example to read about the other part. The back arrow retraces your steps. Close the guide to keep your search, or choose **Use** and tap the board to place the part.
+
+For a part already on the board, select it and open **Properties → How to use & examples**. In a puzzle, open **How to play → Part guides** to look up any part without changing the puzzle inventory.
+
+## First machine
+
+Choose Example Machines → Domino express → Play. Press Reset, move the bowling ball and run it again. For a blank build choose Creative Workshop. Drag a plank onto the board, rotate it with the curved arrow, then put a marble above the high end. A gold pin means the piece stays put. Tap the pin to release it.
+
+Click or tap a part in the tray, then the board, as an alternative to dragging. Swipe across the tray or change category for more parts. Select a placed part to duplicate it, change dimensions and rotation, or remove it. Use the speed menu for slow motion. Step pauses and advances one tick. Press Reset to edit again.
+
+Space toggles play and pause. Escape resets or deselects. Arrow keys nudge a selection and Shift increases the distance. R turns by 15°. Delete removes. Use Command or Control with C, V, D, Z and Shift-Z for copy, paste, duplicate, undo and redo.
+
+## Faster building
+
+- Press / or tap the magnifying glass for the illustrated parts library. Search by part name or category. Star a part to put it first in the All tray for your player.
+- Choose a part, tap Repeat and place a row of dominoes. R rotates the preview. Use Done or Escape to stop placing. The tray also supports one-off dragging.
+- With Snap enabled, nearby edges and centers take priority over the grid. Hold Alt or Option while moving to bypass snapping. Dragging, rotating and resizing show coordinates, angle or width and height.
+- For small or overlapping connections, use Targets after choosing the type. You can select by name and coordinates with the keyboard.
+- Turn on Motion trails in Settings or use the route icon during play. The dots show the last 1.5 simulated seconds of rolling and bouncing objects. Pause to study them.
+
+## Keeping machines
+
+Creative work automatically saves locally. If a draft cannot be saved, keep the window open and export a file before leaving. A failed gallery or component change leaves the previous list intact. Use the disk button to keep a named snapshot before experimenting. My Creations includes the current draft and up to five earlier builds. Opening another creation, clearing the board or deleting the last piece preserves the previous nonempty design, subject to storage space. Saves stay in the same browser and origin. Private browsing, clearing data, moving the standalone file or switching between the web and file builds can make them unavailable.
+
+## Distribution
+
+- WonderWorks.html contains scripts, styles, fonts, pictures and credits. Double-click for offline play.
+- Extract WonderWorks-web.zip to a static HTTPS site. Keep the directory structure intact. Open the site online once and let it finish caching. Use the browser's install or Add to Dock command where supported. No game backend is needed.
+- Extract WonderWorks-source.zip to develop. The build uses the zip executable. See docs/contributing.md and QA.md.
+
+Original workshop paintings were generated for this project. Canvas renders the parts. Matter.js, Lucide, Fredoka and Nunito license notices are included in the built files.
+
+## Advanced inventions
+
+Open Example Machines → Clockwork carnival to see a timer drive a motor, release a marble and switch on lights. For a hands-on lesson, open the question mark on the main menu and choose Try the wiring lesson.
+
+- Select a part and tap its cable icon. Choose Wire, Rope, Chain, Spring, Hinge, Rigid rod or Drive belt. Tap a green endpoint. Reopen the source menu to remove a link. Powered wires turn yellow.
+- To make a swinging weight, pin a plank above a steel ball. Select the plank and add a rope to the ball. To make a pulley, start two ropes on the pulley and connect each to a different movable load.
+- To make a circuit, wire a toggle to a motor. Press Play and tap the toggle. Put gears against the motor rim to turn them. Buttons send power only while held.
+- Select Layers or Shift-click to select multiple parts. Tap more parts to change the selection. Group to move, rotate or duplicate them together. To reuse an assembly, press the disk in multi-select mode, name it, then open the tray's library button. Internal links come along.
+- Select a part and open Properties for numeric angles, dimensions, weight, friction, bounce, paint, lock and additional machine settings. The square bracket keys cycle through editable parts. Activating a tray button from the keyboard places the part in the center.
+- During a run, Replay starts over and reproduces recorded button and toggle events. In Creative Workshop, pause and press the pencil to edit a copy of the current arrangement. Save this copy if you want to keep it. Reset restores the pre-run original. Play from the copy preserves the captured linear and angular velocities. Select Start at rest in Properties to remove motion for a part. Circuit state, elapsed timers and emitted droplets restart.
+- Open Settings to switch environments or enable music and ambience. On the main menu, Settings also lets you add and switch local players. Each has separate drafts, saves, components, records and preferences. The original player keeps existing Phase 1 data.
+
+## Invention Challenges
+
+Seven challenges track personal bests as you build. Try Going up with an elevator under the crate, or Ferris wheel with a movable crate hinged to the center motor. The goal appears above the board and the score appears during play. Reset to improve a design.
+
+## Sharing
+
+Save → Share file or code exports a creation. To share a saved item, open its settings under My Creations. Use My Creations → Import file or code to load a JSON file or paste a WW1 code. A shared creation opens for free editing. Only the design travels with it. No upload, player details, score or server are involved.
+
+## Try the Action parts
+
+Open **Example Machines → Balloon breakout** and press Play. One timer cuts the rope, the other opens the cage and the balloon rings the bell. Tap the star plunger during Play to launch the rocket and scatter confetti. Reset restores the whole machine.
+
+In Creative Workshop, open the magnifier and choose **Action**. Connect a balloon by rope to a fixed part below it. Move the scissors until the ring turns green, then tap them during Play or connect a wire from a switch. Flip a cage to release a load through its floor.
+
+Tap the boxing glove, toy cannon or popgun during Play, or send them wire pulses. The glove retracts automatically. The cannon and popgun make temporary bouncing toys. Search for “revolver” to find the popgun. Dynamite has a countdown in Properties. Remote TNT waits for a wire signal from a plunger or another source. Both produce a confetti burst.
+
+The candle and laser pop bubbles and balloons, the mixer spins its paddle and the teapot lifts things in its steam. They run automatically until wired. A wired star rocket waits for its first signal.
+
+## Living machines
+
+Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and a drive belt turn a generator. The generator powers a relay that delays the laser. Block the beam with a wall and try again.
+
+- For a curved domino run, place one domino and open **Properties → Build a domino run**. Set the total, spacing, direction and turn per copy. Review the preview and place the copies. One Undo removes the run. Other parts have **Arrange or repeat**. The grid button in Layers aligns and distributes selected pieces.
+- Turn Snap on to join angled rail ends. In Properties, check for overlaps or preview the first three seconds of a moving part. Gold dots show its path. Touch dragging shows a magnified detail at a fixed board scale.
+- Add a rope or spring and reopen Properties on the source. Leave Length blank for automatic sizing. Shorten a spring to pull a load, add slack to a rope, or reduce tension for a softer connection. Try running a rope from a winch. A Chain is a separate connection with moving weighted links.
+- Pause a machine and drag the timeline. Release to jump to a tick. The left arrow steps back and the header step button moves forward. Seeking rebuilds the simulation from the beginning, so longer runs take longer. Playback follows recorded inputs until it catches up.
+- Open the sliders beside the timeline for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. Clips use a plain workshop surface and the browser's video format.
+- Puzzle Workshop has 70 levels. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
+
+## Make a puzzle
+
+Place a bell and a ball in Creative Workshop. Choose **Save → Create a puzzle**. Select a goal, star thresholds and quantities of available parts. A new puzzle starts with three planks in stock. **Save and test** locks the setup and opens the puzzle. Test that it can be solved before you share. You can also target bulbs, balloons, glass, cats, buckets or baskets.
+
+In **My Creations**, open a saved item's settings to star it, move it to a named folder, preview it or share a code or file. Edit a saved puzzle as a creation to revise it. Save the revised setup as a new puzzle. Custom puzzle results are shown after success and stay separate from campaign stars.
+
+## Precision workshop
+
+Start with **Example Machines → Millpond music**. Water falling on one side of the wheel spins a generator. A latch remembers the first pulse so the lights and music stay on. Try moving the pump to the opposite side, then pause and open **Motion analysis → Show physics readings**.
+
+- The pencil in the build toolbar toggles Blueprint. Settings also offers Blueprint on smaller screens. Select a part to read dimensions and rotation. Play returns to the painted view.
+- In Creative Workshop use Settings → Board size to pick Standard, Large or Extra large. These sizes give you 100%, 150% or 200% of each starting dimension. Existing parts keep their coordinates. Move any outlying pieces inward before shrinking. Undo and redo include size changes.
+- Choose a part, open Connect parts and select a connection. Drag from a gold socket to a green one, or tap a destination to keep the standard attachment. For a rope, spring, chain, rigid rod or hinge, open the source's Properties and expand Sockets to fine-tune the position on either part. Values run from −100 to 100 along the longest axis. Clear both fields to restore the defaults.
+- Select the source of a rope and drag its gold double arrow down to lengthen it or up to shorten it. Enable Flexible rope in Properties for swinging segments that can rest against scenery. Pulley and winch ropes use the length-controlled model. Use the damping control on springs to reduce oscillation.
+- Connect two pulleys with a rope and hang one movable load from each. Use a heavier load on one side. Try attaching a flywheel to a motor and changing torque and acceleration.
+- Use Layers → Arrange or repeat for group scale and rotation about the selection center. Snap suggests repeated spacing for matching parts. An overlap warning appears during placement. The up arrow collapses the parts tray for more workspace. Recent lists your last 18 distinct parts. Use the library stars to customize Favorites.
+- A paused simulation can display rotation rates, kinetic energy in game units, orange applied-force arrows and rope spans. These readings are for comparing designs. They are not calibrated engineering measurements.

@@ -1,0 +1,174 @@
+import { rules } from "./custom.ts";
+import { channels, defs, isPartKey, type Part, type Link } from "./registry.ts";
+import type { Design } from "./storage.ts";
+import { clamp, bound } from "./builder.ts";
+import { dimensions } from "./board.ts";
+export function portable(d: Design) {
+  return JSON.stringify({
+    version: 1,
+    puzzle: d.puzzle,
+    scale: d.scale,
+    frame: d.frame,
+    title: d.title,
+    portrait: !!d.portrait,
+    parts: d.parts,
+  });
+}
+export function encode(d: Design) {
+  const bytes = new TextEncoder().encode(portable(d));
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 4096)
+    s += String.fromCharCode(...bytes.slice(i, i + 4096));
+  return "WW1-" + btoa(s);
+}
+export function decode(raw: string): Design {
+  const invalid = () => {
+    throw Error("Invalid creation");
+  };
+  if (raw.length > 4_000_000) invalid();
+  const text = raw.trim();
+  const obj = JSON.parse(
+    text.startsWith("WW1-")
+      ? new TextDecoder().decode(
+          Uint8Array.from(atob(text.slice(4)), (x) => x.charCodeAt(0)),
+        )
+      : text,
+  );
+  if (obj.version !== 1 || !Array.isArray(obj.parts) || obj.parts.length > 5000)
+    invalid();
+  const scale = [1, 1.5, 2].includes(obj.scale) ? obj.scale : undefined;
+  const frame =
+    Number.isFinite(obj.frame) && obj.frame >= 0.4 && obj.frame <= 2.5
+      ? obj.frame
+      : undefined;
+  const board = dimensions(!!obj.portrait, scale, frame);
+  const parts = obj.parts.map((p: Part, i: number) => {
+    if (!isPartKey(p.kind) || ![p.x, p.y, p.w, p.h, p.a].every(Number.isFinite))
+      invalid();
+    const q: Part = {
+      kind: p.kind,
+      x: p.x,
+      y: p.y,
+      w: clamp(p.w, 12, board.width),
+      h: clamp(p.h, 12, board.height),
+      a: p.a % 360,
+      fixed: !!p.fixed,
+    };
+    if (defs[p.kind].round) q.h = q.w = Math.min(200, q.w);
+    if (Number.isSafeInteger(p.group) && p.group! > 0) q.group = p.group;
+    if (typeof p.color === "string" && /^#[a-f\d]{6}$/i.test(p.color))
+      q.color = p.color;
+    for (const k of ["reverse", "mirror", "flip", "frozen"] as const)
+      if (p[k]) q[k] = true;
+    for (const k of [
+      "weight",
+      "bounce",
+      "friction",
+      "delay",
+      "strength",
+    ] as const)
+      if (Number.isFinite(p[k]))
+        q[k] = clamp(
+          p[k]!,
+          k === "bounce" || k === "friction" ? 0 : 0.1,
+          k === "delay" ? 30 : k === "bounce" || k === "friction" ? 1 : 4,
+        );
+    for (const key of ["torque", "accel", "rolling"] as const)
+      if (Number.isFinite(p[key])) q[key] = clamp(p[key]!, 0, 4);
+    if (
+      channels.includes(q.kind) &&
+      Number.isInteger(p.channel) &&
+      p.channel! >= 1 &&
+      p.channel! <= 8
+    )
+      q.channel = p.channel;
+    if (
+      ["laser", "colorsensor", "filter", "flashlight"].includes(q.kind) &&
+      Number.isInteger(p.band) &&
+      p.band! >= 0 &&
+      p.band! <= (q.kind === "colorsensor" ? 6 : q.kind === "filter" ? 2 : 3)
+    )
+      q.band = p.band;
+    for (const [id, min, max] of [
+      ["intensity", 0.1, 3],
+      ["beamWidth", 1, 14],
+      ["split", 0.05, 0.95],
+      ["polar", 0, 180],
+    ] as const) {
+      if (Number.isFinite(p[id])) q[id] = clamp(p[id]!, min, max);
+    }
+    if (q.kind === "spring" && typeof p.powered === "boolean")
+      q.powered = p.powered;
+    if (q.kind === "planet" && typeof p.assist === "boolean")
+      q.assist = p.assist;
+    if (q.kind === "cage" && p.open) q.open = true;
+    if (p.motion) {
+      const { x, y, spin } = p.motion;
+      if (![x, y, spin].every(Number.isFinite)) invalid();
+      q.motion = {
+        x: clamp(x, -180, 180),
+        y: clamp(y, -180, 180),
+        spin: clamp(spin, -3, 3),
+      };
+    }
+    if (p.links) {
+      if (!Array.isArray(p.links) || p.links.length > obj.parts.length * 6)
+        invalid();
+      q.links = p.links.map(
+        ({ type, to, length, tension, from, end, damping, flex }: Link) => {
+          if (
+            ![
+              "chain",
+              "wire",
+              "hinge",
+              "rope",
+              "rod",
+              "drive",
+              "coil",
+            ].includes(type) ||
+            !Number.isInteger(to) ||
+            to < 0 ||
+            to === i ||
+            to >= obj.parts.length
+          )
+            invalid();
+          const link: Link = { type, to };
+          if (["rope", "chain", "coil", "rod", "hinge"].includes(type)) {
+            if (Number.isFinite(from)) link.from = clamp(from!, -1, 1);
+            if (Number.isFinite(end)) link.end = clamp(end!, -1, 1);
+          }
+          if (type === "coil" && Number.isFinite(damping))
+            link.damping = clamp(damping!, 0, 0.5);
+          if (type === "rope" && flex === true) link.flex = true;
+          if (type === "rope" || type === "coil") {
+            if (Number.isFinite(length)) link.length = clamp(length!, 1, 3200);
+            if (Number.isFinite(tension))
+              link.tension = clamp(tension!, 0.05, 1);
+          }
+          return link;
+        },
+      );
+    }
+    bound(q, board);
+    return q;
+  });
+  return {
+    ...(scale ? { scale } : {}),
+    ...(frame ? { frame } : {}),
+    ...(obj.puzzle ? { puzzle: rules(obj.puzzle, parts) } : {}),
+    title: String(obj.title || "Imported machine").slice(0, 50),
+    parts,
+    portrait: !!obj.portrait,
+    level: -1,
+  };
+}
+export function download(d: Design) {
+  const url = URL.createObjectURL(
+    new Blob([portable(d)], { type: "application/json" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = d.title.replace(/[^a-z0-9 _-]/gi, "_") + ".wonderworks.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 20000);
+}

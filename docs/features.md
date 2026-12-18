@@ -1,0 +1,73 @@
+# Current release
+
+See [How parts interact](interactions.md) for the part families, collision and power rules, worked examples and tests for future additions.
+
+## Play
+
+- Creative Workshop with 159 illustrated parts across Balls, Build, Machines, Power, Effects, Toys, Action and Science. The seven connection types are additional tools. A complete table is in object-library.md.
+- Puzzle Workshop has 70 levels with limited stock, protected starting parts and three stars for completion, parts and time. Help includes a guided wiring puzzle. Twenty-four editable example machines demonstrate motion, power, water, optics and gravity.
+- Invention Challenges stores personal bests for tower height, colliding parts, marble distance, crate elevation, sustained motion, marble sprint and wheel turns. Challenges use normal gravity. See challenges.ts for the exact scoring rules.
+- Ten environments including the Inventor’s Workshop, Backyard Treehouse, Toy Factory, Science Laboratory, Clockwork Tower, Underwater Laboratory, Space Station, Candy Factory, Jungle Workshop and Steampunk Airship.
+
+## Part guides
+
+All 159 parts have illustrated instructions and two linked examples each. Follow the 318 examples in either the building library or the reference library in Help. Properties opens the same guide over the selected part. Only the building library offers placement. The guide needs no network access.
+
+## Build and run
+
+- Drag or tap placement, previews, keyboard placement, rotation and resize handles, numeric editing, alignment guides with grid snapping, multiple selection, groups and reusable components. Editor locks are separate from physical pinning. Paint, mirror or flip artwork and adjust material parameters. Mechanical power, direction, timer delays and pulse counts depend on part type.
+- Copy, duplicate, paste, clear, delete and 150 history entries. Searchable illustrated library, per-player favorites, repeat placement, edge snapping, manipulation readouts, keyboard connection targets, collapsible tray, wheel zoom, clamped panning and browser fullscreen. Touch scaling is disabled. Portrait and landscape worlds retain their dimensions.
+- Play, pause, single step, reset, replay and eight speeds from 0.1× to 4×. Optional motion trails mark recent paths. Creative paused copies preserve positions, velocities, spin and connections separately from the starting design. Distinct sound effects, sequenced music and synthesized ambience have separate levels.
+- Mechanical and electrical links, buoyancy zones, pumped droplets, portals, wind, breakable glass, contact paint, interactive switches, animated toys, bursts and confetti.
+
+## Local data
+
+Autosave, up to five previous drafts, named snapshots, illustrated thumbnails, rename, duplicate, delete, local profiles, component shelves, share codes and JSON files. Web and standalone distributions run offline after initial installation or download. See QA.md for limits.
+
+The Action category adds 13 toys and shares Balloon with Balls. Balloon breakout demonstrates timed scissors, a cage hatch, a balloon bell and a plunger with two outputs. Quick taps survive between simulation steps and replay. See README.md for the controls.
+
+## Living machines
+
+- Precision tools include angled endpoint snapping, alignment, distribution, repeated straight or curved assemblies with live preview, a domino tool, touch detail, overlap warnings and predicted paths.
+- Rope and spring controls, swinging chains, driven winches, steam and wind power, polarity, animal pursuit, optical signals, water extinguishing flames, contact switches, musical circuits and animated feedback.
+- Pause for timeline seeking, backward stepping, vectors, comparison ghosts, camera following and browser video export. Replay is computed locally.
+- Eight campaign chapters with optional hints and 50 tested solutions. A local editor supports seven goals, selectable supplies, star thresholds and portable puzzle codes. The gallery supports stars, folders and animated previews.
+
+## Precision, physics and illustration
+
+Blueprint, three board sizes, recent and favorite trays, live overlap indicators, repeated spacing, group transforms, socket dragging and numerical attachment points extend construction tools. Materials controls can collapse. The tray can collapse into a single floating button.
+
+Physical rope segments are optional. Chains collide with scenery. Winches and one- or two-wheel pulley systems transfer load. Springs have individual damping. Powered drives account for reflected rotational inertia. Rolling drag, interactive glass pieces, water pressure between drops and the water wheel expand material behaviour. Motion analysis includes applied-force arrows, span and energy readings. The shared artwork includes machined gear rims, water paddles, material highlights, light, animal expressions and splash effects.
+
+## Toys and sound
+
+Boardwalk rally is the eleventh example. Four vehicles have rotating wheels, the locomotive has a moving connecting rod, and the wind-up toys have new enamel faces. The xylophone lights the struck bar. Settings includes 18 illustrated previews and four separate levels for machines, interface, ambience and music. Each workshop has its own background and instrumental arrangement. Three original pieces change tempo and accompaniment during Play and leave room for instrument strikes. Stereo follows the board. Each vehicle has a distinct rolling sound, and action parts have individual firing cues. The tools give feedback for snapping, moving, rotating, connecting and removing parts. Resetting an unfinished puzzle after half a simulated second plays a gentle retry cue. Each earned star sounds in turn. Finishing the last unsolved puzzle of a chapter adds a fanfare. All audio works offline.
+
+## Phase 7B
+
+- The sleepy cat stirs, stretches and walks in pursuit. The mouse runs and twitches its ears and tail. The fish flaps its fins and releases bubbles in water. The duck bobs, blinks and quacks.
+- The bot steps with moving arms, blinking eyes and servo sounds. The train puffs steam and whistles on a powered start. Balloons stretch, sway and burst. Rockets emit sparks and exhaust. A visible coil extends behind the punching glove. The teapot bubbles, steams and rattles its lid.
+- Cosmic cleanup demonstrates the new wired black hole. Its strength and reach are independently adjustable. It consumes movable parts, pump drops, short-lived projectiles and glass fragments during simulation.
+
+Unpinned black holes hover and can drift within the board. The field bends nearby beams according to Strength and distance. An active core brightens when hit. It sends light to a matching white hole or absorbs it if unpaired. A disabled hole lets light pass through.
+
+## Phase 8
+
+Science includes 21 parts after the move of Black hole. New lasers start white. Four laser colours, mirrors, splitters, lenses and prisms support branching light paths. Colour sensors and solar panels send wire signals. Force fields, wormholes and gravity planets accept switch signals. A white hole redirects objects and light captured on its channel. Rainbow wormholes is example 18 and routes a single prism branch through both kinds of pair. Rainbow relay, Solar switchyard, Through the cosmos and Orbital chimes are editable examples 14–17.
+
+New Creative boards fit the editor with the parts tray visible. Settings offers an undoable Fit board to frame command for editable creations. The paused timeline can be closed and restored without advancing the simulation.
+
+Examples 19 and 20 are Newton’s single colour and Back to white. A colour sensor can now require white. Rainbow relay and Rainbow wormholes have updated positions for the new angle model.
+
+## Phase 9A, 9B and 9F
+
+Ten new Science parts support curved reflection, filtering, additive RGB mixing, diffraction, fibre routing, light detection, transparent blocks, polarisation and flashlight cones. The editor previews light paths. Twelve Power parts add magnetic poles, switched magnetism, storage, resistors, overload protection, voltage conversion, wireless arcs, conducting strips and meters. Generator output and motor response depend on speed and voltage respectively.
+
+| Levels | Chapter | Puzzles in order |
+|---|---|---|
+| 51–55 | Light laboratory | Seeing red, Newton’s test, Three into one, Mirror maze, Twin spectra |
+| 56–60 | Optical engineering | Through the wall, Dimmer dial, Return to sender, Glass elevator, Floodlights |
+| 61–67 | Power workshop | Harvest the wind, Stored spark, Magnetic crane, Save the fuse, Double voltage, Jump the gap, Copper bridge |
+| 68–70 | Gravity and motion | Orbital holiday, Escape velocity, Endless encore |
+
+Four editable examples accompany these chapters. Endless encore asks for eight passes through a sensor using a repeating transport loop.

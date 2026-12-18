@@ -1,0 +1,264 @@
+import type { Part } from "./registry.ts";
+export const tips: Record<string, string> = {
+  concave:
+    "Aim at the hollow side from the left. Parallel beams converge. Raise Curvature to bring the focus nearer.",
+  convex:
+    "The rounded face spreads parallel beams apart. Aim slightly away from its middle and adjust Curvature.",
+  filter:
+    "Pick red, green or blue in Properties. The filter passes only that component of the incoming light.",
+  combiner:
+    "Aim several beams into this mixer. Its right socket emits their combined colour. Rotate to steer the output.",
+  grating:
+    "Splits light into a centre ray and two spectra. Red spreads furthest. Adjust Separation to change the spacing.",
+  fibre:
+    "Place two ends on one channel. Shine light into one centre. The partner sends it along its arrow. Rotate to aim and adjust Cable bend to shape the cord.",
+  photocell:
+    "Wire this switch to a device. It turns on when the combined light reaching the lens meets the threshold.",
+  glassblock:
+    "Light bends as it crosses glass. Rotate the block for a sideways shift. A parallel pair of faces restores the direction.",
+  polarizer:
+    "The first polarising filter halves the light. A second one passes most at matching angles and blocks at 90° apart. Set Polarisation or rotate the housing.",
+  flashlight:
+    "Shines a fan of rays. Adjust the cone, light colour, intensity and beam width. Wire a switch for on and off.",
+  north:
+    "A north pole attracts a south pole and repels another north pole. Both poles pull steel. Unpin one part so it can move.",
+  south:
+    "A south pole attracts a north pole and repels another south pole. Increase Strength to change the force.",
+  electro:
+    "Supply power by wire to pull steel. Stronger voltage means stronger pull. Reverse polarity to change the interaction with magnets.",
+  cell: "An empty rechargeable cell charges while powered and then keeps supplying its output. Capacity controls the reserve in seconds.",
+  capacitor:
+    "Charge builds gradually. The capacitor sends power once it reaches 5 V. It keeps working briefly after disconnection. Adjust Charge time.",
+  resistor:
+    "Reduces the signal reaching a ten-ohm load. A setting of 1 adds ten ohms and halves the voltage.",
+  fuse: "If the current exceeds the amp limit, this safety link opens until Reset. A broken link shows a red cross.",
+  transformer:
+    "Multiplies incoming voltage by its turns ratio. Try 2 for double or 0.5 for half. This toy circuit caps the result at 40 V.",
+  tesla:
+    "Wire it to power. The top sends short lightning pulses to the nearest conductor in reach. Change Reach in Properties.",
+  copper:
+    "A powered strip conducts through touching metal. Use a wire to feed the first contact and take a signal from the last.",
+  voltmeter:
+    "Connect a wire from any supply to read its voltage. The meter also passes the signal along to another device.",
+  ammeter:
+    "Reads the current for a ten-ohm test load. A 10 V signal reads 1 A. The meter passes the signal onward.",
+  mirror:
+    "Rotate the silver strip to steer a laser. At 45° a beam coming from the left turns down. At −45° it turns up.",
+  prism:
+    "White splits into red, green and blue. A single colour bends toward the base and stays the same colour. To get white back, invert a second prism of equal Strength and catch all three rays directly.",
+  lens: "Send a beam through the lens above or below centre. Raise Strength for a sharper turn, or choose Spread rays to bend outward.",
+  splitter:
+    "One beam keeps going straight. The second bounces like a mirror. Rotate the strip to aim the reflected beam. Set Reflected share to divide its intensity.",
+  colorsensor:
+    "Choose red, green, blue or white in Properties. A matching beam powers the wire. Choose white to test a pair of inverted prisms.",
+  solar:
+    "Aim any laser colour at this panel. Wire it to a device to supply power until something blocks the beam.",
+  whitehole:
+    "Choose the same channel as a black hole. Captured toys and light emerge along the arrow. Rotate to aim and raise Strength to launch faster. Only the first matching outlet is used.",
+  wormhole:
+    "Place two on one channel. Aim through the centre. Lasers keep their colour and direction. Moving toys keep their speed and spin. Add a third for a loop in placement order. Wire a switch to close one.",
+  planet:
+    "Place a loose ball inside the dotted circle. Start in orbit gives still toys a sideways push at Play. Turn it off for a gravity well. Strength controls the pull.",
+  forcefield:
+    "This bouncy barrier blocks toys and light. Wire a switch to turn it off so they pass through.",
+  blackhole:
+    "Pulls loose parts into its center and swallows them until Reset. Add a white hole on the same channel to send toys back out. Adjust Strength in Properties. Resize to change the dotted reach. Unpin it to drift with wind. Stronger holes bend nearby lasers more. A beam hitting the core exits a matching white hole or is absorbed if none matches.",
+  marble:
+    "Drop this small glass ball above a tilted surface. Adjust the slope to control where it lands.",
+  steel:
+    "This dense ball hits hard and responds to magnets. It can also carry a signal through copper contacts.",
+  rubber:
+    "Drop it from a height for a big bounce. Lower Bounce in Properties for a shorter hop.",
+  basket:
+    "This large ball needs a wide path. Drop it above a hard surface and watch its rebound.",
+  tennis:
+    "Use this small, springy ball for short hops. Move its starting point to tune the landing.",
+  wood: "Roll this light ball down a slope for a gentle push. It floats in water.",
+  bowl: "Give this heavy ball a clear downhill path. Its low bounce helps it keep pushing.",
+  plank:
+    "Tilt this fixed board to make a slope. Drag its side handle to bridge a gap.",
+  beam: "Use this heavy bar as a fixed support. Unpin it to let it fall or swing. It conducts through touching copper or steel.",
+  stone:
+    "Stack these heavy blocks on a wide base. Pin a block if you need a solid stop.",
+  brick: "Stack bricks with staggered joints to build a wall that can tumble.",
+  crate:
+    "Place this movable box on a surface or hang it from a rope. Adjust Weight to change the load.",
+  domino:
+    "Stand several upright, less than one tile height apart. Nudge the first near its top.",
+  glass:
+    "Use this clear panel as a fragile floor. It bends light. Heavy, direct impacts break it more easily than glancing blows.",
+  ice: "Tilt this slippery surface slightly. Loose objects slide with very little resistance.",
+  foam: "Drop a moving part on the rubber face for a rebound. Tilt the pad to steer it.",
+  wall: "Use this upright barrier to stop moving parts. Rotate it to make a shelf.",
+  grip: "Land sliding objects on this rough strip. It works best when the moving part also has high Friction.",
+  spring:
+    "Tilt the top toward the landing spot. Bounces fade as energy is lost. Enable Powered trampoline in Properties for a repeating boost marked by a lightning bolt.",
+  belt: "Rest cargo on the top face. Slippery loads get less grip. Adjust Power for speed or use Reverse to change direction.",
+  pivot:
+    "This board balances on its center. Put a load farther from the middle for more leverage.",
+  wheel:
+    "This smaller wheel turns around a fixed center. Use a drive belt to pass rotation to another axle.",
+  fan: "Aim the jet from below. Wide, light parts respond most. Fixed obstacles shield the airflow.",
+  bell: "Hit the bell or wire a signal into it. Once rung, its output stays on until Reset.",
+  bin: "Aim for the open top of this fixed container. Leave enough room for the falling part to fit.",
+  piston:
+    "Rotate to aim the stroke. Heavy loads slow it down and solid stops can block it.",
+  speaker:
+    "Wire a signal into the speaker. Each change from off to on plays a short sound.",
+  gravity:
+    "Inside this area, loose parts get an extra upward push. Rotate the zone to aim the force.",
+  drag: "Place this area across a fast route. Moving parts lose speed while they are inside.",
+  wind: "Place this area over a route to blow parts sideways. Rotate it to aim or use Reverse.",
+  duck: "Float this light toy in water. Leave room above the surface for it to bob.",
+  robot:
+    "The bot needs a surface beneath its feet to walk. Change Power or Reverse in Properties.",
+  car: "Give the car a road with grip. It coasts in the air. Wire a control to start it.",
+  bubble:
+    "This fragile bubble drifts upward and pops on a bump. Leave a clear path above it.",
+  curve:
+    "Drop a ball near one raised end of this curved track. It rolls through the dip and up the other side.",
+  rail: "Line up these slippery strips with a slight downhill tilt for a smooth run.",
+  platform:
+    "Use this wide, fixed base to hold a machine. Leave a gap where parts should fall.",
+  ramp: "This slope starts tilted. Turn it to change which end is downhill.",
+  barrel: "Roll the barrel on its round side. Give it space to build momentum.",
+  skate:
+    "Set the deck parallel to a slope. Lower Friction to zero for a fast downhill run.",
+  cart: "Load small objects through the open top. Use a push or a slope to get the cart moving.",
+  bucket:
+    "Catch falling objects. Lower the rim underwater to fill it, then tip it to pour out the extra weight.",
+  pipe: "Line up the open ends with a moving part. Only objects narrower than the inside fit.",
+  cheese:
+    "Put this movable snack on the floor. Mice head toward the first piece you placed.",
+  train:
+    "The engine needs a track or floor for traction. Set Power for speed or Reverse for the return trip.",
+  toy: "Leave space overhead. This wind-up toy hops forward for the first six seconds of a run when powered.",
+  beach:
+    "Use this large, light ball on wide paths. It bounces and floats high in water.",
+  golf: "Roll this tiny ball through narrow gaps. It bounces, so give it a backstop.",
+  poolball:
+    "Send this smooth ball along a shallow slope. Aim through another ball’s center for a straight hit.",
+  cork: "This light ball floats easily. Drop it into deep water to see it rise back up.",
+  baseball:
+    "Use this medium-sized ball for a bouncing target game. Tilt its landing surface to aim the next hop.",
+  yarn: "This soft ball has little bounce. Drop it close to where you want it to settle.",
+  counterweight:
+    "Hang this dense load from a rope. Adjust Weight to balance the other side.",
+  raft: "Lay this wide float flat on water. Keep cargo near the middle to avoid tipping.",
+  hay: "This light, rough block makes a low-bounce landing. Pin it to keep it in place.",
+  cube: "Set this slippery cube on a tilted surface. It slides easily even without wheels.",
+
+  pulse:
+    "Turn a long press into one short signal. Set its length with Delay in Properties.",
+  toggle:
+    "The first pulse switches the output on. The next switches it off. Release the input between pulses.",
+  nand: "Connect two or more controls. Power flows unless all of them are on together.",
+  nor: "Connect several controls. Power flows only when every control is off.",
+  waterwheel:
+    "Aim a pump at either side of the rim to turn it. Add a drive belt to a generator.",
+  winch: "Start a rope here. Power reels in the load. Reverse lets rope out.",
+  swing: "Rocks from side to side. Adjust Power for speed.",
+  bumper:
+    "Place this round bumper in a moving toy’s path. A hit gives the toy an extra push away from the center.",
+  windmill:
+    "Point an air jet at it or place in a wind tunnel. Connect a drive belt.",
+  flywheel:
+    "This larger, heavier wheel turns on a central axle and coasts with very little drag when free.",
+  mesh: "Lay this deck across an opening to support toys while water drops fall through.",
+  orbit:
+    "Place the well across a moving toy’s path. It pulls loose parts toward its center while they are inside.",
+  vortex:
+    "Start a loose toy to one side of the center. The whirlpool pushes it around as long as it stays inside.",
+  repel:
+    "Place a toy just off-center inside this zone. It gets a push away from the middle.",
+  float:
+    "Gravity stops pulling while a toy is inside. Moving toys keep drifting, so start one at rest to make it hover.",
+  receiver:
+    "Point a laser at this eye. Wire the eye to another part to power it while illuminated.",
+  turbine:
+    "Place above a steaming spout. Use a drive belt to spin a load, or wire it to a lamp.",
+  generator:
+    "Connect a drive belt from a spinning part. Wire this wheel to power another toy as it turns. Spin faster or raise Voltage to increase the output.",
+  ratchet:
+    "Transmits clockwise rotation only. Connect the output with a drive belt.",
+  relay:
+    "Hold power for the delay in Properties. Releases immediately when power stops.",
+  latch: "A single pulse keeps the output on until Reset.",
+  xor: "Sends power when exactly one wire is active.",
+  ...Object.fromEntries(
+    ["drum", "chimes", "snare", "gong", "cymbal"].map((k) => [
+      k,
+      "Drop a ball on it or send a wire pulse. Connect its output to make a musical chain.",
+    ]),
+  ),
+  balloon:
+    "Larger balloons lift more weight. Add a rope below to tether one. A slack rope allows it to rise.",
+  scissors:
+    "Place the brass pivot over a rope. Tap during Play or send power to cut it.",
+  cage: "Place a balloon inside. Tap or send power to open the hatch. Flip to release from below.",
+  plunger:
+    "Drop a ball or crate on the handle to press it. A resting load keeps power on. You can also tap it or wire a signal into it.",
+  dynamite:
+    "Starts a countdown on Play or when powered. Change Delay to time the confetti burst.",
+  tnt: "Wire a plunger or switch here for a one-time confetti burst that scatters nearby toys.",
+  rocket: "Flies nose first on Play. Wire to a switch to wait for launch.",
+  candle: "The flame pops balloons and bubbles. Wire to switch it on and off.",
+  cannon: "Tap or send a pulse to bounce a big foam ball across the workshop.",
+  popgun: "Tap or send a pulse for a tiny bouncing cork.",
+  glove:
+    "Tap or send a pulse to punch nearby toys. Leave space for the glove to extend.",
+  mixer:
+    "A spinning paddle with limited torque. Give it enough room to turn or a wall will stop it.",
+  laser:
+    "New lasers shine white. Adjust Intensity and Beam width in Properties. Aim through a prism to split the beam or pick a colour in Properties. A single colour bends without splitting. Pops bubbles and balloons. Aim past a black hole to bend the beam. Pair two wormholes or a black and white hole to send beams across the board. Wire to control it.",
+  teapot: "Steam lifts objects above the spout. Wire to switch it on and off.",
+  motor:
+    "Place a gear against the rim or add a drive belt to turn another part. A wire lets you switch the motor on and off.",
+  gear: "Mesh with another gear to share rotation. Smaller gears spin faster. An odd closed loop jams.",
+  switch:
+    "Wire this to a lamp or machine. Tap the toggle during Play to change its state.",
+  button: "Hold this button down during Play to power its wires.",
+  battery: "Start a wire here. Connected parts receive a steady signal.",
+  sensor:
+    "Detects movable parts in front of the lens. Rotate the lens to change its view.",
+  plate:
+    "Place it face up on a route. A loose part resting on top keeps the signal on until it moves away.",
+  counter:
+    "Counts each change from off to on. Its output stays on after reaching the chosen count.",
+  timer:
+    "Alternates between off and on. Delay sets the length of each half-cycle.",
+  and: "Connect at least two sources. All inputs must be on.",
+  or: "Turns on when any input receives power.",
+  not: "Use this gate to reverse a signal. Turn the input off to turn the output on.",
+  lamp: "Run a wire from a power source to light the bulb.",
+  gate: "Opens after a delay. If wired, opens only while powered.",
+  party: "Wire a switch, battery or timer here to fire confetti.",
+  pulley:
+    "Start two ropes here, one to each movable load. Or connect two pulleys by rope and hang a load from each. The heavier load pulls the lighter one up.",
+  magnet:
+    "Pulls steel more strongly up close. Reverse to push instead. Unpin the magnet to see both move.",
+  pump: "Releases drops from the nozzle. Rotate to aim or wire a timer to pulse.",
+  claw: "Grabs a loose load below it. Raise Grip strength for heavier cargo. Switch off to release.",
+  cat: "Wakes on impact. Wire it to a bell to sound the alarm.",
+  mouse: "Moves toward the first piece of cheese on the board.",
+  portal:
+    "Use at least two. Loose parts exit through the next portal in placement order.",
+  pool: "Light parts float and dense parts sink. A tilted raft can right itself. Dip a bucket rim to fill it.",
+  keys: "Hit any of the seven bars to play a note. Mirror the instrument to reverse the order of the notes.",
+  paint: "Colors parts on contact. Choose its color in Properties.",
+  lift: "The elevator slows under load. Keep the path clear. Wire a switch to pause it.",
+  rotor:
+    "Spins around its center. Adjust torque for heavy loads. A fixed obstruction stalls it.",
+  sticky:
+    "Lay this pad across the end of a route. A strong pull or heavy impact can overcome its grip.",
+  fish: "Place the fish inside water to make it swim. Outside the water it falls like a loose toy.",
+};
+export function lesson(ps: Part[], p: Part | undefined, link: boolean) {
+  if (ps.some((q) => q.links?.some((l) => l.to === 0)))
+    return "3 of 3 · Press Play. Tap a switch if you used one.";
+  if (link) return "2 of 3 · Tap the bulb’s green dot.";
+  if (p) return "2 of 3 · Tap the cable button and choose Wire.";
+  return ps.length === 1
+    ? "1 of 3 · Place a battery."
+    : "2 of 3 · Select your power source.";
+}

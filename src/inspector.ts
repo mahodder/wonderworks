@@ -1,0 +1,207 @@
+import { surfaces } from "./materials.ts";
+import { channels, bands, defs, type Part } from "./registry.ts";
+import { clamp } from "./builder.ts";
+const labControls: Record<string, [string, number]> = {
+  claw: ["Grip strength ×", 1],
+  resistor: ["Resistance × 10 Ω", 1],
+  fuse: ["Limit (A)", 1.5],
+  transformer: ["Turns ratio", 2],
+  capacitor: ["Charge time (s)", 1],
+  cell: ["Capacity (s)", 3],
+  tesla: ["Reach ×", 1],
+  electro: ["Strength ×", 1],
+  north: ["Strength ×", 1],
+  south: ["Strength ×", 1],
+  flashlight: ["Cone width ×", 1],
+  photocell: ["Light threshold", 0.3],
+  concave: ["Curvature ×", 1],
+  convex: ["Curvature ×", 1],
+  grating: ["Separation ×", 1],
+  fibre: ["Cable bend ×", 1],
+  generator: ["Voltage ×", 1],
+};
+const adjustable = [
+  "swing",
+  "winch",
+  "mixer",
+  "teapot",
+  "motor",
+  "rotor",
+  "magnet",
+  "fan",
+  "belt",
+  "lift",
+  "piston",
+  "sensor",
+  "car",
+  "robot",
+  "wind",
+  "gravity",
+  "pump",
+  "train",
+  "toy",
+];
+export function controls(p: Part) {
+  const d = defs[p.kind];
+  const slider = (
+    key: string,
+    label: string,
+    val: number,
+    min = 0,
+    max = 1,
+    step = 0.05,
+  ) =>
+    `<label>${label}<output>${val}</output><input type="range" id="${key}" value="${val}" min="${min}" max="${max}" step="${step}"></label>`;
+  const check = (key: string, label: string, val = false) =>
+    `<label>${label}<input type="checkbox" id="${key}" ${val ? "checked" : ""}></label>`;
+  return (
+    (channels.includes(p.kind)
+      ? '<label>Channel<select id="channel">' +
+        Array.from(
+          { length: 8 },
+          (_, i) =>
+            "<option " +
+            ((p.channel ?? 1) === i + 1 ? "selected" : "") +
+            ">" +
+            (i + 1) +
+            "</option>",
+        ).join("") +
+        "</select></label>"
+      : "") +
+    (["laser", "colorsensor", "filter", "flashlight"].includes(p.kind)
+      ? '<label>Light colour<select id="band">' +
+        bands
+          .slice(0, p.kind === "colorsensor" ? 7 : p.kind === "filter" ? 3 : 4)
+
+          .map(
+            (s, i) =>
+              '<option value="' +
+              i +
+              '" ' +
+              ((p.band ?? 0) === i ? "selected" : "") +
+              ">" +
+              s +
+              "</option>",
+          )
+          .join("") +
+        "</select></label>"
+      : "") +
+    (["laser", "flashlight"].includes(p.kind)
+      ? slider("intensity", "Intensity ×", p.intensity ?? 1, 0.1, 3, 0.1) +
+        slider(
+          "beamWidth",
+          "Beam width",
+          p.beamWidth ?? (p.kind === "laser" ? 4 : 8),
+          1,
+          14,
+          1,
+        )
+      : "") +
+    (p.kind === "polarizer"
+      ? slider("polar", "Polarisation °", p.polar ?? 0, 0, 180, 1)
+      : "") +
+    (p.kind === "splitter"
+      ? slider("split", "Reflected share", p.split ?? 0.5, 0.05, 0.95, 0.05)
+      : "") +
+    (p.kind === "planet"
+      ? check("assist", "Start in orbit", p.assist ?? true)
+      : "") +
+    (p.kind === "lens" ? check("reverse", "Spread rays", p.reverse) : "") +
+    (labControls[p.kind]
+      ? slider(
+          "strength",
+          labControls[p.kind][0],
+          p.strength ?? labControls[p.kind][1],
+          0.1,
+          4,
+          0.1,
+        )
+      : "") +
+    (p.kind === "electro"
+      ? check("reverse", "Reverse polarity", p.reverse)
+      : "") +
+    (["blackhole", "planet", "whitehole", "lens", "prism"].includes(p.kind)
+      ? slider("strength", "Strength ×", p.strength ?? 1, 0.1, 4, 0.1)
+      : adjustable.includes(p.kind)
+        ? slider("strength", "Power ×", p.strength ?? 1, 0.1, 4, 0.1)
+        : "") +
+    ((adjustable.includes(p.kind) &&
+      !["swing", "sensor", "pump", "teapot"].includes(p.kind)) ||
+    p.kind === "switch"
+      ? check(
+          "reverse",
+          p.kind === "switch" ? "Start on" : "Reverse",
+          p.reverse,
+        )
+      : "") +
+    (["timer", "relay", "pulse", "gate", "counter", "dynamite"].includes(p.kind)
+      ? slider(
+          "delay",
+          p.kind === "counter" ? "Count" : "Delay (s)",
+          p.delay ?? (p.kind === "counter" ? 3 : 1),
+          p.kind === "counter" ? 1 : 0.1,
+          30,
+          p.kind === "counter" ? 1 : 0.1,
+        )
+      : "") +
+    (p.kind === "spring"
+      ? check("powered", "Powered trampoline", p.powered !== false)
+      : "") +
+    (["motor", "rotor", "mixer"].includes(p.kind)
+      ? slider("torque", "Torque ×", p.torque ?? 1, 0.05, 4) +
+        slider("accel", "Acceleration ×", p.accel ?? 1, 0.05, 4)
+      : "") +
+    (d.round && !p.fixed
+      ? slider(
+          "rolling",
+          "Rolling drag",
+          p.rolling ?? surfaces[p.kind]?.[1] ?? 0.08,
+          0,
+          4,
+          0.01,
+        )
+      : "") +
+    (channels.includes(p.kind) && p.fixed
+      ? ""
+      : slider("weight", "Weight ×", p.weight ?? 1, 0.1, 4, 0.1) +
+        slider("friction", "Friction", p.friction ?? d.friction, 0, 1, 0.001) +
+        slider("bounce", "Bounce", p.bounce ?? d.bounce, 0, 1, 0.01)) +
+    `<label>Paint<input type="color" id="paint" value="${p.color ?? d.color}"></label>` +
+    (p.motion ? check("rest", "Start at rest") : "") +
+    (p.kind === "cage" ? check("open", "Start open", p.open) : "") +
+    check("mirror", "Mirror artwork", p.mirror) +
+    check(
+      "flip",
+      p.kind === "prism" ? "Invert prism" : "Flip artwork",
+      p.flip,
+    ) +
+    check("frozen", "Lock in editor", p.frozen)
+  );
+}
+export function update(p: Part) {
+  const input = (key: string) =>
+    document.getElementById(key) as HTMLInputElement;
+  for (const k of [
+    "intensity",
+    "beamWidth",
+    "split",
+    "polar",
+    "torque",
+    "accel",
+    "rolling",
+    "weight",
+    "friction",
+    "bounce",
+    "delay",
+    "strength",
+  ] as const)
+    if (input(k)) p[k] = clamp(+input(k).value, +input(k).min, +input(k).max);
+  for (const k of ["mirror", "flip", "reverse", "frozen"] as const)
+    if (input(k)) p[k] = input(k).checked;
+  if (input("channel")) p.channel = +input("channel").value;
+  if (input("band")) p.band = +input("band").value;
+  if (input("powered")) p.powered = input("powered").checked;
+  if (input("assist")) p.assist = input("assist").checked;
+  if (p.kind === "cage") p.open = input("open").checked;
+  p.color = input("paint").value;
+}

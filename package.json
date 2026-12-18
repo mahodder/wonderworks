@@ -1,0 +1,26 @@
+{
+  "name": "wonderworks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --experimental-strip-types --test tests/*.ts",
+    "build": "tsc && vite build && node package.mjs",
+    "check": "tsc -p tsconfig.tests.json && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@types/matter-js": "^0.20.2",
+    "lucide": "^1.92.0",
+    "matter-js": "^0.20.0",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "prettier": "^3.10.3"
+  }
+}

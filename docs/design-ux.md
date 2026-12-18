@@ -1,0 +1,54 @@
+# Design
+Warm wood and brass frame a teal work surface. Use shared illustrations for tray, ghosts and world. Large controls, direct manipulation and forgiving reset. Never use touch zoom.
+
+The main menu uses original robot artwork, Fredoka lettering and Nunito body text. Preserve contrast on the shaded side. Maintain clear focus indicators and reduced-motion support. Avoid external font requests.
+
+New Creative builds fit the inner frame with the tray open at creation. Older builds use 600 × 1000 or 1000 × 600 at standard size. Keep render and input scales uniform. The paused timeline overlays the board. Its close button leaves a clock in the header for reopening. Resizing the window fits the existing world without rearranging parts. Keep puzzles in landscape coordinates for consistent goals. Wheel zoom is limited to 1–3×. Panning is clamped to available overflow. Two-finger motion changes translation only.
+
+Use the curved handle for 5° increments, the toolbar for 15° steps and Properties for explicit values. Keep large handles outside small parts. Hide editing controls while physics runs.
+
+Wire selection begins at a source. Highlight compatible endpoints with green dots and active wires with yellow moving dashes. Indicate power at receiving controls with lights or motion. Keep group selection separate from physical attachment. Brackets cycle through parts and arrow keys move a selection. Respect reduced-motion preferences for decorative particles. Use the same art functions for thumbnails and live pieces.
+
+The original cover, board, tree, clock and space art are stored in src as WebP. scenes.webp contains the other six environments in a two-column, three-row atlas. Keep the environment array and CSS background positions synchronized. Verify text wrapping, tray access and the top and bottom toolbars in narrow layouts.
+
+Use the magnifying glass for illustrated search. Small portrait screens use three rows of category controls and omit the narrow tray selector. The All tray prioritizes favorites, then a starter selection. Repeat is opt-in for the current part. Display manipulation measurements away from the pointer, and show the Targets list as an alternative to hitting small or overlapping endpoints. Motion trails default off.
+
+The Action shelf also lists the existing balloon. A dashed ring marks the scissors' reach. It turns solid green when a rope crosses it. Keep the preview and the simulation on the same segment test. Directional Action parts follow mirror and flip settings. The cage hatch uses Flip to switch between top and bottom.
+
+Arrange & repeat previews the whole board before committing a single undoable operation. Fit only complete copies. Highlight switch activity, receiver illumination and musical impacts. A touch detail circle follows one-finger placement while the board scale stays fixed. The timeline is visible only on pause. Respect the player's framing when following a part. The campaign uses chapter headings and optional hints. The custom stock picker scrolls independently of its dialog.
+
+The blueprint uses a 25-unit blue grid with stronger 100-unit divisions. Selected measurements use amber. Drag from gold to green sockets. Keep tap-to-connect and the Targets list available. Orange force arrows and green velocity arrows indicate different quantities. Board choice controls world dimensions without enabling pinch zoom. Ambient light and idle animation respect reduced-motion preferences.
+
+Keep the plunger cap aligned with its moving contact surface, including during replay and reduced motion. Mark powered trampolines with a lightning bolt. Hide decorative rebound compression in reduced motion. A translucent water level shows a flooded vessel’s extra load.
+
+Keep wheel centres and contact points legible at tray size. Use a shared steel, brass and enamel palette with dark edges and cream highlights. Keep circular rims round when the deck is resized. Use the same artwork on Settings sound buttons. Preserve visual feedback for muted players and separate machine, interface, music and ambience preferences. Keep previews on the machine channel. Reveal earned stars at 0.60, 0.83 and 1.06 seconds with their notes. Show them immediately when reduced motion is enabled.
+
+Give each library tile separate placement, Info and favorite controls. Keep the player’s search, category, scroll and inspector edits intact while they follow examples. Put the selected part’s picture and instructions before the example buttons. Keep text wrapping on narrow displays. A guide opened through Help or Properties must never arm a new part.
+
+Use a dotted circle to distinguish black hole reach from the bright central ring. A dim hole signals an inactive input. Animate captures briefly without changing the stored size of parts. Tie walking and waking to simulation state. Freeze decorative movement when reduced motion is requested and retain the functional position of moving mechanisms.
+
+A laser hitting the active core brightens its rim. The dotted pull boundary marks the start of gradual beam bending. Draw the beam along the traced collision path so an eye gets power only when light reaches it.
+
+## Science
+
+Keep the optical surface aligned with the visible glass. Preserve the beam colour through reflections and use the sensor centre to show illumination. Wire controls remain separate from transport channels. Number the white hole and wormhole faces and show the launch direction on the exit. Show planetary range while selected. Keep dropdowns and checkboxes reachable by scrolling Properties on a 320-pixel phone.
+
+Show Black hole, White hole and Wormhole together under Science. Keep the black hole channel number upright and clear of the core. Separate laser segments at each jump so the invisible route never crosses the board visually.
+
+Prism Properties names the vertical flip Invert prism. Show a spectrum on the idle illustration and let the actual rays show through the glass during Play. Use the same four colour choices on lasers and colour sensors.
+
+## Aiming and feedback
+
+Show dashed beam previews in the editor and solid beams during play. Suppress the preview in Blueprint and respect Settings → Preview beams. Keep the board free of extra toolbars. The preview shows initial paths and cannot predict motion or later timed changes. Use the same enamel and brass illustrations in the tray and on the board. Meter needles and numeric readouts, charge bars, fuse breaks and moving wire highlights communicate power state.
+
+## Workshop materials
+
+Use the oak plank and steel beam as references for timber grain, flanges and recessed brass fasteners. The ruby marble has an internal ribbon and the basketball has matte pebbled leather. Keep the trampoline stitching on the contact face and the lightning badge on powered versions only. Conveyor treads and air jet fans move under power. Preserve the toggle's position and O/I markings, the motor's central drive socket and the bulb's visible filament at small sizes.
+
+The remaining library uses the same illustrated materials. The water wheel has wooden paddles and the gear has exposed teeth. A bearing marks the spinner, a hinge marks the trapdoor and an upward arrow marks the elevator. Read the pressure plate at its tread, the counter at its digit windows and the xylophone at its C–B note labels. Keep force diagrams translucent and preserve the open sides of the bucket, pipe and basket. Fit individual tray images to the rotated part bounds so angled ramps and optics remain visible.
+
+## Motion and feedback
+
+The bouncy ball compresses along the contact normal. Trampoline feet stay fixed while the bed dips near the hit. The brass conveyor link and fan blades coast briefly after power is removed. The motor housing stays fixed while its shaft follows the axle. Bell waves and cannon smoke mark individual strikes and shots. Wet paddles carry highlights away from water impacts. Milo breathes, twitches and stretches. The bulb warms and fades. These visual effects do not delay circuit events or change contact timing. Reduced motion keeps the functional shaft position and uses immediate power states without decorative transients.
+
+Across the library, use motion to explain a physical event. Soft parts compress. Rigid parts keep their shape and show the impact locally. Chimes swing from individual hangers, a drum settles after the strike, and a meter needle eases toward the exact digital reading. Optical glints follow traced beam contacts. Field particles follow the force direction. On a paused board these effects stay on the displayed simulation tick. With reduced motion, retain essential indicators and mechanical positions and suppress decorative transients.

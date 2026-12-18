@@ -1,0 +1,149 @@
+import { local } from "./builder.ts";
+import {
+  defs,
+  sendsPower,
+  drives,
+  type Part,
+  type LinkType,
+} from "./registry.ts";
+import { possible } from "./connections.ts";
+import { btn } from "./icons.ts";
+export const names: Record<LinkType, string> = {
+  wire: "Wire",
+  rope: "Rope",
+  chain: "Chain",
+  coil: "Spring",
+  hinge: "Hinge",
+  rod: "Rigid rod",
+  drive: "Drive belt",
+};
+export function hit(
+  ps: Part[],
+  x: number,
+  y: number,
+  z: number,
+  accept: (p: Part, i: number) => boolean = () => true,
+) {
+  for (let i = ps.length - 1; i >= 0; i--) {
+    const p = ps[i],
+      [a, b] = local(p, x, y);
+    if (
+      Math.abs(a) < p.w / 2 + 6 / z &&
+      Math.abs(b) < p.h / 2 + 6 / z &&
+      accept(p, i)
+    )
+      return i;
+  }
+  return -1;
+}
+export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
+  let body =
+    "<p>Choose a connection, then tap the other part. Green dots show available ends.</p>";
+  for (const k of Object.keys(names) as LinkType[]) {
+    if (
+      (puzzle && k !== "wire") ||
+      (k === "wire" && !sendsPower.includes(p.kind)) ||
+      (k === "drive" && !drives.includes(p.kind))
+    )
+      continue;
+    if (!ps.some((q) => q !== p && possible(p, q, k))) continue;
+    body += btn(
+      "link:" + k,
+      k === "wire" ? "Cable" : "Link",
+      names[k],
+      k === "wire" ? "wide mint" : "wide",
+      true,
+    );
+  }
+  if (!body.includes("button"))
+    body =
+      "<p>Add a second part first. Start wires at a power source or sensor. Mechanical links need at least one movable part.</p>";
+  return (
+    body +
+    (p.links ?? [])
+      .map((l, i) =>
+        btn(
+          "cut:" + i,
+          "X",
+          "Remove " + names[l.type] + " · " + defs[ps[l.to].kind].name,
+          "wide paper",
+          true,
+        ),
+      )
+      .join("")
+  );
+}
+export function members(ps: Part[], id: number) {
+  const group = ps[id]?.group;
+  return group
+    ? ps.flatMap((p, i) => (p.group === group ? [i] : []))
+    : id >= 0
+      ? [id]
+      : [];
+}
+export const selection = {
+  ids: new Set<number>(),
+  readout: "",
+  multi: false,
+  loupe: false,
+  cord: undefined as { x: number; y: number; from: number } | undefined,
+  link: undefined as LinkType | undefined,
+  guideX: NaN,
+  guideY: NaN,
+};
+export function clearSelection() {
+  selection.readout = "";
+  selection.ids.clear();
+  selection.multi = false;
+  selection.link = undefined;
+  selection.cord = undefined;
+  selection.guideX = selection.guideY = NaN;
+}
+export function hints(
+  c: CanvasRenderingContext2D,
+  ps: Part[],
+  sel: number,
+  z: number,
+) {
+  const { link, ids, multi, guideX, guideY } = selection;
+  c.save();
+  c.lineWidth = 2 / z;
+  c.strokeStyle = "#9ff9e0";
+  if (Number.isFinite(guideX) || Number.isFinite(guideY)) {
+    c.setLineDash([5 / z, 5 / z]);
+    c.beginPath();
+    if (Number.isFinite(guideX)) {
+      c.moveTo(guideX, 0);
+      c.lineTo(guideX, 2000);
+    }
+    if (Number.isFinite(guideY)) {
+      c.moveTo(0, guideY);
+      c.lineTo(2000, guideY);
+    }
+    c.stroke();
+    c.setLineDash([]);
+  }
+  const highlighted = multi ? ids : new Set(members(ps, sel));
+  ps.forEach((p, i) => {
+    if (link && ps[sel] && i !== sel && possible(ps[sel], p, link)) {
+      c.beginPath();
+      c.arc(p.x, p.y, 8 / z, 0, 7);
+      c.fillStyle = "#0cb276";
+      c.fill();
+      c.stroke();
+    }
+    if (highlighted.has(i) && (i !== sel || multi || link)) {
+      c.save();
+      c.translate(p.x, p.y);
+      c.rotate((p.a * Math.PI) / 180);
+      c.strokeRect(
+        -p.w / 2 - 3 / z,
+        -p.h / 2 - 3 / z,
+        p.w + 6 / z,
+        p.h + 6 / z,
+      );
+      c.restore();
+    }
+  });
+  c.restore();
+}

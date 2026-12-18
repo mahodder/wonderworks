@@ -1,0 +1,177 @@
+import M from "matter-js";
+import { clamp } from "./builder.ts";
+import type { Run } from "./physics.ts";
+import { defs, type Part } from "./registry.ts";
+const { Body, Vector: V } = M;
+
+// Only solid, active scenery between the source and target can shield a ray.
+export function shielded(bs: M.Body[], source: M.Body, target: M.Body) {
+  const obstacles = bs.filter(
+    (o) =>
+      o !== source &&
+      o !== target &&
+      o.isStatic &&
+      !o.isSensor &&
+      o.collisionFilter.mask,
+  );
+  return M.Query.ray(obstacles, source.position, target.position).length > 0;
+}
+
+export function exposure(p: Part, b: M.Body, axis: M.Vector) {
+  const along = V.rotate(axis, -b.angle);
+  const width = defs[p.kind].round
+    ? p.w
+    : Math.abs(along.x) * p.h + Math.abs(along.y) * p.w;
+  return clamp(Math.sqrt((width * 0.075) / b.mass), 0.23, 2.4);
+}
+
+export function traction(r: Run, i: number, target: number) {
+  const b = r.bodies[i];
+  if (b.isStatic) return;
+  const support = r.contacts
+    .get(b)
+    ?.find(
+      ({ normal }) =>
+        normal.y < -0.4 &&
+        V.dot(normal, { x: Math.sin(b.angle), y: -Math.cos(b.angle) }) > 0.55,
+    );
+  if (!support) return;
+  const { normal, other } = support,
+    axis = V.perp(normal);
+  const speed = V.dot(V.sub(b.velocity, other.velocity), axis);
+  const grip = Math.min(1, Math.sqrt(other.friction / 0.25));
+  const train = r.parts[i].kind === "train";
+  const lean = V.cross({ x: Math.cos(b.angle), y: Math.sin(b.angle) }, axis);
+  Body.setAngularVelocity(b, b.angularVelocity * 0.3 + lean * 0.14);
+  const force = V.mult(
+    axis,
+    clamp((target - speed) * (train ? 0.003 : 0.00065), -0.006, 0.006) *
+      grip *
+      Math.min(b.mass, 14),
+  );
+  Body.applyForce(b, b.position, force);
+  if (!other.isStatic) Body.applyForce(other, other.position, V.neg(force));
+}
+
+const magnets = new Set(["magnet", "electro", "north", "south"]);
+const steel = new Set(["beam", "steel", "wheel", "flywheel", "gear"]);
+function pole(p: Part) {
+  return p.kind === "south" || p.reverse ? -1 : 1;
+}
+export function magnetic(r: Run, i: number, j: number) {
+  const p = r.parts[i],
+    q = r.parts[j],
+    a = r.bodies[i],
+    b = r.bodies[j];
+  const pair = magnets.has(q.kind);
+  if (
+    (!pair && !steel.has(q.kind)) ||
+    (pair && (j < i || !r.circuit.active[j])) ||
+    (a.isStatic && b.isStatic)
+  )
+    return;
+  const d = V.sub(b.position, a.position),
+    dist = V.magnitude(d);
+  if (dist >= 210 || dist < 1) return;
+  const strength = (k: number) =>
+    (r.parts[k].strength ?? 1) *
+    (r.parts[k].kind === "electro" ? r.power.volts[k] / 10 : 1);
+  const sign = pair ? -pole(p) * pole(q) : p.kind === "magnet" ? pole(p) : 1;
+  const taper = Math.min(1, (210 - dist) / 8);
+  const gain =
+    (1.52 - 0.9 * (dist / 210) ** 2) * taper * taper * (3 - 2 * taper);
+  const mass = Math.min(16, 1 / (a.inverseMass + b.inverseMass));
+  const size =
+    0.002 *
+    mass *
+    gain *
+    sign *
+    Math.min(6, strength(i) * (pair ? strength(j) : 1));
+  // Pull nearer the exposed end of an elongated steel beam.
+  const arm = V.rotate({ x: 1, y: 0 }, b.angle);
+  const point =
+    q.kind === "beam"
+      ? V.add(
+          b.position,
+          V.mult(arm, clamp(-V.dot(arm, d), -q.w * 0.4, q.w * 0.4)),
+        )
+      : b.position;
+  const f = V.mult(V.normalise(V.sub(point, a.position)), size);
+  if (!a.isStatic) Body.applyForce(a, a.position, f);
+  if (!b.isStatic) Body.applyForce(b, point, V.neg(f));
+}
+
+export function machinery(r: Run) {
+  const { parts, bodies } = r;
+  parts.forEach((p, i) => {
+    if (r.gone.has(i)) return;
+    const b = bodies[i],
+      k = p.kind;
+    if (k === "balloon" && !b.isStatic && !r.fields.weightless.has(b)) {
+      const g = r.engine.gravity.y;
+      const lift =
+        defs.balloon.density *
+        b.area *
+        (p.w / 56) *
+        Math.max(0.00145, g * 0.001 + 0.00045);
+      Body.applyForce(b, b.position, {
+        x: 0,
+        y: -Math.min(lift, b.mass * 0.007),
+      });
+    }
+    if (!r.circuit.active[i]) return;
+    const factor = (p.strength ?? 1) * (p.reverse ? -1 : 1);
+    if (["car", "robot", "train"].includes(k))
+      traction(r, i, (k === "car" ? 6 : k === "robot" ? 2 : 4) * factor);
+    if (!magnets.has(k) && !["belt", "fan", "bin"].includes(k)) return;
+    const axis = { x: Math.cos(b.angle), y: Math.sin(b.angle) },
+      up = V.perp(axis, true);
+    if (k === "belt") {
+      for (const { other: o, normal } of r.contacts.get(b) ?? []) {
+        if (o.isStatic || V.dot(normal, up) > -0.75) continue;
+        const slip = 5 * factor - V.dot(V.sub(o.velocity, b.velocity), axis);
+        const grip = Math.min(1, Math.sqrt((b.friction * o.friction) / 0.06));
+        const force = V.mult(
+          axis,
+          clamp(slip, -10, 10) * 0.001 * grip * Math.min(o.mass, 12),
+        );
+        const at = o.circleRadius
+          ? V.sub(o.position, V.mult(up, o.circleRadius * 0.12))
+          : o.position;
+        Body.applyForce(o, at, force);
+        if (!b.isStatic) Body.applyForce(b, b.position, V.neg(force));
+      }
+      return;
+    }
+    bodies.forEach((o, j) => {
+      if (i === j || r.gone.has(j)) return;
+      if (magnets.has(k)) {
+        magnetic(r, i, j);
+        return;
+      }
+      if (o.isStatic) return;
+      const d = V.sub(o.position, b.position),
+        x = V.dot(d, axis),
+        height = V.dot(d, up);
+      if (
+        k === "bin" &&
+        Math.abs(x) < p.w / 2 - 10 &&
+        Math.abs(height) < p.h / 2 - 4
+      )
+        r.caught.add(j);
+      if (
+        k !== "fan" ||
+        Math.abs(x) > p.w / 2 ||
+        height <= 0 ||
+        height >= 260 ||
+        shielded(bodies, b, o)
+      )
+        return;
+      const air =
+        factor * (1.3 - (0.7 * height) / 260) * exposure(parts[j], o, up);
+      if (parts[j].kind === "windmill")
+        Body.setAngularVelocity(o, clamp(0.07 * air, -0.26, 0.26));
+      Body.applyForce(o, o.position, V.mult(up, 0.002 * o.mass * air));
+    });
+  });
+}

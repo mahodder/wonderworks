@@ -1,0 +1,67 @@
+import { defs, sendsPower, takesPower, drives } from "./registry.ts";
+import { interactions } from "./examples.ts";
+import { tips } from "./guidance.ts";
+import { icon } from "./icons.ts";
+
+// A second native dialog keeps the original search, scroll and inspector intact.
+export function partGuide(
+  first: string,
+  images: Record<string, string>,
+  choose?: (kind: string) => void,
+) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "partGuide";
+  dialog.setAttribute("aria-labelledby", "guideName");
+  const trail: string[] = [];
+  let current = first;
+  const draw = () => {
+    const d = defs[current];
+    const links = [
+      sendsPower.includes(current) ? "Sends power" : "",
+      takesPower.includes(current) ? "Takes power" : "",
+      drives.includes(current) ? "Drives a belt" : "",
+    ].filter(Boolean);
+    dialog.innerHTML = `
+ <div class="row">
+ ${trail.length ? '<button data-back aria-label="Previous part">' + icon("ChevronLeft") + "</button>" : icon("BookOpen")}
+ <h2 id="guideName" tabindex="-1">${d.name}</h2>
+ <button data-dismiss aria-label="Close guide">${icon("X")}</button></div>
+ <div class="guideHero"><img src="${images[current]}" alt="">
+ <div><strong>${d.group}</strong>${links.map((s) => "<span>" + s + "</span>").join("")}</div></div>
+ <h3>How to use it</h3><p>${tips[current]}</p>
+ <h3>Try it with</h3>
+ ${interactions[current]
+   .map(
+     ([
+       k,
+       text,
+     ]) => `<button class="pairing" data-related="${k}" aria-label="Read about ${defs[k].name}" aria-describedby="idea-${k}">
+ <img src="${images[k]}" alt=""><span><strong>${defs[k].name}</strong><span id="idea-${k}">${text}</span></span>${icon("ChevronRight")}</button>`,
+   )
+   .join("")}
+ <details><summary>How do I connect parts?</summary><p>In Creative Workshop, place both parts. Select the starting part and tap the cable button. Choose a connection, then tap a green target. For a wire, start at the part that sends power. For a drive belt, start at the turning wheel.</p></details>
+ ${choose ? '<button class="wide mint" data-place>' + icon("Plus") + "<span>Use " + d.name + "</span></button>" : ""}`;
+    dialog.scrollTop = 0;
+    if (dialog.open) dialog.querySelector("h2")!.focus({ preventScroll: true });
+  };
+  dialog.onclick = (e) => {
+    const button = (e.target as HTMLElement).closest("button");
+    if (!button) return;
+    if (button.dataset.related) {
+      trail.push(current);
+      current = button.dataset.related;
+      draw();
+    } else if (button.hasAttribute("data-back")) {
+      current = trail.pop()!;
+      draw();
+    } else {
+      dialog.close();
+      if (button.hasAttribute("data-place")) choose?.(current);
+    }
+  };
+  dialog.onclose = () => dialog.remove();
+  draw();
+  document.body.append(dialog);
+  dialog.showModal();
+  dialog.querySelector("h2")!.focus({ preventScroll: true });
+}

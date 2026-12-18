@@ -1,0 +1,12 @@
+# WonderWorks development
+For scoped changes read docs/tasks.md, then the relevant guide sections, source and tests. For releases or changes spanning multiple systems read README.md, QA.md and all docs/*.md. Skip generated HTML, archives, dist, galleries and node_modules during routine source searches. Use docs/contributing.md for check commands.
+
+Update affected guides whenever functionality changes. Keep Phase 1 playable, projects portable and local, and touch scale fixed. Use original assets. Keep simulation separate from editable state. Run npm test and npm run build, check small screens, single-file launch and offline reload. Preserve existing saves and document migrations.
+
+## GitHub
+
+After completing and checking each requested change in this checkout, commit only the files and edits for that change and push to `origin` (`mahodder/wonderworks`) on `main` unless the user specifies another branch. Verify the commit on GitHub. Leave unrelated work untouched, never force-push and report any push failure.
+
+## Advanced release
+
+Preserve the wonderworks.v1 default profile and stable part keys. Keep graph endpoints consistent through subset(), including delete, clipboard, paused copies and reusable components. Re-run tests/advanced.ts through npm test, the browser and Safari scripts, and the large-scene benchmark when rendering changes. Keep the documented import limits and all ten workshop backgrounds in both distributions.

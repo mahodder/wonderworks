@@ -1,0 +1,105 @@
+# Architecture
+
+See [How parts interact](interactions.md) for the part families, collision and power rules, worked examples and tests for future additions.
+Keep editable parts serializable. Build a disposable Matter world on Play. Render in logical coordinates independent of pixel density.
+
+## Source map
+
+- registry.ts derives PartKey from the catalog. Capability lists are checked against those keys. Set sendsPower for wire sources, takesPower for destinations and labArtwork for the lab renderer. The legacy inputs and outputs aliases remain available. board.ts returns logical dimensions for a saved orientation.
+- main.ts owns navigation, modal actions, keyboard dispatch, the frame clock and transitions between edit, running and paused states. pointer.ts handles gestures through shared editor state. editor.ts computes copy, stamp and delete results using subset. commitEdit records history and persists changes. builder.ts provides bounds, local coordinates, manipulation handles and history.
+- world.ts builds bodies in order and removes bodies and constraints. physics.ts creates a Run with its own parts, bodies, constraints, collision listeners and interaction sets. levels.ts holds setup data, available stock and win predicates.
+- art.ts draws local part illustrations and thumbnails. render.ts handles the screen transform, grid, ghost and selection overlays. icons.ts and style.css define controls. audio.ts synthesizes effects after user interaction.
+- storage.ts stores version 1 JSON at wonderworks.v1 with settings, stars, drafts and named snapshots. Each design includes title, level, parts and an optional portrait flag. An absent flag means landscape. commitLibrary publishes proposed galleries and component lists only after a successful write. Quota retries discard the oldest extra draft first. An unsaved draft stays in memory with a visible warning until persistence succeeds. No schema migration is required.
+- package.mjs inlines Vite assets for file launch and generates a scoped service worker and two zip archives. Keep fonts and illustrations below the inline limit. The worker preloads the static app, versions caches by content and cleans earlier caches for its own scope on activation.
+
+## Advanced systems
+
+- assembly.ts contains selection state, hit testing, compatibility prompts and guides. connections.ts handles graph remapping, rotations, translations, constraints and drive transmission. Part.links stores directed references into the current parts array. Use subset to reindex surviving endpoints when copying or filtering.
+- inspector.ts and guidance.ts supply conditional property controls, tips and the wiring lesson. advanced-art.ts draws the additional toys and cables. animation.ts uses simulation time for effects. sprites.ts caps cached static illustrations at 72 variants on boards with at least 40 parts.
+- Run owns a Circuit, Fields and Machines. logic.ts samples the previous signal tick before physics. machines.ts constructs tracks and manages drops, grabs and autonomous toys. effects.ts handles volumes, transports and powered movement. replay.ts stores input transitions by tick. challenges.ts evaluates records separately from puzzle predicates.
+- storage.ts reads the old default key with additive defaults. New players use wonderworks.v1.N with a separate names list and current index. Optional per-part attributes and links are absent in old designs. No destructive migration runs.
+- share.ts exports version 1 JSON or base64 UTF-8 with WW1- prefix. The reader checks types, registry keys, dimensions, colors and endpoints and opens a creative copy. Files and codes are bounded at four million input characters and 5000 parts. Files also have a four million byte picker limit. Do not use imported text as HTML.
+
+## Builder and solver polish
+
+catalogue.ts builds the search and favorites dialog. placement.ts computes preview and drag alignment from raw coordinates and scales oversized reusable components to fit the destination board. integration.ts handles the Matter time subdivisions and immersion. motion.ts captures and restores motion and records bounded trails for up to 32 round parts.
+
+The same wonderworks.v1 keys remain in use. Older records receive empty favorites, an empty older-drafts list and disabled trails. The previous field remains the latest recovery copy, and older holds up to four others. Storage quota pressure discards the oldest extra backups first. Optional motion on a part stores x and y velocity and spin. Shared files validate finite motion values and clamp extreme velocities on import.
+
+## Action parts
+
+actions.ts owns temporary Matter bodies, pulse edges, hatch state changes, rope removal, ray intersections and visual progress for each Run. connections.ts registers rope constraints by their cloned Link object. Removing a rope changes only the run graph. action-art.ts paints the common thumbnails and the live state. Render temporary bouncing toys separately so part indices stay stable.
+
+Existing wonderworks.v1 profiles and WW1 files require no migration. Cage open is an optional boolean defaulting to false. Paused copies retain opened cages and exclude cut ropes. Pulse history, active strokes, temporary balls, launch state and countdowns are transient. Older releases cannot import unknown part kinds.
+
+## Living machines
+
+precision.ts owns endpoint geometry, rope display paths, arrangements and copied patterns. preview.ts runs a disposable preview world. chain.ts stores intermediate bodies by run-link identity. timeline.ts reconstructs a paused frame from the original design and a copy of recorded events. It yields during long seeks and discards obsolete results. clips.ts records a canvas stream without capturing the microphone or screen.
+
+campaign.ts adds levels 14–50 after the existing stable indices. custom.ts validates puzzle metadata and builds win predicates locally. The reserved level -2 denotes active custom play. The editor stores the unlocked setup and locks a temporary copy when testing. Custom rules never include executable code.
+
+The default profile and portable version remain unchanged. The new optional fields are puzzle on Design, favorite and folder on a named Save, and length and tension on rope or coil links. Unknown fields on imported rules are discarded. Stock is checked against registry keys, with 1–100 units per selected type. The part bonus is 1–100 and the time bonus 1–120 seconds. The new chain link requires an updated reader. Old builds may treat custom puzzles as free builds or reject unfamiliar keys. No user migration is required.
+
+## Precision workshop
+
+sockets.ts defines normalized positions along a part's major axis, world anchors, hit snapping and group transforms. drafting.ts renders the blueprint and socket controls. materials.ts manages short-lived fragments, droplets, force samples and water-wheel contact. finish.ts draws gears, wheel paddles, surfaces and diagnostics. The chain solver also handles flexible rope. Level and example IDs are append-only.
+
+Saves retain version 1 and existing profile keys. Design.scale defaults to 1 and accepts 1.5 or 2. Numeric entries in History undo board sizes alongside part snapshots. Part torque, accel and rolling, and Link from, end, damping and flex, are optional. Unspecified sockets retain the previous hinge midpoint or center attachment. Absent flex keeps the direct rope. Recent and blueprint use per-profile defaults. Thumbnails, motion previews, imports, puzzles and replays use the design's board scale. Older readers can lose larger coordinates or new attributes. No destructive migration runs.
+
+## Sound and illustration
+
+The shared toy renderer delegates seven parts to toys.ts. Run holds temporary wheel travel and xylophone strike state. Animated parts bypass the static sprite cache. timbres.ts renders reusable mono waveforms at 24 kHz. audio.ts caches the buffers, pans machine events with the current viewport and routes machine, interface, music and ambience gains through a compressor. A short filtered reflection follows the workshop. Cooldowns and voice limits reserve capacity for instruments, which also lower the score temporarily. score.ts schedules three 16-bar pieces and independently timed incidental sounds. Keep the ten room entries in animation.ts environment order.
+
+Run sound callbacks supply a key, power, optional world x and optional mass. A mass identifies a material contact so bumping a cannon cannot play its firing cue. motion-audio.ts reads contacts, active signals and transient animation levels about 15 times per second. The strongest source in each movement family controls one loop. Pausing, opening a dialog or resetting fades movement. Ambience uses its own loop even when a machine uses the same sample. Random variation lives in the audio renderer and never changes replay state.
+
+Profiles keep the wonderworks.v1 keys. On read, missing interfaceVolume inherits volume and a three-entry unmute array gains the original effects level as its fourth entry. Normal profile saves persist this additive change. WW1 files, draft designs, part keys and import limits are unchanged.
+
+## Part reference
+
+guidance.ts provides the short instruction for each registry key. examples.ts maps each key to two partner keys and their instructions. part-guide.ts uses the registry, connection lists and existing thumbnail cache. Its temporary native dialog keeps the underlying library or inspector mounted. The navigation history belongs to that dialog. main.ts supplies a placement callback only for the building library. The reference library in Help opens guides from both the artwork and Info. No save schema or migration changes.
+
+## Phase 7B
+
+living.ts updates pose and sound cues from simulation ticks. creatures.ts draws the four animals. swirl.ts draws the balloon and black hole. The renderer shares these drawings with thumbnails and previews. black-hole.ts samples possible crossings after portal transfer, applies forces before integration and collects objects after the solver. Keep part indices stable by using Run.gone. Reuse world constraint cleanup for removed parts. The usual strength and diameter fields round-trip through WW1. No migration is needed for existing designs.
+
+BlackHoles receives the current board dimensions from Run. It cancels ambient gravity on free holes before integration and bounds their positions before collection. The laser tracer in optics.ts compares field and core entry distances from black-hole.ts with solid intersections. Actions.beams stores the current world-space paths for drawBeams in art.ts. The board and preview use the same vertices as the physics tests. Only active lasers have paths. The lit set is cleared every tick and drives a highlight without triggering a capture sound. Existing saves require no migration.
+
+## Phase 8
+
+Each Run owns a Science instance. Set barrier masks after circuit evaluation, trace lasers during Actions, apply planetary forces before integration, then test swept wormhole crossings after black hole capture. BlackHoles delegates matched exits to Science.eject. Arrival tracking belongs to the run. No transport writes to the editable graph.
+
+optics.ts traces bounded branches. Actions.rays supplies the renderer and target logic with the same vertices and band. Actions.beams retains the first segment for existing consumers. science-art.ts draws parts for the board, tray, guides and thumbnails.
+
+Version 1 designs keep the existing storage namespace. Optional band values 0–2 represent RGB and 3 is white for lasers and colour sensors. New lasers explicitly store band 3. A missing band still means red for legacy machines and default sensors. Channel is an integer 1–8 with default 1. Planet assist defaults to true. Lens reuses reverse. Imports validate these settings in share.ts. Existing graph endpoints, puzzle numbers and example indices are unchanged.
+
+## Fitted Creative boards
+
+Version 1 designs optionally store frame, the width/height ratio of the usable editor surface with the tray open, bounded to 0.4–2.5. Missing or invalid values use the original portrait and scale rules. No migration runs on load. The frame determines dimensions before the size multiplier. History keeps shape and scale changes separately. Use miniView for both thumbnail and path transforms. The timelineHidden preference belongs to the local profile and defaults to false.
+
+boardLayout in board.ts derives the scenery dimensions and uniform canvas scale from the saved world. Fitted boards crop the decorative shelves to use more screen width when the tray disappears. Letterboxing on a different display sits outside the wooden rails. Legacy levels retain their original transform.
+
+Science.prepare rebuilds the active wormhole routes after circuit evaluation. Optical and mechanical transfers share those routes and Science.outlet for white hole selection and heading. The laser tracer starts a separate segment at the outlet so there is no rendered line or collision across the jump. The blackhole key and version 1 saves are unchanged by the move to Science.
+
+prism.ts defines base direction, matching and colour-specific deviations. optics.ts groups each white split as three siblings. Their next intersections are resolved together before deciding whether to emit a single white ray. This keeps independent sources separate and retains the shortest remaining travel budget. Existing designs load unchanged. Older optical machines may require a white source and target adjustments.
+
+## Phase 9 labs
+
+The registry exports labParts for illustration dispatch in lab-art.ts. light.ts provides optical geometry for optics.ts. beam-preview.ts caches a disposable run keyed by board geometry and part data. It advances three circuit samples and traces light without stepping the physical world. electric.ts updates Power after the digital circuit and before actions. Charge, meter values, fuse state and orbit counters belong to the run.
+
+The v1 profile and WW1 format retain their existing keys. Optional intensity, beamWidth, split and polar values are validated on import. Missing values use registry defaults. The local beamPreview preference defaults on. Campaign additions in lab-levels.ts append to the existing 50 levels and preserve progress indices.
+
+## Contact and motion update
+
+Run samples prior contacts before logic. The moving plunger cap in actions.ts contributes to circuit pulses. interactions.ts handles powered contact, jets and magnetic pairs. water.ts computes displacement and temporary vessel mass. materials.ts computes impact speed, restitution and rolling losses. Direct ropes test extension before each solver pass. Axles return to their centres after each substep.
+
+The v1 profile and WW1 format are unchanged. New spring parts explicitly store powered false. True and absent both select the earlier launch boost. Import preserves false. Older clients ignore the new setting and boost every trampoline. Water fill, cap position, adhesion and impact animation are transient. Paused copies restart those effects. Existing layouts can run differently under the updated physics. Replay is deterministic within the current engine.
+
+The shared toy renderer calls workshop-art.ts for the plank, beam, marble, basketball, trampoline, conveyor, air jet, motor, toggle and light bulb. Fixed paths are reused. Long parts repeat their hardware along the surface. Animation reads the existing power, time and compression inputs. No save migration is needed.
+
+palette.ts shares enamel, metal, fasteners and drawing primitives across the library. Only pass fixed path strings to its path cache. material-art.ts draws balls and building supplies, machine-art.ts draws mechanisms, and advanced-art.ts draws fields, utility parts, logic modules and cables. Animated mechanisms, animals, instruments and optics use the existing render inputs. The new artwork requires no profile or project migration.
+
+## Part animation
+
+Run creates a PartAnimation instance for each playthrough. It samples contacts, power transitions, rotation and firing events at 120 Hz. part-animation.ts retains bounded water spray, impact timing and integrated belt and fan travel. The cat uses its existing living pose. The renderer reads these values for the board and run thumbnails. The editable design, collision geometry and saved motion format are unchanged. No save migration is needed. tests/part-animation.ts exercises impact direction, replay, power changes, spray lifetime and event timing.
+
+The remaining parts use the same per-run animation map. Local contact points come from the collision manifold, and optical highlights use the actual ray endpoint and band. Circuit elapsed ticks, count changes, meter readings, joint travel and angular velocity drive the moving details. The renderer supplies these values to the artwork and draws short-lived accents in motion-details.ts. Removed parts can still leave a short burst through burst-art.ts. The state is rebuilt on replay and excluded from saved projects. Large boards transform cached ball illustrations during impacts and paint the contact details separately. Build parts with active contacts bypass the cache for 48 ticks so individual segments can move.

@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+dist/
+/WonderWorks.html
+/WonderWorks-*.zip
+
+# Local previews and galleries
+/Art comparisons/
+/Motion gallery/
+/WonderWorks-*.png
+/WonderWorks-*.html
+
+# Local settings and logs
+.DS_Store
+.env
+.env.*
+!.env.example
+npm-debug.log*

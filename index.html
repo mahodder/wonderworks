@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#10302e" />
+    <title>WonderWorks</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./192.png" />
+  </head>
+  <body>
+    <main id="menu"></main>
+    <main id="game" hidden>
+      <header></header>
+      <section id="field">
+        <div id="scenery" aria-hidden="true"></div>
+        <canvas
+          aria-label="Construction board. Use brackets to select a part, arrow keys to move and R to rotate."
+          tabindex="0"
+        ></canvas>
+        <div id="hint" role="status"></div>
+        <div id="score"></div>
+        <div id="tools"></div>
+      </section>
+      <footer></footer>
+    </main>
+    <dialog></dialog>
+    <div hidden role="alert" id="draftStatus">Draft unsaved · Storage full or unavailable</div>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+import { defs, rad, type Part } from "./registry.ts";
+import { anchor, slots, handle } from "./sockets.ts";
+import { selection } from "./assembly.ts";
+import { possible } from "./connections.ts";
+type C = CanvasRenderingContext2D;
+export function paper(c: C, w: number, h: number, z: number) {
+  const g = c.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, "#134871");
+  g.addColorStop(1, "#082749");
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  c.lineWidth = 1 / z;
+  for (const step of [25, 100]) {
+    c.beginPath();
+    for (let x = 0; x <= w; x += step) {
+      c.moveTo(x, 0);
+      c.lineTo(x, h);
+    }
+    for (let y = 0; y <= h; y += step) {
+      c.moveTo(0, y);
+      c.lineTo(w, y);
+    }
+    c.strokeStyle = step === 25 ? "#b3e9ff19" : "#cbf6ff37";
+    c.stroke();
+  }
+}
+export function sketch(c: C, p: Part, z: number, selected: boolean) {
+  c.save();
+  c.translate(p.x, p.y);
+  c.rotate(rad(p.a));
+  const accent = selected ? "#ffe06a" : "#c6f7ff";
+  c.lineWidth = 1.6 / z;
+  c.strokeStyle = accent;
+  c.fillStyle = p.fixed ? "#3b7597bf" : "#125482dc";
+  c.beginPath();
+  if (defs[p.kind].round) c.arc(0, 0, p.w / 2, 0, 7);
+  else c.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 4);
+  c.fill();
+  c.stroke();
+  c.fillStyle = accent;
+  c.font = "bold " + 12 / z + "px Nunito";
+  c.textAlign = "center";
+  if (!selection.link && p.w * z > 46 && p.h * z > 14)
+    c.fillText(defs[p.kind].name, 0, 4 / z, p.w - 10 / z);
+  if (selected || p.w * z > 110) {
+    const y = p.h / 2 + 8 / z;
+    c.beginPath();
+    for (const x of [-p.w / 2, p.w / 2]) {
+      c.moveTo(x, y - 4 / z);
+      c.lineTo(x, y + 4 / z);
+    }
+    c.moveTo(-p.w / 2, y);
+    c.lineTo(p.w / 2, y);
+    c.stroke();
+    c.fillText(
+      Math.round(p.w) + " × " + Math.round(p.h) + "  " + Math.round(p.a) + "°",
+      0,
+      y + 15 / z,
+    );
+  }
+  c.restore();
+}
+export function sockets(
+  c: C,
+  ps: Part[],
+  id: number,
+  z: number,
+  blue: boolean,
+) {
+  const p = ps[id],
+    { link, cord } = selection;
+  c.save();
+  c.lineWidth = 2 / z;
+  if (p && cord) {
+    const a = anchor(p, cord.from);
+    c.strokeStyle = "#ffda6e";
+    c.setLineDash([6 / z, 4 / z]);
+    c.beginPath();
+    c.moveTo(a.x, a.y);
+    c.lineTo(cord.x, cord.y);
+    c.stroke();
+    c.setLineDash([]);
+  }
+  if ((link && p) || blue)
+    ps.forEach((q, i) => {
+      if (link && p && i !== id && !possible(p, q, link)) return;
+      for (const f of slots(q, link ?? "rope")) {
+        if (!link && f !== -1 && f !== 1) continue;
+        const a = anchor(q, f);
+        c.beginPath();
+        c.arc(a.x, a.y, (link ? 6 : 3) / z, 0, 7);
+        c.fillStyle = i === id ? "#ffbe3f" : "#45ffbe";
+        c.fill();
+        c.strokeStyle = "#102938";
+        c.stroke();
+      }
+    });
+  if (p && !link && !selection.multi && !p.frozen)
+    for (const l of p.links ?? []) {
+      if (l.type !== "rope") continue;
+      const h = handle(p, l, ps[l.to]);
+      c.fillStyle = "#fbbe52";
+      c.strokeStyle = "#482514";
+      c.beginPath();
+      c.roundRect(h.x - 10 / z, h.y - 10 / z, 20 / z, 20 / z, 6 / z);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#462910";
+      c.font = "bold " + 15 / z + "px Nunito";
+      c.textAlign = "center";
+      c.fillText("↕", h.x, h.y + 5 / z);
+    }
+  c.restore();
+}

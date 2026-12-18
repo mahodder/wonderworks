@@ -1,0 +1,41 @@
+export const usableWidth = 0.86,
+  usableHeight = 0.89;
+export function frameRatio(w: number, h: number) {
+  return Math.max(
+    0.4,
+    Math.min(2.5, +((w * usableWidth) / (h * usableHeight)).toFixed(5)),
+  );
+}
+export function dimensions(portrait = false, scale = 1, frame?: number) {
+  const fitted = frame !== undefined && frame >= 0.4 && frame <= 2.5;
+  const ratio = fitted ? Math.max(frame, 1 / frame) : 1000 / 600;
+  const long = Math.max(1000, Math.round(600 * ratio)) * scale;
+  const short = Math.max(600, Math.round(1000 / ratio)) * scale;
+  return (fitted ? frame < 1 : portrait)
+    ? { width: short, height: long }
+    : { width: long, height: short };
+}
+export function miniView(portrait = false, scale = 1, frame?: number) {
+  const { width, height } = dimensions(portrait, scale, frame);
+  const z = Math.min(360 / width, 216 / height);
+  return { z, x: (360 - width * z) / 2, y: (216 - height * z) / 2 };
+}
+
+// Scale the whole painted frame with the physics surface. During Play the
+// tray's height becomes available, so crop the outer shelves before adding
+// any surround. Keep both brass rails visible and one uniform world scale.
+export function boardLayout(
+  w: number,
+  h: number,
+  W: number,
+  H: number,
+  fitted: boolean,
+) {
+  const z = Math.min(
+    (w * (fitted ? 0.96 : usableWidth)) / W,
+    (h * usableHeight) / H,
+  );
+  const width = fitted ? (W * z) / usableWidth : w;
+  const height = fitted ? (H * z) / usableHeight : h;
+  return { z, width, height, offsetY: fitted ? -0.015 * height : 0 };
+}

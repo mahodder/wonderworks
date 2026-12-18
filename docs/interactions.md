@@ -1,0 +1,66 @@
+# How parts interact
+
+Use this page when changing an existing part or adding one. [Object library](object-library.md) lists sizes and default coefficients. [Physics](physics.md) describes integration, signal timing, optics and limits. The table below assigns **every stable registry key to one primary family**. The regression suite checks that no key is missing or duplicated. A part can use several rules, for example a steel ball rolls, conducts, responds to magnets and depresses a plunger.
+
+## Quick experiments
+
+- Drop a tennis ball on a fresh trampoline. Watch the peaks shrink and the ball settle. In Properties enable **Powered trampoline** and repeat. A lightning bolt marks a launcher.
+- Wire a plunger to a lamp and a counter. Drop a crate onto the centre of the red handle. The lamp stays lit under load and the counter advances once. Move the load away with a claw. A hit on the housing should do nothing.
+- Hang a ball 100 units below an anchor with a 300-unit rope. The first 200 units are free travel. A winch must reel in the slack before it lifts the load.
+- Compare a car above a gap, on ice and on a plank. Compare a steel ball and a beach ball in the same air jet. Put a fixed wall between the jet and its target.
+- Lower one end of a raft into a pool. Buoyancy lifts the submerged side. Sink a bucket rim, raise the bucket and tip it to empty it.
+
+## Registry coverage
+
+| Family | Stable keys | Interaction and exceptions |
+|---|---|---|
+| Rolling bodies | marble steel rubber basket tennis wood bowl barrel beach golf poolball cork baseball yarn | Fall, collide, spin and lose energy. Steel also conducts and attracts magnets. Rolling drag applies during contact. |
+| Blocks and supports | plank beam stone brick crate domino ice wall grip rail platform ramp counterweight raft hay cube | Carry loads and redirect impacts. Beam conducts and feels off-centre magnetic pull. A raft can tip. |
+| Elastic surfaces | foam spring | Foam is a rubber pad. Only the painted trampoline face has a special rebound. Powered mode supplies energy. |
+| Breakage and finishes | glass sticky paint | Glass refracts light and breaks on sufficiently energetic direct impact. Sticky bonds have a load limit. Paint changes only the running copy. |
+| Channels and filters | curve pipe mesh | Segmented walls guide loose bodies. Drops pass through mesh. |
+| Open containers | bucket bin cart | Three solid walls. Movable vessels can flood. A basket latches a catch by centre entry. |
+| Ground transport | car robot train skate | Car, robot and train require support to drive. Skateboard rolls passively. Wheels are illustrated on the chassis. |
+| Living toys | cat mouse cheese fish duck toy | Cat pursues mouse, mouse seeks cheese, fish swims in pools, duck floats and the wind-up toy supplies its own hops. |
+| Light bodies | balloon bubble | Rise and pop on contact or heat. Balloon lift scales with size and the cage protects balloons. |
+| Contact controls | plunger button switch plate sensor | Cap contact holds the plunger. Button pulses and switch toggles on impact. Plate and sensor sample local bounds. |
+| Sound sources | bell keys drum chimes gong snare cymbal | Bell latches. Xylophone chooses a bar by position. Other instruments send impact pulses. |
+| Driven surfaces | belt lift piston bumper claw | Conveyor needs top contact. Lift and piston respond to loads and fixed stops. Active bumper adds speed. A claw grips an eligible loose load within capacity. |
+| Mechanical drives | motor gear rotor mixer ratchet pivot wheel flywheel swing | Axles stay centred. Motors, spinners and mixers apply limited torque. Gear pairs reverse direction. Ratchet resists reverse motion. Pivot and wheels are passive. Rocker has an assisted swing. |
+| Converters | waterwheel windmill turbine generator | Drops, airflow and steam turn the first three respectively. Generator and turbine produce signals from spin. |
+| Cable hardware | winch pulley scissors | Reel a direct rope, share its length, or cut a direct or flexible rope. Scissors leave chains and rods intact. |
+| Air and water | fan wind pump pool teapot | A jet checks fixed blockers. Wind is a volume. Pumps emit temporary drops. Pools apply displacement and drag. Steam lifts toys and spins turbines. |
+| Magnetism | magnet north south electro | Both poles pull steel. Like poles repel. The original magnet retains its Reverse repulsion option. Electromagnet strength depends on supplied voltage. |
+| Fields | gravity float drag orbit vortex repel planet | Directional acceleration, cancellation, damping, inward pull, swirl, outward push or local orbital gravity. Cancellation is applied once. |
+| Transport | portal blackhole whitehole wormhole | Portal follows placement order. Cores absorb or eject by channel. Paired wormholes preserve velocity. Attached ropes can pull loads back. |
+| Barriers | cage gate forcefield | Cage opens a hatch. Powered gate opens. Powered force field blocks bodies and light. |
+| Action toys | dynamite tnt rocket cannon popgun glove candle | Timed or wired bursts, powered flight, temporary shots, a striking surface or a flame. Fixed solids shield bursts. Water extinguishes flame. |
+| Signals | timer counter and or not xor nand nor relay latch pulse toggle | One tick per wire edge. Timer and relay track time. Counter, latch, pulse and flip-flop retain state during the run. |
+| Electrical supply | battery cell capacitor resistor fuse transformer tesla copper voltmeter ammeter | Wire power, store charge, limit or convert voltage, transmit across gaps or metal contacts and measure the circuit. |
+| Indicators | lamp speaker party | Power controls light, sound or confetti. |
+| Optical sources and sensors | laser flashlight receiver solar colorsensor photocell | Emit light or turn a hit, colour or intensity into a signal. Laser can pop balloons and bubbles. |
+| Optical paths | mirror prism lens splitter concave convex filter combiner grating fibre glassblock polarizer | Reflect, refract, focus, split, select, combine, diffract, transport or polarise rays. See the optical budgets in physics.md. |
+
+## Rules shared across families
+
+**Contact.** Use the actual contact normal and velocity at the contact point, including spin. The collision normal points from B to A. A support under A has an upward normal. Test local faces after rotation. Sensors and removed bodies do not provide traction. Contact begins during an adaptive substep. Traction uses the last completed contact list. Recorded taps and physical inputs feed the same 120 Hz circuit.
+
+**Energy.** Passive parts may return stored energy from gravity, rotation, a stretched spring or a moving support. Avoid minimum launch speeds for passive contacts. The default pair rebound uses the higher Bounce setting times both surface retention factors, capped at 0.98. The passive trampoline uses its Bounce times (0.67 + 0.28 × load Bounce) times both retention factors. Normal speeds below 1, or 1.5 on a trampoline, have no elastic return. Sustained contacts do not renew restitution. Compression is a short illustration scaled by speed and mass. The powered launcher retains the old 17–42 speed range. Bumpers, motors, assisted toys and fantasy fields have explicit sources of motion.
+
+**Materials.** In src/materials.ts each surfaces entry contains rebound retention and rolling resistance. Missing entries use 1 and 0.08 for a rolling body. Contact drag acts on tangential motion and spin. Friction controls sliding separately. The glass impact score uses half the closing speed times the square root of reduced mass capped at 4 mass units. A score above 3 breaks glass. Balloon and bubble thresholds use closing speed because they are fragile skins. Breaking and painting do not modify the source design.
+
+**Controls.** A plunger has separate base, stem and cap shapes. Only a non-static solid on the outward cap face presses it. Cap travel is 25% of height. The first contact bridges 36 ticks so the load can follow the descending cap. Continued contact renews a four-tick grace period. The cap returns over 14 ticks. Manual taps and wire input also move it. A sustained signal produces one rising edge. For pressure over a wider area use a plate.
+
+**Connections.** A direct rope only resists extension. A coil resists both directions with mass-sensitive stiffness and configurable damping. A rigid rod fixes distance. Hinges share an anchor. Chains and flexible ropes use weighted spans with scenery contact. Pulleys transfer a shared budget using projected speed, load and an allowance for wheel inertia. Drive belts couple rotation 1:1. Meshed gears use negative diameter ratios. The solver projects angular momentum onto a shared shaft speed using reflected inertia. Contradictory ratios lock the assembly. Wires carry signals independently of mechanical connections.
+
+**Actuators.** Heavy loads reduce acceleration. A lift or piston pauses if advancing would deepen penetration into fixed scenery. A claw has a nominal capacity of 12 mass units times Grip strength. Sticky bonds reject severe impacts and release under excessive applied force or separation. These are toy limits. Vehicles sample support and slope rather than simulating individual tyres. Belt force depends on grip, relative speed and load. Off-centre force turns round cargo.
+
+**Environment.** Zero gravity and planetary replacement share a cancellation set. Separate planet pulls add. The strongest single immersion governs overlapping pools. Rectangular footprints use clipped area and centroid. Round parts use projected overlap. A submerged rim adds water mass and tipping drains it. This is a local fill fraction, with no conserved pool level or stream of drained particles. Pump drops are separate bodies. Fans use projected width, mass, distance and a centre ray against fixed solids. Balloons use area times diameter for lift. Magnetic range is 210 units with a softened boundary. Equal and opposite forces act on free pairs.
+
+## Adding a part
+
+1. Add the stable key to registry.ts, the table above and object-library.md. Choose material, collision shape, pinning, energy source and intended interaction partners. Register signal directions in sendsPower and takesPower. Set zones, drives and labArtwork membership explicitly where applicable.
+2. Choose the owner. Use materials.ts for strikes and surfaces, interactions.ts for traction, magnets and jets, connections.ts for constraint and drive rules, effects.ts and water.ts for fields, actions.ts for moving tools, logic.ts and electric.ts for signals, and science.ts and optics.ts for transport and light.
+3. Put transient state on Run or a run-owned object. Clone the construction, preserve indices, skip removed bodies and clean up constraints. Use subset() for graph copies. Keep user settings optional and validate them in share.ts. Document missing-field behaviour.
+4. Add artwork, a guide, two partner examples and any Properties controls. Ensure moving surfaces and artwork agree when rotated, flipped, paused or replayed.
+5. Test the positive case and a near miss, weak and strong impacts, reversed placement, blocked motion, power loss, reset, replay and a portable round trip where relevant. Run npm test, then node --experimental-strip-types tests/pairs.mjs for the one-second default-pair sweep. The sweep checks finite motion, bounds and extreme speeds. It cannot establish that every possible construction behaves correctly.

@@ -1,0 +1,419 @@
+import { labWires } from "./lab-art.ts";
+import { previewLight } from "./beam-preview.ts";
+import { labParts } from "./registry.ts";
+import { boardLayout, usableWidth, usableHeight } from "./board.ts";
+import { planetReach } from "./science.ts";
+import { idleParts } from "./living.ts";
+import { reach } from "./black-hole.ts";
+import { materials, surface } from "./finish.ts";
+import { analysisView } from "./timeline.ts";
+import { paper, sketch, sockets } from "./drafting.ts";
+import { overlaps } from "./preview.ts";
+import { anchor } from "./sockets.ts";
+import { closeTo } from "./actions.ts";
+import { data } from "./storage.ts";
+import { sprite } from "./sprites.ts";
+import { animate } from "./animation.ts";
+import { cables } from "./advanced-art.ts";
+import { hints, selection } from "./assembly.ts";
+import { drawBeams, drawCaptures, toy } from "./art.ts";
+import { defs, rad, type Part } from "./registry.ts";
+import { clamp, handles } from "./builder.ts";
+import type { Run } from "./physics.ts";
+export const canvas = document.querySelector("canvas")!;
+const scenery = document.querySelector<HTMLElement>("#scenery")!;
+const c = canvas.getContext("2d")!;
+export const view = { z: 1, x: 0, y: 0, zoom: 1, dx: 0, dy: 0 };
+export function point(e: PointerEvent) {
+  const rect = canvas.getBoundingClientRect();
+  return [
+    (e.clientX - rect.left - view.x) / view.z,
+    (e.clientY - rect.top - view.y) / view.z,
+  ];
+}
+export function draw(
+  ps: Part[],
+  run: Run | undefined,
+  sel: number,
+  grid: number,
+  { width: W, height: H }: { width: number; height: number },
+  ghost?: Part,
+  fitted = false,
+) {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight,
+    d = Math.min(devicePixelRatio, 2);
+  if (!w || !h) return;
+  if (
+    canvas.width !== Math.round(w * d) ||
+    canvas.height !== Math.round(h * d)
+  ) {
+    canvas.width = Math.round(w * d);
+    canvas.height = Math.round(h * d);
+  }
+  const layout = boardLayout(w, h, W, H, fitted);
+  const sw = layout.width + "px",
+    sh = layout.height + "px";
+  if (scenery.style.width !== sw) scenery.style.width = sw;
+  if (scenery.style.height !== sh) scenery.style.height = sh;
+  scenery.classList.toggle("fitted", fitted);
+  const z = (view.z = layout.z * view.zoom);
+  const u = Math.max(0, (W * z - layout.width * usableWidth) / 2),
+    v = Math.max(0, (H * z - layout.height * usableHeight) / 2);
+  if (run && analysisView.follow >= 0 && run.parts[analysisView.follow]) {
+    const target = run.parts[analysisView.follow];
+    view.dx = (W / 2 - target.x) * z;
+    view.dy = (H / 2 - target.y) * z;
+  }
+  view.dx = clamp(view.dx, -u, u);
+  view.dy = clamp(view.dy, -v, v);
+  view.x = (w - W * z) / 2 + view.dx;
+  view.y = (h - H * z) / 2 + view.dy + layout.offsetY;
+  c.setTransform(d, 0, 0, d, 0, 0);
+  c.clearRect(0, 0, w, h);
+  c.translate(view.x, view.y);
+  c.scale(z, z);
+  c.lineWidth = 1 / z;
+  c.strokeStyle = "#fff4c950";
+  c.strokeRect(0, 0, W, H);
+  c.fillStyle = "#07313633";
+  c.fillRect(0, 0, W, H);
+  const blue = data.blueprint && !run;
+  if (blue) paper(c, W, H, z);
+  else if (grid && !run) {
+    c.fillStyle = "#fff6";
+    for (let x = grid; x < W; x += grid)
+      for (let y = grid; y < H; y += grid) c.fillRect(x, y, 1.6 / z, 1.6 / z);
+  }
+  if (analysisView.ghost.length) {
+    c.save();
+    c.globalAlpha = 0.28;
+    for (const q of analysisView.ghost) toy(c, q);
+    c.restore();
+  }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!blue) {
+    c.save();
+    c.fillStyle = "#06182055";
+    for (const [i, p] of (run?.parts ?? ps).entries()) {
+      if (run?.gone.has(i)) continue;
+      const heat =
+        p.kind === "lamp" && run && !reduce
+          ? run.animation.get(i)?.level
+          : undefined;
+      if (
+        (p.kind === "lamp" || p.kind === "candle") &&
+        (heat ?? (run ? run.circuit.active[i] : p.kind === "candle"))
+      ) {
+        const x = p.x,
+          y = p.y - p.h * 0.3,
+          r =
+            p.kind === "lamp"
+              ? 95
+              : 95 +
+                (reduce
+                  ? 0
+                  : 6 *
+                    Math.sin(
+                      run ? run.ticks * 0.05 : performance.now() * 0.006,
+                    ));
+        const glow = c.createRadialGradient(x, y, 0, x, y, r);
+        glow.addColorStop(0, "#ffd86088");
+        glow.addColorStop(1, "#ffab2000");
+        c.save();
+        c.globalAlpha *= heat ?? 1;
+        c.fillStyle = glow;
+        c.fillRect(x - r, y - r, r * 2, r * 2);
+        c.restore();
+      }
+      if (
+        ps.length < 70 &&
+        [
+          "motor",
+          "waterwheel",
+          "gear",
+          "turbine",
+          "timer",
+          "generator",
+          "pulley",
+          "fan",
+          "lamp",
+        ].includes(p.kind)
+      ) {
+        c.beginPath();
+        c.ellipse(p.x + 3, p.y + 6, p.w * 0.49, p.h * 0.46, rad(p.a), 0, 7);
+        c.fill();
+      }
+    }
+    c.restore();
+  }
+  const shown = run?.parts ?? (ghost ? [...ps, ghost] : ps);
+  const preview =
+    !run && !blue && data.beamPreview ? previewLight(shown, W, H) : undefined;
+  labWires(c, shown, run ?? preview);
+  cables(c, run?.parts || ps, run);
+  if (preview) {
+    c.save();
+    c.setLineDash([10, 5]);
+    drawBeams(c, preview);
+    c.restore();
+  }
+  if (run) {
+    if (!blue) drawBeams(c, run);
+    animate(c, run, W, H);
+    if (data.trails) run.trails.draw(c, run.ticks, z);
+    for (const d of run.machines.drops) {
+      c.beginPath();
+      c.arc(d.position.x, d.position.y, 6, 0, 7);
+      c.fillStyle = "#60dfff";
+      c.fill();
+      c.strokeStyle = "#c6fffa";
+      c.lineWidth = 1.5;
+      c.stroke();
+    }
+  }
+
+  (run?.parts || ps).forEach((p, i) => {
+    if (run?.gone.has(i)) return;
+    if (blue) return sketch(c, p, z, i === sel);
+    const still = reduce && !!run;
+    const motion = run?.animation.get(i);
+    if (!(ps.length >= 40 && sprite(c, p, reduce ? undefined : motion)))
+      toy(
+        c,
+        p,
+        still && run
+          ? 1
+          : (run?.ticks ??
+              (idleParts.has(p.kind) && !reduce
+                ? performance.now() * 0.12
+                : 0)) *
+              0.65 *
+              (p.kind === "belt" && run && !run.circuit.active[i] ? 0 : 1) *
+              (p.reverse ? -1 : 1),
+        run?.circuit.active[i] ??
+          (["blackhole", "planet", "forcefield", "wormhole"].includes(p.kind) ||
+            p.kind === "candle" ||
+            (p.kind === "switch" && p.reverse)),
+        run?.circuit.count[i],
+        p.kind === "blackhole" && run
+          ? Math.max(
+              run.holes.lit.has(i) ? 0.85 : 0,
+              reduce
+                ? 0
+                : 1 - (run.ticks - (run.holes.swallowed.get(i) ?? -100)) / 36,
+            )
+          : run && labParts.has(p.kind) && defs[p.kind].group === "Power"
+            ? run.power.reading(i, p.kind)
+            : run && p.kind === "spring" && !reduce
+              ? run.materials.compression(i, run.ticks)
+              : run?.actions.visual.get(i),
+        run?.distance[i],
+        run?.currentNote(i),
+        reduce ? undefined : run?.living.poses.get(i),
+        reduce
+          ? motion && p.kind === "motor"
+            ? { ...motion, reduced: true }
+            : undefined
+          : motion,
+      );
+    const fill = run?.fields.water.fill.get(run.bodies[i]);
+    if (fill && !blue && p.w > 24 && p.h > 12) {
+      c.save();
+      c.translate(p.x, p.y);
+      c.rotate(rad(p.a));
+      const depth = (p.h - 12) * fill;
+      c.fillStyle = "#40c5f4aa";
+      c.fillRect(12 - p.w / 2, p.h / 2 - 12 - depth, p.w - 24, depth);
+      c.fillStyle = "#d2fbff";
+      c.fillRect(12 - p.w / 2, p.h / 2 - 12 - depth, p.w - 24, 2);
+      c.restore();
+    }
+  });
+  if (run && !reduce && !blue) drawCaptures(c, run);
+  if (run)
+    for (const { body: b } of run.actions.balls) {
+      const { x, y } = b.position,
+        r = b.circleRadius!;
+      const g = c.createRadialGradient(x - r * 0.3, y - r * 0.4, 1, x, y, r);
+      g.addColorStop(0, "#fffbe7");
+      g.addColorStop(0.35, r > 10 ? "#fc6897" : "#ffbe56");
+      g.addColorStop(1, r > 10 ? "#a12664" : "#a64d28");
+      c.fillStyle = g;
+      c.strokeStyle = "#402435";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.arc(x, y, r, 0, 7);
+      c.fill();
+      c.stroke();
+    }
+  if (!blue)
+    (run?.parts ?? ps).forEach((p, i) => {
+      if (!run?.gone.has(i) && (p.kind === "plank" || p.kind === "beam"))
+        surface(c, p);
+    });
+  if (run) materials(c, run, z, analysisView.diagnostics);
+  if (run && analysisView.vectors) {
+    c.save();
+    c.strokeStyle = "#abffcf";
+    c.lineWidth = 2 / z;
+    c.lineCap = "round";
+    run.bodies.forEach((b, i) => {
+      if (run.gone.has(i) || b.isStatic || b.speed < 0.05) return;
+      c.save();
+      c.translate(b.position.x, b.position.y);
+      c.rotate(Math.atan2(b.velocity.y, b.velocity.x));
+      const size = clamp(b.speed * 7, 12, 130);
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.lineTo(size, 0);
+      c.lineTo(size - 8, 5);
+      c.moveTo(size, 0);
+      c.lineTo(size - 8, -5);
+      c.stroke();
+      c.restore();
+    });
+    c.restore();
+  }
+  if (ghost) {
+    c.globalAlpha = 0.65;
+    toy(c, ghost);
+    c.globalAlpha = 1;
+  }
+  const p = ps[sel];
+  const cutter = ghost ?? p;
+  if (!run && (cutter?.kind === "blackhole" || cutter?.kind === "planet")) {
+    c.save();
+    c.beginPath();
+    c.arc(
+      cutter.x,
+      cutter.y,
+      cutter.kind === "planet" ? planetReach(cutter) : reach(cutter),
+      0,
+      Math.PI * 2,
+    );
+    c.fillStyle = "#a170ff18";
+    c.fill();
+    c.strokeStyle = "#debaff";
+    c.setLineDash([5 / z, 6 / z]);
+    c.lineWidth = 2 / z;
+    c.stroke();
+    c.restore();
+  }
+  if (!run && cutter?.kind === "scissors") {
+    const ready = ps.some((a) =>
+      a.links?.some(
+        (l) =>
+          l.type === "rope" &&
+          closeTo(cutter, anchor(a, l.from), anchor(ps[l.to], l.end), l.length),
+      ),
+    );
+    c.save();
+    c.beginPath();
+    c.arc(cutter.x, cutter.y, Math.min(cutter.w, cutter.h) * 0.35, 0, 7);
+    c.strokeStyle = ready ? "#82ffad" : "#ffeaad";
+    c.lineWidth = (ready ? 4 : 2) / z;
+    if (!ready) c.setLineDash([4 / z, 5 / z]);
+    c.stroke();
+    c.restore();
+  }
+  if (!run && selection.loupe && cutter) {
+    c.save();
+    c.setTransform(d, 0, 0, d, 0, 0);
+    const tx = view.x + cutter.x * z,
+      ty = view.y + cutter.y * z,
+      lx = clamp(tx, 50, w - 50),
+      ly = clamp(ty > 130 ? ty - 98 : ty + 98, 50, h - 50);
+    c.beginPath();
+    c.arc(lx, ly, 43, 0, 7);
+    c.fillStyle = "#113437";
+    c.fill();
+    c.strokeStyle = "#ffc95f";
+    c.lineWidth = 3;
+    c.stroke();
+    c.clip();
+    c.drawImage(
+      canvas,
+      (tx - 24) * d,
+      (ty - 24) * d,
+      48 * d,
+      48 * d,
+      lx - 44,
+      ly - 44,
+      88,
+      88,
+    );
+    c.strokeStyle = "#ffef9c";
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(lx - 7, ly);
+    c.lineTo(lx + 7, ly);
+    c.moveTo(lx, ly - 7);
+    c.lineTo(lx, ly + 7);
+    c.stroke();
+    c.restore();
+  }
+  if (!run) {
+    hints(c, ps, sel, z);
+    sockets(c, ps, sel, z, blue);
+    if (
+      cutter &&
+      (ghost || selection.readout) &&
+      overlaps(ghost ? [...ps, ghost] : ps, ghost ? ps.length : sel)
+    ) {
+      c.save();
+      c.translate(cutter.x, cutter.y);
+      c.fillStyle = "#a33121";
+      c.beginPath();
+      c.roundRect(-40 / z, cutter.h / 2 + 7 / z, 80 / z, 22 / z, 7 / z);
+      c.fill();
+      c.fillStyle = "#fff";
+      c.textAlign = "center";
+      c.font = "bold " + 13 / z + "px Nunito";
+      c.fillText("Overlap", 0, cutter.h / 2 + 23 / z);
+      c.restore();
+    }
+  }
+  if (p && !run && !selection.multi && !selection.link && !p.frozen) {
+    c.save();
+    c.translate(p.x, p.y);
+    c.rotate(rad(p.a));
+    c.lineWidth = 2 / z;
+    c.strokeStyle = "#ffe26c";
+    c.strokeRect(-p.w / 2 - 3 / z, -p.h / 2 - 3 / z, p.w + 6 / z, p.h + 6 / z);
+    c.beginPath();
+    c.moveTo(0, -p.h / 2);
+    c.lineTo(0, -p.h / 2 - 32 / z);
+    c.moveTo(p.w / 2, 0);
+    c.lineTo(Math.max(32 / z, p.w / 2 + 12 / z), 0);
+    c.stroke();
+    c.restore();
+    handles(p, z).forEach(([x, y], i) => {
+      c.beginPath();
+      c.arc(x, y, 12 / z, 0, 7);
+      c.fillStyle = "#ffce54";
+      c.fill();
+      c.strokeStyle = "#522810";
+      c.lineWidth = 1.6 / z;
+      c.stroke();
+      c.fillStyle = "#342318";
+      c.font = "bold " + 18 / z + "px sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(i ? "↔" : "↻", x, y);
+    });
+    if (selection.readout && !selection.loupe) {
+      c.setTransform(d, 0, 0, d, 0, 0);
+      const x = clamp(view.x + p.x * z, 62, w - 62),
+        y = view.y + p.y * z;
+      const top = clamp(y > 110 ? y - 86 : y + 54, 8, h - 40);
+      c.fillStyle = "#112c31f5";
+      c.beginPath();
+      c.roundRect(x - 54, top, 108, 32, 12);
+      c.fill();
+      c.font = "16px Nunito,sans-serif";
+      c.fillStyle = "#ffe084";
+      c.fillText(selection.readout, x, top + 16);
+    }
+  }
+}
