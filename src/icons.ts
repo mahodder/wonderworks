@@ -54,6 +54,7 @@ import {
   Settings,
   SlidersHorizontal,
   Boxes,
+  Rabbit,
   Snail,
   BookOpen,
 } from "lucide";
@@ -113,6 +114,7 @@ const icons = {
   Settings,
   SlidersHorizontal,
   Boxes,
+  Rabbit,
   Snail,
   BookOpen,
 };

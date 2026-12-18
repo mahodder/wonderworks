@@ -4,6 +4,10 @@ WonderWorks is an offline physics sandbox where you build imaginative machines, 
 
 With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `npm test` and `npm run build` to check the game and create the release files. Open the generated `WonderWorks.html` directly or serve the unpacked web archive over HTTPS and install from the browser after first load.
 
+## Play and discovery
+
+WonderWorks is designed for gifted children aged 8–14. Select a toy and open **Properties**. Try changing a ball’s bounce or a motor’s speed. The little test area uses a separate copy, so nothing on the board moves. Choose **Advanced** for precise settings like friction and torque. **Restore defaults** brings back the original size, colour and behaviour while keeping placement, angle and connections. Choose **Apply** to keep the changes or close to cancel.
+
 ## Operate the construction crane
 
 Open **Example Machines → Construction crane → Play**. The crate rises until the sensor rings the bell and lights the bulb near the top. The upper toggle on the left switches between raising and lowering. Turn the lower toggle off to hold the crate and back on to resume.

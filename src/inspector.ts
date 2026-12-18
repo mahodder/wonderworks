@@ -1,3 +1,4 @@
+import { icon } from "./icons.ts";
 import { surfaces } from "./materials.ts";
 import { opticalBounds, channels, bands, defs, type Part } from "./registry.ts";
 import { clamp } from "./builder.ts";
@@ -43,6 +44,20 @@ const adjustable = [
 ];
 export function controls(p: Part) {
   const d = defs[p.kind];
+  const speed = [
+    "motor",
+    "rotor",
+    "mixer",
+    "swing",
+    "winch",
+    "car",
+    "train",
+    "robot",
+    "toy",
+    "lift",
+    "belt",
+  ].includes(p.kind);
+  const ball = d.group === "Balls" && d.round;
   const slider = (
     key: string,
     label: string,
@@ -50,8 +65,21 @@ export function controls(p: Part) {
     min = 0,
     max = 1,
     step = 0.05,
-  ) =>
-    `<label>${label}<output>${val}</output><input type="range" id="${key}" value="${val}" min="${min}" max="${max}" step="${step}"></label>`;
+  ) => {
+    const ends =
+      key === "weight"
+        ? ["Light", "Heavy"]
+        : key === "bounce"
+          ? ["Low", "High"]
+          : key === "strength" && speed
+            ? [icon("Snail") + " Slow", "Fast " + icon("Rabbit")]
+            : key === "strength" && !labControls[p.kind]
+              ? ["Less", "More"]
+              : key === "spool"
+                ? ["Small", "Large"]
+                : undefined;
+    return `<label class="scaleControl"><span>${label}</span><output>${val}</output><input type="range" id="${key}" value="${val}" min="${min}" max="${max}" step="${step}">${ends ? `<small>${ends[0]}</small><small>${ends[1]}</small>` : ""}</label>`;
+  };
   const check = (key: string, label: string, val = false) =>
     `<label>${label}<input type="checkbox" id="${key}" ${val ? "checked" : ""}></label>`;
   return (
@@ -142,7 +170,13 @@ export function controls(p: Part) {
       : adjustable.includes(p.kind)
         ? slider(
             "strength",
-            p.kind === "winch" ? "Built-in speed ×" : "Power ×",
+            p.kind === "winch"
+              ? "Built-in speed ×"
+              : speed
+                ? "Speed ×"
+                : p.kind === "sensor"
+                  ? "Reach ×"
+                  : "Power ×",
             p.strength ?? 1,
             0.1,
             4,
@@ -178,6 +212,17 @@ export function controls(p: Part) {
     (p.kind === "motor"
       ? `<label>Power off<select id="stopMode"><option value="brake">Brake</option><option value="coast" ${p.stopMode === "coast" ? "selected" : ""}>Coast</option><option value="lock" ${p.stopMode === "lock" ? "selected" : ""}>Lock</option></select></label><p>Brake slows the drive using motor torque. Coast lets it spin freely. Lock holds every connected axle.</p>`
       : "") +
+    (ball
+      ? slider("bounce", "Bounce", p.bounce ?? d.bounce, 0, 1, 0.01) +
+        slider("weight", "Weight ×", p.weight ?? 1, 0.1, 4, 0.1)
+      : "") +
+    (p.kind === "prism" ? check("flip", "Invert prism", p.flip) : "") +
+    `<label>Paint<input type="color" id="paint" value="${p.color ?? d.color}"></label>` +
+    (p.motion ? check("rest", "Start at rest") : "") +
+    (p.kind === "cage" ? check("open", "Start open", p.open) : "") +
+    check("fixed", "Fixed in place", p.fixed) +
+    '<details id="advanced"><summary>Advanced</summary>' +
+    `<label>Rotation °<input id="angle" type="number" value="${p.a}"></label>` +
     (["motor", "rotor", "mixer"].includes(p.kind)
       ? slider("torque", "Torque ×", p.torque ?? 1, 0.05, 4) +
         slider("accel", "Acceleration ×", p.accel ?? 1, 0.05, 4)
@@ -194,19 +239,15 @@ export function controls(p: Part) {
       : "") +
     (channels.includes(p.kind) && p.fixed
       ? ""
-      : slider("weight", "Weight ×", p.weight ?? 1, 0.1, 4, 0.1) +
-        slider("friction", "Friction", p.friction ?? d.friction, 0, 1, 0.001) +
-        slider("bounce", "Bounce", p.bounce ?? d.bounce, 0, 1, 0.01)) +
-    `<label>Paint<input type="color" id="paint" value="${p.color ?? d.color}"></label>` +
-    (p.motion ? check("rest", "Start at rest") : "") +
-    (p.kind === "cage" ? check("open", "Start open", p.open) : "") +
+      : (ball
+          ? ""
+          : slider("weight", "Weight ×", p.weight ?? 1, 0.1, 4, 0.1) +
+            slider("bounce", "Bounce", p.bounce ?? d.bounce, 0, 1, 0.01)) +
+        slider("friction", "Friction", p.friction ?? d.friction, 0, 1, 0.001)) +
     check("mirror", "Mirror artwork", p.mirror) +
-    check(
-      "flip",
-      p.kind === "prism" ? "Invert prism" : "Flip artwork",
-      p.flip,
-    ) +
-    check("frozen", "Lock in editor", p.frozen)
+    (p.kind === "prism" ? "" : check("flip", "Flip artwork", p.flip)) +
+    check("frozen", "Lock in editor", p.frozen) +
+    "</details>"
   );
 }
 export function update(p: Part) {

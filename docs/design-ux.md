@@ -1,4 +1,11 @@
 # Design
+
+## Who plays
+
+WonderWorks is for gifted children aged 8–14. Let players try a working toy right away, change one thing, observe the result and undo it. Keep accurate terminology alongside everyday language. Make precise controls available without requiring them for a first experiment. Never gate tools by age.
+
+Properties starts with a small independent preview and controls for the selected toy. The speed, weight and bounce scales show the direction of change in words. Advanced holds precision and material settings. Restore defaults prepares the part’s original size and behaviour, leaving placement, rotation, connections and group intact. Apply commits once. Closing discards the changes.
+
 Warm wood and brass frame a teal work surface. Use shared illustrations for tray, ghosts and world. Large controls, direct manipulation and forgiving reset. Never use touch zoom.
 
 The main menu uses original robot artwork, Fredoka lettering and Nunito body text. Preserve contrast on the shaded side. Maintain clear focus indicators and reduced-motion support. Avoid external font requests.

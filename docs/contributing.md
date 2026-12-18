@@ -56,3 +56,7 @@ Line ranges are inclusive. Test suggestions use text matches and can miss indire
 ## Winch checks
 
 Run tests/winch.ts through npm test, then node tests/winch.mjs after packaging. Check the two crane toggles, travel stops, overload feedback and 320-pixel Properties. Keep the standalone winch solution and the earlier example order intact.
+
+## Play and discovery
+
+Run tests/properties.ts with npm test and node tests/properties.mjs after building. Check a 320-pixel screen, cancel, undo, reduced motion and retained connections. Check that changing a preview never starts the board.

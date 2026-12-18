@@ -25,6 +25,11 @@ import {
 } from "./assembly.ts";
 import { subset, translate, possible, rotateGroup } from "./graph.ts";
 import { tappable, type LinkType } from "./registry.ts";
+import {
+  propertyPreview,
+  dimensionsControls,
+  readSize,
+} from "./property-preview.ts";
 import { controls, update } from "./inspector.ts";
 import { challenges, Score } from "./challenges.ts";
 import { player, profiles, current } from "./storage.ts";
@@ -640,27 +645,10 @@ function properties() {
   const p = selected();
   show(
     defs[p.kind].name,
-    (overlaps(parts(), editor.sel)
-      ? "<p>This part overlaps another. They may jump apart on Play.</p>"
-      : "") +
-      b(
-        "info:" + p.kind,
-        "BookOpen",
-        "How to use & examples",
-        "wide paper",
-        true,
-      ) +
-      (!p.fixed ? b("path", "Route", "Preview motion", "wide", true) : "") +
-      (tips[p.kind] ? "<p>" + tips[p.kind] + "</p>" : "") +
-      (!level()
-        ? b(
-            "layout",
-            "Grid2x2",
-            p.kind === "domino" ? "Build a domino run" : "Arrange or repeat",
-            "wide",
-            true,
-          )
-        : "") +
+    '<section class="properties"><canvas class="tryPart" width="800" height="300" aria-label="Part preview"></canvas><div class="partSettings">' +
+      dimensionsControls(p) +
+      controls(p) +
+      "</div>" +
       (p.links ?? [])
         .map((l, i) => {
           const target = parts()[l.to];
@@ -703,11 +691,32 @@ function properties() {
               : "",
         )
         .join("") +
-      `<label>Rotation °<input id="angle" type="number" value="${Math.round(p.a)}"></label>
- <label>${defs[p.kind].round ? "Diameter" : "Width"}<input id="width" type="number" value="${Math.round(p.w)}"></label>
- ${defs[p.kind].round ? "" : '<label>Height<input id="height" type="number" value="' + Math.round(p.h) + '"></label>'}
- <label>Fixed in place<input id="fixed" type="checkbox" ${p.fixed ? "checked" : ""}></label><details open><summary>Materials and behaviour</summary>${controls(p)}</details>${b("apply", "SlidersHorizontal", "Apply", "wide mint", true)}`,
+      (overlaps(parts(), editor.sel)
+        ? "<p>This part overlaps another. They may jump apart on Play.</p>"
+        : "") +
+      b(
+        "info:" + p.kind,
+        "BookOpen",
+        "How to use & examples",
+        "wide paper",
+        true,
+      ) +
+      (!p.fixed ? b("path", "Route", "Preview motion", "wide", true) : "") +
+      (tips[p.kind] ? "<p>" + tips[p.kind] + "</p>" : "") +
+      (!level()
+        ? b(
+            "layout",
+            "Grid2x2",
+            p.kind === "domino" ? "Build a domino run" : "Arrange or repeat",
+            "wide",
+            true,
+          )
+        : "") +
+      '<div class="propertyActions"><button id="defaults">Restore defaults</button>' +
+      b("apply", "SlidersHorizontal", "Apply", "mint", true) +
+      "</div></section>",
   );
+  propertyPreview(modal, p);
   const width = $("#width") as HTMLInputElement;
   const updateRatios = () => {
     const size = clamp(
@@ -1690,13 +1699,7 @@ function act(key: string) {
           (num("angle") % 360) - p.a,
           editor.board,
         );
-        p.w = clamp(
-          num("width"),
-          12,
-          defs[p.kind].round ? 200 : Math.max(500, p.w),
-        );
-        p.h = defs[p.kind].round ? p.w : clamp(num("height"), 12, 260);
-        p.fixed = ($("#fixed") as HTMLInputElement).checked;
+        readSize(p);
         update(p);
         p.links?.forEach((l, i) => {
           if (l.type === "drive") {

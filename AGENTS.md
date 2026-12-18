@@ -1,4 +1,7 @@
 # WonderWorks development
+
+Design every update for gifted children aged 8–14. Make the first experiment work with sensible defaults, explain cause and effect through play, and keep deeper controls available under Advanced. Use plain language and give children a concrete thing to try when a machine stalls. Keep all features available across ages.
+
 For scoped changes read docs/tasks.md, then the relevant guide sections, source and tests. For releases or changes spanning multiple systems read README.md, QA.md and all docs/*.md. Skip generated HTML, archives, dist, galleries and node_modules during routine source searches. Use docs/contributing.md for check commands.
 
 Update affected guides whenever functionality changes. Keep Phase 1 playable, projects portable and local, and touch scale fixed. Use original assets. Keep simulation separate from editable state. Run npm test and npm run build, check small screens, single-file launch and offline reload. Preserve existing saves and document migrations.

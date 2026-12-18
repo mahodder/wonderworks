@@ -67,6 +67,7 @@ try {
   await click("reset");
   await tap(255, 110);
   await click("props");
+  await page.locator("#advanced summary").click();
   await page.locator("#torque").press("Home");
   await click("apply");
   await click("play");

@@ -15,6 +15,8 @@ All 159 parts have illustrated instructions and two linked examples each. Follow
 
 ## Build and run
 
+- Properties includes a silent miniature preview, size sliders with exact values, illustrated speed controls and Restore defaults. Open Advanced for friction, rotation and motor torque.
+
 - Drag or tap placement, previews, keyboard placement, rotation and resize handles, numeric editing, alignment guides with grid snapping, multiple selection, groups and reusable components. Editor locks are separate from physical pinning. Paint, mirror or flip artwork and adjust material parameters. Mechanical power, direction, timer delays and pulse counts depend on part type.
 - Copy, duplicate, paste, clear, delete and 150 history entries. Searchable illustrated library, per-player favorites, repeat placement, edge snapping, manipulation readouts, keyboard connection targets, collapsible tray, wheel zoom, clamped panning and browser fullscreen. Touch scaling is disabled. Portrait and landscape worlds retain their dimensions.
 - Play, pause, single step, reset, replay and eight speeds from 0.1× to 4×. Optional motion trails mark recent paths. Creative paused copies preserve positions, velocities, spin and connections separately from the starting design. Distinct sound effects, sequenced music and synthesized ambience have separate levels.
