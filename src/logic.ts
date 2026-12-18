@@ -11,6 +11,7 @@ export class Circuit {
   toggles = new Set<number>();
   hits = new Set<number>();
   high = new Set<number>();
+  wiredBells = new Set<number>();
   elapsed: number[];
   constructor(parts: Part[]) {
     this.sources = parts.map(() => []);
@@ -129,6 +130,7 @@ export class Circuit {
           return this.hits.has(i);
         case "bell":
           if (any && !prev[i]) {
+            if (!rings.has(i)) this.wiredBells.add(i);
             rings.add(i);
             sound("bell", 1, p.x);
           }

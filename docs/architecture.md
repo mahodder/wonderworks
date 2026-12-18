@@ -18,6 +18,12 @@ storage.ts reads and writes the original v1 keys through a storage interface. pl
 
 gallery.ts applies actions to full-list indices. gallery-view.ts escapes titles and folder names and filters rows without reindexing. main.ts owns dialog transitions and commits valid candidates through commitLibrary.
 
+## Discovery Book
+
+discoveries.ts defines six stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
+
+The optional discoveries array in the v1 profile stores only earned keys. Missing or malformed lists default to empty. A failed write leaves the published list untouched and shows an unsaved notice. Drafts, saved designs and WW1 exports have no progress or goal data. Resuming a draft opens free play. No manual migration is needed.
+
 ## Chain reactions
 
 The run owns broken crates, temporary wooden pieces, wet countdowns and pending relays. materials.ts creates wooden pieces under the shared debris limit. interactions.ts applies jet forces. actions.ts schedules each relay at a simulation tick. A paused copy keeps the surviving parts through subset() and starts with fresh timers. No new save fields are required.

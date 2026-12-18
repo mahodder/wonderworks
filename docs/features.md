@@ -4,6 +4,7 @@ See [How parts interact](interactions.md) for the part families, collision and p
 
 ## Play
 
+- The **Discovery Book** has six open challenges. Ring a bell with a wire, put out a flame, restore a white beam, break a crate, beat a countdown or lift two crates. Earn a local stamp with a short explanation. Every page is available immediately.
 - Creative Workshop with 159 illustrated parts across Balls, Build, Machines, Power, Effects, Toys, Action and Science. The seven connection types are additional tools. A complete table is in object-library.md.
 - Puzzle Workshop has 70 levels with limited stock, protected starting parts and three stars for completion, parts and time. Help includes a guided wiring puzzle.
 - Thirty-one editable machines include four featured experiments. Keep Milo’s candle lit, lift a bigger crate, use air or water in **Candle rescue**, or switch colours out of a beam in **Rainbow mystery**. Each question has a folded clue in the list and in **How to play**. All parts are available.

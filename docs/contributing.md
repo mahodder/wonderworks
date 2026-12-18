@@ -1,5 +1,7 @@
 # Contributing
 
+Run node tests/book.mjs for the six pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
+
 Run `node tests/discovery.mjs` after building for the air solution and the red and blue switches on desktop and phone. An optional argument gives the screenshot path prefix. tests/experiments.ts checks portable copies, water, air, replay and restoring white light.
 
 See [How parts interact](interactions.md) for the part families, collision and power rules, worked examples and tests for future additions.

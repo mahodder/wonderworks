@@ -8,6 +8,8 @@ With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `
 
 ## Play and discovery
 
+Open the **Discovery Book** on the home screen. Choose any of six experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
+
 In **Example Machines → Crate cascade**, follow a bowling ball through a loose crate to the red plunger. Try putting a wall between two bursts. In **Splash or pop?**, tap the left toggle to stop the air. Can you land a drop on the countdown toy before the confetti flies?
 
 Try **Example Machines → Candle rescue**. A falling crate starts an air jet and a water pump. Can you put out the flame by moving just one part? Try a second solution using the other machine.

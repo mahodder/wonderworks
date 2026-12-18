@@ -16,6 +16,7 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 | Portable part field | registry.ts part, inspector.ts controls, share.ts decode | [Import](architecture.md#advanced-systems) | advanced.ts, architecture.ts |
 | Custom rule | custom.ts rules and custom, main.ts savePuzzle | [Puzzles](architecture.md#living-machines) | phase4.ts, workshop.mjs |
 | Campaign or example | levels.ts, campaign.ts, lab-levels.ts, machines-examples.ts, example-view.ts | [Content](architecture.md#content-and-editing) | game.ts, lab.ts, lab.mjs, play.mjs, experiments.ts, discovery.mjs |
+| Discovery Book | discoveries.ts, discovery-view.ts, logic.ts, optics.ts, storage.ts, main.ts | [Discovery Book](architecture.md#discovery-book) | discoveries.ts, book.mjs, storage.mjs |
 | Live hints | machine-hints.ts, hint-view.ts, main.ts, render.ts, finish.ts | [Design](design-ux.md#who-plays), [Content](architecture.md#content-and-editing) | machine-hints.ts, play.mjs, winch.mjs |
 | Chain reactions | actions.ts, materials.ts, interactions.ts, physics.ts | [Chain reactions](physics.md#chain-reactions) | cascades.ts, discovery.mjs, pairs.mjs |
 | Simulation | physics.ts Run.step, world.ts, logic.ts Circuit.tick, timeline.ts reconstruct | [Physics](physics.md) | advanced.ts, phase4.ts, game.ts |

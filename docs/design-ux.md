@@ -1,5 +1,9 @@
 # Design
 
+## Discovery pages
+
+Offer every page immediately. Give each one a concrete goal and an optional clue in How to play. A stamp explains what happened while the machine keeps running. Mark earned pages with words, colour and a star. Keep the book accessible from Home and Invention Challenges.
+
 ## Who plays
 
 WonderWorks is for gifted children aged 8–14. Let players try a working toy right away, change one thing, observe the result and undo it. Keep accurate terminology alongside everyday language. Make precise controls available without requiring them for a first experiment. Never gate tools by age.

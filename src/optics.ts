@@ -9,6 +9,7 @@ import type { Run } from "./physics.ts";
 // A straight stretch needs only one collision pass. Inside a field, sample
 // short chords and use exactly those same vertices for the painted beam.
 export type Ray = {
+  recombined?: boolean;
   source: number;
   energy: number;
   polar?: number;
@@ -18,6 +19,7 @@ export type Ray = {
   length: number;
 };
 type Start = {
+  recombined?: boolean;
   energy: number;
   polar?: number;
   origin: M.Vector;
@@ -230,6 +232,7 @@ export function traceLaser(
       const { length, target, points, dir, normal } = hits[i];
       const p = r.parts[target];
       rays.push({
+        ...(start.recombined ? { recombined: true } : {}),
         source: index,
         points,
         band: start.band,
@@ -347,6 +350,7 @@ export function traceLaser(
                   origin,
                   heading: refract(p, dir, start.band),
                   energy: start.energy * 2.9,
+                  recombined: true,
                   polar: start.polar,
                   band: white,
                   remaining: budget,

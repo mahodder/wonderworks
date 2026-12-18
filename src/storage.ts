@@ -28,6 +28,7 @@ type Data = {
   draft?: Design;
   saves: Save[];
   stars: number[];
+  discoveries: string[];
   volume: number;
   interfaceVolume: number;
   unmute?: number[];
@@ -55,6 +56,7 @@ const defaults: Data = {
   saves: [],
   older: [],
   stars: [],
+  discoveries: [],
   volume: 0.6,
   interfaceVolume: 0.6,
   grid: 0,
@@ -96,6 +98,9 @@ function load(store: Store, index: number): Data {
   if (!saved || typeof saved !== "object" || Array.isArray(saved))
     throw Error("Invalid profile");
   const result = { ...structuredClone(defaults), ...saved };
+  result.discoveries = Array.isArray(saved.discoveries)
+    ? saved.discoveries.filter((key: unknown) => typeof key === "string")
+    : [];
   result.interfaceVolume = saved.interfaceVolume ?? result.volume;
   if (result.unmute?.length === 3) result.unmute.push(result.unmute[0]);
   return result;
@@ -110,7 +115,7 @@ export function read(store: Store = browserStore): Data {
 export const data = read();
 // Write a candidate snapshot first. Failed retries must not change the live gallery or recovery ring.
 export function commitLibrary(
-  changes: Partial<Pick<Data, "saves" | "kits">>,
+  changes: Partial<Pick<Data, "saves" | "kits" | "discoveries">>,
   store: Store = browserStore,
 ) {
   const candidate = { ...data, ...changes, older: data.older.slice() };

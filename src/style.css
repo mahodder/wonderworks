@@ -1479,3 +1479,82 @@ details {
   .propertyActions button { font-size: 14px; padding: 0 6px; }
   .propertyActions button svg { display:none; }
 }
+
+/* Discovery Book */
+.corner .bookLink {
+  width: auto;
+  padding-inline: 14px;
+  border-radius: 24px;
+  font-size: clamp(14px,1.6vw,17px);
+}
+dialog:has(.bookPages) {
+  width: min(94vw, 794px);
+}
+.bookIntro, .bookIntro strong, .pageGoal small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bookIntro {
+  justify-content: space-between;
+  margin: 0 0 16px;
+  line-height: 1.3;
+}
+.bookIntro strong {
+  color: #ffdb74;
+  white-space: nowrap;
+}
+.bookIntro svg, .collected small svg, #stamp .paper svg:first-child { fill:#ffba28; }
+.bookPages {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,296px),1fr));
+  gap: 14px;
+}
+.pageGoal {
+  height:auto;
+  justify-content:flex-start;
+  padding: 14px 12px;
+  background:linear-gradient(120deg,#fff8db,#f6e0a9);
+  border-color:#dc9b46;
+  color:#402922;
+  text-align:left;
+  white-space:normal;
+  gap:12px;
+  line-height:1.25;
+  font-size:15px;
+}
+.pageGoal img { width:clamp(52px,14vw,76px); }
+.pageGoal strong, #stamp strong {
+  display:block;
+  font:20px/1.2 Fredoka;
+  margin-bottom:4px;
+}
+.pageGoal small {
+  color:#125855;
+  margin-top:8px;
+  font-size:14px;
+}
+.pageGoal small svg { width:17px; height:17px; }
+.pageGoal.collected { background:linear-gradient(120deg,#d5fff3,#83e5ca); border-color:#44bb9d; }
+#stamp:not(:empty) {
+  display:flex;
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width: min(96%, 466px);
+  align-items:start;
+  gap:5px;
+}
+#stamp:not(:empty) ~ #machineGuide { display:none; }
+#stamp .paper {height:auto; padding:10px; text-align:left; white-space:normal; font-size:14px; line-height:1.25;}
+#stamp strong {font-size:17px;}
+@media(max-width:460px), (max-height:440px) {
+  .corner .bookLink {padding-inline:9px; gap:4px;}
+  .bookIntro {font-size:14px;}
+  .pageGoal {padding:10px;gap:8px;font-size:14px;}
+  .pageGoal strong {font-size:18px;}
+  #stamp .paper svg {display:none;}
+  #stamp .paper {font-size:13px;}
+  #stamp strong {font-size:15px;}
+}

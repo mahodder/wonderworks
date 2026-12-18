@@ -232,6 +232,11 @@ try {
   await page.context().setOffline(true);
   await page.reload();
   console.log(await page.title(), await page.locator("body").innerText());
+  await click("book");
+  assert.equal(await page.locator(".pageGoal").count(), 6);
+  await click("discover:signal");
+  assert.match(await page.innerText("#hint"), /wire/);
+  await click("home");
   await click("examples");
   await page
     .locator(".experiment img")

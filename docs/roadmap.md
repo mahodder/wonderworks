@@ -1,8 +1,8 @@
 # WonderWorks roadmap
 
-**Phase 10E adds Crate cascade and Splash or pop?**
+**Phase 10F adds six challenges to the Discovery Book.**
 
-WonderWorks has 159 parts, 70 puzzles, 31 editable examples, seven Invention Challenges and ten workshops. Keep Creative Workshop open for free play and every tool available to gifted builders aged 8–14.
+WonderWorks has 159 parts, 70 puzzles, 31 editable examples, six Discovery Book challenges, seven Invention Challenges and ten workshops. Keep Creative Workshop open for free play and every tool available to gifted builders aged 8–14.
 
 ## Next playtest
 
@@ -22,15 +22,15 @@ Use observations from these experiments to choose the next change.
 | --- | --- | --- |
 | 1. Test the idea on another machine | In **Construction crane**, set the crate’s Weight to 4× under Advanced and play. Try the same trick on its winch. In **Milo’s wake-up call**, move the jet above the flame or add a Wall to shelter it. | Can a player reuse the spool idea without prompting? Can they keep Milo’s candle lit without being asked to remove their windbreak? |
 | 2. Invite another solution | In **Candle rescue**, try air and water. In **Rainbow mystery**, turn off the lamp with a toggle, then try moving just one prism. | Can a player invent a different solution or reuse the idea in a blank workshop? Use the [part audit](interaction-audit.md) to investigate missing reactions. |
-| 3. Help players keep discoveries | Try saving a useful assembly and reusing it in a new machine. Test the existing part guides, component shelf and local sharing first. | If children struggle to find an idea again, try a small Discovery Book with a replayable experiment. |
+| 3. Help players keep discoveries | Try saving a useful assembly and reusing it in a new machine. Test the existing part guides, component shelf and local sharing first. | Can players tell the difference between earning a stamp and saving their machine? Can they replay a challenge and try a second solution? |
 
 ## What shipped and what can wait
 
-The [feature inventory](features.md) covers 10E. Revisit the ideas on the right when a play session or a specific machine shows a need.
+The [feature inventory](features.md) covers 10F. Revisit the ideas on the right when a play session or a specific machine shows a need.
 
 | Area | Already in the game | Later ideas |
 | --- | --- | --- |
-| Discovery | 10A simplified Properties. 10B added Milo’s responses to music and yarn, magnetic pull on the bot and jets that blow out candles. 10C featured Milo’s experiment. 10D adds Heavy lifting, Candle rescue, Rainbow mystery and live hints. 10E adds breakable crates, wind-blown drops and linked bursts. | 10F discovery challenges and 10G easier construction |
+| Discovery | 10A simplified Properties. 10B added Milo’s responses to music and yarn, magnetic pull on the bot and jets that blow out candles. 10C featured Milo’s experiment. 10D adds Heavy lifting, Candle rescue, Rainbow mystery and live hints. 10E adds breakable crates, wind-blown drops and linked bursts. 10F adds the Discovery Book. | 10G easier construction |
 | [Physics and motors](interactions.md) | Settling trampolines, plungers that respond to weight, flexible links, gear snapping, crank pins, belt ratios, motor stops and a working crane | Belt-driven fans, conveyors and pumps, wheel suspension, rope wrapping, pulley networks, continuous water and measured tension |
 | Art and sound | Animated parts, shadows, water, workshop atmosphere, editor feedback, material sounds, stereo and adaptive music | Compare lighting, impacts and connection motion on complete machines. Keep effects that clarify what happened. |
 | Science | Optics, power and 20 lab puzzles in 9A, 9B and 9F | Beam markings that work without colour, stored power comparisons, space experiments and measuring instruments |

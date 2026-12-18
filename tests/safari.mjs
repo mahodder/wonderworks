@@ -27,6 +27,11 @@ try {
   await wait(600);
   console.log(await exec("return document.body.innerText.slice(0,160)"));
   for (const act of [
+    "book",
+    "discover:flame",
+    "play",
+    "reset",
+    "home",
     "examples",
     "example:26",
     "play",

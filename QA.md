@@ -16,6 +16,8 @@ Keep the original version 1 profile and import limits. Beam previews use initial
 
 ## Interaction checks
 
+Open the Discovery Book on a v1 profile. Try Find the missing colour, wait for the blocked red beam and tap the upper toggle. Check that a stamp appears only after the beam returns. Repeat, reload, switch players and return. Verify a single stamp on the original profile. Check a resumed draft opens as a free build.
+
 Run tests/cascades.ts with npm test. Try Crate cascade at half speed, then interrupt it with a wall. Check the four-second cleanup and replay. In Splash or pop? compare the default stream with the jet turned off early. Check that the countdown stops until Reset and the original design remains unchanged.
 
 Check Candle rescue with the wall moved and with the pump over the wick. In Rainbow mystery, interrupt each colour and then restore the white beam. Check the wire arrow, rope, spring and motor cues with reduced motion on and off.

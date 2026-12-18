@@ -48,6 +48,12 @@ import { defs, part, type Part } from "./registry.ts";
 import { levels, examples } from "./levels.ts";
 import { experiments, miloExperiment } from "./machines-examples.ts";
 import { HintView } from "./hint-view.ts";
+import { discoveries, type Discovery } from "./discoveries.ts";
+import {
+  discoveryBook,
+  discoveryHelp,
+  discoveryStamp,
+} from "./discovery-view.ts";
 import { exampleList, experimentHelp } from "./example-view.ts";
 import { fitsBoard, History, bound, clamp } from "./builder.ts";
 import { Run, dt } from "./physics.ts";
@@ -254,6 +260,10 @@ async function seek(tick: number) {
   );
   if (!restored || cancel()) return;
   editor.run = restored.r;
+  if (activeDiscovery) {
+    $("#stamp").replaceChildren();
+    won = false;
+  }
   editor.run.sound = sound;
   score = restored.score;
   editor.record = restored.rec;
@@ -265,12 +275,17 @@ function editorFrame() {
   return frameRatio(canvas.clientWidth, canvas.clientHeight);
 }
 let activeExample: number | undefined;
+let activeDiscovery: Discovery | undefined;
 const activeExperiment = () =>
   game.hidden || branch
     ? undefined
     : experiments.find((e) => e.index === activeExample && e.matches(parts()));
-function start(d: Design, options: { fresh?: boolean; example?: number } = {}) {
+function start(
+  d: Design,
+  options: { fresh?: boolean; example?: number; discovery?: Discovery } = {},
+) {
   activeExample = options.example;
+  activeDiscovery = options.discovery;
   $("#draftStatus").hidden = true;
   analysisView.ghost = [];
   analysisView.follow = -1;
@@ -381,6 +396,7 @@ function options(
 }
 function refresh() {
   editor.dirty = true;
+  if (!editor.run || !won) $("#stamp").replaceChildren();
   if (!editor.run) guide.clear();
   game.classList.toggle("focusMode", collapsed && !editor.run);
   $("#scenery").dataset.scene = String(environments.indexOf(data.environment));
@@ -495,12 +511,16 @@ function renderControls() {
                 : "";
   const prompt = $("#hint");
   const experiment = activeExperiment();
-  prompt.classList.toggle("experimentPrompt", !!experiment);
+  prompt.classList.toggle(
+    "experimentPrompt",
+    !!experiment || !!activeDiscovery,
+  );
   prompt.textContent =
     p || editor.run || editor.kind
       ? ""
       : (l?.goal ??
         challenge?.goal ??
+        (!branch ? activeDiscovery?.goal : undefined) ??
         experiment?.question ??
         (parts().length
           ? ""
@@ -627,7 +647,7 @@ function config() {
  <label>Motion trails<input id="trailSetting" type="checkbox" ${data.trails ? "checked" : ""}></label>
  <label>Grid spacing<select id="spacing">${options([0, 10, 20, 25, 50], data.grid).replace(">0<", ">Off<")}</select></label>
  <label>Snap to grid<input type="checkbox" id="snap" ${data.snap ? "checked" : ""}></label>
- ${game.hidden || (!level() && design.challenge === undefined && !editor.run) ? '<label>Gravity<select id="gravity">' + options([0, 0.25, 0.5, 1, 1.5, 2], data.gravity, "×") + "</select></label>" : ""}
+ ${game.hidden || (!level() && !activeDiscovery && design.challenge === undefined && !editor.run) ? '<label>Gravity<select id="gravity">' + options([0, 0.25, 0.5, 1, 1.5, 2], data.gravity, "×") + "</select></label>" : ""}
  ${document.fullscreenEnabled ? b("full", document.fullscreenElement ? "Minimize" : "Maximize", document.fullscreenElement ? "Exit fullscreen" : "Fullscreen", "wide", true) : ""}
  ${!game.hidden && !editor.run && !level() && design.challenge === undefined ? b("clear", "Trash2", "Clear board", "wide", true) : ""}
  ${b("help", "CircleHelp", "How to play", "wide", true)}`,
@@ -750,14 +770,17 @@ function simulate() {
     score = new Score();
     editor.run = new Run(
       parts(),
-      level() || design.challenge !== undefined ? 1 : data.gravity,
+      level() || activeDiscovery || design.challenge !== undefined
+        ? 1
+        : data.gravity,
       sound,
       editor.board,
     );
     clearSelection();
     if (editor.record.playing) toast("Replaying your machine");
     else if (
-      !activeExperiment() &&
+      !activeDiscovery &&
+      activeExample === undefined &&
       parts().some((p) => tappable.includes(p.kind))
     )
       toast("Tap action toys or switches, or hold a button");
@@ -780,6 +803,20 @@ function step() {
   editor.record.step(editor.run);
   editor.run.step();
   furthest = Math.max(furthest, editor.run.ticks);
+  if (
+    activeDiscovery &&
+    !branch &&
+    !won &&
+    activeDiscovery.solved(editor.run, parts())
+  ) {
+    won = true;
+    const id = activeDiscovery.id;
+    const saved =
+      data.discoveries.includes(id) ||
+      commitLibrary({ discoveries: [...data.discoveries, id] });
+    $("#stamp").innerHTML = discoveryStamp(activeDiscovery, saved);
+    if (!editor.record.playing) feedback("snap");
+  }
   if (design.challenge !== undefined) {
     const id = design.challenge;
     score.step(id, editor.run);
@@ -947,6 +984,7 @@ function act(key: string) {
       tray.innerHTML = "";
       $("#tools").innerHTML = "";
       game.hidden = true;
+      activeDiscovery = undefined;
       menu.hidden = false;
       editor.run = undefined;
       break;
@@ -973,20 +1011,34 @@ function act(key: string) {
       unlock();
       break;
     }
+    case "book":
+      return show("Discovery Book", discoveryBook(data.discoveries, images));
+    case "dismissStamp":
+      $("#stamp").replaceChildren();
+      return;
+    case "discover": {
+      const discovery = discoveries.find((d) => d.id === arg);
+      if (!discovery) return;
+      return start(
+        { level: -1, title: discovery.title, parts: discovery.start() },
+        { discovery },
+      );
+    }
     case "challenges":
       return show(
         "Invention Challenges",
-        challenges
-          .map((ch, id) =>
-            b(
-              "challenge:" + id,
-              "Trophy",
-              ch.title + " · " + (data.best[id] || 0) + ch.unit,
-              "wide",
-              true,
-            ),
-          )
-          .join(""),
+        b("book", "BookOpen", "Discovery Book", "wide paper", true) +
+          challenges
+            .map((ch, id) =>
+              b(
+                "challenge:" + id,
+                "Trophy",
+                ch.title + " · " + (data.best[id] || 0) + ch.unit,
+                "wide",
+                true,
+              ),
+            )
+            .join(""),
       );
     case "challenge": {
       const ch = challenges[i];
@@ -1044,7 +1096,9 @@ function act(key: string) {
       );
       previewRun(
         d,
-        d.puzzle || d.challenge !== undefined || (op === "path" && level())
+        d.puzzle ||
+          d.challenge !== undefined ||
+          (op === "path" && (level() || activeDiscovery))
           ? 1
           : data.gravity,
         dimensions(d.portrait, d.scale, d.frame),
@@ -1406,6 +1460,10 @@ function act(key: string) {
       return show(
         "How to play",
         experimentHelp(activeExperiment()) +
+          (activeDiscovery && !branch
+            ? discoveryHelp(activeDiscovery) +
+              b("book", "BookOpen", "Discovery Book", "wide mint", true)
+            : "") +
           (level() && !game.hidden
             ? `<p>${level().goal} Earn bonus stars with ${level().par} or fewer added parts and a time of ${level().bonus} seconds or less.</p>`
             : "") +
