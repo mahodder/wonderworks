@@ -1,22 +1,20 @@
 # WonderWorks roadmap
 
-**Next, find out what makes a child want to run a machine again.** Keep the current parts and tools available. Pause factory expansion during this playtest.
+**Give builders more ways to surprise themselves with the parts they already have.** Keep Creative Workshop open for free play. A drum can make music, act as a switch and send a ball bouncing into the next part of a machine.
 
-WonderWorks has 160 parts, 70 puzzles, 33 editable examples, six Discovery Book challenges, seven Invention Challenges and ten workshops. Keep Creative Workshop open for free play and every tool available to gifted builders aged 8–14.
+WonderWorks has 160 parts, 70 puzzles, 33 editable examples, six Discovery Book challenges, seven Invention Challenges and ten workshops. Keep every tool available to builders aged 8–14.
 
 ## Next playtest
 
-Use a tablet, Chromebook or PC. Let a first-time builder choose where to start from Home. Watch what they expect the red marble in the picture to do. Give them time to try their own idea.
+On a tablet, Chromebook or PC, let a builder invent something in Creative Workshop. Watch for the moment they expect two parts to interact. What happens if they move one part, swap it for something else or block the path? Record the surprise they try to repeat and any reaction they expected but never got.
 
-1. **Start building.** In a blank Creative Workshop, what does the builder try after placing the first part? Where do they look for something to put underneath it?
-2. **Change one thing.** Try **Discovery Book → Crack the crate**. Watch the first drop. Ask what would change if the ball started higher. Let the builder try it.
-3. **Play freely.** Open **Example Machines → Air circus**. Ask “Can you make the tennis ball ring first?” Then see what the builder tries without a prompt. One way to change the first chime is to move the bell below the tennis ball.
-
-Record the first action, the moment they notice a cause and effect, and whether they choose to change something and press Play again. Note any help they needed. A surprising miss can be just as interesting as a win.
+For a working example, open [Quack & Roll](machines/Quack-and-Roll.wonderworks.json) through **My Creations → Import file or code**. A duck hits a drum. Each instrument fires a toy cannon at the other instrument. The foam balls keep the band playing. Listen to what happens when the xylophone catches a rebound. There is no timer or programmed sequence. Leave the next change up to the builder.
 
 ## What follows
 
-Compare the blank start with an editable marble run like the one on the cover. Try one question, a working chain reaction and a single move that changes the ending. Keep the full workshop a tap away. Look for spontaneous experiments before deciding whether to change Home.
+Try a small change to an existing rule. An air jet already moves loose parts, drops and broken crate pieces. Foam balls and popgun corks currently fly straight through the air stream. Could a builder steer the beat by putting a jet under a flight path? Try it at normal strength, then move the jet or put a wall in the way. Check that the change makes sense in other machines too.
+
+Keep useful surprises when children can see what caused them and make them happen again. Keep experiments editable and avoid new controls when position, angle or timing can do the job.
 
 ## What shipped and what can wait
 

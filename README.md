@@ -18,6 +18,8 @@ For **Until signal**, wire a button or sensor into the board. If the board keeps
 
 ## Play and discovery
 
+Try [Quack & Roll](docs/machines/Quack-and-Roll.wonderworks.json) from the source package. Open **My Creations → Import file or code**, choose the file and press **Play**. A rubber duck starts the band. What keeps it playing? Try dragging the xylophone near the floor after Reset. You can take the machine apart or use any of its pieces in your own build.
+
 Open the **Discovery Book** on the home screen. Choose any of six experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
 
 In **Example Machines → Crate cascade**, follow a bowling ball through a loose crate to the red plunger. Try putting a wall between two bursts. In **Splash or pop?**, tap the left toggle to stop the air. Can you land a drop on the countdown toy before the confetti flies?

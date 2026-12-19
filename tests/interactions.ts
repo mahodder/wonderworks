@@ -14,6 +14,48 @@ function advance(r: Run, n: number) {
 }
 const near = (a: number, b: number, t = 0.001) =>
   assert(Math.abs(a - b) < t, a + " vs " + b);
+
+test("Quack & Roll keeps time through impacts and wires, and moving the keys changes the music", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const project = decode(
+    await readFile(
+      new URL(
+        "../docs/machines/Quack-and-Roll.wonderworks.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const play = (parts: Part[]) => {
+    const beats: string[] = [];
+    const notes: string[] = [];
+    const r = new Run(parts, 1, (sound) => {
+      if (sound === "drum" || sound === "gong") beats.push(sound);
+      if (sound.startsWith("note")) notes.push(sound);
+    });
+    advance(r, 720);
+    return { beats, notes };
+  };
+  const saved = encode(project);
+  const band = play(project.parts);
+  assert(band.beats.filter((k) => k === "gong").length >= 3);
+  assert(band.beats.indexOf("drum", band.beats.indexOf("gong")) > 0);
+  assert(band.notes.length > 0);
+  assert.equal(encode(project), saved);
+
+  const high = decode(saved).parts;
+  high.find((p) => p.kind === "keys")!.y = 65;
+  const quiet = play(high);
+  assert(quiet.beats.includes("gong"));
+  assert.equal(quiet.notes.length, 0);
+
+  const unplugged = decode(saved).parts;
+  delete unplugged.find((p) => p.kind === "gong")!.links;
+  const { beats } = play(unplugged);
+  assert(beats.includes("gong"));
+  assert(!beats.slice(beats.indexOf("gong")).includes("drum"));
+});
+
 function peaks(ball: string, pad: Part, height: number) {
   const floor = pad.y - pad.h / 2 - defs[ball].h / 2;
   const r = new Run([p(ball, pad.x, floor - height), pad]);
