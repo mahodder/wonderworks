@@ -1,3 +1,4 @@
+import { tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -42,9 +43,9 @@ try {
   await page.waitForTimeout(200);
   assert.notEqual(before, await picture());
   await page.screenshot({ path: "/private/tmp/ww-properties.png" });
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   await page.waitForTimeout(100);
-  await page.screenshot({ path: "/private/tmp/ww-properties-phone.png" });
+  await page.screenshot({ path: "/private/tmp/ww-properties-tablet.png" });
   assert(
     await page
       .locator("dialog[open]")

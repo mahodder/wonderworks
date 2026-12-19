@@ -1,3 +1,4 @@
+import { tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
@@ -46,10 +47,10 @@ try {
   await page.click("[data-dismiss]");
   await act("close");
   await act("browse");
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   await shot("small");
   await page.tap('[data-act="info:marble"]');
-  await shot("phone");
+  await shot("tablet");
   await page.tap("[data-dismiss]");
   const issues = await page.evaluate(() => {
     const problems = [];
@@ -84,7 +85,7 @@ try {
   assert.equal(await page.locator('[data-act^="choose:"]').count(), 0);
   assert.deepEqual(errors, []);
   console.log(
-    "Part guides, related items, placement, search, keyboard, puzzle limits and 320px checks passed",
+    "Part guides, related items, placement, search, keyboard, puzzle limits and tablet checks passed",
   );
 } finally {
   await browser.close();

@@ -1,3 +1,4 @@
+import { tablet, tabletWide, largeTablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -51,12 +52,8 @@ try {
   assert(!(await clue.isVisible()));
   await page.locator(".milo summary").first().press("Enter");
   assert(await clue.isVisible());
-  for (const [width, height] of [
-    [320, 568],
-    [390, 844],
-    [568, 320],
-  ]) {
-    await page.setViewportSize({ width, height });
+  for (const viewport of [tablet, largeTablet, tabletWide]) {
+    await page.setViewportSize(viewport);
     await page.locator(".milo").scrollIntoViewIfNeeded();
     assert(
       await page
@@ -81,7 +78,7 @@ try {
   await page.waitForTimeout(1250);
   await click("reset");
   assert.equal(await question.innerText(), miloExperiment.question);
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await click("help");
   assert(!(await clue.isVisible()));
@@ -90,7 +87,7 @@ try {
   await click("close");
   assert.deepEqual(await draft(), original);
 
-  // Build a windbreak on a narrow board, then check Reset and Undo separately.
+  // Build a windbreak on a portrait tablet, then check Reset and Undo separately.
   await click("browse");
   await page.fill("input[type=search]", "wall");
   await click("choose:wall");
@@ -157,18 +154,14 @@ try {
   await hint.waitFor();
   assert(!(await advice.isVisible()));
   await hint.tap();
-  for (const [width, height] of [
-    [568, 320],
-    [390, 844],
-    [320, 568],
-  ]) {
-    await page.setViewportSize({ width, height });
+  for (const viewport of [tabletWide, largeTablet, tablet]) {
+    await page.setViewportSize(viewport);
     const rect = await advice.boundingBox();
     assert(
       rect.x >= 0 &&
         rect.y > 0 &&
-        rect.x + rect.width <= width &&
-        rect.y + rect.height <= height,
+        rect.x + rect.width <= viewport.width &&
+        rect.y + rect.height <= viewport.height,
     );
   }
   await click("editSpool");
@@ -210,7 +203,7 @@ try {
   assert.deepEqual(await draft(), lift);
   assert.deepEqual(errors, []);
   console.log(
-    "Milo, Heavy lifting, optional hints, replay, phone edits, Undo and draft isolation passed",
+    "Milo, Heavy lifting, optional hints, replay, tablet edits, Undo and draft isolation passed",
   );
 } finally {
   await browser.close();

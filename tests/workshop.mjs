@@ -1,3 +1,4 @@
+import { tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -105,7 +106,7 @@ try {
   await click("home");
   await click("examples");
   await click("example:8");
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   await click("play");
   await click("play");
   await shot("tiny");

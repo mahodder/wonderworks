@@ -1,3 +1,4 @@
+import { tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
@@ -45,9 +46,9 @@ try {
   await page.click("[data-place]");
   await page.mouse.click(630, 340);
   await act("props");
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   await page.selectOption("#channel", "6");
-  await shot("phone");
+  await shot("tablet");
   await act("apply");
   const draft = () =>
     page.evaluate(
@@ -61,7 +62,7 @@ try {
   assert.deepEqual(await draft(), saved);
   assert.deepEqual(errors, []);
   console.log(
-    "Science library, seven standalone examples, phone channel editing and Reset passed",
+    "Science library, seven standalone examples, tablet channel editing and Reset passed",
   );
 } finally {
   await browser.close();

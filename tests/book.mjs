@@ -1,3 +1,4 @@
+import { tablet, tabletWide, largeTablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -36,12 +37,8 @@ try {
   await snap("home");
   await click("book");
   assert.equal(await p.locator(".pageGoal").count(), 6);
-  for (const [width, height] of [
-    [568, 320],
-    [320, 568],
-    [390, 844],
-  ]) {
-    await p.setViewportSize({ width, height });
+  for (const viewport of [tabletWide, tablet, largeTablet]) {
+    await p.setViewportSize(viewport);
     assert(
       await p
         .locator("dialog")
@@ -72,10 +69,10 @@ try {
   assert.deepEqual((await profile()).discoveries, ["prism"]);
   await click("home");
   await p.reload();
-  await snap("phonehome");
+  await snap("tablet-home");
   await click("book");
   assert.equal(await p.locator(".collected").count(), 1);
-  await snap("phonebook");
+  await snap("tablet-book");
   await p.setViewportSize({ width: 1120, height: 760 });
   await snap("book");
   await click("close");
@@ -93,7 +90,7 @@ try {
   assert.equal(await p.locator(".collected").count(), 1);
   assert.deepEqual(errors, []);
   console.log(
-    "Discovery pages, phone controls, stamp, retry, reload and profile isolation passed",
+    "Discovery pages, tablet controls, stamp, retry, reload and profile isolation passed",
   );
 } finally {
   await b.close();

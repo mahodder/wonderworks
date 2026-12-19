@@ -1,3 +1,4 @@
+import { tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -43,28 +44,28 @@ try {
   assert.equal(copy.parts[3].powered, true);
   await click("close");
   await click("reset");
-  const phone = await browser.newPage({
-    viewport: { width: 320, height: 568 },
+  const touch = await browser.newPage({
+    viewport: tablet,
     hasTouch: true,
   });
-  phone.on("pageerror", (e) => errors.push(e.message));
-  await phone.goto(url);
+  touch.on("pageerror", (e) => errors.push(e.message));
+  await touch.goto(url);
   const tap = (k) =>
-    phone
+    touch
       .locator('[data-act="' + k + '"]:visible')
       .last()
       .tap();
   await tap("creative");
   await tap("browse");
-  await phone.fill("input[type=search]", "trampoline");
+  await touch.fill("input[type=search]", "trampoline");
   await tap("choose:spring");
-  await phone.touchscreen.tap(160, 240);
+  await touch.locator("#field canvas").tap();
   await tap("props");
-  assert(!(await phone.isChecked("#powered")));
-  await phone.check("#powered");
+  assert(!(await touch.isChecked("#powered")));
+  await touch.check("#powered");
   await tap("apply");
   assert.equal(
-    await phone.evaluate(
+    await touch.evaluate(
       () =>
         JSON.parse(localStorage.getItem("wonderworks.v1")).draft.parts[0]
           .powered,
@@ -73,7 +74,7 @@ try {
   );
   assert.deepEqual(errors, []);
   console.log(
-    "Plunger travel, both trampoline modes and 320px Properties passed",
+    "Plunger travel, both trampoline modes and tablet Properties passed",
   );
 } finally {
   await browser.close();

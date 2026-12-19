@@ -1,3 +1,4 @@
+import { tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -27,7 +28,7 @@ try {
   await page.getByRole("button", { name: "Construction crane" }).click();
   await tap(745, 129);
   await click("props");
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   assert.equal(await page.inputValue("#spool"), "50");
   await page.fill("#minRope", "140");
   await page.fill("#maxRope", "385");
@@ -92,7 +93,7 @@ try {
   assert.equal(parts.at(-1).links[0].type, "drive");
   assert.deepEqual(errors, []);
   console.log(
-    "Crane controls, travel limits, overload and narrow winch properties passed",
+    "Crane controls, travel limits, overload and tablet winch properties passed",
   );
 } finally {
   await browser.close();

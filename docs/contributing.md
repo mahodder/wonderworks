@@ -1,6 +1,8 @@
 # Contributing
 
-Run `node tests/robotics.mjs` after building for live editing, cancel, history, import, step limits, phone layouts and wiring hints. An optional argument prefixes screenshot paths. tests/robotics.ts covers sensor timing, signal edges, one-shot sequences, the three-beat remix, replay, graph remapping and imports. Keep examples 31 and 32 stable for offline and Safari checks.
+Test on tablets, Chromebooks and PCs. Use the shared sizes in `tests/viewports.mjs` for browser checks. Tap and drag on 768 × 1024 and 820 × 1180 tablets and rotate them to landscape. Check the offline keyboard path at 1366 × 768 for Chromebooks and mouse editing at 1280 × 800 on PCs. Record physical device tests separately from browser emulation.
+
+Run `node tests/robotics.mjs` after building for live editing, cancel, history, import, step limits, tablet layouts and wiring hints. An optional argument prefixes screenshot paths. tests/robotics.ts covers sensor timing, signal edges, one-shot sequences, the three-beat remix, replay, graph remapping and imports. Keep examples 31 and 32 stable for offline and Safari checks.
 
 Run node tests/inventions.mjs after building to check naming, picture choices, sharing a selection, project download, invalid files, import previews, storage failure, puzzle remixes and a two-player Heavy lifting exchange. An optional path prefix saves screenshots. tests/inventions.ts covers metadata, graph remapping, picture framing and legacy imports. Run tests/storage.mjs and tests/workshop.mjs too.
 
@@ -8,7 +10,7 @@ Run node tests/construction.mjs after building. It opens the standalone file, wi
 
 Run node tests/book.mjs for the six pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
 
-Run `node tests/discovery.mjs` after building for the air solution and the red and blue switches on desktop and phone. An optional argument gives the screenshot path prefix. tests/experiments.ts checks portable copies, water, air, replay and restoring white light.
+Run `node tests/discovery.mjs` after building for the air solution and the red and blue switches on desktop and tablet. An optional argument gives the screenshot path prefix. tests/experiments.ts checks portable copies, water, air, replay and restoring white light.
 
 See [How parts interact](interactions.md) for the part families, collision and power rules, worked examples and tests for future additions.
 Start with AGENTS.md and [the task index](tasks.md). Run npm run check to type-check both source and TypeScript fixtures, run all Node tests and package the app. Run node tests/storage.mjs to simulate quota failures in a temporary Chrome profile. Extend the registry, artwork and physics together. Include deterministic tests for new objectives, then run the release checks in QA.md.
@@ -19,39 +21,39 @@ Run node tests/browser.mjs with Google Chrome installed and port 4198 free. The 
 
 Run `node tests/dense-art.mjs` to check receiver power changes, beams and tray reuse. For sensor, chain and laser timings run node tests/dense.mjs after building on Node 24 with Chrome installed. It reports median and p95 for solver ticks, browser frame intervals and a synthetic laser edit through the next animation callback. Run it separately from other browser loads. Use `node tests/dense.mjs --ticks-only` for repeated simulation timings without launching Chrome. For a performance smoke check run node tests/performance.mjs with Chrome installed. It imports a 150-ball scene and measures animation callbacks for three seconds after warm-up. Report the environment and duration when comparing results. Refresh docs/object-library.md from registry.ts when part defaults change. Keep the tests for old save compatibility, graphs, logic, all three-star solutions and every challenge when adding parts.
 
-Run tests/polish.ts through npm test. Check that fast impacts do not advance logic twice, the same three-star puzzle solutions still work, and paused copies restore motion without changing their original design. Test the part search at both 320 and 390 CSS pixels, with the emulated keyboard dismissed for the layout comparison.
+Run tests/polish.ts through npm test. Check that fast impacts do not advance logic twice, the same three-star puzzle solutions still work, and paused copies restore motion without changing their original design. Test the part search on both tablet sizes, with the emulated keyboard dismissed for the layout comparison.
 
 Run node tests/workshop.mjs for pattern preview, puzzle editing, gallery filters, custom sharing, seeking, browser video download and compact controls. Keep tests/game.ts solution arrays in level order. Run tests/phase4.ts through npm test to cover chain dynamics, pattern endpoints, optical and mechanical interactions, rule validation and deterministic seeking.
 
 Run node tests/studio.mjs against the packaged standalone file for blueprint mode, changing board size, history, socket dragging, recent parts and diagnostics. Include tests/phase5.ts through npm test. Recheck the first 50 puzzle solutions when changing motors, gravity, collisions or contact thresholds.
 
-After npm run build, run node tests/showcase.mjs in Chrome. Inspect the enlarged parts, moving rally and narrow sound panel screenshots. The test meters the game's Web Audio master output without microphone access. Check stereo balance in Boardwalk rally, filtered mono output, each mix channel, quiet tails after muting, the ten backgrounds and restoration of old muted profiles. Listen on physical speakers and headphones when available. Keep tests/sound.ts in the Node suite to catch invalid samples, incorrect bar assignment and wheel replay drift.
+After npm run build, run node tests/showcase.mjs in Chrome. Inspect the enlarged parts, moving rally and tablet sound panel screenshots. The test meters the game's Web Audio master output without microphone access. Check stereo balance in Boardwalk rally, filtered mono output, each mix channel, quiet tails after muting, the ten backgrounds and restoration of old muted profiles. Listen on physical speakers and headphones when available. Keep tests/sound.ts in the Node suite to catch invalid samples, incorrect bar assignment and wheel replay drift.
 
-When adding a part, add its instruction in guidance.ts and two examples with distinct existing partner keys in examples.ts. Verify wire and drive directions against possible() and the simulation. Run npm test for guide coverage and node tests/guides.mjs after building to check placement, keyboard dismissal, related links, 320-pixel layout and puzzle restrictions.
+When adding a part, add its instruction in guidance.ts and two examples with distinct existing partner keys in examples.ts. Verify wire and drive directions against possible() and the simulation. Run npm test for guide coverage and node tests/guides.mjs after building to check placement, keyboard dismissal, related links, tablet layout and puzzle restrictions.
 
-Run tests/living.ts through npm test for capture, wire control, cleanup, replay, sounds and animal state. Run node tests/living.mjs against the packaged HTML for enlarged artwork, Cosmic cleanup, the guide, the phone strength slider and Reset. Keep the appended Cosmic cleanup example at index 11.
+Run tests/living.ts through npm test for capture, wire control, cleanup, replay, sounds and animal state. Run node tests/living.mjs against the packaged HTML for enlarged artwork, Cosmic cleanup, the guide, the tablet strength slider and Reset. Keep the appended Cosmic cleanup example at index 11.
 
 The living browser test unpins the hole via Properties and samples the beam beyond a switched hole in the standalone build. Keep laser intersection and physical capture on the same core radius when changing artwork or physics.
 
 Light around the bend is example 12 (zero-based). Run tests/living.ts through npm test for laser strength, mirrored and offset paths, absorption and targets. Run node tests/living.mjs to confirm the rendered line passes under the wall only while the hole is powered.
 
-Use node tests/science.mjs after building to exercise the Science category, seven example launches and phone-size Properties. Include tests/science.ts in the normal npm test run. When changing optics, compare the visible branches to actual target hits and check the branch budget with opposing mirrors.
+Use node tests/science.mjs after building to exercise the Science category, seven example launches and tablet Properties. Include tests/science.ts in the normal npm test run. When changing optics, compare the visible branches to actual target hits and check the branch budget with opposing mirrors.
 
-Run node tests/frame.mjs on the packaged standalone build for placement at the top and both rails, frame alignment with the tray open, collapsed and hidden, fitting an older board, undo and redo, hiding and reopening the timeline, stepping and a 320 × 568 layout.
+Run node tests/frame.mjs on the packaged standalone build for placement at the top and both rails, frame alignment with the tray open, collapsed and hidden, fitting an older board, undo and redo, hiding and reopening the timeline, stepping and a portrait tablet layout.
 
 Run tests/prism.ts through npm test. Verify successive monochromatic bends, full and incomplete recombination, both vertical flip and 180° rotation, and the white sensor import round trip.
 
 ## Lab regression checks
 
-Run npm test for tests/lab.ts and the campaign solutions in tests/lab-answers.ts. Keep the stock, hint, par and time checks aligned with lab-levels.ts. After npm run build, run node tests/lab.mjs to exercise the new examples, preview toggle, puzzle placement and wiring, hints and narrow screens. Include tests/science.mjs, tests/guides.mjs and the standard browser and Safari checks.
+Run npm test for tests/lab.ts and the campaign solutions in tests/lab-answers.ts. Keep the stock, hint, par and time checks aligned with lab-levels.ts. After npm run build, run node tests/lab.mjs to exercise the new examples, preview toggle, puzzle placement and wiring, hints and tablet layouts. Include tests/science.mjs, tests/guides.mjs and the standard browser and Safari checks.
 
 ## Motor checks
 
-Run `node tests/drives.mjs` after building to check gear snap, crank editing, live belt ratios, narrow Properties and Reset. The Node suite includes tests/drives.ts for rotation previews, loads, speed ratios and sharing. tests/motor.ts covers stopping, restart, stall detection, hum and saved settings. tests/drives.mjs also checks the stop selector and a live jam warning.
+Run `node tests/drives.mjs` after building to check gear snap, crank editing, live belt ratios, tablet Properties and Reset. The Node suite includes tests/drives.ts for rotation previews, loads, speed ratios and sharing. tests/motor.ts covers stopping, restart, stall detection, hum and saved settings. tests/drives.mjs also checks the stop selector and a live jam warning.
 
 ## Interaction changes
 
-Add each stable registry key to exactly one row in interactions.md and describe exceptions to the shared rules. tests/interactions.ts enforces coverage and exercises isolated contacts, fields, loads, replay and legacy launches. Run node --experimental-strip-types tests/pairs.mjs for the longer smoke sweep. Keep positive and negative behavioural tests in npm test. After building, run node tests/contact.mjs to import the Bounce and press fixture in Chrome, verify the crate position from a paused copy and check the Powered trampoline control at 320 pixels.
+Add each stable registry key to exactly one row in interactions.md and describe exceptions to the shared rules. tests/interactions.ts enforces coverage and exercises isolated contacts, fields, loads, replay and legacy launches. Run node --experimental-strip-types tests/pairs.mjs for the longer smoke sweep. Keep positive and negative behavioural tests in npm test. After building, run node tests/contact.mjs to import the Bounce and press fixture in Chrome, verify the crate position from a paused copy and check the Powered trampoline control on a tablet.
 
 ## Source lookup
 
@@ -65,10 +67,10 @@ Line ranges are inclusive. Test suggestions use text matches and can miss indire
 
 ## Winch checks
 
-Run tests/winch.ts through npm test, then node tests/winch.mjs after packaging. Check the two crane toggles, travel stops, overload feedback and 320-pixel Properties. Keep the standalone winch solution and the earlier example order intact.
+Run tests/winch.ts through npm test, then node tests/winch.mjs after packaging. Check the two crane toggles, travel stops, overload feedback and tablet Properties. Keep the standalone winch solution and the earlier example order intact.
 
 ## Play and discovery
 
-Run tests/properties.ts with npm test and node tests/properties.mjs after building. Check a 320-pixel screen, cancel, undo, reduced motion and retained connections. Check that changing a preview never starts the board.
+Run tests/properties.ts with npm test and node tests/properties.mjs after building. Check a tablet, cancel, undo, reduced motion and retained connections. Check that changing a preview never starts the board.
 
 Run `node tests/play.mjs` after building to check Milo and Heavy lifting, optional hints, keyboard and touch, original example IDs, seeking, the winch shortcut, Undo and draft isolation. Pass a Milo screenshot path as an optional argument. tests/interactions.ts checks both ways to shelter the candle. tests/machine-hints.ts checks the feedback, including when it should stay quiet, and solves Heavy lifting with one spool edit. Keep the discovery questions in [the interaction audit](interaction-audit.md) in sync with part changes.

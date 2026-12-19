@@ -1,3 +1,4 @@
+import { tablet, tabletWide, largeTablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -84,10 +85,10 @@ try {
   await p.fill("#pasteCode", code);
   await click("receive");
   assert.deepEqual((await state()).parts[0].program, changed.parts[0].program);
-  await p.setViewportSize({ width: 320, height: 568 });
+  await p.setViewportSize(tablet);
   await tap(500, 134);
   await click("program:0");
-  await snap("phone");
+  await snap("tablet");
   await p.click("#addStep");
   await p.click("#addStep");
   await p.click("#addStep");
@@ -101,7 +102,7 @@ try {
   await p.locator('[data-up="1"]').tap();
   assert.equal(await p.inputValue('[data-length="0"]'), "1.7");
   await snap("fine");
-  await p.setViewportSize({ width: 568, height: 320 });
+  await p.setViewportSize(tabletWide);
   await p.locator('[data-precise="6"]').focus();
   assert(
     await p.evaluate(
@@ -117,7 +118,7 @@ try {
   const reset = await state();
   assert.equal(reset.parts[0].program.loop, false);
   assert.equal(reset.parts[0].program.steps.length, 4);
-  await p.setViewportSize({ width: 390, height: 844 });
+  await p.setViewportSize(largeTablet);
   await click("play");
   await p.selectOption("#speed", "4");
   await p.waitForFunction(() =>
@@ -163,7 +164,7 @@ try {
   assert.match(await p.innerText("#machineAdvice"), /wire/);
   assert.deepEqual(errors, []);
   console.log(
-    "Patrol, live step edit, cancel, undo, sharing, narrow controls, one-shot, button and hints passed",
+    "Patrol, live step edit, cancel, undo, sharing, tablet controls, one-shot, button and hints passed",
   );
 } finally {
   await b.close();

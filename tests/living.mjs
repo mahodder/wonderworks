@@ -1,3 +1,4 @@
+import { largeTablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
@@ -64,7 +65,7 @@ try {
   await shot("reach");
   await act("props");
   await page.uncheck("#fixed");
-  await page.setViewportSize({ width: 375, height: 667 });
+  await page.setViewportSize(largeTablet);
   await page.locator("#strength").evaluate((e) => {
     e.value = "3.2";
     e.dispatchEvent(new Event("input", { bubbles: true }));
@@ -158,7 +159,7 @@ try {
   await act("reset");
   assert.deepEqual(errors, []);
   console.log(
-    "Living toys, Cosmic cleanup, phone controls, adjustable strength and reset passed",
+    "Living toys, Cosmic cleanup, tablet controls, adjustable strength and reset passed",
   );
 } finally {
   await browser.close();

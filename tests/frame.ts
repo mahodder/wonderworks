@@ -53,7 +53,8 @@ test("The painted rails meet the usable bounds with the tray open, collapsed and
   for (const [width, height] of [
     [1792, 922],
     [1280, 841],
-    [320, 432],
+    [768, 854],
+    [1366, 598],
     [1512, 810],
   ]) {
     const frame = frameRatio(width, height);

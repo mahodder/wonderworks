@@ -1,3 +1,4 @@
+import { tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -39,7 +40,7 @@ try {
   assert.equal((await parts())[2].links[1].belt, "open");
   await page.mouse.click(450, 310);
   await click("props");
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   assert.equal(await page.inputValue("#stopMode"), "brake");
   await page.selectOption("#stopMode", "coast");
   await page.fill("#width", "184");
@@ -94,7 +95,7 @@ try {
   await click("reset");
   assert.deepEqual(errors, []);
   console.log(
-    "Gear snap, crank, crossed belt, narrow properties, stop modes, jam warning and reset passed",
+    "Gear snap, crank, crossed belt, tablet properties, stop modes, jam warning and reset passed",
   );
 } finally {
   await browser.close();

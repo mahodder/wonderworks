@@ -1,3 +1,4 @@
+import { largeTablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -57,16 +58,16 @@ try {
   await click("play");
   await page.waitForTimeout(600);
   await snap("rainbow");
-  for (const [width, height, x, y, colour] of [
-    [1120, 760, 427, 122, /red beam/],
-    [390, 844, 436, 477, /blue beam/],
+  for (const [viewport, x, y, colour] of [
+    [{ width: 1120, height: 760 }, 427, 122, /red beam/],
+    [largeTablet, 436, 477, /blue beam/],
   ]) {
-    await page.setViewportSize({ width, height });
+    await page.setViewportSize(viewport);
     await page.waitForTimeout(200);
     await page.touchscreen.tap(...(await at(x, y)));
     await hint.tap();
     assert.match(await page.innerText("#machineAdvice"), colour);
-    await snap("beam" + width);
+    await snap("beam" + viewport.width);
     await page.touchscreen.tap(...(await at(x, y)));
     await hint.waitFor({ state: "hidden" });
   }
@@ -92,7 +93,7 @@ try {
   await click("home");
   assert.deepEqual(errors, []);
   console.log(
-    "Air solution, optical toggles, live hints and phone controls passed",
+    "Air solution, optical toggles, live hints and tablet controls passed",
   );
 } finally {
   await browser.close();

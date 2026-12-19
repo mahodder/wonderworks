@@ -1,3 +1,4 @@
+import { tablet, tabletWide } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -17,11 +18,11 @@ try {
       meter.fftSize = 4096;
       master.connect(meter);
       const splitter = this.createChannelSplitter(2),
-        phone = this.createBiquadFilter(),
+        highPass = this.createBiquadFilter(),
         small = this.createAnalyser();
-      phone.type = "highpass";
-      phone.frequency.value = 320;
-      master.connect(phone).connect(small);
+      highPass.type = "highpass";
+      highPass.frequency.value = 320;
+      master.connect(highPass).connect(small);
       master.connect(splitter);
       const stereo = [0, 1].map((i) => {
         const a = this.createAnalyser();
@@ -79,7 +80,7 @@ try {
   await page.waitForTimeout(2100);
   await click("reset");
   await click("config");
-  await page.setViewportSize({ width: 375, height: 667 });
+  await page.setViewportSize(tabletWide);
   await page.click(".soundBench summary");
   await page.locator(".soundBench").scrollIntoViewIfNeeded();
   await page.screenshot({ path: "/private/tmp/ww6bench.png" });
@@ -108,7 +109,7 @@ try {
     await page.waitForTimeout(400);
     assert(await page.evaluate(() => window.peak() < 0.0001));
   }
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   assert(
     await page.evaluate(
       () =>

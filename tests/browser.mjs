@@ -1,3 +1,10 @@
+import {
+  tablet,
+  largeTablet,
+  largeTabletWide,
+  chromebook,
+  desktop,
+} from "./viewports.mjs";
 import { chromium } from "playwright";
 import { preview } from "vite";
 import { pathToFileURL } from "node:url";
@@ -8,7 +15,7 @@ const server = await preview({
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({
-    viewport: { width: 1280, height: 800 },
+    viewport: desktop,
   });
   page.setDefaultTimeout(3500);
   const errors = [];
@@ -209,14 +216,15 @@ try {
   await click("creative");
   await click("resume");
   assert.equal((await draft())[0].kind, "pool");
-  await page.setViewportSize({ width: 390, height: 844 });
-  await shot("phone");
+  await page.setViewportSize(largeTablet);
+  await shot("tablet");
   await click("home");
   await shot("mini");
   await click("saves");
   await click("recovery");
   await click("restore:1");
   assert((await draft()).length > 0);
+  await page.setViewportSize(chromebook);
   await page.goto("http://127.0.0.1:4198/");
   await page.evaluate(
     async () => await navigator.serviceWorker.ready.then(() => true),
@@ -287,48 +295,44 @@ try {
   await click("puzzles");
   await click("level:0");
   assert(await page.locator("canvas").isVisible());
-  const mobile = await browser.newPage({
+  const touch = await browser.newPage({
     hasTouch: true,
     isMobile: true,
-    viewport: { width: 390, height: 844 },
+    viewport: largeTablet,
   });
-  await mobile.goto(pathToFileURL("WonderWorks.html").href);
-  await mobile.locator("[data-act=creative]").tap();
-  await mobile.locator("[data-act=browse]").tap();
-  await mobile.screenshot({ path: "/private/tmp/wwmobileshelf.png" });
-  for (const [width, height] of [
-    [320, 568],
-    [390, 844],
-    [844, 390],
-    [390, 844],
-  ]) {
-    await mobile.setViewportSize({ width, height });
+  touch.on("pageerror", (e) => errors.push(e.message));
+  await touch.goto(pathToFileURL("WonderWorks.html").href);
+  await touch.locator("[data-act=creative]").tap();
+  await touch.locator("[data-act=browse]").tap();
+  await touch.screenshot({ path: "/private/tmp/ww-tablet-shelf.png" });
+  for (const viewport of [tablet, largeTablet, largeTabletWide, largeTablet]) {
+    await touch.setViewportSize(viewport);
     assert(
-      await mobile
+      await touch
         .locator(".filters button")
         .evaluateAll((els) =>
           els.every((el) => el.scrollWidth <= el.clientWidth + 1),
         ),
     );
-    if (width === 320)
-      await mobile.screenshot({ path: "/private/tmp/wwsmall.png" });
+    if (viewport === tablet)
+      await touch.screenshot({ path: "/private/tmp/ww-tablet-portrait.png" });
   }
-  await mobile.locator('[data-act="choose:marble"]').tap();
-  await mobile.touchscreen.tap(175, 390);
-  assert(await mobile.locator("[data-act=props]").isVisible());
-  await mobile.locator("[data-act=props]").tap();
-  await mobile.locator("#width").fill("60");
-  await mobile.locator("[data-act=apply]").tap();
+  await touch.locator('[data-act="choose:marble"]').tap();
+  await touch.locator("#field canvas").tap();
+  assert(await touch.locator("[data-act=props]").isVisible());
+  await touch.locator("[data-act=props]").tap();
+  await touch.locator("#width").fill("60");
+  await touch.locator("[data-act=apply]").tap();
   assert.equal(
-    await mobile.evaluate(
+    await touch.evaluate(
       () => JSON.parse(localStorage.getItem("wonderworks.v1")).draft.parts[0].w,
     ),
     60,
   );
-  await mobile.screenshot({ path: "/private/tmp/wwtouch.png" });
-  await mobile.locator("[data-act=play]").tap();
-  await mobile.locator("[data-act=play]").tap();
-  await mobile.screenshot({ path: "/private/tmp/wwpause.png" });
+  await touch.screenshot({ path: "/private/tmp/wwtouch.png" });
+  await touch.locator("[data-act=play]").tap();
+  await touch.locator("[data-act=play]").tap();
+  await touch.screenshot({ path: "/private/tmp/wwpause.png" });
   assert.deepEqual(errors, []);
   console.log("Browser checks passed");
 } finally {

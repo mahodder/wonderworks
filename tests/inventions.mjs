@@ -1,3 +1,4 @@
+import { tablet, largeTablet } from "./viewports.mjs";
 import { decode } from "../src/share.ts";
 import { Run } from "../src/physics.ts";
 import { chromium } from "playwright";
@@ -96,10 +97,10 @@ try {
   await click("close");
   await click("home");
   const before = await profile();
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   await open();
   await page.fill("#pasteCode", code);
-  await shot("phone-import");
+  await shot("tablet-import");
   assert.deepEqual(await profile(), before);
   await page.fill("#pasteCode", "WW1-nope");
   assert.equal(await page.locator("[data-act=receive]").count(), 0);
@@ -173,16 +174,16 @@ try {
   await click("save");
   await page.fill("#inventionName", "Chime again");
   await page.click("[data-ink=Plum]");
-  await shot("phone-save");
+  await shot("tablet-save");
   await click("store");
   await page.reload();
   await click("saves");
   await page.selectOption("#shelfFilter", "remix");
   assert.equal(await page.locator("[data-saved]:visible").count(), 1);
   await click("manage:0");
-  await shot("phone-manage");
+  await shot("tablet-manage");
   await click("share:0");
-  await shot("phone-share");
+  await shot("tablet-share");
   const again = JSON.parse(
     Buffer.from(
       (await page.inputValue("textarea")).slice(4),
@@ -193,7 +194,7 @@ try {
   assert.equal(again.cover.ink, "Plum");
   await click("close");
   assert.deepEqual((await profile()).saves[1], original);
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize(largeTablet);
   await click("saves");
   await click("manage:1");
   await click("remix:1");

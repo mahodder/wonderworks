@@ -1,3 +1,4 @@
+import { tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -84,7 +85,7 @@ try {
   await click("redo");
   assert.equal((await draft()).frame, frame);
   await click("home");
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   await click("creative");
   await click("new");
   await click("play");
@@ -95,7 +96,7 @@ try {
   await click("timeline");
   assert(await page.locator("#seek").isVisible());
   assert.deepEqual(errors, []);
-  console.log("Placement, frame, undo, timeline, step and phone passed");
+  console.log("Placement, frame, undo, timeline, step and tablet passed");
 } finally {
   await browser.close();
 }

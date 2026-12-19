@@ -1,3 +1,4 @@
+import { tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
@@ -87,17 +88,17 @@ try {
   await page.click("[data-place]");
   await page.mouse.click(515, 341);
   await click("props");
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   await page.locator("#intensity").scrollIntoViewIfNeeded();
   await page.selectOption("#band", "2");
-  await shot("mobile");
+  await shot("tablet");
   await click("apply");
   await click("play");
   await shot("torch");
   await click("reset");
   assert.deepEqual(errors, []);
   console.log(
-    "Lab examples, preview toggle, 70-puzzle list, optical and electrical wins, phone Properties passed",
+    "Lab examples, preview toggle, 70-puzzle list, optical and electrical wins, tablet Properties passed",
   );
 } finally {
   await browser.close();

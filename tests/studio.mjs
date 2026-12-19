@@ -1,3 +1,4 @@
+import { tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -77,7 +78,7 @@ try {
   await click("diagnostics");
   await shot("stats");
   await click("reset");
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize(tablet);
   await click("browse");
   await page.click("[data-filter=Recent]");
   await shot("small");

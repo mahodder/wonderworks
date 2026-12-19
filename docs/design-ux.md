@@ -14,7 +14,7 @@ Offer every page immediately. Give each one a concrete goal and an optional clue
 
 ## Who plays
 
-WonderWorks is for gifted children aged 8–14. Let players try a working toy right away, change one thing, observe the result and undo it. Keep accurate terminology alongside everyday language. Make precise controls available without requiring them for a first experiment. Never gate tools by age.
+WonderWorks is for gifted children aged 8–14 using tablets, Chromebooks or PCs. Keep touch, trackpad, mouse and keyboard paths available. Let players try a working toy right away, change one thing, observe the result and undo it. Keep accurate terminology alongside everyday language. Make precise controls available without requiring them for a first experiment. Never gate tools by age.
 
 Lead Example Machines with Robot patrol and One-tap band. Show the step number and action on the Program board. Pair each sensor with a lamp and a different sound so the turning point is visible with sound off. The running step display opens the program without losing the run on cancel. Keep the action, duration and Repeat controls in view before Advanced. Let the rows scroll between the title and Apply on short screens.
 
@@ -58,7 +58,7 @@ A laser hitting the active core brightens its rim. The dotted pull boundary mark
 
 ## Science
 
-Keep the optical surface aligned with the visible glass. Preserve the beam colour through reflections and use the sensor centre to show illumination. Wire controls remain separate from transport channels. Number the white hole and wormhole faces and show the launch direction on the exit. Show planetary range while selected. Keep dropdowns and checkboxes reachable by scrolling Properties on a 320-pixel phone.
+Keep the optical surface aligned with the visible glass. Preserve the beam colour through reflections and use the sensor centre to show illumination. Wire controls remain separate from transport channels. Number the white hole and wormhole faces and show the launch direction on the exit. Show planetary range while selected. Keep dropdowns and checkboxes reachable by scrolling Properties on a tablet in either orientation.
 
 Show Black hole, White hole and Wormhole together under Science. Keep the black hole channel number upright and clear of the core. Separate laser segments at each jump so the invisible route never crosses the board visually.
 

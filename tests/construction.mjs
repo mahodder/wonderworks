@@ -1,10 +1,11 @@
+import { tablet, tabletWide, largeTablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({
-    viewport: { width: 320, height: 568 },
+    viewport: tablet,
     hasTouch: true,
   });
   page.setDefaultTimeout(5200);
@@ -77,9 +78,9 @@ try {
   await page.selectOption("#alignment", "gapx");
   assert.notEqual(await preview(), initial);
   await shot("spaces");
-  await page.setViewportSize({ width: 568, height: 320 });
+  await page.setViewportSize(tabletWide);
   await shot("landscape");
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize(largeTablet);
   await click("close");
   assert.deepEqual(await parts(), wired);
   await click("layout");
