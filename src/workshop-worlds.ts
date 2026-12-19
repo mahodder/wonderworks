@@ -1,3 +1,5 @@
+import { visitorArt } from "./visitor-art.ts";
+import type { Visit } from "./part-animation.ts";
 import {
   type Brush as C,
   beams,
@@ -753,6 +755,7 @@ export function worldArt(
   tick: number,
   w: number,
   h: number,
+  visit?: Visit,
 ) {
   if (!rooms[scene] || w <= 0 || h <= 0) return;
   c.save();
@@ -767,5 +770,9 @@ export function worldArt(
   glow(c, 920, 487, 204, hue);
   c.globalAlpha = 0.95;
   rooms[scene](c, tick / 120);
+  if (visit && tick >= visit.at && tick - visit.at < 264) {
+    mount(c, scene >= 6 && scene <= 8 ? 690 : 758, 538);
+    visitorArt(c, scene, (tick - visit.at) / 120, visit);
+  }
   c.restore();
 }

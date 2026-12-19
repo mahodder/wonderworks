@@ -39,7 +39,13 @@ const dedicatedTracks = new Set([
   "fan",
   "belt",
 ]);
+export type Visit = {
+  at: number;
+  kind: "music" | "light" | "party";
+  count: number;
+};
 export class PartAnimation {
+  visit?: Visit;
   readonly water: WaterArt;
   readonly impacts = new Impacts();
   private states = new Map<number, State>();
@@ -100,18 +106,28 @@ export class PartAnimation {
         on = r.circuit.active[i],
         b = r.bodies[i];
       const k = p.kind;
-      if (on && !prev[i]) s.poweredAt = r.ticks;
+      const rise = on && !prev[i];
+      if (rise) s.poweredAt = r.ticks;
+      const strike =
+        (rise && Object.hasOwn(instruments, k)) ||
+        (k === "keys" && r.currentNote(i) >= 0 && s.count !== r.currentNote(i));
+      // One guest at a time, even when a chord or a bank of lights fires.
+      if (!this.visit || r.ticks - this.visit.at >= 300) {
+        let kind: Visit["kind"] | undefined;
+        if (strike || (k === "bell" && (rise || r.bursts.get(i) === r.ticks)))
+          kind = "music";
+        else if (rise && k === "lamp") kind = "light";
+        else if (rise && k === "party") kind = "party";
+        if (kind)
+          this.visit = {
+            at: r.ticks,
+            kind,
+            count: (this.visit?.count ?? 0) + 1,
+          };
+      }
       if (!dedicatedTracks.has(k)) {
         const count = r.circuit.count[i];
-        const rise = on && !prev[i];
-        if (
-          r.bursts.get(i) === r.ticks ||
-          (rise && Object.hasOwn(instruments, k)) ||
-          (k === "keys" &&
-            r.currentNote(i) >= 0 &&
-            s.count !== r.currentNote(i))
-        )
-          s.last = r.ticks;
+        if (r.bursts.get(i) === r.ticks || strike) s.last = r.ticks;
         if (on !== prev[i] || (k === "counter" && count !== s.count))
           s.edge = r.ticks;
         s.count = k === "keys" ? r.currentNote(i) : count;

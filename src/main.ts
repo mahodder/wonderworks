@@ -713,6 +713,7 @@ function config() {
   show(
     "Settings",
     `<label>Workshop<select id="environment">${options(environments, data.environment)}</select></label>
+ ${reduceMotion.matches ? "" : "<small>Put a marble above a bell. Press Play and watch the bottom edge for a visitor!</small>"}
  ${game.hidden ? b("players", "UserRound", esc(profiles[current]), "wide", true) : ""}
  ${!game.hidden && !editor.run && !level() && design.challenge === undefined && !branch ? `<label>Board size<select id="boardSize">${["Standard", "Large", "Extra large"].map((name, i) => '<option value="' + (1 + i * 0.5) + '" ' + ((design.scale ?? 1) === 1 + i * 0.5 ? "selected" : "") + ">" + name + "</option>").join("")}</select></label>${b("fitFrame", "Maximize", "Resize walls to fit", "wide", true)}<small>The view fits automatically. This moves the walls and floor. You can undo it.</small>` : ""}
  <label>Blueprint<input id="blueSetting" type="checkbox" ${data.blueprint ? "checked" : ""}></label>

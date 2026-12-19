@@ -105,6 +105,7 @@ export function draw(
       reduce ? 0 : (run?.ticks ?? 0),
       layout.width,
       layout.height,
+      reduce ? undefined : run?.animation.visit,
     );
     c.restore();
   }
