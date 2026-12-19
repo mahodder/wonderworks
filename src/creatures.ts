@@ -11,7 +11,14 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
     blink = t % 275 > 266;
   const stride = a?.stride ?? 0;
   const step = Math.sin(stride);
-  const clock = t / 0.65;
+  const clock = Math.abs(t) / 0.65;
+  const interest = a?.interest ?? 0;
+  const pulse = (start: number | undefined, length: number) => {
+    const u = (clock - (start ?? -1000)) / length;
+    return u >= 0 && u < 1 ? Math.sin(u * Math.PI) : 0;
+  };
+  const turn = pulse(a?.turn, 38);
+  const splash = pulse(a?.entered, 50);
   c.lineJoin = c.lineCap = "round";
   c.scale(p.w / 120, p.h / (p.kind === "duck" ? 104 : 84));
   if (a?.facing === -1 && p.kind !== "duck") c.scale(-1, 1);
@@ -70,6 +77,19 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
   if (p.kind === "cat") {
     const age = Math.abs(clock) - (a?.wake ?? -1000);
     const seconds = Math.abs(clock) / 120 + (a?.offset ?? 0);
+    const listening = (a?.listenUntil ?? 0) > clock;
+    const bat = pulse(a?.lastBat, 38);
+    const beat = listening ? Math.sin(phase * 1.9) : 0;
+    if (listening) {
+      c.save();
+      const u = (clock % 74) / 74;
+      c.translate(-9 + Math.sin(u * 6) * 6, -40 - u * 22);
+      c.globalAlpha *= Math.sin(Math.PI * u);
+      oval(0, 0, 5, 3.5, "#fff080", 1.7, -0.4);
+      line("M4 0v-13l7 3", ink, 5);
+      line("M4 0v-13l7 3", "#fff080", 2.7);
+      c.restore();
+    }
     const breathing = on ? 0 : Math.sin(seconds * 2.7);
     const alert = on && age < 36 ? Math.sin((Math.PI * age) / 36) : 0;
     const twitch =
@@ -80,7 +100,11 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
     const stretch =
       on && age >= 38 && age < 124 ? Math.sin(((age - 38) * Math.PI) / 86) : 0;
     const coat = enamel(-25, 65);
-    const tipX = -43 + 7 * Math.sin(seconds * 3.8) + alert * 8;
+    const tipX =
+      -43 +
+      interest * 7 * Math.sin(phase * 3) +
+      7 * Math.sin(seconds * 3.8) +
+      alert * 8;
     const tipY = on
       ? -21 + 6 * step - 12 * alert
       : -12 + 8 * Math.sin(seconds * 2.7 - 0.8);
@@ -104,8 +128,8 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
       const dx = on ? step * side * 9 : 0;
       oval(-25 + dx, 34 - Math.max(0, dx * 0.65), 10, 6, ivory, 2);
       oval(
-        12 - dx + stretch * 21,
-        34 - Math.max(0, -dx * 0.65),
+        12 - dx + stretch * 21 + (side === 1 ? bat * 28 : 0),
+        34 - Math.max(0, -dx * 0.65) - (side === 1 ? bat * 17 : 0),
         11,
         6,
         ivory,
@@ -120,13 +144,17 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
     c.rotate(
       on ? -0.05 + 0.15 * stretch - 0.12 * alert : 0.16 + breathing * 0.045,
     );
+    c.rotate(beat * 0.17 + interest * 0.1 - bat * 0.2);
     c.scale(1 - alert * 0.07, 1 + alert * 0.12);
     for (const s of [-1, 1]) {
       c.save();
       c.scale(s, 1);
       c.translate(17, -14);
       c.rotate(
-        (s === 1 ? 0.37 : -0.19) * twitch + 0.26 * stretch - 0.18 * alert,
+        (s === 1 ? 0.37 : -0.19) * twitch +
+          beat * s * 0.21 +
+          0.26 * stretch -
+          0.18 * alert,
       );
       c.translate(-17, 14);
       shape("M5 -16 Q22 -37 26 -31 L29 -1Z", coat);
@@ -144,8 +172,8 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
     for (const s of [-1, 1]) {
       oval(18 * s, 7, 7, 4, pink, 0);
       eye(
-        13 * s,
-        -2,
+        13 * s + interest * 2,
+        -2 + 4 * (a?.lookY ?? 0),
         startled ? 8 : 5.8,
         !on || (!startled && (blink || stretch > 0.85)),
       );
@@ -164,7 +192,8 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
         1.8,
       );
     }
-    if (startled) oval(0, 14, 4, 5, ink, 0);
+    if (bat > 0.15) line("M-6 11Q0 22 7 11", ink, 3);
+    else if (startled) oval(0, 14, 4, 5, ink, 0);
     else line("M-8 11Q-5 15 0 10Q5 15 8 11", ink, 2);
     shape("M-4 6Q0 4 4 6L0 10Z", pink, 1.5);
     c.restore();
@@ -178,6 +207,15 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
       c.restore();
     } else if (startled) line("M-8 -22l-5 -13 M-16 -16l-10 -6", "#ffe650", 4);
   } else if (p.kind === "mouse") {
+    const sniff = Math.sin(phase * 5) * interest;
+    if (interest > 0.52) {
+      c.save();
+      c.globalAlpha *= (interest - 0.52) / 0.48;
+      c.translate(28, -42 + wave * 4);
+      shape("M0 10C-24 -4 -7 -15 0 -6C8 -15 23 -4 0 10", "#ff6389", 2);
+      line("M-8 -3q0 -3 3 -3", ivory, 2);
+      c.restore();
+    }
     const tail =
       "M-15 20 C-45 38 -60 " + (-22 + wave * 12) + " -47 " + (-12 + wave * 9);
     line(tail, ink, 8);
@@ -198,7 +236,13 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
     oval(-11, 17, 6, 4, pink, 1.6);
     if (a) {
       c.translate(8, 10);
-      c.rotate(0.09 * Math.sin(phase * 1.2) + 0.06 * step);
+      c.rotate(
+        0.09 * Math.sin(phase * 1.2) +
+          0.06 * step -
+          0.18 * interest +
+          0.09 * sniff +
+          0.24 * (a.lookY ?? 0),
+      );
       c.translate(-8, -10);
     }
     oval(26, -16, 14, 16, enamel(-35, 33));
@@ -208,20 +252,27 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
     );
     c.save();
     c.translate(0, -14);
-    c.rotate(Math.sin(phase * 2) * 0.17);
+    c.rotate(Math.sin(phase * 2) * 0.17 + sniff * 0.25 - turn * 0.34);
     oval(0, -3, 20, 21, enamel(-24, 42));
     oval(1, -2, 13, 14, enamel(-14, 29, pink), 2);
     line("M-7 2Q-10 -7 -2 -9M-14 -14Q-9 -21 -3 -20", ivory, 2.7);
     c.restore();
     oval(31, 20, 15, 8, ivory, 0);
     oval(15, 10, 6, 3, pink, 0);
-    eye(27, 1, 6);
+    eye(27 + interest * 2, 1, 6 + interest * 1.5);
     line("M29 21Q35 24 39 19", ink, 2);
     if (a) c.translate(Math.sin(phase * 6) * 2, Math.cos(phase * 6) * 2);
-    oval(51, 11, 7, 6, pink);
+    oval(51 + sniff * 3, 11, 7 + interest, 6, pink);
     line("M36 13l20 -9 M38 17l20 4", ivory, 1.8);
   } else if (p.kind === "fish") {
-    const swim = a?.wet ? Math.sin(phase * 2.8) : wave * 0.24;
+    const swim = a?.wet
+      ? Math.sin(phase * 2.8) * (1 + turn * 0.6)
+      : wave * 0.24;
+    const puff = a?.wet
+      ? Math.max(splash, turn, Math.max(0, Math.cos(phase * 1.16)) ** 5)
+      : 0;
+    c.rotate(-0.15 * puff);
+    c.scale(1 - 0.08 * turn, 1 + 0.1 * turn);
     c.save();
     c.translate(-24, 0);
     c.rotate(swim * 0.34);
@@ -251,8 +302,10 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
     oval(-1, 8, 14, 7, enamel(0, 19, "#ffb136"), 2, swim * 0.45);
     line("M-7 8Q-2 11 6 8", "#b95217", 1.7);
     oval(33, -5, 11, 12, ivory, 2);
-    eye(36, -5, 7);
-    line("M33 11Q40 17 47 9");
+    eye(36 - turn * 5, -5 - puff * 2, 7 + turn);
+    if (puff > 0.38) oval(43, 11, 3 + puff * 2, 2 + 5 * puff, ink, 1);
+    else line("M33 11Q40 17 47 9");
+    if (a?.wet) oval(23, 8, 6 + puff * 3, 4, "#ff9382", 0);
     if (a?.wet)
       for (let i = 0; i < 3; i++) {
         const u = (Math.abs(t) * 0.012 + i / 3) % 1;
@@ -262,14 +315,36 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
           5 - 71 * u,
           3 + 4 * u,
           3 + 4 * u,
-          "#90dfff55",
+          "#90dfff88",
           0,
         );
         c.strokeStyle = "#c0faff";
         c.lineWidth = 1.5;
         c.stroke();
+        oval(52 + 6 * Math.sin(6 * u), 4 - 71 * u, 1.2, 1.2, "white", 0);
       }
   } else {
+    const call = pulse(a?.call, 36);
+    if (call > 0) {
+      c.save();
+      c.globalAlpha *= call;
+      c.translate(60, -10);
+      for (let j = -1; j <= 1; j++) {
+        c.save();
+        c.rotate(j * 0.56);
+        c.beginPath();
+        c.moveTo(4, 0);
+        c.lineTo(8 + 10 * call, 0);
+        c.strokeStyle = "#ffab29";
+        c.lineWidth = 6;
+        c.stroke();
+        c.strokeStyle = ivory;
+        c.lineWidth = 3;
+        c.stroke();
+        c.restore();
+      }
+      c.restore();
+    }
     const quack = clock - (a?.call ?? -1000) < 36;
     c.translate(0, wave * (a?.wet ? 3 : 1));
     c.rotate(wave * 0.048);
@@ -280,7 +355,7 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
     c.save();
     if (a) {
       c.translate(-9, 15);
-      c.rotate(wave * 0.22 + (quack ? -0.32 : 0));
+      c.rotate(wave * 0.22 - call * 0.65 + splash * 0.36 * Math.sin(phase * 5));
       c.translate(9, -15);
     }
     shape(
@@ -292,13 +367,15 @@ export function animal(c: C, p: Part, t: number, on: boolean, a?: Pose) {
     c.restore();
     line("M-36 30Q-14 45 11 37", "#d6771c", 2);
     if (a) c.translate(0, 2 * wave - (quack ? 5 : 0));
+    c.rotate(-call * 0.17 + splash * 0.09);
     oval(10, -14, 31, 31, enamel(-45, 64));
     shape("M-7 -39Q-16 -56 4 -42 Q0 -55 17 -43L22 -38", col, 2);
     oval(42, quack ? 5 : -2, 15, 6, "#ed6331", 2);
     shape("M28 -11Q35 -7 53 -11 Q64 -8 53 -1 Q38 6 28 -3Z", "#ff8b19");
     line("M33 -8Q38 -6 49 -8", ivory, 1.8);
     oval(42, -6, 2, 1, ink, 0);
-    eye(15, -18, 9);
+    if (call > 0.5) line("M6 -16Q15 -31 24 -16", ink, 4);
+    else eye(15, -18, 9);
     oval(7, -6, 7, 4, "#ffa557", 0);
     line("M-11 -23Q-9 -32 -2 -33", ivory, 4);
   }

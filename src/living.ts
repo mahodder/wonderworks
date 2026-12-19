@@ -5,6 +5,11 @@ export const pets = new Set(["mouse", "fish", "cat", "duck"]);
 export const idleParts = new Set([...pets, "balloon", "blackhole", "candle"]);
 export type Pose = {
   listenUntil?: number;
+  interest?: number;
+  lookY?: number;
+  turn?: number;
+  entered?: number;
+  pushing?: number;
   lastBat?: number;
   offset?: number;
   facing: number;
@@ -27,7 +32,7 @@ export class Living {
       )
         this.music.push(i);
       if (p.kind === "pool") this.pools.push(i);
-      if (pets.has(p.kind) || ["robot", "train"].includes(p.kind))
+      if (pets.has(p.kind) || ["robot", "train", "toy"].includes(p.kind))
         this.poses.set(i, {
           ...(p.kind === "cat" ? { offset: (i * 0.731) % 3 } : {}),
           facing: 1,
@@ -79,10 +84,26 @@ export class Living {
         b = r.bodies[i],
         k = p.kind;
       const vx = b.velocity.x;
-      if (Math.abs(vx) > 0.17) a.facing = Math.sign(vx);
+      if (Math.abs(vx) > 0.17) {
+        if (a.facing !== Math.sign(vx)) a.turn = r.ticks;
+        a.facing = Math.sign(vx);
+      }
+      if (k === "mouse" || k === "cat") {
+        const target = r.machines.focus.get(i);
+        const distance = target
+          ? Math.hypot(target.x - p.x, target.y - p.y)
+          : Infinity;
+        const near = target
+          ? Math.max(0, 1 - (distance - (p.w + target.w) / 2) / 150)
+          : 0;
+        a.interest = (a.interest ?? 0) * 0.86 + 0.14 * Math.min(1, near);
+        a.lookY =
+          (a.lookY ?? 0) * 0.86 +
+          0.14 * (target ? (target.y - p.y) / Math.max(1, distance) : 0);
+      }
       a.stride += Math.abs(vx) * 0.05;
       const on = r.circuit.active[i];
-      if (k === "cat" && on && !a.running) a.wake = r.ticks;
+      if ((k === "cat" || k === "robot") && on && !a.running) a.wake = r.ticks;
       if (
         k === "train" &&
         on &&
@@ -110,7 +131,19 @@ export class Living {
           a.call = r.ticks;
           r.sound("quack", 0.56, p.x);
         }
+        if (wet && !a.wet) a.entered = r.ticks;
         a.wet = wet;
+      }
+      if (k === "toy") a.call = r.machines.lastHop.get(i) ?? -1000;
+      if (k === "robot") {
+        const blocked =
+          on &&
+          !b.isStatic &&
+          Math.abs(vx) < 0.25 &&
+          r.contacts.get(b)?.some((q) => Math.abs(q.normal.x) > 0.75);
+        a.pushing = blocked
+          ? Math.min(1, (a.pushing ?? 0) + 0.035)
+          : Math.max(0, (a.pushing ?? 0) - 0.07);
       }
       if (
         k === "robot" &&

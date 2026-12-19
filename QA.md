@@ -44,6 +44,8 @@ Run a ball into an angled rail and watch for a local contact accent. Pause durin
 
 Compare hard and gentle landings on metal, wood and ice. Check a pair of meshed gears, crossed belts, a hanging chain and a tight rope. Follow a timer to two bulbs. Look for entry spray, an exit splash and a raft wake, then step through Crate cascade. Verify that the overlays freeze on Pause, clear on Reset and stay quiet with reduced motion.
 
+Mute the game. Check Milo listening and batting yarn, the mouse approaching cheese, the duck calling, the fish changing direction, the bot greeting and pushing against a stop, the jumping toy and the train whistle. Replay the same ticks and compare reactions.
+
 Aim two different laser colours through a glass block at a mirror. Check both contacts, disable one beam and check that only its colour disappears. Run a timer and bulb over water, pause, step and replay. Check that a rocket lights the rail beside it and that blast light fades after the explosive disappears. Repeat with reduced motion for steady reflections and no burst lighting.
 
 Compare shadows under a crate, open track and moving wheel in a small machine and a dense scene. Switch through all ten workshops in Play and check the ambient details stop on pause. Drop a steel ball into Water and send a raft along the surface. Seek back to the entry and check that the same splash appears. Try a pump above the pool. With Snap on, place, select, align, rotate and delete a plank, then undo once. Check reduced motion and Blueprint for clean guides without animated marks.

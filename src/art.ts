@@ -82,7 +82,7 @@ function paint(
     return;
   }
   if (illustrated.has(k)) {
-    illustrate(c, p, distance, t, active, note, frame);
+    illustrate(c, p, distance, t, active, note, frame, pose);
     c.restore();
     return;
   }

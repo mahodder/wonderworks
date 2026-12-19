@@ -98,6 +98,8 @@ Keep shadows behind the artwork and clear of transparent zones. A raised placeme
 
 Show where a reaction began. Leave scattered chips at the strike point as a ball rebounds. Keep gear arrows aligned with rotation and show tension marks on straight, tight ropes. Use the wire arrows for direction and the receiving flash for timing. Keep splash crowns and smoke brief enough to see what moves next.
 
+Give each character a readable response even when muted. Show a note for listening or whistling, a heart for nearby cheese, and a raised wing for a quack. A bot leaning into a wall gives the player a reason to move the obstacle. Keep these cues separate from puzzle success and hints.
+
 Keep coloured spill close to the beam and its contact points so children can trace separate paths. Let nearby metal, glass and water catch the light. Freeze reflections with Pause. Reduced motion keeps steady light and skips flicker, exhaust glow and burst flashes. Leave blueprint drawings clear.
 
 In Play, each workshop has its own ambient detail, from Treehouse leaves to Airship steam. Moving objects make wakes and falling objects kick up spray at the waterline. Pump droplets stretch in flight. Pause freezes workshop motion, and reduced motion retains still drops and the water fill indicator.

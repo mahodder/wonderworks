@@ -32,6 +32,9 @@ export function track(p: Part) {
 }
 export class Machines {
   drops: M.Body[] = [];
+  // Reuse the targets actually chosen by pursuit for the animals’ gaze.
+  focus = new Map<number, Part>();
+  lastHop = new Map<number, number>();
   grips = new Map<number, M.Constraint>();
   buckets = new Set<number>();
   pumps: number[] = [];
@@ -54,6 +57,7 @@ export class Machines {
     gone: Set<number>,
     sound: (k: string, p: number, x?: number, mass?: number) => void,
   ) {
+    this.focus.clear();
     for (const i of this.pumps) {
       if (!on[i] || tick % 12 !== 0) continue;
       const b = bs[i],
@@ -160,6 +164,7 @@ export class Machines {
               !shielded(bs, b, bs[j]),
           );
         if (target) {
+          this.focus.set(i, target);
           on[i] = true;
           Body.applyForce(b, b.position, {
             x:
@@ -172,12 +177,19 @@ export class Machines {
       let speed = 0;
       if (p.kind === "mouse") {
         const cheese = ps.find((q, j) => q.kind === "cheese" && !gone.has(j));
-        if (cheese) speed = Math.sign(cheese.x - p.x) * 3;
+        if (cheese) {
+          this.focus.set(i, cheese);
+          speed = Math.sign(cheese.x - p.x) * 3;
+        }
       } else if (p.kind === "toy" && tick < 720) {
         if (tick === 1) sound("windup", 0.53, p.x);
-        if (tick % 90 === 5) sound("step", 0.48, p.x);
+
         speed = 2 * f;
-        if (tick % 90 === 5) Body.setVelocity(b, { x: speed, y: -6 });
+        if (tick % 90 === 5) {
+          this.lastHop.set(i, tick);
+          sound("step", 0.48, p.x);
+          Body.setVelocity(b, { x: speed, y: -6 });
+        }
       } else if (
         p.kind === "fish" &&
         ps.some(

@@ -15,6 +15,7 @@ export function illustrate(
   on: boolean,
   note: number,
   frame?: import("./part-animation.ts").PartFrame,
+  pose?: import("./living.ts").Pose,
 ) {
   const d = defs[p.kind],
     color = p.color ?? d.color;
@@ -220,6 +221,19 @@ export function illustrate(
       break;
     }
     case "train": {
+      const whistleAge = ((frame?.clock ?? 0) - (pose?.call ?? -1000)) / 64;
+      if (whistleAge >= 0 && whistleAge < 1) {
+        c.save();
+        c.globalAlpha *= Math.sin(Math.PI * whistleAge);
+        c.translate(124, -18 * whistleAge);
+        for (let j = 0; j < 2; j++) {
+          c.translate(-22, -9);
+          circle(0, 0, 6, "#ffed90");
+          line("M5 0v-16l9 3", ink, 6);
+          line("M5 0v-16l9 3", "#ffed90", 3);
+        }
+        c.restore();
+      }
       if (on) {
         c.save();
         for (let j = 0; j < 5; j++) {
@@ -360,6 +374,15 @@ export function illustrate(
           : on
             ? Math.sin(t * 0.16)
             : 0;
+      const tick = frame?.clock ?? 0;
+      const pushing = pose?.pushing ?? 0;
+      const hello =
+        bot && on ? Math.max(0, 1 - (tick - (pose?.wake ?? -1000)) / 92) : 0;
+      const hopAge = tick - (pose?.call ?? -1000);
+      const hop =
+        !bot && hopAge >= 0 && hopAge < 50
+          ? Math.sin((Math.PI * hopAge) / 50)
+          : 0;
       const cx = d.w;
       c.translate(cx, 2 * d.h);
       for (const side of [-1, 1]) {
@@ -378,13 +401,27 @@ export function illustrate(
         c.translate(0, -6 * Math.abs(bob));
         c.rotate(bob * (bot ? 0.067 : 0.1));
       }
+      if (!bot && frame) {
+        c.translate(0, -6 * hop);
+        c.rotate(bob * 0.06 + hop * 0.1);
+      }
       if (bot) {
+        const lean = (pose?.facing ?? 1) * (p.mirror ? -1 : 1);
+        c.rotate(0.105 * lean * pushing);
+        c.save();
+        c.translate(0, -125);
+        c.rotate(hello * 0.42 * Math.sin(tick * 0.26) + bob * 0.14);
+        c.translate(0, 125);
         line("M0 -123V-142", ink, 7);
         circle(0, -143, 10, enamel(-153, 20, red));
+        if (hello > 0 || pushing > 0.15)
+          circle(0, -143, 6, pushing > 0.15 ? "#ffcd55" : "#baffee", 0);
+        c.restore();
         box(-35, -76, 70, 50, 11, enamel(-76, 50));
         for (const s of [-1, 1]) {
-          const x = 50 * s,
-            y = -38 + s * bob * 9;
+          const wave = s === 1 ? Math.sin(hello * Math.PI) : 0;
+          const x = (50 + wave * (11 + 5 * Math.sin(tick * 0.25))) * s,
+            y = -38 + s * bob * 9 - wave * 49 - pushing * 24;
           line("M" + s * 34 + " -65L" + x + " " + y, ink, 16);
           line("M" + s * 34 + " -65L" + x + " " + y, "#91a5b0", 10);
           circle(x, y, 10, gold(y - 10, 20));
@@ -441,11 +478,29 @@ export function illustrate(
         shine(-h, h, "#526a7d", "#16162b"),
       );
       for (const s of [-1, 1]) {
+        if (pushing > 0.4) {
+          c.save();
+          c.scale(s, 1);
+          line("M14 -1L29 -9M14 -1H29", "#ffdd82", 4);
+          c.restore();
+          continue;
+        }
+        if (hop > 0.4 || hello > 0.55) {
+          c.save();
+          c.scale(s, 1);
+          line("M12 -1Q21 -17 30 -1", bot ? "#83ffe5" : "#fff5ce", 5);
+          c.restore();
+          continue;
+        }
         if (bot && Math.abs(t) % 192 > 180) {
           line("M" + (s * 21 - 7) + " -4h14", "#83ffe5", 4);
           continue;
         }
-        const look = bot && on ? 3 * Math.sin(t * 0.05) : 0;
+        const look =
+          bot && on
+            ? (pose?.facing ?? 1) * (p.mirror ? -1 : 1) * 2.8 +
+              Math.sin(t * 0.05)
+            : 0;
         circle(s * 21, -4, 9, on ? "#83ffe5" : cream, 0);
         circle(s * 21 + look, -5, 4, ink, 0);
         circle(s * 21 + look + 1, -7, 1.7, "white", 0);
@@ -461,7 +516,9 @@ export function illustrate(
           circle(40 * s, 3, 6, red, 1);
           line("M" + (40 * s - 2) + " 1h3", cream, 1.5);
         }
-      if (bot && on && bob > 0.6) circle(0, 9, 4, cream, 0);
+      if (pushing > 0.4) line("M-10 12 Q0 3 10 12", cream, 3);
+      else if (hop > 0.4 || hello > 0.55) shape("M-10 5H10Q0 24 -10 5", red, 2);
+      else if (bot && on && bob > 0.6) circle(0, 9, 4, cream, 0);
       else line("M-9 6 Q0 17 9 6", cream, 3);
     }
   }

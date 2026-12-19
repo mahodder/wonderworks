@@ -58,6 +58,8 @@ Physical rope segments are optional. Chains collide with scenery. Winches and on
 
 Boardwalk rally is the eleventh example. Four vehicles have rotating wheels, the locomotive has a moving connecting rod, and the wind-up toys have new enamel faces. The xylophone lights the struck bar. Settings includes 18 illustrated previews and four separate levels for machines, interface, ambience and music. Each workshop has its own background and instrumental arrangement. Three original pieces change tempo and accompaniment during Play and leave room for instrument strikes. Stereo follows the board. Each vehicle has a distinct rolling sound, and action parts have individual firing cues. The tools give feedback for snapping, moving, rotating, connecting and removing parts. Resetting an unfinished puzzle after half a simulated second plays a gentle retry cue. Each earned star sounds in turn. Finishing the last unsolved puzzle of a chapter adds a fanfare. All audio works offline.
 
+Milo tilts his head to music and reaches for yarn. The mouse perks up near cheese. The duck flaps as it calls and the fish puffs its cheeks on a turn. The bot waves when it starts and strains when blocked. The wind-up toy grins on a jump and notes mark the train whistle.
+
 ## Phase 7B
 
 - The sleepy cat stirs, stretches and walks in pursuit. The mouse runs and twitches its ears and tail. The fish flaps its fins and releases bubbles in water. The duck bobs, blinks and quacks.

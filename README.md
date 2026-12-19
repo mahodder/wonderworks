@@ -26,6 +26,8 @@ Open the **Discovery Book** on the home screen. Choose any of six experiments. *
 
 In **Example Machines → Crate cascade**, follow a bowling ball through a loose crate to the red plunger. Try putting a wall between two bursts. In **Splash or pop?**, tap the left toggle to stop the air. Can you land a drop on the countdown toy before the confetti flies?
 
+Try **Example Machines → Milo’s wake-up call** with the sound off. Look for a note when Milo hears the bell. Move the bell farther away and see when he stops listening. For a second experiment, drop three steel balls from the same height onto a steel beam, a plank and an ice slide. Pause and step just after they land.
+
 Try shining two lasers of different colours at different spots on a glass block. Press **Play** and follow both colours through the glass. If the beams overlap, move one laser up a little.
 
 Try **Example Machines → Candle rescue**. A falling crate starts an air jet and a water pump. Can you put out the flame by moving just one part? Try a second solution using the other machine.
