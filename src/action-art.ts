@@ -1,6 +1,7 @@
 import type { PartFrame } from "./part-animation.ts";
 import { palette } from "./palette.ts";
-import { spectrum, defs, type Part } from "./registry.ts";
+import { laserBody } from "./laser-art.ts";
+import { defs, type Part } from "./registry.ts";
 type C = CanvasRenderingContext2D;
 const ink = "#291f32",
   gold = "#ffb32b",
@@ -543,15 +544,7 @@ export function actionArt(
     disc(50, 50, 10, steel, 47);
     disc(50, 50, 5, gold, 25);
   } else if (k === "laser") {
-    box(2, 9, 72, 82, col, 18);
-    box(67, 17, 22, 66, gold);
-    panel(71, 19, 9, 62, 3, chrome(19, 62), 1.4);
-    disc(88, 50, 11, ink, 30);
-    disc(89, 50, 9, spectrum[p.band ?? 0], 24);
-    stroke("M86 46L89 33", "white", 2);
-    for (const y of [22, 78]) screw(12, y, 3.4);
-    star(25, 50, 16);
-    for (const x of [46, 55]) box(x, 22, 4, 54, steel);
+    laserBody(c, p, col, on);
   } else if (k === "teapot") {
     if (on)
       for (let i = 0; i < 8; i++) {

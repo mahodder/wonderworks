@@ -1,3 +1,4 @@
+import { laserPulse } from "./laser-art.ts";
 import { defs, rad, spectrum, zones, rolling, type Part } from "./registry.ts";
 import type { PartFrame } from "./part-animation.ts";
 type C = CanvasRenderingContext2D;
@@ -425,8 +426,9 @@ export function details(
     else oval(c, 0, y * (-0.68 + v * 0.48), 8, 2, cream);
     return;
   }
+  if (k === "laser" && on) laserPulse(c, p, t);
   if (
-    k === "laser" ||
+    (k === "laser" && f.lights) ||
     k === "flashlight" ||
     k === "forcefield" ||
     (g === "Science" && f.lights) ||
@@ -442,7 +444,7 @@ export function details(
         dy = pt ? pt.y - p.y : 0;
       const px = pt
         ? dx * Math.cos(a) + dy * Math.sin(a)
-        : k === "laser" || k === "flashlight"
+        : k === "flashlight"
           ? x * 0.87 * (p.mirror ? -1 : 1)
           : 0;
       const py = pt ? dy * Math.cos(a) - dx * Math.sin(a) : 0;

@@ -72,9 +72,13 @@ try {
       const beam = Array.from({ length: 9 }, (_, i) =>
         pixel(640, 296 + i),
       ).some(([r, g]) => r > 190 && g < 110);
-      return { eye: green > red, beam };
+      // The powered lens has a white core even when motion is reduced.
+      const lens = pixel(175, 300)
+        .slice(0, 3)
+        .every((channel) => channel > 185);
+      return { eye: green > red, beam, lens };
     });
-    assert.deepEqual(result, { eye: on, beam: on });
+    assert.deepEqual(result, { eye: on, beam: on, lens: on });
   }
   await check(false);
   await point(500, 390);
