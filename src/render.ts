@@ -18,7 +18,8 @@ import { anchor } from "./sockets.ts";
 import { closeTo } from "./actions.ts";
 import { data } from "./storage.ts";
 import { sprite } from "./sprites.ts";
-import { animate } from "./animation.ts";
+import { worldArt } from "./workshop-worlds.ts";
+import { animate, environments } from "./animation.ts";
 import { cables } from "./advanced-art.ts";
 import { hints, selection } from "./assembly.ts";
 import { drawBeams, drawCaptures, toy } from "./art.ts";
@@ -95,6 +96,18 @@ export function draw(
   view.y = (h - H * z) / 2 + view.dy + layout.offsetY;
   c.setTransform(d, 0, 0, d, 0, 0);
   c.clearRect(0, 0, w, h);
+  if (run || !data.blueprint) {
+    c.save();
+    c.translate((w - layout.width) / 2, (h - layout.height) / 2);
+    worldArt(
+      c,
+      environments.indexOf(data.environment),
+      reduce ? 0 : (run?.ticks ?? 0),
+      layout.width,
+      layout.height,
+    );
+    c.restore();
+  }
   c.translate(view.x, view.y);
   c.scale(z, z);
   c.lineWidth = 1 / z;

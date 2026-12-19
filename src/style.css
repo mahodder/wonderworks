@@ -78,9 +78,10 @@ svg {
   pointer-events: none;
 }
 #menu {
+  --cover-art: url(./cover.webp);
   background:
     linear-gradient(90deg, #061e23a6, transparent 48%),
-    url(./cover.webp) center/cover;
+    var(--cover-art) center/cover;
 }
 .menuStack {
   position: absolute;
@@ -234,7 +235,7 @@ h1 svg {
   #menu {
     background:
       linear-gradient(transparent 23%, #0a282a88 46%, #092427 83%),
-      url(./cover.webp) 85% top/auto 57% no-repeat;
+      var(--cover-art) 85% top/auto 57% no-repeat;
   }
   .menuStack {
     left: 50%;
@@ -1247,7 +1248,10 @@ details {
       transparent 55%
     );
     background-size: 140% 100%;
-    animation: wwLight 14s ease-in-out infinite alternate;
+    animation: wwLight 14s ease-in-out infinite alternate paused;
+  }
+  .running #scenery::before {
+    animation-play-state: running;
   }
   #scenery[data-scene="6"]::before,
   #scenery[data-scene="3"]::before {
@@ -1942,4 +1946,18 @@ dialog:has(.programEditor) > .row {margin-bottom:10px;}
   #programMonitor svg {width:17px;}
   #field:has(#machineGuide:not([hidden])) #programMonitor {left:auto;right:4px;transform:none;}
   #field:has(#machineGuide.right:not([hidden])) #programMonitor {right:auto;left:4px;}
+}
+
+#menu .mechanism {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  mask-image:linear-gradient(to right,transparent 20%,black 46%);
+  -webkit-mask-image:linear-gradient(to right,transparent 20%,black 46%);
+}
+@media(max-aspect-ratio:4/5){
+  #menu .mechanism {
+    mask-image:linear-gradient(black 23%,#0007 46%,transparent 57%);
+    -webkit-mask-image:linear-gradient(black 23%,#0007 46%,transparent 57%);
+  }
 }

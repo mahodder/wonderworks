@@ -28,6 +28,8 @@ Show cause and effect in place. The powered wire arrow moves from source to targ
 
 Warm wood and brass frame a teal work surface. Use shared illustrations for tray, ghosts and world. Large controls, direct manipulation and forgiving reset. Never use touch zoom.
 
+Keep the rolling marble, robot gaze and wave aligned with the cover crop. A tap on the face lights the antenna. Use the edges of each workshop for local movement and keep the centre free for building. Scenery stays still in Edit and follows the machine in Play. Blueprint hides the added landmarks. With reduced motion the original menu and still workshop landmarks remain available.
+
 The main menu uses original robot artwork, Fredoka lettering and Nunito body text. Preserve contrast on the shaded side. Maintain clear focus indicators and reduced-motion support. Avoid external font requests.
 
 New Creative builds fit the inner frame with the tray open at creation. Older builds use 600 × 1000 or 1000 × 600 at standard size. Keep render and input scales uniform. The paused timeline overlays the board. Its close button leaves a clock in the header for reopening. Resizing the window fits the existing world without rearranging parts. Keep puzzles in landscape coordinates for consistent goals. Wheel zoom is limited to 1–3×. Panning is clamped to available overflow. Two-finger motion changes translation only.

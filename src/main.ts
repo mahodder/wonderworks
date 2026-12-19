@@ -1,3 +1,4 @@
+import { menuMechanism } from "./title.ts";
 import { editGallery, type GalleryAction } from "./gallery.ts";
 import { galleryView, manageView, filterGallery } from "./gallery-view.ts";
 import { idleParts } from "./living.ts";
@@ -354,6 +355,7 @@ function start(
   collapsed = false;
   speed = 1;
   menu.hidden = true;
+  menu.querySelector(".mechanism")?.remove();
   game.hidden = false;
   view.zoom = 1;
   view.dx = view.dy = 0;
@@ -445,6 +447,7 @@ function renderControls() {
     );
     return;
   }
+  game.classList.toggle("running", !!editor.run && !paused);
   const p = selected(),
     l = level(),
     challenge = challenges[design.challenge ?? -1];
@@ -2169,12 +2172,14 @@ window.addEventListener("keydown", (e) => {
   }
 });
 new ResizeObserver(() => (editor.dirty = true)).observe(canvas);
+const paintTitle = menuMechanism(menu);
 let lastIdle = 0;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let last = performance.now();
 function frame(now: number) {
   const delta = Math.min(80, now - last);
   last = now;
+  paintTitle(now, !modal.open && !document.hidden, reduceMotion.matches);
   if (!game.hidden) {
     if (editor.run && !paused && !modal.open) {
       carry += delta * speed;

@@ -90,3 +90,7 @@ Ten new Science parts support curved reflection, filtering, additive RGB mixing,
 | 68–70 | Gravity and motion | Orbital holiday, Escape velocity, Endless encore |
 
 Four editable examples accompany these chapters. Endless encore asks for eight passes through a sensor using a repeating transport loop.
+
+## Living workshops
+
+Follow the red marble on the menu or tap the robot’s face for a greeting. Settings → Workshop selects the background. Try the pendulum in Clockwork Tower, the gift conveyor in Toy Factory or the fish in Underwater Laboratory. These decorations follow playback and leave the machine alone. Reduced motion keeps the scenes still.

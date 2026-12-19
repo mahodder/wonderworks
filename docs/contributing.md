@@ -2,6 +2,8 @@
 
 Test on tablets, Chromebooks and PCs. Use the shared sizes in `tests/viewports.mjs` for browser checks. Tap and drag on 768 × 1024 and 820 × 1180 tablets and rotate them to landscape. Check the offline keyboard path at 1366 × 768 for Chromebooks and mouse editing at 1280 × 800 on PCs. Record physical device tests separately from browser emulation.
 
+Run `node tests/worlds.mjs` after building to check the menu crop sizes, reduced motion and all ten workshops in both the standalone and web builds. tests/worlds.ts checks cover placement and marble travel.
+
 Run `node tests/robotics.mjs` after building for live editing, cancel, history, import, step limits, tablet layouts and wiring hints. An optional argument prefixes screenshot paths. tests/robotics.ts covers sensor timing, signal edges, one-shot sequences, the three-beat remix, replay, graph remapping and imports. Keep examples 31 and 32 stable for offline and Safari checks.
 
 Run node tests/inventions.mjs after building to check naming, picture choices, sharing a selection, project download, invalid files, import previews, storage failure, puzzle remixes and a two-player Heavy lifting exchange. An optional path prefix saves screenshots. tests/inventions.ts covers metadata, graph remapping, picture framing and legacy imports. Run tests/storage.mjs and tests/workshop.mjs too.
