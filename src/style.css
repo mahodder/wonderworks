@@ -129,15 +129,15 @@ h1 svg {
   filter: drop-shadow(0 0.03em #b65619);
 }
 .choice {
-  width: 14.2em;
+  width: 14.6em;
   height: 2.78em;
   border-radius: 0.76em;
   font:
     1.83em Fredoka,
     sans-serif;
   justify-content: start;
-  padding: 0 0.82em;
-  gap: 0.57em;
+  padding: 0 0.76em;
+  gap: 0.52em;
   box-shadow:
     inset 0 3px 1px #fff9,
     inset 0 -4px 1px #50200333,
@@ -151,6 +151,7 @@ h1 svg {
   content: "";
   width: 0.32em;
   height: 0.32em;
+  flex-shrink: 0;
   border: solid currentColor;
   border-width: 0.13em 0.13em 0 0;
   transform: rotate(45deg);

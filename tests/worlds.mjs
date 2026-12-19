@@ -82,6 +82,15 @@ try {
         (old) => document.querySelector("#menu h1 svg").style.transform !== old,
         previous,
       );
+      const menuIssues = await p.evaluate(() =>
+        [...document.querySelectorAll("#menu .choice")].flatMap((b) => {
+          const after = getComputedStyle(b, "::after");
+          return b.scrollWidth > b.clientWidth || after.width !== after.height
+            ? [b.textContent + ":" + after.width + "x" + after.height]
+            : [];
+        }),
+      );
+      assert.deepEqual(menuIssues, []);
     }
     await p.emulateMedia({ reducedMotion: "reduce" });
     await p.waitForSelector(".mechanism", { state: "detached" });
