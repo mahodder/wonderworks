@@ -26,4 +26,4 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 | Optics | optics.ts, light.ts, beam-preview.ts previewLight | [Optics](physics.md#optical-paths) | science.ts, prism.ts, lab.ts |
 | Sound | audio.ts sound, score.ts, timbres.ts | [Audio](architecture.md#sound-and-illustration) | sound.ts, showcase.mjs |
 | Layout | board.ts boardLayout, render.ts draw and point, builder.ts fitsBoard | [Design](design-ux.md) | frame.ts, frame.mjs |
-| Packaging | package.mjs, vite.config.js, main.ts worker | [Distribution](../README.md#distribution) | browser.mjs, both ZIPs |
+| Packaging | package.mjs, vite.config.js, main.ts worker | [Distribution](../README.md#distribution) | browser.mjs, worlds.mjs, both ZIPs |

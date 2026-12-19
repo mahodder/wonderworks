@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import { preview } from "vite";
+import fs from "node:fs";
 import {
   desktop,
   tablet,
@@ -10,6 +11,14 @@ import {
 } from "./viewports.mjs";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
+const builtAssets = fs.readdirSync("dist/assets");
+const webpAssets = builtAssets.filter((f) => f.endsWith(".webp"));
+const cssAsset = builtAssets.find((f) => f.endsWith(".css"));
+assert.equal(webpAssets.length, 10, "Web build must keep 10 separate 4K WebPs");
+assert.ok(
+  cssAsset && fs.statSync("dist/assets/" + cssAsset).size < 1_000_000,
+  "Web stylesheet must not base64-inline 4K workshop scenes",
+);
 const server = await preview({
   preview: { host: "127.0.0.1", port: 4203, strictPort: true },
 });
@@ -19,11 +28,33 @@ try {
     pathToFileURL("WonderWorks.html").href,
     "http://127.0.0.1:4203/",
   ]) {
+    const standalone = url.startsWith("file:");
     const p = await b.newPage({ viewport: desktop, hasTouch: true });
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     p.setDefaultTimeout(6500);
     await p.goto(url);
+    if (!standalone) {
+      await p.evaluate(async () => {
+        await navigator.serviceWorker.ready;
+      });
+      await p.waitForFunction(
+        () => navigator.serviceWorker.controller !== null,
+      );
+      const cachedWebps = await p.evaluate(async () => {
+        const names = await caches.keys();
+        const cache = await caches.open(names[0]);
+        const keys = await cache.keys();
+        return keys.filter((r) => r.url.endsWith(".webp")).length;
+      });
+      assert.equal(
+        cachedWebps,
+        10,
+        "Service worker must precache all 10 WebPs",
+      );
+      await p.context().setOffline(true);
+      await p.reload();
+    }
     const click = (k) =>
       p
         .locator('[data-act="' + k + '"]:visible')
@@ -82,6 +113,12 @@ try {
       });
       assert.equal(image.width, 3840);
       assert.equal(image.height, 2160);
+      assert.ok(
+        standalone
+          ? image.src.startsWith("data:image/webp;base64,")
+          : /^http:\/\/127\.0\.0\.1:4203\/assets\/.+\.webp$/.test(image.src),
+        "Unexpected background URL in " + url + ": " + image.src.slice(0, 60),
+      );
       assert.ok(
         !backgrounds.has(image.src),
         "Workshops must have distinct backgrounds",

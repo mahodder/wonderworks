@@ -1,7 +1,10 @@
 export default {
   base: "./",
   build: {
-    assetsInlineLimit: 5000000,
+    assetsInlineLimit: (file, content) =>
+      file.endsWith(".webp") && !/[\\/]cover\.webp$/.test(file)
+        ? false
+        : content.length < 500000,
     target: "safari16",
     modulePreload: false,
   },

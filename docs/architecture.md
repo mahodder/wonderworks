@@ -10,7 +10,7 @@ Keep editable parts serializable. Build a disposable Matter world on Play. Rende
 - world.ts builds bodies in order and removes bodies and constraints. physics.ts creates a Run with its own parts, bodies, constraints, collision listeners and interaction sets. levels.ts holds setup data, available stock and win predicates.
 - art.ts draws local part illustrations and thumbnails. render.ts handles the screen transform, grid, ghost and selection overlays. icons.ts and style.css define controls. audio.ts synthesizes effects after user interaction.
 - storage.ts stores version 1 JSON at wonderworks.v1 with settings, stars, drafts and named snapshots. Each design includes title, level, parts and an optional portrait flag. An absent flag means landscape. commitLibrary publishes proposed galleries and component lists only after a successful write. Quota retries discard the oldest extra draft first. An unsaved draft stays in memory with a visible warning until persistence succeeds. No schema migration is required.
-- package.mjs inlines Vite assets for file launch and generates a scoped service worker and two zip archives. Keep fonts and illustrations below the inline limit. The worker preloads the static app, versions caches by content and cleans earlier caches for its own scope on activation.
+- package.mjs inlines Vite scripts, styles and external stylesheet assets for file launch and generates a scoped service worker and two zip archives. Keep fonts and the menu cover below Vite's inline limit while emitting the ten 4K workshop WebPs as separate precached files in the web build. The worker preloads the static app and workshop scenes, versions caches by content and cleans earlier caches for its own scope on activation.
 
 ## Profiles and gallery
 

@@ -1,7 +1,29 @@
 import fs from "node:fs";
+import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 const read = (f) => fs.readFileSync("dist/" + f, "utf8");
+const mime = {
+  ".webp": "image/webp",
+  ".woff2": "font/woff2",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+};
+const inlineCss = (url) => {
+  const dir = path.posix.dirname(url);
+  const css = read(url).replace(
+    /url\((['"]?)(?!data:|#)([^)'"]+)\1\)/g,
+    (_, quote, asset) => {
+      const type = mime[path.posix.extname(asset)];
+      if (!type) throw Error("Unsupported CSS asset: " + asset);
+      const file = "dist/" + path.posix.join(dir, asset);
+      return `url(${quote}data:${type};base64,${fs.readFileSync(file).toString("base64")}${quote})`;
+    },
+  );
+  if (/url\(\s*['"]?(?!data:|#)/.test(css))
+    throw Error("Uninlined CSS asset in WonderWorks.html");
+  return "<style>" + css + "</style>";
+};
 const html = read("index.html");
 const notices = [
   "matter-js",
@@ -16,9 +38,8 @@ const notices = [
 fs.writeFileSync("dist/Credits.txt", notices);
 const standalone = html
   .replace(/<link rel="(manifest|apple-touch-icon)"[^>]*>/g, "")
-  .replace(
-    /<link rel="stylesheet"[^>]+href="([^"]+)">/,
-    (_, url) => "<style>" + read(url) + "</style>",
+  .replace(/<link rel="stylesheet"[^>]+href="([^"]+)">/g, (_, url) =>
+    inlineCss(url),
   )
   .replace(
     /<script [^>]+src="([^"]+)"><\/script>/,
@@ -38,7 +59,10 @@ const files = [
   "./manifest.webmanifest",
   "./192.png",
   "./512.png",
-  ...fs.readdirSync("dist/assets").map((x) => "./assets/" + x),
+  ...fs
+    .readdirSync("dist/assets")
+    .sort()
+    .map((x) => "./assets/" + x),
 ];
 fs.writeFileSync(
   "dist/sw.js",
