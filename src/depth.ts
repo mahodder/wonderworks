@@ -4,6 +4,7 @@ import { defs, rad, zones, type Part } from "./registry.ts";
 type C = CanvasRenderingContext2D;
 const masks = new Map<string, HTMLCanvasElement>();
 const flat = new Set([
+  "windturbine",
   ...zones,
   "forcefield",
   "bubble",

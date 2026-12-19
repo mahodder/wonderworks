@@ -80,6 +80,9 @@ export function motionLayers(r: Run) {
           x,
         );
       }
+    } else if (k === "windturbine") {
+      const speed = Math.abs(r.wind.rotors.get(i)!.speed);
+      add("fanLoop", Math.min(0.045, speed * 0.028), 0.48 + speed * 0.35, x);
     } else if (k === "fan" || k === "belt") {
       const level = r.animation.get(i)?.level ?? 0;
       add(

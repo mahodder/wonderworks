@@ -50,6 +50,8 @@ logic.ts keeps the mechanical state of a Toggle or Button in Circuit.closed. reg
 
 The battery uses delay for seconds at 10 W (default 20), initialCharge for the starting percentage (0–100, default 100) and currentLimit for maximum amps (0.1–10, default 5). The lab cell keeps its strength field. The v1 profile, WW1 format, part identifiers, import limits and subset mapping are unchanged. All designs follow the same rules. A signal-only wired bulb or motor needs an additional supply. The Connect parts repair in graph.ts reroutes the chosen direct feed. If exactly two loose controls have one output each to the same device, a second option connects both in series. Other links stay intact. Avoid rewiring saved or locked parts automatically.
 
+wind.ts owns the Wind turbine’s collision geometry and per-run rotors. electric.ts samples their voltage, then the wind step accounts for delivered power and airflow. Animation and sound read the same motion. The stable windturbine key uses normal wire links and part settings. No new project fields or migration are required.
+
 ## Program board
 
 The controller part stores only a program with a boolean loop flag and one to eight steps. Each step has an action (go, back or wait) and an until value (signal or 0.1–30 seconds in tenths). share.ts uses readProgram in program.ts to validate these fields and discard extras. A missing program gets a fresh starter. Existing version 1 projects and profiles need no migration. Opening a project with this new part requires a build that knows the controller key.

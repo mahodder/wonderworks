@@ -80,6 +80,7 @@ export class Circuit {
         case "turbine":
           return this.spin.has(i);
         case "photocell":
+        case "windturbine":
         case "solar":
         case "colorsensor":
         case "receiver":

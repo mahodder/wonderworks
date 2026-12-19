@@ -162,6 +162,18 @@ function powerHint(r: Run): MachineHint | undefined {
   for (const [i, p] of r.parts.entries()) {
     if (r.gone.has(i)) continue;
     const k = p.kind;
+    if (
+      k === "windturbine" &&
+      !r.circuit.active[i] &&
+      !r.wind.rotors.get(i)?.wind &&
+      p.links?.some((l) => l.type === "wire")
+    )
+      return {
+        target: i,
+        title: "The blades need a breeze",
+        advice:
+          "Put the round hub inside a Wind tunnel or aim an Air jet at it. Keep the space between them clear.",
+      };
     if (r.waterControls.missing.has(i))
       return {
         target: i,

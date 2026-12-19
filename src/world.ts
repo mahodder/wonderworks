@@ -1,3 +1,4 @@
+import { windTower } from "./wind.ts";
 import M from "matter-js";
 import { plungerBody } from "./actions.ts";
 import { track } from "./machines.ts";
@@ -36,40 +37,42 @@ export function buildWorld(
         ? -1
         : 1;
     const b =
-      kind === "plunger"
-        ? plungerBody(parts[i])
-        : d.round
-          ? Bodies.circle(x, y, w / 2, {}, 48)
-          : ["curve", "pipe"].includes(kind)
-            ? track(parts[i])
-            : [
-                  "bin",
-                  "bucket",
-                  "cart",
-                  "cage",
-                  "tank",
-                  "basin",
-                  "tipper",
-                ].includes(kind)
-              ? Body.create({
-                  parts: [
-                    ...(kind === "cage" && !parts[i].open
-                      ? [
-                          Bodies.rectangle(
-                            x,
-                            y - hatchSide * (h / 2 - 6),
-                            w,
-                            12,
-                          ),
-                        ]
-                      : []),
-                    Bodies.rectangle(x, y + hatchSide * (h / 2 - 6), w, 12),
-                    ...[-1, 1].map((s) =>
-                      Bodies.rectangle(x + s * (w / 2 - 6), y, 12, h),
-                    ),
-                  ],
-                })
-              : Bodies.rectangle(x, y, w, h);
+      kind === "windturbine"
+        ? windTower(parts[i])
+        : kind === "plunger"
+          ? plungerBody(parts[i])
+          : d.round
+            ? Bodies.circle(x, y, w / 2, {}, 48)
+            : ["curve", "pipe"].includes(kind)
+              ? track(parts[i])
+              : [
+                    "bin",
+                    "bucket",
+                    "cart",
+                    "cage",
+                    "tank",
+                    "basin",
+                    "tipper",
+                  ].includes(kind)
+                ? Body.create({
+                    parts: [
+                      ...(kind === "cage" && !parts[i].open
+                        ? [
+                            Bodies.rectangle(
+                              x,
+                              y - hatchSide * (h / 2 - 6),
+                              w,
+                              12,
+                            ),
+                          ]
+                        : []),
+                      Bodies.rectangle(x, y + hatchSide * (h / 2 - 6), w, 12),
+                      ...[-1, 1].map((s) =>
+                        Bodies.rectangle(x + s * (w / 2 - 6), y, 12, h),
+                      ),
+                    ],
+                  })
+                : Bodies.rectangle(x, y, w, h);
     if (
       ["bin", "bucket", "cart", "cage", "tank", "basin", "tipper"].includes(
         kind,

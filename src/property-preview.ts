@@ -60,6 +60,8 @@ export function sampleScene(source: Part) {
     p.y = p.kind === "balloon" ? height - p.h / 2 : p.h / 2 + 2;
   if (ground) p.y = height - p.h / 2 - 1;
   if (p.kind === "laser" || p.kind === "flashlight") p.x = width * 0.24;
+  if (p.kind === "windturbine")
+    parts.push(part("wind", p.x, p.y, 0, width, height));
   if (p.kind === "motor") {
     parts.push(
       {
@@ -125,7 +127,11 @@ export function propertyPreview(modal: HTMLDialogElement, source: Part) {
       c.restore();
       drawBeams(c, run);
       run.parts.forEach((q, i) => {
-        if (run.gone.has(i) || (i > 0 && source.kind === "motor")) return;
+        if (
+          run.gone.has(i) ||
+          (i > 0 && (source.kind === "motor" || source.kind === "windturbine"))
+        )
+          return;
         toy(
           c,
           q,

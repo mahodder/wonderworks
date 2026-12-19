@@ -28,6 +28,7 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 | Robotics and automation | program.ts, program-view.ts, logic.ts, interactions.ts, machines-examples.ts, share.ts | [Program board](architecture.md#program-board) | robotics.ts, robotics.mjs, play.mjs |
 | Simulation | physics.ts Run.step, world.ts, logic.ts Circuit.tick, timeline.ts reconstruct | [Physics](physics.md) | advanced.ts, phase4.ts, game.ts |
 | Optics | optics.ts, light.ts, beam-preview.ts previewLight | [Optics](physics.md#optical-paths) | science.ts, prism.ts, lab.ts |
+| Wind turbine | wind.ts, wind-art.ts, electric.ts, machine-art.ts | [Wind turbine](physics.md#wind-turbine) | wind.ts, wind.mjs |
 | Electrical power | logic.ts, electric.ts, registry.ts, graph.ts, actions.ts, connections.ts, machine-hints.ts | [Power](physics.md#electrical-model), [Saves](architecture.md#switched-power) | electric.ts, electric.mjs, lab.ts, construction.mjs |
 
 | Cinematic replay | cinema.ts, theatre.ts, render.ts draw, clips.ts | [Cinematic replay](architecture.md#cinematic-replay) | cinema.ts, cinema.mjs |

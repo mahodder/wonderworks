@@ -5,9 +5,9 @@ See [How parts interact](interactions.md) for the part families, collision and p
 ## Play
 
 - The **Discovery Book** has twenty-nine open challenges. Send a jet uphill, catch falling water or split a stream. Ring a bell with a wire, put out a flame, restore a white beam, break a crate, beat a countdown or lift two crates. Earn a local stamp with a short explanation. Every page is available immediately.
-- Creative Workshop with 186 illustrated parts across Balls, Build, Machines, Power, Effects, Toys, Action and Science. The eleven connection types are additional tools. A complete table is in object-library.md.
+- Creative Workshop with 187 illustrated parts across Balls, Build, Machines, Power, Effects, Toys, Action and Science. The eleven connection types are additional tools. A complete table is in object-library.md.
 - Puzzle Workshop has 100 levels with limited stock, protected starting parts and three stars for completion, parts and time. The illustrated cards show each goal and the player’s best stars. Jump between 19 chapters and see the number solved in each. The results show both targets and mark each earned star. Help includes a guided wiring puzzle.
-- Fifty-eight editable machines include six featured experiments. Program **Robot patrol** to wait at a light or add a beat to **One-tap band**. Keep Milo’s candle lit, lift a bigger crate, use air or water in **Candle rescue**, or switch colours out of a beam in **Rainbow mystery**. Each question has a folded clue in the list and in **How to play**. All parts are available.
+- Fifty-nine editable machines include six featured experiments. Program **Robot patrol** to wait at a light or add a beat to **One-tap band**. Keep Milo’s candle lit, lift a bigger crate, use air or water in **Candle rescue**, or switch colours out of a beam in **Rainbow mystery**. Each question has a folded clue in the list and in **How to play**. All parts are available.
 - A moving arrow follows powered wires. Taut ropes brighten, compressed coils widen and warning marks appear around a struggling motor. Reduced motion keeps the direction arrow and warning marks still.
 - During Play or Pause, an optional **Hint** points to a part and suggests one change. Look for a motor or gear that cannot turn, a heavy load on a winch or balloon, a ball missing a basket, an air jet blocked on its way to a flame or a bulb missing power. Close the hint with **×** or Escape. On an editable overloaded winch, **Reset & edit winch** goes straight to Spool diameter. Apply commits the edit and Undo reverses it.
 - Invention Challenges stores personal bests for tower height, colliding parts, marble distance, crate elevation, sustained motion, marble sprint and wheel turns. Challenge cards show the goal and best score. The trophy lights up when a run beats its starting record. Challenges use normal gravity. See challenges.ts for the exact scoring rules.
@@ -20,7 +20,7 @@ The illustrated library keeps the category tabs and matching count visible while
 
 ## Part guides
 
-All 186 parts have illustrated instructions and two linked examples each. Follow the 372 examples in either the building library or the reference library in Help. Properties opens the same guide over the selected part. Only the building library offers placement. The guide needs no network access.
+All 187 parts have illustrated instructions and two linked examples each. Follow the 374 examples in either the building library or the reference library in Help. Properties opens the same guide over the selected part. Only the building library offers placement. The guide needs no network access.
 
 ## Build and run
 
@@ -43,6 +43,7 @@ All 186 parts have illustrated instructions and two linked examples each. Follow
 - **Crate cascade** and **Splash or pop?** show how to break a loose crate with a heavy ball, pass a confetti burst between toys, block it with a wall and blow water drops away from a countdown.
 - Air jets steer foam balls and popgun corks in flight. In **Quack & Roll Remix**, an air jet lifts a ball into the xylophone and bouncing balls flip the toggle that powers the jet.
 - **Power and signals** use gold supply wires and blue control wires. Devices respond to voltage. Branch current drives meters and fuses. Loads determine battery life and capacitor discharge. Battery properties include charge, capacity and maximum current. A belt-driven generator and a solar panel both lose energy during conversion.
+- **Catch the breeze** uses the Wind turbine in Machines. Use a Wind tunnel, Air jet or pressurized Air nozzle to spin its three blades. The built-in generator can light a bulb, turn a motor or recharge a battery through one power wire.
 - **Solar recharge** shows a solar panel refilling a battery through a button. Toggles and buttons pass incoming power to the next device. Batteries show the remaining percentage and the direction of change. Connect parts can move a direct feed through a control in one undoable edit.
 - Mechanical and electrical links, buoyancy zones, pumped droplets, portals, wind, breakable glass, contact paint, interactive switches, animated toys, bursts and confetti.
 

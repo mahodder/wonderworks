@@ -21,6 +21,7 @@ import { Drum } from "./winch.ts";
 import { Motors } from "./motor.ts";
 import { mechanics } from "./connections.ts";
 import { Circuit } from "./logic.ts";
+import { WindTurbines } from "./wind.ts";
 import { Fields } from "./effects.ts";
 import { rolling, instruments } from "./registry.ts";
 import { dimensions } from "./board.ts";
@@ -29,6 +30,7 @@ import { defs, type Part } from "./registry.ts";
 const { Body, Composite, Engine, Events, Constraint } = M;
 export const dt = 1000 / 120;
 export class Run {
+  wind: WindTurbines;
   engine = Engine.create({ positionIterations: 9, velocityIterations: 7 });
   bodies: M.Body[];
   gone = new Set<number>();
@@ -102,6 +104,7 @@ export class Run {
       this.engine.velocityIterations = 9;
     }
     this.trails = new Trails(this.parts);
+    this.wind = new WindTurbines(this.parts);
     this.power = new Power(parts);
     this.circuit = new Circuit(this.parts);
     this.machines = new Machines(this.parts);
@@ -376,6 +379,7 @@ export class Run {
     this.science.before(this);
     this.fields.waterStep(this);
     machinery(this);
+    this.wind.step(this);
     this.holes.pull(this);
     for (const [body, bond] of this.bonds) {
       const pad = bond.bodyA!;

@@ -114,6 +114,13 @@ export class PartAnimation {
       const k = p.kind;
       const rise = on && !prev[i];
       if (rise) s.poweredAt = r.ticks;
+      if (k === "windturbine") {
+        const rotor = r.wind.rotors.get(i)!;
+        s.travel = rotor.angle;
+        s.speed = rotor.speed;
+        s.level = on ? r.power.level(i) : 0;
+        continue;
+      }
       const strike =
         (rise && Object.hasOwn(instruments, k)) ||
         (k === "keys" && r.currentNote(i) >= 0 && s.count !== r.currentNote(i));

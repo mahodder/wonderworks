@@ -162,6 +162,8 @@ export const tips: Record<string, string> = {
   swing: "Rocks from side to side. Adjust Power for speed.",
   bumper:
     "Place this round bumper in a moving toy’s path. A hit gives the toy an extra push away from the center.",
+  windturbine:
+    "Put the round hub inside a Wind tunnel. Wire the turbine straight to a bulb or a battery. The generator is built in. Watch the blades coast when the breeze stops.",
   windmill:
     "Point an air jet at it or place in a wind tunnel. Connect a drive belt.",
   flywheel:

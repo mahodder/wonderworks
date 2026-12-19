@@ -2,7 +2,7 @@
 
 **Give builders more ways to surprise themselves with the parts they already have.** Keep Creative Workshop open for free play. A drum can make music, act as a switch and send a ball bouncing into the next part of a machine.
 
-WonderWorks has 186 parts, 100 puzzles, 58 editable examples, twenty-nine Discovery Book challenges, seven Invention Challenges and ten workshops. Keep every tool available to builders aged 8–14.
+WonderWorks has 187 parts, 100 puzzles, 59 editable examples, twenty-nine Discovery Book challenges, seven Invention Challenges and ten workshops. Keep every tool available to builders aged 8–14.
 
 ## Next playtest
 

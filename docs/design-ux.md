@@ -88,6 +88,8 @@ Use sound to make causes audible. A faster winch clicks faster and a strained ro
 
 Show a control’s physical position separately from whether it has power. Gold wires trace live outputs. A battery has charge bars and a percentage with a direction arrow while filling or draining. Keep the reading upright and visible with reduced motion. Give a concrete next step for a signal without power, an open fuse, a wire around a switch or an empty battery. A timer and a battery can both feed the same lamp. Offer a reversible route through an editable control when both wires lead to the same device.
 
+The Wind turbine keeps its tower still while its three striped blades accelerate or coast. A lightning bolt lights up and five bars on the foot show relative output. Reduced motion retains the actual rotor angle and removes decorative streaks. A stalled turbine suggests aiming wind at the hub.
+
 ## Motion and feedback
 
 The bouncy ball compresses along the contact normal. Trampoline feet stay fixed while the bed dips near the hit. The brass conveyor link and fan blades coast briefly after power is removed. The motor housing stays fixed while its shaft follows the axle. Bell waves and cannon smoke mark individual strikes and shots. Wet paddles carry highlights away from water impacts. Milo breathes, twitches and stretches. The bulb warms and fades. These visual effects do not delay circuit events or change contact timing. Reduced motion keeps the functional shaft position and uses immediate power states without decorative transients.

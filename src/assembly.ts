@@ -142,6 +142,10 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
         )
         .join("") +
       body;
+  } else if (p.kind === "windturbine") {
+    body =
+      "<p>Put the hub in a Wind tunnel or aim an Air jet at it. Choose Power wire and tap a bulb or battery.</p>" +
+      body;
   } else if (p.kind === "battery") {
     body =
       "<p>For on and off, wire Battery → Toggle → Bulb. To recharge, wire a spinning generator, turbine or lit solar panel to the battery.</p>" +

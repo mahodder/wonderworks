@@ -8,6 +8,10 @@ See [contributing](docs/contributing.md) for commands and [release history](docs
 4. For rendering changes run Safari, performance and relevant feature scripts. Check chapter jumps, the goal banner, star targets and a new challenge best. Replay a completed puzzle with fewer stars and confirm the higher score survives. Check all ten environments in both builds. Measure dense scenes separately from other browser tests. See the [dense benchmark comparison](docs/history/dense-performance.md) for timings and test conditions.
 5. Run unzip -t on both ZIPs. Verify index.html at web root, standalone assets and credits, and source inclusion of navigate.mjs and both TypeScript configurations. Exclude node_modules. Test an installation after the first online load where supported.
 
+## Wind turbine
+
+Play **Catch the breeze**. Check that the lamp lights, then hold the button to charge the battery. The rotor should slow and the bulb dim. Release to restore brightness. Use a jet aimed at the hub and add a wall between them. Check the coast to rest and the hint. Try a flipped Air nozzle with a full tank and watch the blades slow as the tank empties. Run `node tests/wind.mjs` and recheck Wind farm and Harvest the wind.
+
 ## Electrical controls and charge
 
 Check **Under pressure** and **Two keys** with the battery alone, then complete the required signal path. In Creative wire a timer alone to a bulb, confirm the missing power hint and add a battery. The bulb should blink. Repeat in a custom lamp puzzle. Check a meter with zero, one and two bulbs for 0, 1 and 2 A. A 1.5 A fuse should open only with both bulbs. Check that a separate branch stays on. Test a dim beam on a solar motor and watch a capacitor discharge into one bulb, then two. Repeat with reduced motion.

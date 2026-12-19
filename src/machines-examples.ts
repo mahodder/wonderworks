@@ -696,6 +696,18 @@ import { waterLabMachines } from "./water-lab.ts";
 import { storageMachines } from "./water-storage.ts";
 examples.push(solarRecharge, ...waterMachines, ...storageMachines, ...waterLabMachines, ...hydraulicMachines, ...airMachines);
 
+export const windPower = {
+  title: "Catch the breeze",
+  parts: [
+    p("wind",260,244,0,422,242),
+    wired(p("windturbine",262,310,0,274,380),2,3),
+    p("lamp",765,154,0,115,150),
+    wired(p("button",565,415,0,130,90),4),
+    {...p("battery",802,415,0,99,143),initialCharge:15, delay:8},
+  ],
+};
+examples.push(windPower);
+
 export const experiments = [
   patrolExperiment,
   signalExperiment,

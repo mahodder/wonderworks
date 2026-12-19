@@ -1,5 +1,6 @@
 import type { PartFrame } from "./part-animation.ts";
 import { defs, type Part } from "./registry.ts";
+import { windTurbineArt } from "./wind-art.ts";
 import { palette } from "./palette.ts";
 export function machineArt(
   c: CanvasRenderingContext2D,
@@ -33,6 +34,7 @@ export function machineArt(
   const x = d.w / 2,
     y = d.h / 2;
   c.scale(p.w / d.w, p.h / d.h);
+  if (k === "windturbine") return windTurbineArt(c, color, on, frame);
   const metal = steel(-y, d.h),
     gold = brass(-y, d.h),
     body = enamel(-y, d.h);

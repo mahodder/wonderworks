@@ -121,6 +121,14 @@ Try slack rope on a winch, a heavy weight on a lift, a car on ice or a bucket di
 
 [How parts interact](docs/interactions.md) covers every part family, shared rules and how to test new items. The [interaction audit](docs/interaction-audit.md) records a question and an experiment for each part.
 
+## Catch the breeze
+
+Open **Example Machines → Catch the breeze** and press Play. The wind spins the three blades and lights the bulb. Hold the red button to charge the battery. What happens to the blades and the light while the battery fills?
+
+To build your own, place a **Wind tunnel** from Effects. Put the round hub of a **Wind turbine** from Machines inside it. Select the turbine and use **Connect parts → Power wire** to reach a bulb, motor or battery. Its generator is built in. You can also aim an **Air jet** at the hub. Try moving the jet closer or putting a wall in the way. For a short burst, connect a full **Air tank** to an **Air nozzle** and point the nozzle at the hub.
+
+The original **Windmill** still turns a drive belt. Try **Wind farm** or **Harvest the wind** to build with a separate generator.
+
 ## Switch a bulb and recharge a battery
 
 Choose **Example Machines → Solar recharge → Play**. The bulb uses up the battery in five seconds. Hold the red button to connect the solar panel. Watch the percentage rise and the bulb come back on. Flip the green toggle off while charging. Does the battery fill faster?

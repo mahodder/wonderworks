@@ -234,7 +234,10 @@ export class Power {
         k = p.kind;
       let v = 0,
         limit = Infinity;
-      if (k === "solar") {
+      if (k === "windturbine") {
+        v = r.wind.voltage(i);
+        limit = Math.min(2.5, 25 / Math.max(v, 0.05));
+      } else if (k === "solar") {
         const watts = this.light.get(i) ?? 0;
         v = Math.min(20, 10 * Math.sqrt(watts / 25));
         limit = v ? watts / v : 0;

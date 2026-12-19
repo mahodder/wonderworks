@@ -155,6 +155,7 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Effects | Gravity well | orbit | 182 × 182 | Yes | 0.001 | 0 | 0 |
 | Effects | Zero gravity | float | 182 × 182 | Yes | 0.001 | 0 | 0 |
 | Machines | Flywheel | flywheel | 114 × 114 | No | 0.006 | 0.18 | 0.62 |
+| Machines | Wind turbine | windturbine | 144 × 200 | Yes | 0.0011 | 0.1 | 0.45 |
 | Machines | Windmill | windmill | 120 × 120 | No | 0.0006 | 0.05 | 0.29 |
 | Machines | Winch | winch | 74 × 74 | Yes | 0.002 | 0.15 | 0.4 |
 | Machines | Bumper | bumper | 64 × 64 | Yes | 0.002 | 0.95 | 0.2 |

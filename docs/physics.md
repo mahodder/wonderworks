@@ -3,7 +3,7 @@ Use a fixed timestep for reproducibility. Never write simulation transforms back
 
 Run advances at 120 ticks per simulated second, using nine position and seven velocity iterations. The frame accumulator caps wall-clock catch-up at 80 ms. Stars use simulated ticks. The four perimeter walls are static. Puzzle gravity always uses the default value.
 
-[How parts interact](interactions.md) is the cross-reference for all 186 keys, tuning rules, experiments and future additions. Density and geometry set mass and inertia. Air drag varies with size and Weight. Axle centres remain fixed. Vehicles require support. Conveyors use top-face contact. Magnetic force tapers with distance and free bodies receive reaction forces. Air jets reach 260 units and check fixed blockers.
+[How parts interact](interactions.md) is the cross-reference for all 187 keys, tuning rules, experiments and future additions. Density and geometry set mass and inertia. Air drag varies with size and Weight. Axle centres remain fixed. Vehicles require support. Conveyors use top-face contact. Magnetic force tapers with distance and free bodies receive reaction forces. Air jets reach 260 units and check fixed blockers.
 
 Contact events use closing speed at the point of impact, including spin. Glass uses a mass-weighted threshold. Balloon and bubble skins use half-speed thresholds of 2.5 and 0.6 respectively. Removed parts remain in the design. Basket capture checks a body's centre in local coordinates. A goal latches on first success.
 
@@ -100,6 +100,12 @@ Battery starts at 100% by default, supplies 10 V with a 5 A default current limi
 A generator or turbine produces voltage according to shaft speed, up to 40 V. Electrical load slows the shaft. Generators on a motor drive share at most 65% of the drive’s electrical input. Solar output follows incident beam energy, including angle, filters and split beams. A wired light source can return at most 40% of its input through direct illumination before charging losses. The model uses classroom-scale ratings and losses. It does not simulate heat, electromagnetic fields or all possible mechanical energy transfers.
 
 Powered electromagnets attract metal. Like poles repel and opposite poles attract. Copper and steel conduct across contacts within 0.6 units. Lightning pulses to the nearest eligible conductor within 230 times Strength scaled by supply voltage during the first 12 ticks of each 60-tick cycle.
+
+## Wind turbine
+
+The Wind turbine has a solid hub, tower and foot. The blades turn behind the play surface. Sample the actual hub after scaling, rotation and flipping. A Wind tunnel covers the hub when the point lies inside its rotated rectangle. Air jets use the same 260-unit reach, width and fixed blockers as ordinary airflow. A wired jet splits at most 45% of its input power among the turbines it reaches. An Air nozzle uses the same reach and blockers, follows its outlet direction and shares up to 3 W at full pressure.
+
+Each Run tracks rotor speed and angle. One unit of speed produces 11 V and stores 5 watt-seconds of rotational energy. Below 0.06 speed the generator cuts out. Output is limited to 2.5 A and 25 W. Each tick debits delivered energy before the rotor accelerates toward the air speed or coasts to rest. Reversing the airflow reverses the blades and the generator supplies the same polarity. Reset starts still. The separate Windmill and steam Turbine retain their drive connections.
 
 ## Motor stops and stalls
 

@@ -9,6 +9,7 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 - Open **Quack & Roll Remix** and follow the first shot at 0.25× speed. Move the air jet a little to the right after Reset. Which bar plays first? Try a fixed platform just above the nozzle. Can the ball still reach the gong?
 
 - Open **Robot patrol**. Move the right sensor towards the middle of the platform and watch where the bot turns. Change the second step to 3 seconds. Which change affects how far the bot walks?
+- In **Catch the breeze**, hold the button to share wind power between a bulb and a battery. Release it to brighten the bulb.
 - In **Solar recharge**, watch the daylight panel feed a button. Let the bulb empty the battery. Hold the button, then switch the bulb off. Compare how quickly the percentage rises.
 
 - In **One-tap band**, hold the button through both beats. Release and tap again. Add Wait and Go to the end of the program and listen for a third beat.
@@ -46,7 +47,7 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 | Sound sources | bell keys drum chimes gong snare cymbal | Bell latches. Xylophone chooses a bar by position. Other instruments send impact pulses. |
 | Driven surfaces | belt lift piston bumper claw | Conveyor needs top contact. Lift and piston respond to loads and fixed stops. Active bumper adds speed. A claw grips an eligible loose load within capacity. |
 | Mechanical drives | motor gear rotor mixer ratchet pivot wheel flywheel swing | Axles stay centred. Motors, spinners and mixers apply limited torque. Gear pairs reverse direction. Ratchet resists reverse motion. With power off, a motor can coast, brake under torque limits or lock the entire drive. Powered motors warn when stalled. Pivot and wheels are passive. Rocker has an assisted swing. |
-| Converters | waterwheel windmill turbine generator | Drops, airflow and steam turn the first three respectively. Generator and turbine produce electrical power from shaft rotation and slow under load. |
+| Converters | waterwheel windmill turbine generator windturbine | Drops, airflow and steam turn the first three respectively. Generator and turbine produce electrical power from shaft rotation and slow under load. The three-bladed Wind turbine turns airflow into electricity directly. |
 | Cable hardware | winch pulley scissors | A belt drives a winch drum. Smaller spools increase lifting capacity. A low wire holds the drive. Reel a direct rope, share its length, or cut a direct or flexible rope. Scissors leave chains and rods intact. |
 | Air Works | compressor airtank airvalve airsplit airnozzle airpiston airmotor inflatable airlauncher airwhistle pressureswitch | Choose Air hose and tap a green inlet to pump air. Add a power wire to control it. |
 | Hydraulics | gauge ram hydrolift watermotor | Pressure moves a plate or turns an axle. A gauge passes water onwards. Larger piston areas trade distance for lifting force. |

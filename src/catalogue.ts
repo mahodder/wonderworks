@@ -77,6 +77,7 @@ export function catalogue(
           d.group,
           (
             {
+              windturbine: "modern wind power renewable electricity generator windmill blades",
               controller:
                 "robot robotics automation program sequence code computer",
               robot: "robotics automation programmable",

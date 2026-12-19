@@ -240,6 +240,7 @@ const catalog = {
   float: define("Effects", "Zero gravity", 182, 182, "#9efdd2", 1, 0, 0, true),
   waterwheel: define("Machines", "Water wheel", 132, 132, "#b9602b", 0.55, 0.06, 0.56, false, true),
   flywheel: define("Machines", "Flywheel", 114, 114, "#68708c", 6, 0.18, 0.62, false, true),
+  windturbine: define("Machines", "Wind turbine", 144, 200, "#1bafad", 1.1, 0.1, 0.45, true),
   windmill: define("Machines", "Windmill", 120, 120, "#f85544", 0.6, 0.05, 0.29, false, true),
   winch: define("Machines", "Winch", 74, 74, "#439780", 2, 0.15, 0.4, true, true),
   bumper: define("Machines", "Bumper", 64, 64, "#ff425c", 2, 0.95, 0.2, true, true),
@@ -445,6 +446,7 @@ export const sendsPower: string[] = [
   "xor",
   "generator",
   "turbine",
+  "windturbine",
   "drum",
   "chimes",
   "gong",
@@ -469,7 +471,8 @@ export const sendsPower: string[] = [
   "copper",
 ] satisfies PartKey[];
 export const manualControl = (k: string) => k === "switch" || k === "button";
-export const generates = (k: string) => k === "generator" || k === "solar" || k === "turbine";
+export const generates = (k: string) =>
+  k === "generator" || k === "solar" || k === "turbine" || k === "windturbine";
 export const batterySeconds = 20;
 export const carriesPower = (k: string) =>
   k === "battery" || generates(k) || manualControl(k) || electrical.includes(k);

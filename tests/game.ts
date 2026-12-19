@@ -6,6 +6,7 @@ import {
   patrolExperiment,
   quackRemix,
   solarRecharge,
+  windPower,
   signalExperiment,
 } from "../src/machines-examples.ts";
 import { part as p, defs, type Part } from "../src/registry.ts";
@@ -210,7 +211,12 @@ examples.forEach((e, index) =>
     else if (index === 55) assert(r.air.shots.get(1)! > 10 && r.rings.has(2));
     else if (index === 57)
       assert(r.air.pressure(1) > 0.4 && r.air.pressure(1) < 0.8);
-    else assert(r.rings.size);
+    else if (e === windPower) {
+      assert(r.circuit.active[2] && r.power.charge[4] === 0.15);
+      r.circuit.held.add(3);
+      for (let i = 0; i < 120; i++) r.step();
+      assert(r.power.charge[4] > 0.15);
+    } else assert(r.rings.size);
     assert.deepEqual(e.parts, original);
     if (e.title.startsWith("Domino"))
       assert(

@@ -256,7 +256,10 @@ export function draw(
         reduce ? undefined : run?.living.poses.get(i),
         reduce
           ? motion &&
-            (p.kind === "motor" || p.kind === "winch" || p.kind === "lamp")
+            (p.kind === "motor" ||
+              p.kind === "winch" ||
+              p.kind === "lamp" ||
+              p.kind === "windturbine")
             ? { ...motion, reduced: true }
             : undefined
           : motion,

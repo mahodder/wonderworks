@@ -27,7 +27,7 @@ export function shielded(...args: Parameters<typeof shield>) {
   return !!shield(...args);
 }
 
-const jetReach = 260;
+export const jetReach = 260;
 export function inJetPath(
   fan: M.Body,
   width: number,

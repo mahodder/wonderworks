@@ -921,6 +921,10 @@ export const interactions: Record<string, [Example, Example]> = {
       "Run a second belt to the generator to make a spinning power supply.",
     ],
   ],
+  windturbine: [
+    ["fan", "Aim an Air jet at the round hub. Try moving it closer to spin the blades faster."],
+    ["battery", "Wire the turbine to a battery with a low starting charge. Turn on the wind and watch it fill."],
+  ],
   windmill: [
     ["wind", "Place the hub inside the tunnel and try Reverse on the tunnel."],
     ["generator", "Connect a drive belt from the blades to the generator."],
