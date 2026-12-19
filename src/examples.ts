@@ -301,7 +301,10 @@ export const interactions: Record<string, [Example, Example]> = {
     ["generator", "Add a belt from this wheel to the generator to make power."],
   ],
   fan: [
-    ["beach", "Center the ball just above the nozzle for a lift."],
+    [
+      "cannon",
+      "Aim up across the ball’s path. If it misses the air, slide the jet closer to the cannon.",
+    ],
     ["candle", "Turn the jet sideways and aim at the wick."],
   ],
   magnet: [
@@ -611,12 +614,18 @@ export const interactions: Record<string, [Example, Example]> = {
     ["sensor", "Place the lens below the flight path to detect liftoff."],
   ],
   cannon: [
-    ["bell", "Aim the foam ball at a bell across the board."],
+    [
+      "fan",
+      "Can you hit two different targets by switching the jet on and off?",
+    ],
     ["timer", "Wire a timer to the cannon for repeated shots."],
   ],
   popgun: [
     ["domino", "Aim at the top of a tile to start a tumble."],
-    ["button", "Wire the button to the popgun to fire a cork with each press."],
+    [
+      "fan",
+      "Fire across a jet. Move it closer to the popgun and see where the cork lands.",
+    ],
   ],
   glove: [
     ["crate", "Set a crate just beyond the glove and tap to push it."],

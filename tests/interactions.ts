@@ -4,7 +4,7 @@ import M from "matter-js";
 import { part as p, defs, type Part } from "../src/registry.ts";
 import { Run } from "../src/physics.ts";
 import { examples, wired } from "../src/levels.ts";
-import { miloExperiment } from "../src/machines-examples.ts";
+import { miloExperiment, quackRemix } from "../src/machines-examples.ts";
 import { decode, encode } from "../src/share.ts";
 import { displaced } from "../src/water.ts";
 import { reconstruct } from "../src/timeline.ts";
@@ -54,6 +54,31 @@ test("Quack & Roll keeps time through impacts and wires, and moving the keys cha
   const { beats } = play(unplugged);
   assert(beats.includes("gong"));
   assert(!beats.slice(beats.indexOf("gong")).includes("drum"));
+});
+
+test("Quack & Roll Remix plays a different key when the jet moves and rebounds flip the toggle", () => {
+  const firstBar = (x: number, on = true) => {
+    const { parts } = decode(encode({ ...quackRemix, level: -1 }));
+    const jet = parts.findIndex((p) => p.kind === "fan");
+    parts[jet].x = x;
+    parts.find((p) => p.kind === "switch")!.reverse = on;
+    const sounds: string[] = [];
+    const r = new Run(parts, 1, (k) => {
+      if (k.startsWith("note") || k === "gong") sounds.push(k);
+    });
+    advance(r, 155);
+    assert(sounds.includes("gong"));
+    assert.equal(r.circuit.active[jet], on);
+    return { first: sounds[0], r, jet };
+  };
+  const { first, r, jet } = firstBar(330);
+  assert.match(first, /^note/);
+  assert.equal(firstBar(330, false).first, "gong");
+  const moved = firstBar(390);
+  assert.match(moved.first, /^note/);
+  assert.notEqual(first, moved.first);
+  for (let i = 0; i < 120 && r.circuit.active[jet]; i++) r.step();
+  assert(!r.circuit.active[jet]);
 });
 
 function peaks(ball: string, pad: Part, height: number) {

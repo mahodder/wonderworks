@@ -100,7 +100,7 @@ export const tips: Record<string, string> = {
     "This board balances on its center. Put a load farther from the middle for more leverage.",
   wheel:
     "This smaller wheel turns around a fixed center. Use a drive belt to pass rotation to another axle.",
-  fan: "Blow out a candle or bend a stream of water. A wall blocks the air. Try blowing wooden pieces from a broken crate.",
+  fan: "Aim across a foam ball’s path to curve it. The jet can blow out a candle, scatter crate pieces or bend water. Walls block the air.",
   bell: "Hit the bell or wire a signal into it. Once rung, its output stays on until Reset.",
   bin: "Aim for the open top of this fixed container. Leave enough room for the falling part to fit.",
   piston:
@@ -205,8 +205,10 @@ export const tips: Record<string, string> = {
   rocket: "Flies nose first on Play. Wire to a switch to wait for launch.",
   candle:
     "The flame pops balloons and bubbles. Water or an air jet puts it out until Reset.",
-  cannon: "Tap or send a pulse to bounce a big foam ball across the workshop.",
-  popgun: "Tap or send a pulse for a tiny bouncing cork.",
+  cannon:
+    "Tap or send a pulse to launch a bouncing foam ball. Put an air jet under its path to lift it over a wall.",
+  popgun:
+    "Tap or send a pulse to fire a tiny bouncing cork. The same jet pushes a cork farther than a foam ball.",
   glove:
     "Tap or send a pulse to punch nearby toys. Leave space for the glove to extend.",
   mixer:

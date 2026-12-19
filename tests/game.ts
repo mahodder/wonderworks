@@ -4,6 +4,7 @@ import { Run } from "../src/physics.ts";
 import { levels, examples, wired } from "../src/levels.ts";
 import {
   patrolExperiment,
+  quackRemix,
   signalExperiment,
 } from "../src/machines-examples.ts";
 import { part as p, defs, type Part } from "../src/registry.ts";
@@ -108,6 +109,7 @@ examples.forEach((e, index) =>
       assert.deepEqual(beats, ["chimes", "drum"]);
     else if (index === signalExperiment.index)
       assert.deepEqual(beats, ["drum", "drum"]);
+    else if (e === quackRemix) assert(beats.length >= 4);
     else assert(r.rings.size);
     assert.deepEqual(e.parts, original);
     if (e.title.startsWith("Domino"))

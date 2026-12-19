@@ -642,6 +642,21 @@ examples.push({
     p("drum", 780, 425, 0, 168, 120),
   ],
 });
+export const quackRemix = {
+  title: "Quack & Roll Remix",
+  parts: [
+    p("duck", 135, 90, 0, 85, 74),
+    wired(p("drum", 135, 222, 0, 135, 92), 2),
+    p("cannon", 135, 476, -14, 145, 104),
+    wired(p("gong", 865, 476, 0, 133, 133), 4),
+    { ...p("cannon", 865, 222, 16, 145, 104), mirror: true },
+    p("keys", 500, 310, 0, 420, 61),
+    p("fan", 330, 536, 0, 120, 56),
+    { ...wired(p("switch", 520, 536, 0, 102, 60), 6), reverse: true },
+  ],
+};
+examples.push(quackRemix);
+
 export const experiments = [
   patrolExperiment,
   signalExperiment,

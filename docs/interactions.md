@@ -6,6 +6,8 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 
 ## Quick experiments
 
+- Open **Quack & Roll Remix** and follow the first shot at 0.25× speed. Move the air jet a little to the right after Reset. Which bar plays first? Try a fixed platform just above the nozzle. Can the ball still reach the gong?
+
 - Open **Robot patrol**. Move the right sensor towards the middle of the platform and watch where the bot turns. Change the second step to 3 seconds. Which change affects how far the bot walks?
 - In **One-tap band**, hold the button through both beats. Release and tap again. Add Wait and Go to the end of the program and listen for a third beat.
 
@@ -44,12 +46,12 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 | Mechanical drives | motor gear rotor mixer ratchet pivot wheel flywheel swing | Axles stay centred. Motors, spinners and mixers apply limited torque. Gear pairs reverse direction. Ratchet resists reverse motion. With power off, a motor can coast, brake under torque limits or lock the entire drive. Powered motors warn when stalled. Pivot and wheels are passive. Rocker has an assisted swing. |
 | Converters | waterwheel windmill turbine generator | Drops, airflow and steam turn the first three respectively. Generator and turbine produce signals from spin. |
 | Cable hardware | winch pulley scissors | A belt drives a winch drum. Smaller spools increase lifting capacity. A low wire holds the drive. Reel a direct rope, share its length, or cut a direct or flexible rope. Scissors leave chains and rods intact. |
-| Air and water | fan wind pump pool teapot | A jet checks fixed blockers. Wind is a volume. Pumps emit temporary drops. Pools apply displacement and drag. Steam lifts toys and spins turbines. |
+| Air and water | fan wind pump pool teapot | Jets steer loose toys, foam balls, popgun corks, drops and wooden slats. Fixed solids block the jet. Wind is a volume. Pumps emit temporary drops. Pools apply displacement and drag. Steam lifts toys and spins turbines. |
 | Magnetism | magnet north south electro | Both poles pull steel. Like poles repel. The original magnet retains its Reverse repulsion option. Electromagnet strength depends on supplied voltage. |
 | Fields | gravity float drag orbit vortex repel planet | Directional acceleration, cancellation, damping, inward pull, swirl, outward push or local orbital gravity. Cancellation is applied once. |
 | Transport | portal blackhole whitehole wormhole | Portal follows placement order. Cores absorb or eject by channel. Paired wormholes preserve velocity. Attached ropes can pull loads back. |
 | Barriers | cage gate forcefield | Cage opens a hatch. Powered gate opens. Powered force field blocks bodies and light. |
-| Action toys | dynamite tnt rocket cannon popgun glove candle | Timed or wired bursts, powered flight, temporary shots, a striking surface or a flame. Fixed solids shield bursts. Nearby bursts can start waiting Remote TNT, ring bells and pop balloons or bubbles. A wet countdown stops. Water and forward air jets extinguish flames. |
+| Action toys | dynamite tnt rocket cannon popgun glove candle | Timed or wired bursts, powered flight, temporary shots, a striking surface or a flame. A jet deflects a cork more than a foam ball under the same conditions. Fixed solids shield bursts. Nearby bursts can start waiting Remote TNT, ring bells and pop balloons or bubbles. A wet countdown stops. Water and forward air jets extinguish flames. |
 | Automation | controller | Go and Back supply power. Back also reverses a directly wired bot, car or train. Wait removes the board’s power. A timed step ends after its duration and Until signal advances on a new input pulse. |
 | Signals | timer counter and or not xor nand nor relay latch pulse toggle | One tick per wire edge. Timer and relay track time. Counter, latch, pulse and flip-flop retain state during the run. |
 | Electrical supply | battery cell capacitor resistor fuse transformer tesla copper voltmeter ammeter | Wire power, store charge, limit or convert voltage, transmit across gaps or metal contacts and measure the circuit. |

@@ -18,6 +18,8 @@ For **Until signal**, wire a button or sensor into the board. If the board keeps
 
 ## Play and discovery
 
+Open **Example Machines → Quack & Roll Remix** and press **Play**. Watch the first foam ball. What flips the toggle? Press **Reset** and slide the air jet one key to the right. Listen for a different first note.
+
 Try [Quack & Roll](docs/machines/Quack-and-Roll.wonderworks.json) from the source package. Open **My Creations → Import file or code**, choose the file and press **Play**. A rubber duck starts the band. What keeps it playing? Try dragging the xylophone near the floor after Reset. You can take the machine apart or use any of its pieces in your own build.
 
 Open the **Discovery Book** on the home screen. Choose any of six experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
@@ -209,6 +211,8 @@ Open **Example Machines → Balloon breakout** and press Play. One timer cuts th
 In Creative Workshop, open the magnifier and choose **Action**. Connect a balloon by rope to a fixed part below it. Move the scissors until the ring turns green, then tap them during Play or connect a wire from a switch. Flip a cage to release a load through its floor.
 
 Tap the boxing glove, toy cannon or popgun during Play, or send them wire pulses. The glove retracts automatically. The cannon and popgun make temporary bouncing toys. Search for “revolver” to find the popgun. Dynamite has a countdown in Properties. Remote TNT waits for a wire signal from a plunger or another source. Both produce a confetti burst.
+
+Try firing a foam ball over a wall. Place an upward air jet a little below the ball’s path, between the cannon and the wall. If the ball falls short, slide the jet closer to the cannon and clear any blocks above the nozzle. Swap in a popgun to see how much farther the cork bends.
 
 The candle and laser pop bubbles and balloons, the mixer spins its paddle and the teapot lifts things in its steam. They run automatically until wired. A wired star rocket waits for its first signal.
 

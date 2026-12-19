@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Run } from "../src/physics.ts";
-import { part as p, defs } from "../src/registry.ts";
+import { part as p, defs, type Part } from "../src/registry.ts";
 import { Recording } from "../src/replay.ts";
+import { reconstruct } from "../src/timeline.ts";
 import { examples, wired } from "../src/levels.ts";
 import { decode, encode } from "../src/share.ts";
 function tick(r: Run, n: number) {
@@ -95,7 +96,62 @@ for (const k of ["cannon", "popgun"]) {
     tick(r, 600);
     assert(!r.actions.balls.length);
   });
+  test(k + " shots only bend in the clear path of a working air jet", () => {
+    const jet = p("fan", 340, 450);
+    const flight = (...parts: Part[]) => {
+      const r = new Run([p(k, 110, 255), ...parts]);
+      tap(r);
+      tick(r, 60);
+      return r.actions.balls[0].body.position;
+    };
+    const still = flight();
+    const lifted = flight(jet);
+    assert(lifted.y < still.y - 45);
+    assert.equal(lifted.x, still.x);
+    assert(flight({ ...jet, strength: 2 }).y < lifted.y - 40);
+    assert(flight({ ...jet, reverse: true }).y > still.y + 45);
+    assert.deepEqual(flight(jet, wired(p("switch", 80, 80), 1)), still);
+    assert.deepEqual(flight(jet, p("platform", 340, 370, 0, 150, 15)), still);
+    assert.deepEqual(flight({ ...jet, a: 180 }), still);
+    assert.deepEqual(flight({ ...jet, y: 560 }), still);
+    const wall = p("wall", 540, 418, 0, 24, 230);
+    assert(flight(wall).x < 500);
+    assert(flight(wall, jet).x > 600);
+    assert(flight(wall, { ...jet, a: 15 }).x > lifted.x);
+  });
 }
+test("switching on a jet after launch steers both shots and replays exactly", async () => {
+  const ps = [
+    p("cannon", 110, 255),
+    p("popgun", 110, 145),
+    p("fan", 340, 350),
+    wired(p("switch", 65, 510), 2),
+  ];
+  const r = new Run(ps);
+  const rec = new Recording();
+  tap(r, 0, rec);
+  tap(r, 1, rec);
+  tick(r, 12);
+  assert(!r.circuit.active[2]);
+  assert.equal(r.actions.balls.length, 2);
+  tap(r, 3, rec);
+  tick(r, 48);
+  const positions = (run: Run) =>
+    run.actions.balls.map(({ body }) => body.position);
+  const [ball, cork] = positions(r);
+  assert(ball.y < 310 && cork.y < 210);
+  const replay = await reconstruct(
+    ps,
+    1,
+    { width: 1000, height: 600 },
+    rec.events,
+    r.ticks,
+  );
+  assert(replay);
+  assert.deepEqual(positions(replay.r), positions(r));
+  tick(r, 600);
+  assert.equal(r.actions.balls.length, 0);
+});
 test("glove extends, moves a ball and retracts", () => {
   const r = new Run([p("glove", 200, 300), p("wood", 305, 300)], 0);
   tap(r);

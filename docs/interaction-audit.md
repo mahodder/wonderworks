@@ -59,7 +59,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Conveyor (`belt`) | Rest cargo on the top face. Slippery loads get less grip. Adjust Power for speed or use Reverse to change direction. | Which side carries a crate? | Show travel arrows on the top edge. |
 | Seesaw (`pivot`) | This board balances on its center. Put a load farther from the middle for more leverage. | Where should I put the heavy end? | Mark the balance point. |
 | Flywheel (`wheel`) | This smaller wheel turns around a fixed center. Use a drive belt to pass rotation to another axle. | Can it keep spinning without power? | Compare it with the larger flywheel. |
-| Air jet (`fan`) | Blow out a candle or bend a stream of drops. A wall blocks the air. | Can I blow out a candle? | **New** Aim the jet at the wick. |
+| Air jet (`fan`) | Bend a flying toy or a stream of drops, or put out a candle. A wall blocks the air. | Can I change the tune with air? | Slide the jet in Quack & Roll Remix and listen to the first note. |
 | Magnet (`magnet`) | Pulls steel more strongly up close. Reverse to push instead. Unpin the magnet to see both move. | Is the wind-up bot magnetic? | **New** Pull or push the bot. |
 | Bell (`bell`) | Hit the bell or wire a signal into it. Once rung, its output stays on until Reset. | Can the bell wake Milo? | **New** Sound wakes a nearby cat. |
 | Basket (`bin`) | Aim for the open top of this fixed container. Leave enough room for the falling part to fit. | Did the ball land inside? | Flash the rim once for a catch. |
@@ -171,8 +171,8 @@ We prioritised reactions that children can predict from the objects themselves a
 | Remote TNT (`tnt`) | A signal or a nearby burst can start this confetti toy. | Can I trigger a burst from across the board? | Use the plunger as a remote. |
 | Candle (`candle`) | The flame pops balloons and bubbles. Water or an air jet puts it out until Reset. | Can I put it out without water? | **New** Blow across the wick and watch for a puff. |
 | Star rocket (`rocket`) | Flies nose first on Play. Wire to a switch to wait for launch. | Can I launch on a countdown? | Wire a delayed pulse. |
-| Toy cannon (`cannon`) | Tap or send a pulse to bounce a big foam ball across the workshop. | Which angle reaches the bell? | Compare a level shot with a tilted one. |
-| Popgun (`popgun`) | Tap or send a pulse for a tiny bouncing cork. | Can a soft shot topple a domino? | Compare two target distances. |
+| Toy cannon (`cannon`) | Tap or send a pulse to launch a bouncing foam ball. | Can one cannon hit two targets? | Flip a toggle wired to a jet under the ball’s path. |
+| Popgun (`popgun`) | Tap or send a pulse to fire a tiny bouncing cork. | Which bends farther in the air? | Try the same jet with a popgun and a toy cannon. |
 | Boxing glove (`glove`) | Tap or send a pulse to punch nearby toys. Leave space for the glove to extend. | Can the glove play baseball? | Place a basket downrange. |
 | Mixer (`mixer`) | A spinning paddle with limited torque. Give it enough room to turn or a wall will stop it. | Will paddles fling a ball out of a bowl? | Compare paddle direction and speed. |
 | Laser (`laser`) | New lasers shine white. Adjust Intensity and Beam width in Properties. Aim through a prism to split the beam or pick a colour in Properties. A single colour bends without splitting. Pops bubbles and balloons. Aim past a black hole to bend the beam. Pair two wormholes or a black and white hole to send beams across the board. Wire to control it. | Can a mirror help pop a balloon? | Trace the existing preview around a wall. |

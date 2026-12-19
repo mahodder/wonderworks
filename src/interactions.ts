@@ -27,9 +27,10 @@ export function shielded(...args: Parameters<typeof shield>) {
   return !!shield(...args);
 }
 
+const jetReach = 260;
 export function inJetPath(fan: M.Body, width: number, point: M.Vector) {
   const d = V.rotate(V.sub(point, fan.position), -fan.angle);
-  return d.y < 0 && d.y > -260 && Math.abs(d.x) <= width / 2;
+  return d.y < 0 && d.y > -jetReach && Math.abs(d.x) <= width / 2;
 }
 
 export function inJet(
@@ -42,12 +43,16 @@ export function inJet(
   return inJetPath(fan, width, point) && !shielded(bs, fan, target, point);
 }
 
+function airResponse(width: number, mass: number) {
+  return clamp(Math.sqrt((width * 0.075) / mass), 0.23, 2.4);
+}
+
 export function exposure(p: Part, b: M.Body, axis: M.Vector) {
   const along = V.rotate(axis, -b.angle);
   const width = defs[p.kind].round
     ? p.w
     : Math.abs(along.x) * p.h + Math.abs(along.y) * p.w;
-  return clamp(Math.sqrt((width * 0.075) / b.mass), 0.23, 2.4);
+  return airResponse(width, b.mass);
 }
 
 export function traction(r: Run, i: number, target: number) {
@@ -167,6 +172,24 @@ export function machinery(r: Run) {
       };
       for (const { b: slat, wood } of r.materials.shards) if (wood) blow(slat);
       for (const drop of r.machines.drops) blow(drop);
+
+      const push = (o: M.Body, part?: Part) => {
+        if (!inJet(bodies, b, p.w, o)) return;
+        // Foam balls and corks are temporary circles with no editable part.
+        const response = part
+          ? exposure(part, o, up)
+          : airResponse(2 * (o.circleRadius ?? 0), o.mass);
+        const height = V.dot(V.sub(o.position, b.position), up);
+        const air = factor * (1.3 - (0.7 * height) / jetReach) * response;
+        if (part?.kind === "windmill")
+          Body.setAngularVelocity(o, clamp(0.07 * air, -0.26, 0.26));
+        Body.applyForce(o, o.position, V.mult(up, 0.002 * o.mass * air));
+      };
+      for (const { body } of r.actions.balls) push(body);
+      bodies.forEach((o, j) => {
+        if (i !== j && !r.gone.has(j) && !o.isStatic) push(o, parts[j]);
+      });
+      return;
     }
     if (k === "belt") {
       for (const { other: o, normal } of r.contacts.get(b) ?? []) {
@@ -217,12 +240,6 @@ export function machinery(r: Run) {
         }
         return;
       }
-      if (k !== "fan" || !inJet(bodies, b, p.w, o)) return;
-      const air =
-        factor * (1.3 - (0.7 * height) / 260) * exposure(parts[j], o, up);
-      if (parts[j].kind === "windmill")
-        Body.setAngularVelocity(o, clamp(0.07 * air, -0.26, 0.26));
-      Body.applyForce(o, o.position, V.mult(up, 0.002 * o.mass * air));
     });
   });
 }

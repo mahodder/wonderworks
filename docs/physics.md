@@ -35,6 +35,8 @@ New trampolines have passive faces. The Powered trampoline setting restores the 
 
 ## Action interactions
 
+Each active air jet pushes a foam ball or popgun cork while its centre crosses the clear stream. The same width, 260-unit reach, fixed blockers, strength, direction and distance falloff apply as for loose parts. The shot’s diameter and mass set its response. A cork accelerates more than a foam ball. A rebound can carry either toy through the jet again. Older designs load without migration and shots crossing a working jet can take new paths.
+
 The circuit buffers a quick tap for one logic tick. Falling loads depress the plunger cap and hold its output until released. Impacts on the housing are ignored. A new signal closes the scissors once, cutting ropes within 35% of the shorter tool dimension from the pivot. Rods, wires and springs remain intact. A cut pulley stops transferring length. Balloon lift depends on volume and the carried load. Standard balloons rise even at high workshop gravity. Cage collisions spare balloons, while hard impacts elsewhere still pop them. Opening a cage removes the hatch from the compound body.
 
 The boxing glove moves a temporary contact surface out and back over 42 ticks. Foam balls and corks live for five seconds with a shared limit of 64. The mixer is a pinned motor paddle. Rockets wait when wired, then accelerate for up to 100 ticks. Confetti gives nearby toys one distance- and mass-dependent impulse. Fixed obstacles shield them. Steam lifts objects above the spout. The laser stops at the first solid polygon and can pop balloons or bubbles. The candle pops them close to the flame.

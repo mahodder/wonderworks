@@ -37,7 +37,7 @@ try {
   assert.deepEqual(ids.slice(0, 6), [31, 32, 25, 26, 27, 28]);
   assert.deepEqual(
     ids.slice(6),
-    examples.map((_, i) => i).filter((i) => i < 25 || i === 29 || i === 30),
+    examples.map((_, i) => i).filter((i) => !ids.slice(0, 6).includes(i)),
   );
   const milo = page.getByRole("button", {
     name: "Milo’s wake-up call",
@@ -201,9 +201,20 @@ try {
   assert.equal(await page.locator('[data-act="editSpool"]').count(), 0);
   await click("reset");
   assert.deepEqual(await draft(), lift);
+  await click("home");
+  await click("examples");
+  await page
+    .getByRole("button", { name: "Quack & Roll Remix", exact: true })
+    .tap();
+  assert.deepEqual(await draft(), { ...examples[33], level: -1 });
+  assert(!(await question.isVisible()));
+  await click("play");
+  await page.waitForTimeout(2100);
+  await click("reset");
+  assert.deepEqual(await draft(), { ...examples[33], level: -1 });
   assert.deepEqual(errors, []);
   console.log(
-    "Milo, Heavy lifting, optional hints, replay, tablet edits, Undo and draft isolation passed",
+    "Milo, Heavy lifting, Quack & Roll Remix, optional hints, replay, tablet edits, Undo and draft isolation passed",
   );
 } finally {
   await browser.close();

@@ -2,17 +2,17 @@
 
 **Give builders more ways to surprise themselves with the parts they already have.** Keep Creative Workshop open for free play. A drum can make music, act as a switch and send a ball bouncing into the next part of a machine.
 
-WonderWorks has 160 parts, 70 puzzles, 33 editable examples, six Discovery Book challenges, seven Invention Challenges and ten workshops. Keep every tool available to builders aged 8–14.
+WonderWorks has 160 parts, 70 puzzles, 34 editable examples, six Discovery Book challenges, seven Invention Challenges and ten workshops. Keep every tool available to builders aged 8–14.
 
 ## Next playtest
 
 On a tablet, Chromebook or PC, let a builder invent something in Creative Workshop. Watch for the moment they expect two parts to interact. What happens if they move one part, swap it for something else or block the path? Record the surprise they try to repeat and any reaction they expected but never got.
 
-For a working example, open [Quack & Roll](machines/Quack-and-Roll.wonderworks.json) through **My Creations → Import file or code**. A duck hits a drum. Each instrument fires a toy cannon at the other instrument. The foam balls keep the band playing. Listen to what happens when the xylophone catches a rebound. There is no timer or programmed sequence. Leave the next change up to the builder.
+Open **Example Machines → Quack & Roll Remix**. A duck hits a drum. The drum and gong each fire a toy cannon at the other instrument. The air jet lifts a ball into the xylophone. Watch what switches the air on and off. Leave the next change up to the builder. For comparison, import the original [Quack & Roll](machines/Quack-and-Roll.wonderworks.json) without the jet or toggle.
 
 ## What follows
 
-Try a small change to an existing rule. An air jet already moves loose parts, drops and broken crate pieces. Foam balls and popgun corks currently fly straight through the air stream. Could a builder steer the beat by putting a jet under a flight path? Try it at normal strength, then move the jet or put a wall in the way. Check that the change makes sense in other machines too.
+Try water and electricity next. Could a splash across two contacts ring a bell, then stop when a jet blows the drops away? Start with one clear reaction a builder can repeat. Other ideas include animals interrupting a machine, bursts spinning gears, magnets moving more toys and machines making music.
 
 Keep useful surprises when children can see what caused them and make them happen again. Keep experiments editable and avoid new controls when position, angle or timing can do the job.
 
