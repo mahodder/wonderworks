@@ -147,7 +147,7 @@ palette.ts shares enamel, metal, fasteners and drawing primitives across the lib
 
 ## Part animation
 
-title.ts mounts a decorative canvas over the original cover while the menu is visible. title-art.ts samples an eight-second loop in illustration coordinates. workshop-worlds.ts paints the ten environments in animation.ts order using the frame dimensions before camera transforms. Each scene uses the current run tick or zero in Edit and reduced motion. scenery-art.ts holds shared drawing primitives. These layers have no bodies, input targets on the board or saved state. No project migration is required.
+title.ts mounts a decorative canvas over the original cover while the menu is visible. title-art.ts samples an eight-second loop in illustration coordinates. style.css selects one full-frame 4K WebP per environment. workshop-worlds.ts paints the animated details in animation.ts order using the frame dimensions before camera transforms. Each scene uses the current run tick or zero in Edit and reduced motion. scenery-art.ts holds shared drawing primitives. These layers have no bodies, input targets on the board or saved state. No project migration is required.
 
 Run creates a PartAnimation instance for each playthrough. It samples contacts, power transitions, rotation and firing events at 120 Hz. part-animation.ts retains bounded water spray, impact timing and integrated belt and fan travel. The cat uses its existing living pose. The renderer reads these values for the board and run thumbnails. The editable design, collision geometry and saved motion format are unchanged. No save migration is needed. tests/part-animation.ts exercises impact direction, replay, power changes, spray lifetime and event timing.
 

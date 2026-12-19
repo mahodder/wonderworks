@@ -937,34 +937,23 @@ dialog input[type="file"] {
     max-width: 57px;
   }
 }
-#scenery:is(
-  [data-scene="4"],
-  [data-scene="5"],
-  [data-scene="6"],
-  [data-scene="7"],
-  [data-scene="8"],
-  [data-scene="9"]
-) {
-  background-image: url(./scenes.webp);
-  background-size: 207% 300%;
-}
 #scenery[data-scene="4"] {
-  background-position: 1.6% top;
+  background-image: url(./toy.webp);
 }
 #scenery[data-scene="5"] {
-  background-position: 98.4% top;
+  background-image: url(./laboratory.webp);
 }
 #scenery[data-scene="6"] {
-  background-position: 1.6% center;
+  background-image: url(./underwater.webp);
 }
 #scenery[data-scene="7"] {
-  background-position: 98.4% center;
+  background-image: url(./candy.webp);
 }
 #scenery[data-scene="8"] {
-  background-position: 1.6% bottom;
+  background-image: url(./jungle.webp);
 }
 #scenery[data-scene="9"] {
-  background-position: 98.4% bottom;
+  background-image: url(./airship.webp);
 }
 #score {
   max-width: 90%;

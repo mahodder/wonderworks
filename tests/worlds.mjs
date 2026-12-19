@@ -58,6 +58,7 @@ try {
     await p.waitForSelector(".mechanism");
     await click("examples");
     await click("example:5");
+    const backgrounds = new Set();
     for (let i = 0; i < 10; i++) {
       await click("config");
       await p.selectOption("#environment", { index: i });
@@ -67,13 +68,25 @@ try {
         (i) => document.querySelector("#scenery").dataset.scene === String(i),
         i,
       );
-      await p.evaluate(async () => {
+      const image = await p.evaluate(async () => {
         const im = new Image();
         im.src = getComputedStyle(
           document.querySelector("#scenery"),
         ).backgroundImage.slice(5, -2);
         await im.decode();
+        return {
+          width: im.naturalWidth,
+          height: im.naturalHeight,
+          src: im.src,
+        };
       });
+      assert.equal(image.width, 3840);
+      assert.equal(image.height, 2160);
+      assert.ok(
+        !backgrounds.has(image.src),
+        "Workshops must have distinct backgrounds",
+      );
+      backgrounds.add(image.src);
       await p.waitForTimeout(150);
       await click("play");
       await p.waitForSelector("#seek");

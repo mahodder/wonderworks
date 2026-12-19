@@ -93,4 +93,4 @@ Four editable examples accompany these chapters. Endless encore asks for eight p
 
 ## Living workshops
 
-Follow the red marble on the menu or tap the robot’s face for a greeting. Settings → Workshop selects the background. Try the pendulum in Clockwork Tower, the gift conveyor in Toy Factory or the fish in Underwater Laboratory. These decorations follow playback and leave the machine alone. Reduced motion keeps the scenes still.
+Follow the red marble on the menu or tap the robot’s face for a greeting. Settings → Workshop selects one of ten individual 4K backgrounds. The shelves and animated details change with your choice. Try the pendulum in Clockwork Tower, the gift conveyor in Toy Factory or the fish in Underwater Laboratory. These decorations follow playback and leave the machine alone. Reduced motion keeps the scenes still.

@@ -22,6 +22,39 @@ function mount(c: C, x: number, y: number) {
   const { a, d } = c.getTransform();
   c.scale(Math.min(1, d / a), Math.min(1, a / d));
 }
+// Small polished surfaces share the same upper-left light as the cabinets.
+function jewel(
+  c: C,
+  x: number,
+  y: number,
+  r: number,
+  tint: string,
+  base = ink,
+) {
+  const g = c.createRadialGradient(x - 0.32 * r, y - 0.45 * r, 0, x, y, r);
+  g.addColorStop(0, "#fffbd3");
+  g.addColorStop(0.28, tint);
+  g.addColorStop(0.85, base);
+  g.addColorStop(1, tint);
+  dot(c, x, y, r, g);
+  dot(c, x - 0.3 * r, y - 0.45 * r, r * 0.14, "#fff");
+}
+function glint(c: C, x: number, y: number, t: number, r: number) {
+  const pulse = Math.max(0, cos(t)) ** 18;
+  if (pulse < 0.01) return;
+  c.save();
+  mount(c, x, y);
+  c.globalAlpha *= pulse;
+  glow(c, 0, 0, r * 1.7, "#ffd679");
+  c.rotate(0.24 * sin(t));
+  c.scale(r, r);
+  shape(
+    c,
+    "M0 -1 Q.07 -.06 .76 0 Q.07 .06 0 1 Q-.07 .06 -.76 0 Q-.07 -.06 0 -1",
+    "#fffce2",
+  );
+  c.restore();
+}
 function cloud(c: C, x: number, y: number, s: number, color: string) {
   c.save();
   mount(c, x, y);
@@ -32,14 +65,19 @@ function cloud(c: C, x: number, y: number, s: number, color: string) {
 function bulb(c: C, x: number, y: number, t: number, col: string) {
   const pulse = 0.65 + 0.35 * sin(t * 2.5);
   line(c, x, 0, x, y, ink, 3);
-  box(c, x - 5, y - 12, 10, 9, gold);
+  box(c, x - 7, y - 15, 14, 10, "#6a3513");
+  for (let i = 0; i < 3; i++)
+    line(c, x - 6, y - 14 + i * 3, x + 6, y - 14 + i * 3, gold, 1.4);
   glow(c, x, y, 36 + pulse * 14, col);
-  dot(c, x, y, 7, col);
+  jewel(c, x, y, 9, col, "#b56319");
+  line(c, x - 3, y - 4, x, y + 3, cream, 1);
+  line(c, x + 3, y - 4, x, y + 3, cream, 1);
   dot(c, x - 2, y - 3, 3, cream);
 }
 function bench(c: C, t: number) {
   beams(c, t, 891, "#ffd581");
-  glow(c, 34, 245, 85, "#ffac40");
+  glow(c, 34, 116, 58 + 7 * sin(t * 4) + 3 * sin(11 * t), "#ffac40");
+  glint(c, 954, 83, t * 1.7, 14);
   c.save();
   mount(c, 110, 47);
   line(c, -54, -5, 0, -5, "#8f511e", 13);
@@ -57,11 +95,11 @@ function bench(c: C, t: number) {
     oval(c, 2, -8, 13, 4, "#b5fafebf", -0.72 + 0.53 * sin(t * 20 + j * 2));
   }
   oval(c, 3, 0, 14, 8, ink);
-  dot(c, 10, 0, 6, "#ffdd5d");
+  jewel(c, 10, 0, 7, "#ffe76d", "#b45010");
   dot(c, 11, -2, 3, cream);
   cog(c, -1, 0, 7, t * 3, 8);
   dot(c, -10, 0, 7, "#384541");
-  dot(c, -12, -2, 3, "#8ee7fa");
+  jewel(c, -12, -2, 4, "#8ee7fa");
   line(c, -14, -4, -20, -10, ink);
   dot(c, -20, -10, 2, gold);
   c.restore();
@@ -87,10 +125,20 @@ function leaves(
       length,
       10,
       length * 0.86,
-      dark ? "#164b35" : j % 2 ? "#539639" : "#2e753b",
+      enamel(
+        c,
+        length,
+        dark
+          ? ["#50a644", "#164b35", "#082e25"]
+          : ["#d4eb5a", j % 2 ? "#70a727" : "#2c8543", "#113b1c"],
+      ),
       0.1,
     );
     line(c, 0, 5, -1, 1.55 * length, dark ? "#27614b" : "#9fc653", 1.5);
+    for (let k = 1; k <= 3; k++) {
+      const a = length * k * 0.33;
+      for (const d of [-1, 1]) line(c, 0, a, d * 7, a + 6, "#c0ee763f", 0.95);
+    }
     c.restore();
   }
   c.restore();
@@ -118,9 +166,19 @@ function bird(c: C, t: number, toucan: boolean) {
     toucan ? "#1f4d56" : "#52cce0",
     1 + 0.28 * sin(5 * t),
   );
+  for (let j = 0; j < 3; j++)
+    oval(
+      c,
+      -14 + j * 5,
+      7 - j * 3,
+      10,
+      3,
+      "#c0feff50",
+      -0.5 + 0.2 * sin(t * 5),
+    );
   c.translate(9, -18);
   c.rotate(0.18 * sin(t * 2));
-  dot(c, 0, 0, 17, head);
+  jewel(c, 0, 0, 17, toucan ? "#34596b" : "#4ac6ea", head);
   oval(c, -4, -11, 7, 2, "#ffffee55", -0.3);
   oval(c, 5, 0, 10, 12, cream);
   if (toucan) {
@@ -128,11 +186,22 @@ function bird(c: C, t: number, toucan: boolean) {
     shape(c, "M37-6 Q49-2 51 12L39 8Z", "#ea492a");
     line(c, 16, 0, 37, 1, "#ffe578");
   } else shape(c, "M13-1L28 4L12 7Z", gold, ink);
-  oval(c, 5, -2, 5, Math.cos(t * 2 + 1) > 0.99 ? 1 : 6, ink);
-  if (Math.cos(t * 2 + 1) <= 0.99) dot(c, 6, -4, 1.8, "white");
+  oval(
+    c,
+    5 + 1.4 * sin(t * 1.9),
+    -2,
+    5,
+    Math.cos(t * 2 + 1) > 0.99 ? 1 : 6,
+    ink,
+  );
+  if (Math.cos(t * 2 + 1) <= 0.99)
+    dot(c, 6 + 1.4 * sin(t * 1.9), -4, 1.8, "white");
   c.restore();
 }
 function forest(c: C, t: number, jungle: boolean) {
+  if (jungle) glow(c, 34, 123, 61 + 7 * sin(t * 3), "#ff9a21");
+  else glow(c, 34, 351, 52 + 6 * sin(t * 3), "#ffbf3b");
+  glint(c, jungle ? 962 : 30, jungle ? 233 : 273, 1.2 * t, 12);
   beams(c, t, jungle ? 420 : 790, jungle ? "#c0ff72" : "#fff380");
   for (let i = 0; i < 11; i++) {
     const x = 50 + i * 89;
@@ -182,6 +251,12 @@ function forest(c: C, t: number, jungle: boolean) {
   if (!jungle) bulb(c, 903, 107, t, "#ffcf62");
 }
 function clock(c: C, t: number) {
+  glow(c, 966, 230, 85 + 9 * sin(1.2 * t), "#ff7722");
+  glint(c, 953, 92, 1.6 * t, 15);
+  c.save();
+  c.beginPath();
+  c.rect(80, 390, 840, 150);
+  c.clip();
   // Receding rooftops and lit workshop windows.
   for (let i = 0; i < 23; i++) {
     const x = 50 + i * 40,
@@ -196,6 +271,7 @@ function clock(c: C, t: number) {
     for (let j = 0; j < 3; j++)
       box(c, x + 6 + j * 11, y + 6, 5, 10, "#ffb75042", 1);
   }
+  c.restore();
   c.save();
   mount(c, 867, 70);
   c.save();
@@ -203,7 +279,8 @@ function clock(c: C, t: number) {
   line(c, 0, 0, 0, 109, "#764321", 8);
   line(c, 0, 0, 0, 109, gold, 3);
   dot(c, 0, 110, 19, ink);
-  dot(c, 0, 110, 17, enamel(c, 125, [cream, gold, "#85421d"]));
+  jewel(c, 0, 110, 17, gold, "#a24b0c");
+  line(c, -12, 110, 12, 110, "#ffde8270", 1);
   dot(c, -4, 104, 5, "#ffeb9c");
   c.restore();
   line(c, 0, -80, 0, 0, "#49291d", 12);
@@ -222,7 +299,20 @@ function clock(c: C, t: number) {
   ]) {
     line(c, 0, 0, sin(a) * l, -cos(a) * l, ink, 3.5);
   }
-  dot(c, 0, 0, 4, "#8d3d15");
+  const sec =
+    (Math.floor(t) * tau) / 60 +
+    0.105 * (1 - (1 - Math.min(1, (t % 1) * 7)) ** 3);
+  line(
+    c,
+    -sin(sec) * 5,
+    cos(sec) * 5,
+    sin(sec) * 26,
+    -cos(sec) * 26,
+    "#c13721",
+    1.5,
+  );
+  jewel(c, 0, 0, 4, gold);
+  oval(c, -9, -18, 15, 4, "#fff9dc77", -0.44);
   c.restore();
   glow(c, 50, 246 + 22 * sin(t * 0.6), 89, "#ff8249");
 }
@@ -232,6 +322,7 @@ function orbit(c: C, t: number) {
   c.save();
   mount(c, x, y);
   c.rotate(-0.39);
+  glow(c, 0, 0, 84, "#8271ce");
   oval(c, 0, 0, 86, 15, "#baa0fa73");
   const g = c.createRadialGradient(-21, -27, 3, 0, 0, 51);
   g.addColorStop(0, "#b4c7ff");
@@ -248,6 +339,16 @@ function orbit(c: C, t: number) {
   c.lineWidth = 6;
   c.strokeStyle = "#e2b8ff";
   c.stroke();
+  for (const r of [74, 80, 91]) {
+    c.beginPath();
+    c.ellipse(0, 0, r, r * 0.19, 0, 0, Math.PI);
+    c.lineWidth = 1.3;
+    c.strokeStyle = "#fff4d6ab";
+    c.stroke();
+  }
+  const moon = t * 0.72;
+  if (sin(moon) > 0 || Math.abs(cos(moon)) > 0.52)
+    jewel(c, 98 * cos(moon), 22 * sin(moon), 6, "#f0dfca", "#73659a");
   c.restore();
   const a = t * 0.68;
   c.save();
@@ -262,6 +363,8 @@ function orbit(c: C, t: number) {
   }
   box(c, -9, -13, 18, 26, "#ffce6a");
   box(c, -6, -10, 12, 19, "#f5efe3");
+  jewel(c, 0, 0, 6, "#68cbff", "#1b3965");
+  oval(c, 0, -13, 10, 3, "#db9029");
   line(c, 0, -12, 0, -22, cream);
   dot(c, 0, -22, 3, "#ff7053");
   glow(c, 0, -22, 10 + 3 * sin(t * 5), "#ff7549");
@@ -287,6 +390,8 @@ function orbit(c: C, t: number) {
   }
 }
 function factory(c: C, t: number) {
+  glow(c, 967, 118, 10 + 5 * cos(5 * t), "#ff4b29");
+  glint(c, 32, 58, t * 1.6, 16);
   const colors = ["#f4624c", "#ffcf53", "#40babe", "#8f91ec"];
   for (let i = 0; i < 11; i++) {
     const x = 106 + i * 34,
@@ -305,6 +410,8 @@ function factory(c: C, t: number) {
     mount(c, x, y);
     c.rotate(0.13 * sin(t * 2 + i));
     shape(c, "M-12 0H12L0 22Z", colors[i % 4], ink);
+    shape(c, "M-10 1L0 2V19Z", "#ffffef42");
+    line(c, -10, 1, 10, 1, gold, 1.5);
     c.restore();
   }
   const x = 726 + 91 * sin(t * 0.92),
@@ -314,22 +421,28 @@ function factory(c: C, t: number) {
   line(c, x, 28, x, y, "#b8d3ed", 4);
   c.save();
   mount(c, x, y);
+  const steel = enamel(c, 25, ["#719ec3", "#ebfeff", "#6a98ab", "#29486a"]);
   const grab = 0.34 + 0.28 * cos(t * 1.84);
   for (const d of [-1, 1]) {
     c.save();
     c.scale(d, 1);
     c.rotate(-grab);
-    shape(c, "M4 0L18 10L17 24L11 30L12 14L0 9Z", "#a8e1eb", ink);
+    shape(c, "M4 0L18 10L17 24L11 30L12 14L0 9Z", steel, ink);
+    line(c, 16, 11, 15, 21, "#f3fbff", 1.6);
     c.restore();
   }
-  box(c, -14, -5, 28, 15, "#ef6143");
-  dot(c, 0, 2, 4, gold);
+  box(c, -16, -8, 32, 18, ink, 5);
+  box(c, -15, -7, 30, 16, enamel(c, 10, ["#ffc674", "#eb4021", "#811815"]), 4);
+  line(c, -11, -5, 11, -5, "#ffd69a", 1.8);
+  for (const j of [-10, 0, 10]) jewel(c, j, 1, j ? 2 : 6, gold);
   c.restore();
   c.save();
   c.beginPath();
   c.rect(114, 451, 318, 89);
   c.clip();
-  box(c, 114, 511, 318, 18, "#0b1c32");
+  box(c, 114, 510, 318, 21, "#0b1c32");
+  line(c, 114, 511, 432, 511, gold, 2);
+  line(c, 114, 529, 432, 529, "#b36b2e", 3);
   for (let i = 0; i < 14; i++) {
     c.save();
     mount(c, 122 + i * 24, 520);
@@ -341,22 +454,34 @@ function factory(c: C, t: number) {
   }
   for (let i = 0; i < 5; i++) {
     const x = 75 + ((t * 31 + i * 84) % 420);
-    box(c, x, 481, 36, 30, colors[i % 4]);
+    c.save();
+    c.globalAlpha *= Math.max(0, Math.min(1, (x - 113) / 26, (396 - x) / 26));
+    const wrap = c.createLinearGradient(x, 0, x + 36, 0);
+    wrap.addColorStop(0, colors[i % 4]);
+    wrap.addColorStop(0.14, "#fff3ba");
+    wrap.addColorStop(0.28, colors[i % 4]);
+    wrap.addColorStop(1, colors[i % 4]);
+    box(c, x, 481, 36, 30, wrap);
     box(c, x + 26, 481, 10, 30, "#46162c55");
     box(c, x, 482, 36, 5, "#46162c44");
     box(c, x - 2, 477, 40, 8, colors[(i + 2) % 4]);
     box(c, x + 15, 477, 6, 34, cream);
-    for (const d of [-1, 1])
+    line(c, x, 478, x + 36, 478, "#fffdda", 1.3);
+    for (const d of [-1, 1]) {
       oval(c, x + 18 + d * 6, 474, 8, 4, gold, d * -0.52);
+      oval(c, x + 18 + d * 6, 474, 5, 2, "#ac561b", d * -0.52);
+    }
+    jewel(c, x + 18, 476, 4, gold);
+    c.restore();
   }
   c.restore();
 }
 function laboratory(c: C, t: number) {
   for (const [x, y, color] of [
-    [25, 254, "#beff3a"],
-    [27, 482, "#21dfff"],
-    [973, 152, "#cc65ff"],
-    [973, 487, "#ff9832"],
+    [33, 152, "#beff3a"],
+    [33, 290, "#21dfff"],
+    [966, 142, "#cc65ff"],
+    [966, 363, "#ff9832"],
   ] as const) {
     glow(c, x, y, 41 + 10 * sin(t * 2 + x), color);
     for (let j = 0; j < 5; j++) {
@@ -386,7 +511,16 @@ function laboratory(c: C, t: number) {
     glow(c, x, y, 14, "#7affff");
     dot(c, x, y, 5, "#d6fff9");
   }
-  dot(c, 0, 0, 13, "#f58742");
+  jewel(c, 0, 0, 13, "#ffae3d", "#ad281b");
+  for (let j = 0; j < 3; j++)
+    jewel(
+      c,
+      12 * cos(j * 2.1 + t),
+      11 * sin(j * 2.1 + t),
+      6,
+      j % 2 ? "#ff6655" : "#5adff7",
+      "#842537",
+    );
   dot(c, 5, -5, 6, "#fff2bb");
   c.restore();
   for (let i = 0; i < 6; i++) {
@@ -433,11 +567,22 @@ function sea(c: C, t: number) {
     c.scale(0.8 + 0.2 * cos(t * 9 + i), 1);
     shape(c, "M0 0L20-13Q16 0 20 13Z", col);
     c.restore();
-    oval(c, 0, 0, 21, 13, col);
+    oval(c, 0, -10, 10, 5, col, -0.2);
+    oval(
+      c,
+      0,
+      0,
+      21,
+      13,
+      enamel(c, 14, ["#ffffcf", col, i % 2 ? "#0e628a" : "#be4417"]),
+    );
     oval(c, 1, 0, 3, 13, "#fff6ce", -0.22);
     oval(c, 10, 0, 2, 10, "#fff6ce", -0.2);
+    oval(c, -3, 3, 8, 4, "#fff5ce9c", 0.42 * sin(8 * t + i));
+    oval(c, -6, -9, 7, 1.6, "#fff9cc99", -0.16);
     dot(c, -11, -3, 4, cream);
     dot(c, -12, -3, 2.5, ink);
+    dot(c, -13, -4, 0.9, "#fff");
     c.restore();
   }
   for (let i = 0; i < 14; i++) {
@@ -488,7 +633,11 @@ function sweet(c: C, t: number) {
         j % 2 ? "#fa5471" : "#ffa33b",
       );
     }
-    dot(c, 0, 0, 8, "#fff4c1");
+    jewel(c, 0, 0, 8, cream, "#d95749");
+    for (let j = 0; j < 12; j++) {
+      c.rotate(tau / 12);
+      dot(c, 0, 38, 1.5, cream);
+    }
     c.restore();
     c.save();
     mount(c, x, y);
@@ -507,11 +656,18 @@ function sweet(c: C, t: number) {
       16 + (i % 4) * 3,
       ["#e46480", "#ffba68", "#67c9bb"][i % 3],
     );
+    const icing = c.createLinearGradient(x, y - 17, x, y + 10);
+    icing.addColorStop(0, "#fff7b855");
+    icing.addColorStop(0.4, "#ffffff00");
+    icing.addColorStop(1, "#53082c99");
+    oval(c, x, y, 27, 16 + (i % 4) * 3, icing);
     oval(c, x - 8, y - 9, 9, 3, "#fff5d895", -0.34);
   }
   c.restore();
 }
 function airship(c: C, t: number) {
+  glow(c, 969, 432, 39 + 9 * sin(5 * t), "#ff6d1d");
+  glint(c, 964, 53, 1.7 * t, 18);
   beams(c, t, 394, "#ffd898");
   for (let i = 0; i < 10; i++) {
     const u = (i * 0.382 + t * (0.027 + (i % 3) * 0.009)) % 1;
@@ -546,19 +702,22 @@ function airship(c: C, t: number) {
     c.stroke();
     c.restore();
   }
+  line(c, -61, 0, 61, 0, "#7c361d", 3);
+  line(c, -60, -1, 60, -1, gold, 1);
+  for (let i = -2; i <= 2; i++) jewel(c, i * 14, 0, 2.4, gold);
   oval(c, -2, -15, 31, 4, "#fff5d999", 0.06);
   line(c, -76, 0, -61, 0, ink, 4);
   oval(c, -77, 0, 3, 2 + 14 * Math.abs(sin(16 * t)), "#ffe09c");
   c.restore();
   c.save();
-  mount(c, 969, 374);
+  mount(c, 965, 290);
   cog(c, 0, 0, 23, t * 0.68);
   c.restore();
   for (let i = 0; i < 5; i++) {
     const u = (i / 5 + t * 0.33) % 1;
     c.save();
     c.globalAlpha = 0.54 * sin(Math.PI * u);
-    dot(c, 39 + 10 * sin(i + u * 4), 307 - u * 116, 6 + u * 13, "#fff6db");
+    dot(c, 39 + 10 * sin(i + u * 4), 342 - u * 84, 6 + u * 13, "#fff6db");
     c.restore();
   }
 }
@@ -606,7 +765,7 @@ export function worldArt(
   c.globalAlpha = 0.33;
   glow(c, 160, 45, 239, hue);
   glow(c, 920, 487, 204, hue);
-  c.globalAlpha = 0.82;
+  c.globalAlpha = 0.95;
   rooms[scene](c, tick / 120);
   c.restore();
 }

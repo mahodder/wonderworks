@@ -36,7 +36,7 @@ Run npm test and node --experimental-strip-types tests/pairs.mjs. The sweep uses
 
 ## Listening and animation checks
 
-Check the menu in both tablet orientations. Follow the marble down each ramp and watch the robot wave. Tap its face for a flash from the antenna. Enable reduced motion and check that the cover is still. Use Settings → Workshop in each distribution, then Play, Pause and Reset. Check all ten scenes for stable landmarks during Pause and a clear building area. In Blueprint check that the extra scenery disappears.
+Check the menu in both tablet orientations. Follow the marble down each ramp and watch the robot wave. Tap its face for a flash from the antenna. Enable reduced motion and check that the cover is still. Use Settings → Workshop in each distribution, then Play, Pause and Reset. Inspect the side cabinets at full size, especially the Toy Factory figures and Science Laboratory flasks. Check all ten scenes for stable landmarks during Pause and a clear building area. In Blueprint check that the extra scenery disappears.
 
 For listening checks, compare the rolling toys in Boardwalk rally with the impacts in Domino express. Try the instrument previews with music enabled, then listen for its return. Pause, reset and reopen Settings during sustained motor sounds. Check the retry cue on an unfinished puzzle, one note per earned star and the extra fanfare when the last unsolved puzzle in a chapter is completed.
 
