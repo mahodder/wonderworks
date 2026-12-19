@@ -1,3 +1,4 @@
+import { readProgram, starter } from "./program.ts";
 import { readCover, sourceTitle } from "./inventions.ts";
 import { rules } from "./custom.ts";
 import {
@@ -71,6 +72,8 @@ export function decode(raw: string): Design {
       fixed: !!p.fixed,
     };
     if (defs[p.kind].round) q.h = q.w = Math.min(200, q.w);
+    if (q.kind === "controller")
+      q.program = p.program === undefined ? starter() : readProgram(p.program);
     if (q.kind === "winch") {
       if (Number.isFinite(p.spool)) q.spool = clamp(p.spool!, 10, 60);
       if (Number.isFinite(p.minRope)) q.minRope = clamp(p.minRope!, 1, 3200);

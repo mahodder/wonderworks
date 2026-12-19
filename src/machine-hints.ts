@@ -194,6 +194,63 @@ export function machineHint(
   keepCandleLit = false,
 ): MachineHint | undefined {
   if (r.ticks < 30) return;
+  for (const [i, board] of r.circuit.programs) {
+    if (r.gone.has(i)) continue;
+    if (!r.parts[i].links?.some((l) => l.type === "wire" && !r.gone.has(l.to)))
+      return {
+        target: i,
+        title: "What should this board control?",
+        advice:
+          "Reset and connect a wire from the Program board to a Wind-up bot or bulb.",
+      };
+    if (board.current?.until === "signal") {
+      const incoming = r.circuit.sources[i].filter((j) => !r.gone.has(j));
+      if (!incoming.length)
+        return {
+          target: i,
+          title: "The board needs a signal",
+          advice:
+            "Wire a button or sensor into the board. Or open Program and choose seconds instead.",
+        };
+      if (board.elapsed > 240) {
+        const button = incoming.find((j) => r.parts[j].kind === "button");
+        if (button !== undefined)
+          return {
+            target: button,
+            title: "Waiting for a tap",
+            advice: r.circuit.active[button]
+              ? "Let go of this button, then tap it again."
+              : "Tap this button to start the next step.",
+          };
+        if (board.elapsed > 960) {
+          const sensors = incoming.filter((j) => r.parts[j].kind === "sensor");
+          const bot = r.parts[i].links?.find(
+            (l) =>
+              l.type === "wire" &&
+              !r.gone.has(l.to) &&
+              r.parts[l.to].kind === "robot",
+          );
+          // A missed turn can be at either end of a patrol.
+          let sensor = sensors[0];
+          if (bot && sensors.length > 1) {
+            const { x, y } = r.parts[bot.to];
+            const distance = (j: number) =>
+              Math.hypot(r.parts[j].x - x, r.parts[j].y - y);
+            for (const j of sensors)
+              if (distance(j) < distance(sensor)) sensor = j;
+          }
+          if (sensor !== undefined)
+            return {
+              target: sensor,
+              title: "Still waiting for a signal",
+              advice: bot
+                ? "Move this sensor closer to the bot’s path and point it at the bot. Leave room for the bot to move out of view."
+                : "Point this sensor at a moving part. Let the part move out of view and come back.",
+            };
+        }
+      }
+    }
+  }
   const drive = driveHint(r);
   if (drive) return drive;
   if (!keepCandleLit) {

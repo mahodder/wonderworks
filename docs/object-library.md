@@ -67,6 +67,7 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Power | Toggle | switch | 82 × 48 | Yes | 0.001 | 0.15 | 0.3 |
 | Power | Button | button | 60 × 42 | Yes | 0.001 | 0.15 | 0.3 |
 | Power | Pressure plate | plate | 125 × 22 | Yes | 0.002 | 0.02 | 0.8 |
+| Power | Program board | controller | 136 × 88 | Yes | 0.002 | 0.12 | 0.4 |
 | Power | Timer | timer | 64 × 64 | Yes | 0.002 | 0.2 | 0.4 |
 | Power | Motion sensor | sensor | 74 × 42 | Yes | 0.002 | 0.1 | 0.3 |
 | Power | Light bulb | lamp | 60 × 78 | Yes | 0.001 | 0.12 | 0.4 |

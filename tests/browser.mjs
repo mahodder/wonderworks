@@ -232,6 +232,15 @@ try {
   await page.context().setOffline(true);
   await page.reload();
   console.log(await page.title(), await page.locator("body").innerText());
+  await click("examples");
+  await click("example:31");
+  await click("play");
+  await page.locator("#programMonitor button").click();
+  await page.selectOption('[data-length="1"]', "3");
+  await page.click("#applyProgram");
+  await page.locator("#programMonitor button").waitFor();
+  await click("reset");
+  await click("home");
   await click("book");
   assert.equal(await page.locator(".pageGoal").count(), 6);
   await click("discover:signal");

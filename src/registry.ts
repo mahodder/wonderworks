@@ -1,4 +1,6 @@
+import { starter, type Program } from "./program.ts";
 export type Part = {
+  program?: Program;
   channel?: number;
   band?: number;
   intensity?: number;
@@ -115,6 +117,7 @@ const catalog = {
   switch: define("Power", "Toggle", 82, 48, "#25ab83", 1, 0.15, 0.3, true),
   button: define("Power", "Button", 60, 42, "#df4d38", 1, 0.15, 0.3, true),
   plate: define("Power", "Pressure plate", 125, 22, "#dc8330", 2, 0.02, 0.8, true),
+  controller: define("Power", "Program board", 136, 88, "#22ad9e", 2, 0.12, 0.4, true),
   timer: define("Power", "Timer", 64, 64, "#467abe", 2, 0.2, 0.4, true, true),
   sensor: define("Power", "Motion sensor", 74, 42, "#1fa7be", 2, 0.1, 0.3, true),
   lamp: define("Power", "Light bulb", 60, 78, "#edb53e", 1, 0.12, 0.4, true),
@@ -259,6 +262,7 @@ export function part(
     h,
     a: kind === "ramp" && !a ? 18 : a,
     fixed: defs[kind].fixed,
+    ...(kind === "controller" ? { program: starter() } : {}),
     // Absent powered means a pre-upgrade launcher. New pads are passive.
     ...(kind === "spring" ? { powered: false } : {}),
     // Write white explicitly so older designs without a band still play red.
@@ -365,6 +369,7 @@ export const electrical: string[] = [
 ] satisfies PartKey[];
 export const sendsPower: string[] = [
   "battery",
+  "controller",
   "timer",
   "plate",
   "switch",
@@ -407,6 +412,7 @@ export const sendsPower: string[] = [
   "copper",
 ] satisfies PartKey[];
 export const takesPower: string[] = [
+  "controller",
   "timer",
   "lamp",
   "counter",

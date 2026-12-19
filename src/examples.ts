@@ -365,6 +365,16 @@ export const interactions: Record<string, [Example, Example]> = {
     ["crate", "Set the box above the plate to hold it down."],
     ["lamp", "Wire the plate to the bulb to show when a delivery arrives."],
   ],
+  controller: [
+    [
+      "robot",
+      "Wire the board to the bot. Try making the first Go step longer. How far does the bot travel?",
+    ],
+    [
+      "button",
+      "Wire the button into the board. Start with Wait until signal, then tap the button in Play.",
+    ],
+  ],
   timer: [
     ["drum", "Wire the timer to the drum for a repeating beat."],
     ["counter", "Send the same beat to a counter to count the strikes."],

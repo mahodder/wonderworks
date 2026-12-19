@@ -27,6 +27,13 @@ try {
   await wait(600);
   console.log(await exec("return document.body.innerText.slice(0,160)"));
   for (const act of [
+    "examples",
+    "example:31",
+    "play",
+    "program:0",
+    "close",
+    "reset",
+    "home",
     "book",
     "discover:signal",
     "layout",
@@ -182,6 +189,11 @@ try {
         await wait(100);
     }
     await exec("document.querySelector('[data-act=\"" + act + "\"]').click()");
+    if (act === "program:0")
+      assert.equal(
+        await exec("return document.querySelectorAll('.programStep').length"),
+        4,
+      );
     if (act === "share") {
       assert(
         await exec(`return document.querySelector(".inventionCard strong").textContent==="Safari chime" &&

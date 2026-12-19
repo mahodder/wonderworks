@@ -534,13 +534,6 @@ examples.push({
     p("forcefield", 475, 294, 90, 32, 18),
   ],
 });
-export const experiments = [
-  miloExperiment,
-  liftingExperiment,
-  candleExperiment,
-  rainbowExperiment,
-];
-
 // The first Remote TNT fires from the plunger. The others wait for a nearby
 // burst or the player's shortcut switch. All spacing is in workshop units.
 examples.push(
@@ -576,3 +569,84 @@ examples.push(
     ],
   },
 );
+
+export const patrolExperiment = {
+  index: examples.length,
+  question: "Can you make the bot wait longer at the right light?",
+  hint: "The bot walks right first. During Play, tap the step display and change the wait in step 2. Try 3 seconds.",
+  instructions:
+    "Press Play. A sensor sees the bot, lights a bulb and tells the board to move to the next step. Reset and select the green Program board to change the steps. Try moving a sensor closer.",
+  matches: (parts: Part[]) =>
+    parts.some((p) => p.kind === "controller") &&
+    parts.some((p) => p.kind === "robot"),
+};
+examples.push({
+  title: "Robot patrol",
+  parts: [
+    wired(
+      {
+        ...p("controller", 500, 134, 0, 180, 116),
+        program: {
+          loop: true,
+          steps: [
+            { action: "go", until: "signal" },
+            { action: "wait", until: 0.8 },
+            { action: "back", until: "signal" },
+            { action: "wait", until: 0.8 },
+          ],
+        },
+      },
+      1,
+    ),
+    { ...p("robot", 365, 430, 0, 78, 98), strength: 1.65 },
+    wired(p("sensor", 190, 272, 180), 0, 4, 6),
+    wired(p("sensor", 810, 272, 180), 0, 5, 7),
+    p("lamp", 190, 132, 0, 72, 94),
+    p("lamp", 810, 132, 0, 72, 94),
+    p("drum", 77, 269),
+    p("chimes", 929, 269),
+    p("platform", 500, 510, 0, 900, 46),
+  ],
+});
+export const signalExperiment = {
+  index: examples.length,
+  question: "Tap the red button. Can you turn two beats into three?",
+  hint: "The first Wait listens for a signal. Add another Wait and Go at the end. Leave a short gap between beats.",
+  instructions:
+    "Tap the red button during Play. Go sends power to the drum and bulb. Wait switches it off. Try a longer gap before the second beat.",
+  matches: (ps: Part[]) =>
+    ps.some((p) => p.kind === "controller") &&
+    ps.some((p) => p.kind === "button"),
+};
+examples.push({
+  title: "One-tap band",
+  parts: [
+    wired(
+      {
+        ...p("controller", 485, 300, 0, 200, 130),
+        program: {
+          loop: true,
+          steps: [
+            { action: "wait", until: "signal" },
+            { action: "go", until: 0.3 },
+            { action: "wait", until: 0.4 },
+            { action: "go", until: 0.3 },
+          ],
+        },
+      },
+      2,
+      3,
+    ),
+    wired(p("button", 180, 300, 0, 118, 82), 0),
+    p("lamp", 780, 155, 0, 90, 117),
+    p("drum", 780, 425, 0, 168, 120),
+  ],
+});
+export const experiments = [
+  patrolExperiment,
+  signalExperiment,
+  miloExperiment,
+  liftingExperiment,
+  candleExperiment,
+  rainbowExperiment,
+];

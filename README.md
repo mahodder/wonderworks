@@ -6,6 +6,16 @@ Explore the [current features](docs/features.md) or read the [roadmap](docs/road
 
 With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `npm test` and `npm run build` to check the game and create the release files. Open the generated `WonderWorks.html` directly or serve the unpacked web archive over HTTPS and install from the browser after first load.
 
+## Robotics and automation
+
+Open **Example Machines → Robot patrol** and press **Play**. Watch the right bulb when the bot reaches it. Tap the step display at the bottom, change the second step’s **Wait** to **3 s** and choose **Apply & restart**. Can you make the bot turn sooner, too? Reset and move the right sensor towards the middle of the platform.
+
+In **One-tap band**, press **Play** and tap the red button once. Two beats flash the bulb. Open the step display and tap **Add step** twice to add a Wait and a Go. Try your new rhythm.
+
+To build your own machine, wire **Power → Program board** to a Wind-up bot on a platform. The starter walks both ways. Select the board and tap **Program** to choose up to eight steps. Go and Back send power. Back reverses a directly wired bot, car or train. Wait switches power off and the bot may coast. Turn off **Repeat** to finish after one pass. Open **Advanced** to change the order or set times in tenths of a second.
+
+For **Until signal**, wire a button or sensor into the board. If the board keeps waiting, release the button and tap again, or move the sensor so the bot can leave its view and come back. The steps travel with saved and shared machines.
+
 ## Play and discovery
 
 Open the **Discovery Book** on the home screen. Choose any of six experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
@@ -18,7 +28,7 @@ In **Rainbow mystery**, follow the colours between the prisms. Press Play and ta
 
 **Can you lift the big crate without more motor power?** Open **Example Machines → Heavy lifting** and press **Play** at 1× gravity. Watch the two crates. Which bell rings first? Tap **Hint** for a clue about the stalled winch. **Reset & edit winch** opens its settings. Change one thing, choose **Apply** and play again. Can you light both bulbs?
 
-**Can you wake Milo and keep the candle lit?** Open **Example Machines → Milo’s wake-up call** at the top of the list. Press Play. Watch the lamp on the left and the candle on the right. Try 0.25× speed to catch what happens when the marble hits the bell. Press Reset, change one thing and play again. For a clue, open **How to play → Hint**. Reset keeps your changes. Undo takes back the last edit.
+**Can you wake Milo and keep the candle lit?** Open **Example Machines → Milo’s wake-up call**. Press Play. Watch the lamp on the left and the candle on the right. Try 0.25× speed to catch what happens when the marble hits the bell. Press Reset, change one thing and play again. For a clue, open **How to play → Hint**. Reset keeps your changes. Undo takes back the last edit.
 
 WonderWorks is designed for gifted children aged 8–14. Select a toy and open **Properties**. Try changing a ball’s bounce or a motor’s speed. The little test area uses a separate copy, so nothing on the board moves. Choose **Advanced** for precise settings like friction and torque. **Restore defaults** brings back the original size, colour and behaviour while keeping placement, angle and connections. Choose **Apply** to keep the changes or close to cancel.
 

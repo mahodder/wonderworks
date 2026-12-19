@@ -1,37 +1,32 @@
 # WonderWorks roadmap
 
-**Phase 10H adds invention sharing, picture choices and editable remixes.**
+**Phase 11A starts Robotics and Automation with a programmable robot patrol and a one-button band.**
 
-WonderWorks has 159 parts, 70 puzzles, 31 editable examples, six Discovery Book challenges, seven Invention Challenges and ten workshops. Keep Creative Workshop open for free play and every tool available to gifted builders aged 8–14.
+WonderWorks has 160 parts, 70 puzzles, 33 editable examples, six Discovery Book challenges, seven Invention Challenges and ten workshops. Keep Creative Workshop open for free play and every tool available to gifted builders aged 8–14.
 
 ## Next playtest
 
-Try a two-player exchange at 1× gravity, muted and on a phone. Ask the first builder to open **Example Machines → Heavy lifting**, choose a name and picture and share a file or code. Ask the second builder to keep the original and make both crates rise. Can they identify the machine and find **Keep original & remix** without help?
+Open **Example Machines → Robot patrol** at 1× gravity on a phone with sound muted. Ask the builder to make the bot wait longer at the right light. Let them decide when to open Hint.
 
-1. **Watch the first run.** Which crate moved? Can the child tell what Overload means from the two machines?
-2. **Let them try a change.** Do they notice Hint? If they open it, can they find the right winch, predict what will happen and make the edit themselves?
-3. **Compare the second run.** Which crate reaches its sensor first? Can they make the big crate rise faster without changing the motor?
-4. **Send it back.** Can the second builder give the first a working version? Can both find the unchanged original and explain which part they changed?
+1. **Predict the turn.** What will the bot do when the right bulb comes on? Can the builder follow the step number from the board to the display?
+2. **Change the pause.** Can they find step 2, choose 3 seconds and run again? Ask which end will change before restarting.
+3. **Move the turn.** Move the right sensor towards the middle. What changes about the journey? Does the pause still last three seconds?
+4. **Reuse the idea.** Open **One-tap band**. Can the builder get three beats from one tap? Try holding the button down.
 
-**For the observer.** Both motors and spools start alike. The right crate has four times the mass. Changing just its spool diameter from 50 to 20 lifts it and rings the second bell. A smaller spool winds less rope per turn and needs less turning force. Try 30 next.
+**For the observer.** Each sensor lights a bulb and sends a signal as the bot comes into view. A held signal advances the program once. In the band, adding Wait and Go after the second beat gives the drum time to switch off before the next strike.
 
 ## What follows
 
-Use observations from these experiments to choose the next change.
-
-| Priority | Experiment | What to look for |
-| --- | --- | --- |
-| 1. Test the idea on another machine | In **Construction crane**, set the crate’s Weight to 4× under Advanced and play. Try the same trick on its winch. In **Milo’s wake-up call**, move the jet above the flame or add a Wall to shelter it. | Can a player reuse the spool idea without prompting? Can they keep Milo’s candle lit without being asked to remove their windbreak? |
-| 2. Invite another solution | In **Candle rescue**, try air and water. In **Rainbow mystery**, turn off the lamp with a toggle, then try moving just one prism. | Can a player invent a different solution or reuse the idea in a blank workshop? Use the [part audit](interaction-audit.md) to investigate missing reactions. |
-| 3. Help players keep discoveries | Try Distant chime with Connect pair, then copy the wired parts with Repeat. Save the assembly and reuse it in a new machine. Test the existing part guides, component shelf and local sharing first. | Can players tell the difference between earning a stamp and saving their machine? Can they replay a challenge and try a second solution? |
+Try an automated delivery machine next. Start with the existing pressure plate, Program board and conveyor. Can a crate start the belt and a sensor stop it at a marked spot? Watch whether builders can tell which input changed the step. Use that result to decide whether the board needs a way to choose a specific input.
 
 ## What shipped and what can wait
 
-The [feature inventory](features.md) covers 10H. Revisit the ideas on the right when a play session or a specific machine shows a need.
+The [feature inventory](features.md) covers 11A. Revisit the ideas on the right when a play session or a specific machine shows a need.
 
 | Area | Already in the game | Later ideas |
 | --- | --- | --- |
-| Discovery | 10A simplified Properties. 10B added Milo’s responses to music and yarn, magnetic pull on the bot and jets that blow out candles. 10C featured Milo’s experiment. 10D adds Heavy lifting, Candle rescue, Rainbow mystery and live hints. 10E adds breakable crates, wind-blown drops and linked bursts. 10F adds the Discovery Book. 10G adds Connect pair, keyboard selection and previews for alignment, spacing, turns and copies. 10H adds shareable selections, thumbnails, import previews and editable remixes. | Use the two-player playtest to choose the next improvement. |
+| Robotics and automation | 11A adds a Program board, Robot patrol and One-tap band. | Test a delivery machine and selectable inputs. |
+| Discovery | 10A simplified Properties. 10B added Milo’s responses to music and yarn, magnetic pull on the bot and jets that blow out candles. 10C featured Milo’s experiment. 10D adds Heavy lifting, Candle rescue, Rainbow mystery and live hints. 10E adds breakable crates, wind-blown drops and linked bursts. 10F adds the Discovery Book. 10G adds Connect pair, keyboard selection and previews for alignment, spacing, turns and copies. 10H adds shareable selections, thumbnails, import previews and editable remixes. | Try sharing a modified machine with a second player. |
 | [Physics and motors](interactions.md) | Settling trampolines, plungers that respond to weight, flexible links, gear snapping, crank pins, belt ratios, motor stops and a working crane | Belt-driven fans, conveyors and pumps, wheel suspension, rope wrapping, pulley networks, continuous water and measured tension |
 | Art and sound | Animated parts, shadows, water, workshop atmosphere, editor feedback, material sounds, stereo and adaptive music | Compare lighting, impacts and connection motion on complete machines. Keep effects that clarify what happened. |
 | Science | Optics, power and 20 lab puzzles in 9A, 9B and 9F | Beam markings that work without colour, stored power comparisons, space experiments and measuring instruments |

@@ -1,6 +1,9 @@
+import { ProgramRun, starter } from "./program.ts";
 import { instruments, rad, type Part } from "./registry.ts";
 
 export class Circuit {
+  programs = new Map<number, ProgramRun>();
+  backwards = new Set<number>();
   sources: number[][];
   active: boolean[];
   count: number[];
@@ -15,11 +18,13 @@ export class Circuit {
   elapsed: number[];
   constructor(parts: Part[]) {
     this.sources = parts.map(() => []);
-    parts.forEach((p, i) =>
+    parts.forEach((p, i) => {
+      if (p.kind === "controller")
+        this.programs.set(i, new ProgramRun(p.program ?? starter()));
       p.links?.forEach((l) => {
         if (l.type === "wire") this.sources[l.to]?.push(i);
-      }),
-    );
+      });
+    });
     this.active = parts.map(() => false);
     this.count = parts.map(() => 0);
     this.elapsed = parts.map(() => 0);
@@ -32,6 +37,16 @@ export class Circuit {
   ) {
     let targets: number[] | undefined;
     const prev = this.active;
+    // Sample direction before stepping any boards, just like wire power.
+    if (this.programs.size) {
+      this.backwards.clear();
+      for (const [i, board] of this.programs) {
+        if (!prev[i] || board.current?.action !== "back") continue;
+        for (const l of parts[i].links ?? []) {
+          if (l.type === "wire") this.backwards.add(l.to);
+        }
+      }
+    }
     this.active = parts.map((p, i) => {
       if (gone.has(i)) return false;
       const ins = this.sources[i],
@@ -47,6 +62,12 @@ export class Circuit {
         return strike;
       }
       switch (p.kind) {
+        case "controller": {
+          const board = this.programs.get(i)!;
+          const action = board.tick(ins, prev, gone);
+          this.count[i] = action ? board.index + 1 : 0;
+          return action === "go" || action === "back";
+        }
         case "generator":
         case "turbine":
           return this.spin.has(i);

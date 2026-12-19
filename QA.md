@@ -8,6 +8,10 @@ See [contributing](docs/contributing.md) for commands and [release history](docs
 4. For rendering changes run Safari, performance and relevant feature scripts. Check all ten environments in both builds. Measure dense scenes separately from other browser tests. See the [dense benchmark comparison](docs/history/dense-performance.md) for timings and test conditions.
 5. Run unzip -t on both ZIPs. Verify index.html at web root, standalone assets and credits, and source inclusion of navigate.mjs and both TypeScript configurations. Exclude node_modules. Test an installation after the first online load where supported.
 
+## Robotics and automation
+
+Run `node tests/robotics.mjs`. At 1× gravity, watch **Robot patrol** turn at both lights, then change step 2 to 3 seconds from the live display. Check Cancel, Apply & restart, Reset, Undo, shared code and a paused copy. Try the shortest and longest times, a single pass, repeated runs and an eighth step on a narrow screen. In **One-tap band**, hold the button through two beats and tap again after releasing. Add Wait and Go for three beats. Check missing input and output hints on a new board. Reopen the patrol offline and in Safari.
+
 ## Current known limits
 
 Physical mobile devices, installed PWA behavior and long sessions on low-power hardware remain unverified. Wide puzzles appear smaller in portrait. Browser local storage is finite and file URL persistence varies. The simulation uses discrete collisions and simplified forces. Extreme velocities or overlaps can cause tunneling or separation. Water uses a buoyant region and capped droplets. Paused copies carry velocity and spin but restart transient logic and water emission. Replay reproduces manual inputs within the current simulation. Accessibility testing with assistive technology is still needed.

@@ -88,6 +88,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Toggle (`switch`) | Wire this to a lamp or machine. Tap the toggle during Play to change its state. | Will a tap keep the light on? | Compare it with a button. |
 | Button (`button`) | Hold this button down during Play to power its wires. | Can I make a short blast of air? | Show the pulse leaving the button. |
 | Pressure plate (`plate`) | Place it face up on a route. A loose part resting on top keeps the signal on until it moves away. | Will a tiny marble press it? | Compare a passing ball and a parked crate. |
+| Program board (`controller`) | Wire this board to a Wind-up bot or bulb. Tap Program to change the steps. For Until signal, wire a button or sensor into the board. | How does the bot know when to turn? | Move one sensor closer and compare the two trips. |
 | Timer (`timer`) | Alternates between off and on. Delay sets the length of each half-cycle. | How can I make a beat? | Flash the next beat on the face. |
 | Motion sensor (`sensor`) | Detects movable parts in front of the lens. Rotate the lens to change its view. | Which side can see the car? | Show the sensing area while placing. |
 | Light bulb (`lamp`) | Run a wire from a power source to light the bulb. | Why is the bulb dark? | Trace the first unpowered wire. |

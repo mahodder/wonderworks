@@ -65,6 +65,7 @@ import {
 import { defs, part, type Part } from "./registry.ts";
 import { levels, examples } from "./levels.ts";
 import { experiments, miloExperiment } from "./machines-examples.ts";
+import { programEditor, ProgramMonitor } from "./program-view.ts";
 import { HintView } from "./hint-view.ts";
 import { discoveries, type Discovery } from "./discoveries.ts";
 import {
@@ -117,6 +118,7 @@ let score = new Score(),
   originalHistory: History | undefined;
 const held = new Map<number, number>();
 const guide = new HintView();
+const monitor = new ProgramMonitor();
 function ids() {
   return pick.multi ? [...pick.ids] : members(parts(), editor.sel);
 }
@@ -422,7 +424,10 @@ function options(
 function refresh() {
   editor.dirty = true;
   if (!editor.run || !won) $("#stamp").replaceChildren();
-  if (!editor.run) guide.clear();
+  if (!editor.run) {
+    guide.clear();
+    monitor.clear();
+  }
   game.classList.toggle("focusMode", collapsed && !editor.run);
   $("#scenery").dataset.scene = String(environments.indexOf(data.environment));
   editor.ghost = undefined;
@@ -537,6 +542,20 @@ function renderControls() {
                   b("delete", "Trash2", "Delete") +
                   b("deselect", "X", "Done")
                 : "";
+  if (
+    !editor.run &&
+    !pick.multi &&
+    !pick.link &&
+    !p?.frozen &&
+    !p?.locked &&
+    p?.kind === "controller"
+  ) {
+    $("#tools").insertAdjacentHTML(
+      "afterbegin",
+      b("program:" + editor.sel, "Layers", "Program", "yellow", true),
+    );
+    $("#tools").scrollLeft = 0;
+  }
   const prompt = $("#hint");
   const experiment = activeExperiment();
   prompt.classList.toggle(
@@ -965,6 +984,24 @@ function act(key: string) {
   }
   modal.close();
   switch (op) {
+    case "program": {
+      const board = parts()[i];
+      if (
+        board?.kind !== "controller" ||
+        board.frozen ||
+        board.locked ||
+        (editor.run && (branch || level() || design.challenge !== undefined))
+      )
+        return;
+      const running = !!editor.run;
+      show("Program board", '<section class="programEditor"></section>');
+      programEditor(modal, parts(), i, images, running, (program) => {
+        if (running) reset();
+        change(() => (board.program = program));
+        if (running) simulate();
+      });
+      return;
+    }
     case "machineHint":
       guide.toggle();
       editor.dirty = true;
@@ -2120,6 +2157,11 @@ function frame(now: number) {
         editor.dirty = true;
     }
     if (editor.dirty || editorFx.pending) {
+      if (editor.run)
+        monitor.update(
+          editor.run,
+          !branch && !level() && design.challenge === undefined,
+        );
       if (editor.run)
         guide.update(editor.run, {
           paused,

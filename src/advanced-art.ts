@@ -197,7 +197,54 @@ export function special(
     body = enamel(-y, d.h),
     gold = brass(-y, d.h),
     light = on ? "#87ff9b" : "#495977";
-  if (k === "bucket" || k === "pipe") {
+  if (k === "controller") {
+    shadow();
+    box(-66, -42, 132, 84, 13, body, 3);
+    clear();
+    box(-58, -34, 116, 68, 9, recess, 2);
+    for (const x of [-60, 60]) for (const y of [-36, 36]) screw(x, y, 3.5);
+    for (const x of [-67, 59])
+      for (const y of [-18, -3, 12]) box(x, y, 8, 7, 2, gold, 1.4);
+    const steps = p.program?.steps;
+    const step = steps?.[Math.max(0, count - 1)];
+    const glow = !count
+      ? cream
+      : !on
+        ? "#ffce6a"
+        : step?.action === "back"
+          ? "#9bc8ff"
+          : "#7effcf";
+    box(-51, -27, 102, 40, 6, shade(-27, 40, "#0e1a2b", "#174956"), 1.5);
+    for (let j = 0; j < 4; j++)
+      line(-42, -19 + j * 8, 42, -19 + j * 8, "#93f8ee14", 1);
+    label(String(count || 1).padStart(2, "0"), -23, -7, 25, glow, 35);
+    line(0, -22, 0, 7, "#93f8ee55", 1.5);
+    c.save();
+    c.translate(25, -7);
+    if (step?.action === "back") c.scale(-1, 1);
+    if (step?.action === "wait") {
+      box(-9, -10, 6, 20, 2, glow);
+      box(3, -10, 6, 20, 2, glow);
+    } else stroke("M-12 0H12M3 -9L12 0L3 9", glow, 5);
+    c.restore();
+    const n = steps?.length ?? 4;
+    for (let j = 0; j < n; j++) {
+      const w = 102 / n;
+      box(
+        -50 + j * w,
+        20,
+        w - 3,
+        7,
+        2,
+        j === count - 1 ? glow : !count && j === 0 ? gold : "#457680",
+        1,
+      );
+    }
+    if (!count && t > 0 && !on) {
+      box(-51, -27, 102, 40, 6, recess);
+      label("END", 0, -7, 20, cream);
+    }
+  } else if (k === "bucket" || k === "pipe") {
     const bucket = k === "bucket";
     box(
       5 - x,

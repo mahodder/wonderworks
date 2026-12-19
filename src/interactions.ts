@@ -150,7 +150,13 @@ export function machinery(r: Run) {
     if (!r.circuit.active[i]) return;
     const factor = (p.strength ?? 1) * (p.reverse ? -1 : 1);
     if (["car", "robot", "train"].includes(k))
-      traction(r, i, (k === "car" ? 6 : k === "robot" ? 2 : 4) * factor);
+      traction(
+        r,
+        i,
+        (k === "car" ? 6 : k === "robot" ? 2 : 4) *
+          factor *
+          (r.circuit.backwards.has(i) ? -1 : 1),
+      );
     if (!magnets.has(k) && !["belt", "fan", "bin"].includes(k)) return;
     const axis = { x: Math.cos(b.angle), y: Math.sin(b.angle) },
       up = V.perp(axis, true);

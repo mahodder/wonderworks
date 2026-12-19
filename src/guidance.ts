@@ -227,6 +227,8 @@ export const tips: Record<string, string> = {
     "Place it face up on a route. A loose part resting on top keeps the signal on until it moves away.",
   counter:
     "Counts each change from off to on. Its output stays on after reaching the chosen count.",
+  controller:
+    "Wire this board to a Wind-up bot or bulb. Tap Program to change the steps. For Until signal, wire a button or sensor into the board.",
   timer:
     "Alternates between off and on. Delay sets the length of each half-cycle.",
   and: "Connect at least two sources. All inputs must be on.",

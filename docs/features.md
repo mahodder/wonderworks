@@ -5,9 +5,9 @@ See [How parts interact](interactions.md) for the part families, collision and p
 ## Play
 
 - The **Discovery Book** has six open challenges. Ring a bell with a wire, put out a flame, restore a white beam, break a crate, beat a countdown or lift two crates. Earn a local stamp with a short explanation. Every page is available immediately.
-- Creative Workshop with 159 illustrated parts across Balls, Build, Machines, Power, Effects, Toys, Action and Science. The seven connection types are additional tools. A complete table is in object-library.md.
+- Creative Workshop with 160 illustrated parts across Balls, Build, Machines, Power, Effects, Toys, Action and Science. The seven connection types are additional tools. A complete table is in object-library.md.
 - Puzzle Workshop has 70 levels with limited stock, protected starting parts and three stars for completion, parts and time. Help includes a guided wiring puzzle.
-- Thirty-one editable machines include four featured experiments. Keep Milo’s candle lit, lift a bigger crate, use air or water in **Candle rescue**, or switch colours out of a beam in **Rainbow mystery**. Each question has a folded clue in the list and in **How to play**. All parts are available.
+- Thirty-three editable machines include six featured experiments. Program **Robot patrol** to wait at a light or add a beat to **One-tap band**. Keep Milo’s candle lit, lift a bigger crate, use air or water in **Candle rescue**, or switch colours out of a beam in **Rainbow mystery**. Each question has a folded clue in the list and in **How to play**. All parts are available.
 - A moving arrow follows powered wires. Taut ropes brighten, compressed coils widen and warning marks appear around a struggling motor. Reduced motion keeps the direction arrow and warning marks still.
 - During Play or Pause, an optional **Hint** points to a part and suggests one change. Look for a motor or gear that cannot turn, a heavy load on a winch or balloon, a ball missing a basket, an air jet blocked on its way to a flame or a bulb missing power. Close the hint with **×** or Escape. On an editable overloaded winch, **Reset & edit winch** goes straight to Spool diameter. Apply commits the edit and Undo reverses it.
 - Invention Challenges stores personal bests for tower height, colliding parts, marble distance, crate elevation, sustained motion, marble sprint and wheel turns. Challenges use normal gravity. See challenges.ts for the exact scoring rules.
@@ -15,9 +15,11 @@ See [How parts interact](interactions.md) for the part families, collision and p
 
 ## Part guides
 
-All 159 parts have illustrated instructions and two linked examples each. Follow the 318 examples in either the building library or the reference library in Help. Properties opens the same guide over the selected part. Only the building library offers placement. The guide needs no network access.
+All 160 parts have illustrated instructions and two linked examples each. Follow the 320 examples in either the building library or the reference library in Help. Properties opens the same guide over the selected part. Only the building library offers placement. The guide needs no network access.
 
 ## Build and run
+
+- Use a **Program board** from Power to control a machine with up to eight steps. Set each step to Go, Back or Wait. Choose a duration or **Until signal**, then run once or repeat. During Play, tap the step display to try a change. **Advanced** lets you set exact times and reorder steps.
 
 - **Connect pair** offers compatible links for two selected parts, with arrows for each direction. Use Shift with a bracket key to extend the selection. **Arrange & repeat** previews edge or centre alignment, even gaps or centre spacing, quarter turns, exact angles, resizing and repeated sets. Each edit takes one Undo.
 

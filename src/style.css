@@ -1814,3 +1814,132 @@ dialog:has(.nameEditor, .importPanel, .sharePanel) > .row {
   .importPanel label:first-child { margin-top: 0; }
   dialog:has(.kitItem) h2, dialog:has(.sharePanel) h2 { font-size: 22px; }
 }
+
+/* Robotics */
+.experiment.patrol button {
+  background: linear-gradient(135deg, #146c67, #153857);
+}
+.experiment.band button {
+  background: linear-gradient(135deg, #974357, #4d2848);
+}
+#programMonitor {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5%;
+  transform: translateX(-50%);
+}
+#programMonitor button, #programMonitor span {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  background: #102c31f0;
+  border: 2px solid #7ef9d6;
+  border-radius: 18px;
+  padding-inline: 13px;
+  height: 42px;
+  white-space: nowrap;
+}
+#programMonitor svg { color: #88ffe1; }
+#programMonitor svg:last-child { color: #ffdc8a; width:18px; }
+#stamp:not(:empty) ~ #programMonitor,
+#field:has(#score:not(:empty)) #programMonitor,
+#field:has(#machineAdvice:not([hidden])) #programMonitor {display:none;}
+.programFlow {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background: #112c33;
+  border-radius: 14px;
+  padding: 6px 3px;
+  gap: 2px;
+  text-align: center;
+  font-size: 14px;
+}
+.programFlow svg {color:#8feacc; width:18px}
+.programFlow img {width: 48px; height:auto;}
+.programFlow .boardPicture {width:82px;}
+.programEditor p {font-size:15px; margin:10px 0;}
+.programRows {display:grid;gap:7px;}
+.programStep {
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr) minmax(0,1.4fr) 42px;
+  gap:7px;
+  align-items:center;
+  border:1px solid #ffffff38;
+  border-radius:14px;
+  padding:5px;
+  background: #13483f;
+  --stepColor: #83f5cb;
+}
+.programStep[data-command="wait"] { background:#503d2c; --stepColor:#ffcf74; }
+.programStep[data-command="back"] { background:#243c60; --stepColor:#acd4ff; }
+.programStep strong {
+  display:grid;
+  place-items:center;
+  font: 20px Fredoka;
+  background: var(--stepColor);
+  color:#152c32;
+  border-radius:50%;
+  aspect-ratio:1;
+}
+.programStep select {min-width:0; height:40px; width:100%;}
+.programStep select:first-of-type {background:var(--stepColor);}
+.programStep button, .fineRow button {
+  min-width: 0;
+  width: 40px;
+  height:40px;
+  padding:0;
+  background:#0002;
+  box-shadow:none;
+  border-color:#fffece61;
+}
+.programStep button svg {width:19px;}
+.programOptions,.fineRow,.programActions {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin:9px 0;
+}
+.programOptions label,.fineRow label {margin:0;}
+.programOptions label {gap:5px;}
+.fineRow label {flex:1; justify-content:flex-start;}
+.fineRow input {margin-left:auto;}
+#signalNote { color: #b9efe5; }
+dialog[open]:has(.programEditor), .programEditor {
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow:hidden;
+}
+.programBody {
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:3px;
+  scroll-padding:6px;
+}
+.programActions {
+  border-top:1px solid #ffffff38;
+  padding:10px 0 0;
+  margin:0;
+}
+.programActions .mint {flex:1;}
+dialog:has(.programEditor) > .row {margin-bottom:10px;}
+@media (max-width: 480px), (max-height: 480px) {
+  .programFlow img:not(.boardPicture) {display:none;}
+  .programFlow .boardPicture {width:58px;}
+  .programBody {padding:1px;}
+  .programFlow {font-size:12px;}
+  .programStep {grid-template-columns:24px minmax(0,1fr) minmax(0,1.46fr) 32px;gap:4px;padding:4px;}
+  .programStep strong {font-size:15px;}
+  .programStep select {font-size:13px; padding:0 1px; height:38px;}
+  .programStep button {width:32px; height:38px;}
+  .programOptions, .programActions, .programEditor p {font-size:13px;}
+  .programActions button, .programOptions button {padding:0 6px;gap:3px;}
+  .programOptions svg {width:17px;}
+  dialog:has(.programEditor) h2 {font-size:22px;}
+  #programMonitor button, #programMonitor span {height:34px; padding-inline:7px;font-size:13px;gap:4px;}
+  #programMonitor svg {width:17px;}
+  #field:has(#machineGuide:not([hidden])) #programMonitor {left:auto;right:4px;transform:none;}
+  #field:has(#machineGuide.right:not([hidden])) #programMonitor {right:auto;left:4px;}
+}

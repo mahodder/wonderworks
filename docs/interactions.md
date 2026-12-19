@@ -6,6 +6,9 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 
 ## Quick experiments
 
+- Open **Robot patrol**. Move the right sensor towards the middle of the platform and watch where the bot turns. Change the second step to 3 seconds. Which change affects how far the bot walks?
+- In **One-tap band**, hold the button through both beats. Release and tap again. Add Wait and Go to the end of the program and listen for a third beat.
+
 - Open **Crate cascade**. Follow the bowling ball, plunger and four bursts at 0.25×. Try a tennis ball, a lower drop, moving one toy away or putting a wall between two bursts.
 - Open **Splash or pop?**. Follow the drops into the bucket. Reset and tap the left toggle just after Play. A blue drop replaces the spark when the countdown stops.
 
@@ -47,6 +50,7 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 | Transport | portal blackhole whitehole wormhole | Portal follows placement order. Cores absorb or eject by channel. Paired wormholes preserve velocity. Attached ropes can pull loads back. |
 | Barriers | cage gate forcefield | Cage opens a hatch. Powered gate opens. Powered force field blocks bodies and light. |
 | Action toys | dynamite tnt rocket cannon popgun glove candle | Timed or wired bursts, powered flight, temporary shots, a striking surface or a flame. Fixed solids shield bursts. Nearby bursts can start waiting Remote TNT, ring bells and pop balloons or bubbles. A wet countdown stops. Water and forward air jets extinguish flames. |
+| Automation | controller | Go and Back supply power. Back also reverses a directly wired bot, car or train. Wait removes the board’s power. A timed step ends after its duration and Until signal advances on a new input pulse. |
 | Signals | timer counter and or not xor nand nor relay latch pulse toggle | One tick per wire edge. Timer and relay track time. Counter, latch, pulse and flip-flop retain state during the run. |
 | Electrical supply | battery cell capacitor resistor fuse transformer tesla copper voltmeter ammeter | Wire power, store charge, limit or convert voltage, transmit across gaps or metal contacts and measure the circuit. |
 | Indicators | lamp speaker party | Power controls light, sound or confetti. |

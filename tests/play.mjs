@@ -33,10 +33,10 @@ try {
     .evaluateAll((buttons) =>
       buttons.map((b) => Number(b.dataset.act.split(":")[1])),
     );
-  assert.deepEqual(ids.slice(0, 4), [25, 26, 27, 28]);
+  assert.deepEqual(ids.slice(0, 6), [31, 32, 25, 26, 27, 28]);
   assert.deepEqual(
-    ids.slice(4),
-    examples.map((_, i) => i).filter((i) => i < 25 || i > 28),
+    ids.slice(6),
+    examples.map((_, i) => i).filter((i) => i < 25 || i === 29 || i === 30),
   );
   const milo = page.getByRole("button", {
     name: "Milo’s wake-up call",
@@ -49,7 +49,7 @@ try {
   );
   assert(await milo.locator("img").evaluate((img) => img.naturalWidth > 0));
   assert(!(await clue.isVisible()));
-  await page.locator(".experiment summary").first().press("Enter");
+  await page.locator(".milo summary").first().press("Enter");
   assert(await clue.isVisible());
   for (const [width, height] of [
     [320, 568],
@@ -57,13 +57,14 @@ try {
     [568, 320],
   ]) {
     await page.setViewportSize({ width, height });
+    await page.locator(".milo").scrollIntoViewIfNeeded();
     assert(
       await page
         .locator("dialog")
         .evaluate(
           (d) =>
             d.scrollWidth <= d.clientWidth + 1 &&
-            d.querySelector(".experiment").getBoundingClientRect().bottom <=
+            d.querySelector(".milo").getBoundingClientRect().bottom <=
               d.getBoundingClientRect().bottom,
         ),
     );

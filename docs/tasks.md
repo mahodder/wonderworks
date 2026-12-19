@@ -21,6 +21,7 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 | Discovery Book | discoveries.ts, discovery-view.ts, logic.ts, optics.ts, storage.ts, main.ts | [Discovery Book](architecture.md#discovery-book) | discoveries.ts, book.mjs, storage.mjs |
 | Live hints | machine-hints.ts, hint-view.ts, main.ts, render.ts, finish.ts | [Design](design-ux.md#who-plays), [Content](architecture.md#content-and-editing) | machine-hints.ts, play.mjs, winch.mjs |
 | Chain reactions | actions.ts, materials.ts, interactions.ts, physics.ts | [Chain reactions](physics.md#chain-reactions) | cascades.ts, discovery.mjs, pairs.mjs |
+| Robotics and automation | program.ts, program-view.ts, logic.ts, interactions.ts, machines-examples.ts, share.ts | [Program board](architecture.md#program-board) | robotics.ts, robotics.mjs, play.mjs |
 | Simulation | physics.ts Run.step, world.ts, logic.ts Circuit.tick, timeline.ts reconstruct | [Physics](physics.md) | advanced.ts, phase4.ts, game.ts |
 | Optics | optics.ts, light.ts, beam-preview.ts previewLight | [Optics](physics.md#optical-paths) | science.ts, prism.ts, lab.ts |
 | Sound | audio.ts sound, score.ts, timbres.ts | [Audio](architecture.md#sound-and-illustration) | sound.ts, showcase.mjs |

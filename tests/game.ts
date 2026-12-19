@@ -2,6 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Run } from "../src/physics.ts";
 import { levels, examples, wired } from "../src/levels.ts";
+import {
+  patrolExperiment,
+  signalExperiment,
+} from "../src/machines-examples.ts";
 import { part as p, defs, type Part } from "../src/registry.ts";
 import { History } from "../src/builder.ts";
 const answers: Part[][] = [
@@ -91,12 +95,20 @@ levels.forEach((l, i) =>
     assert(answers[i].length <= l.par);
   }),
 );
-examples.forEach((e) =>
+examples.forEach((e, index) =>
   test(e.title, () => {
-    const original = structuredClone(e.parts),
-      r = new Run(e.parts);
+    const original = structuredClone(e.parts);
+    const beats: string[] = [];
+    const r = new Run(e.parts, 1, (kind) => {
+      if (kind === "drum" || kind === "chimes") beats.push(kind);
+    });
+    if (index === signalExperiment.index) r.circuit.pulses.add(1);
     for (let i = 0; i < 1500; i++) r.step();
-    assert(r.rings.size);
+    if (index === patrolExperiment.index)
+      assert.deepEqual(beats, ["chimes", "drum"]);
+    else if (index === signalExperiment.index)
+      assert.deepEqual(beats, ["drum", "drum"]);
+    else assert(r.rings.size);
     assert.deepEqual(e.parts, original);
     if (e.title.startsWith("Domino"))
       assert(

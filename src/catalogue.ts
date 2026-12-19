@@ -50,6 +50,9 @@ export function catalogue(
           d.group,
           (
             {
+              controller:
+                "robot robotics automation program sequence code computer",
+              robot: "robotics automation programmable",
               popgun: "revolver gun pistol",
               laser: "lazer optics",
               filter: "color optical",

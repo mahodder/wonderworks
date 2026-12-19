@@ -38,11 +38,17 @@ The run owns broken crates, temporary wooden pieces, wet countdowns and pending 
 
 levels.ts combines initial, campaign and lab puzzles in stable order. Each Puzzle carries its hint. machines-examples.ts holds playable examples. examples.ts holds guide pairings. The registry exports opticalBounds for inspector sliders and portable import clamps.
 
-example-view.ts features Milo at index 25, Heavy lifting at 26, Candle rescue at 27 and Rainbow mystery at 28. Earlier examples keep their indices. main.ts tracks the experiment only for the current session. Drafts, saved copies and WW1 files carry the ordinary editable design. No migration is needed.
+example-view.ts leads with Robot patrol and One-tap band at indices 31 and 32, followed by Milo at 25, Heavy lifting at 26, Candle rescue at 27 and Rainbow mystery at 28. Earlier examples keep their indices. main.ts tracks the experiment only for the current session. Drafts, saved copies and WW1 files carry the ordinary editable design. No migration is needed.
 
 machine-hints.ts reads one suggestion from the live Run. Motor states reference their drive group. The air jet records the part shielding the wick, and the basket records a nearby downward miss. A seek reconstructs these observations with the simulation. hint-view.ts checks at intervals of 12 ticks during playback and on paused updates. Changing the run or cause closes the suggestion. render.ts draws its marker in board coordinates while the panel is open. The winch shortcut resets before opening ordinary Properties and is unavailable for paused copies, puzzles, challenges and protected parts.
 
 pointer.ts captures an undo snapshot on the first editing movement beyond the drag threshold. Cancellation restores that snapshot. builder.ts checks fitsBoard without moving parts. graph.ts has no Matter dependency.
+
+## Program board
+
+The controller part stores only a program with a boolean loop flag and one to eight steps. Each step has an action (go, back or wait) and an until value (signal or 0.1–30 seconds in tenths). share.ts uses readProgram in program.ts to validate these fields and discard extras. A missing program gets a fresh starter. Existing version 1 projects and profiles need no migration. Opening a project with this new part requires a build that knows the controller key.
+
+program-view.ts edits a private draft. Apply records one history change. Editing via the first live board’s step display restarts the run on Apply. The display is read-only in protected runs. Each board also shows its own step on the canvas. Circuit owns a ProgramRun per board with the step, elapsed ticks and high inputs. Direction and power use the same previous tick. Replaying inputs rebuilds this state. Paused copies start the steps again. All endpoints belong to ordinary wires, so subset() handles deletion, copying and component reuse.
 
 ## Advanced systems
 

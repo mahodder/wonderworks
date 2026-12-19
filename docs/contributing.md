@@ -1,5 +1,7 @@
 # Contributing
 
+Run `node tests/robotics.mjs` after building for live editing, cancel, history, import, step limits, phone layouts and wiring hints. An optional argument prefixes screenshot paths. tests/robotics.ts covers sensor timing, signal edges, one-shot sequences, the three-beat remix, replay, graph remapping and imports. Keep examples 31 and 32 stable for offline and Safari checks.
+
 Run node tests/inventions.mjs after building to check naming, picture choices, sharing a selection, project download, invalid files, import previews, storage failure, puzzle remixes and a two-player Heavy lifting exchange. An optional path prefix saves screenshots. tests/inventions.ts covers metadata, graph remapping, picture framing and legacy imports. Run tests/storage.mjs and tests/workshop.mjs too.
 
 Run node tests/construction.mjs after building. It opens the standalone file, wires a bell from a reversed selection, checks a stamp and exercises previews, touch, cancellation, alignment, turns, linked copies and Undo. Pass an optional screenshot path prefix. tests/construction.ts covers geometry, graph direction, history and portable copies. The offline browser and Safari checks include keyboard selection.

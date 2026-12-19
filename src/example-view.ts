@@ -4,6 +4,8 @@ import {
   examples,
   experiments,
   liftingExperiment,
+  patrolExperiment,
+  signalExperiment,
   candleExperiment,
   rainbowExperiment,
 } from "./machines-examples.ts";
@@ -18,7 +20,15 @@ function picture(experiment: Experiment) {
   canvas.height = 224;
   const c = canvas.getContext("2d")!;
   c.scale(2, 2);
-  if (experiment === candleExperiment) {
+  if (experiment === patrolExperiment) {
+    toy(c, part("platform", 100, 102, 0, 188, 14));
+    toy(c, part("robot", 54, 54, 0, 64, 81));
+    toy(c, part("controller", 137, 49, 0, 97, 63), 0, true, 1);
+  } else if (experiment === signalExperiment) {
+    toy(c, part("button", 46, 73, 0, 70, 48));
+    toy(c, part("drum", 136, 67, 0, 102, 73));
+    toy(c, part("lamp", 79, 29, 0, 36, 47), 0, true);
+  } else if (experiment === candleExperiment) {
     toy(c, part("crate", 40, 28, 0, 48, 48));
     toy(c, part("plunger", 40, 84, 0, 47, 54));
     toy(c, part("fan", 95, 75, 90, 56, 35));
@@ -80,13 +90,17 @@ export function experimentHelp(experiment?: Experiment) {
 function featured(experiment: Experiment) {
   const { index, question } = experiment;
   const theme =
-    experiment === liftingExperiment
-      ? "lifting"
-      : experiment === candleExperiment
-        ? "candle"
-        : experiment === rainbowExperiment
-          ? "rainbow"
-          : "milo";
+    experiment === patrolExperiment
+      ? "patrol"
+      : experiment === signalExperiment
+        ? "band"
+        : experiment === liftingExperiment
+          ? "lifting"
+          : experiment === candleExperiment
+            ? "candle"
+            : experiment === rainbowExperiment
+              ? "rainbow"
+              : "milo";
   return `<section class="experiment ${theme}">
     <button data-act="example:${index}" aria-labelledby="experimentTitle${index}" aria-describedby="experimentGoal${index}">
       <img src="${picture(experiment)}" alt="">
