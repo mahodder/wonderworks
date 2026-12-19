@@ -1,5 +1,6 @@
 import { pumpLimits } from "./water-controls.ts";
-import { reservoir, vessel } from "./water-links.ts";
+import { strokeLimit } from "./hydraulics.ts";
+import { cylinder, reservoir, vessel } from "./water-links.ts";
 import { icon } from "./icons.ts";
 import { surfaces } from "./materials.ts";
 import {
@@ -185,7 +186,9 @@ export function controls(p: Part) {
                 ? "Speed ×"
                 : p.kind === "sensor"
                   ? "Reach ×"
-                  : "Power ×",
+                  : p.kind === "pump"
+                    ? "Pressure ×"
+                    : "Power ×",
             p.strength ?? 1,
             0.1,
             4,
@@ -249,6 +252,14 @@ export function controls(p: Part) {
     (p.kind === "cage" ? check("open", "Start open", p.open) : "") +
     check("fixed", "Fixed in place", p.fixed) +
     '<details id="advanced"><summary>Advanced</summary>' +
+    (cylinder(p.kind)
+      ? slider("stroke", "Travel", strokeLimit(p), 40, 320, 10) +
+        slider("area", "Piston area ×", p.area ?? 1, 0.5, 3, 0.1) +
+        "<p>A larger piston pushes harder but needs more water to move the same distance.</p>"
+      : "") +
+    (p.kind === "watermotor"
+      ? check("reverse", "Reverse rotation", p.reverse)
+      : "") +
     (p.kind === "pump"
       ? slider(
           "startAt",
@@ -344,6 +355,8 @@ export function update(p: Part) {
   for (const k of [
     "initialWater",
     "drainRate",
+    "stroke",
+    "area",
     "initialCharge",
     "currentLimit",
     "intensity",

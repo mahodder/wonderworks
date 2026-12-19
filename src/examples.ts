@@ -514,6 +514,22 @@ export const interactions: Record<string, [Example, Example]> = {
       "Place the crate directly below, turn on the claw, then switch it off to drop the box.",
     ],
   ],
+  gauge: [
+    ["pump", "Move the pump higher than the gauge. Does the needle move farther?"],
+    ["tank", "Open a full tank above the gauge. Watch pressure fall as the tank empties."],
+  ],
+  hydrolift: [
+    ["crate", "Set a crate on the platform and fill the lift from a pump."],
+    ["tap", "Close the tap to lower the platform. Open it to go up again."],
+  ],
+  ram: [
+    ["crate", "Place a crate to the right on a level track. Connect the piston to a pump."],
+    ["gauge", "Connect pump to gauge, then gauge to piston. Try a bigger piston area."],
+  ],
+  watermotor: [
+    ["generator", "Belt the water motor to a generator. Wire a bulb to see the result."],
+    ["drain", "Put a drain under the motor to catch the water leaving it."],
+  ],
   watercontact: [
     ["battery", "Wire the battery to the contact, then wire the contact to a bulb. Aim drops at the pads."],
     ["pump", "Move the pump across the contact. How quickly does the bulb go dark?"],

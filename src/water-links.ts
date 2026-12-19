@@ -1,21 +1,26 @@
 import { rad, type Link, type LinkType, type Part } from "./registry.ts";
 
+export const cylinder = (kind: string) =>
+  kind === "ram" || kind === "hydrolift";
+export const hydraulic = (kind: string) =>
+  cylinder(kind) || kind === "watermotor" || kind === "gauge";
 export const reservoir = (kind: string) => kind === "tank" || kind === "basin";
 export const vessel = (kind: string) =>
   reservoir(kind) || kind === "tipper" || kind === "bucket";
 // Leave room for both walls, the drain switch and the level gauge.
 // Keep the original size range for existing bucket designs.
 export const vesselMinimum = (kind: string) =>
-  reservoir(kind) ? 76 : kind === "tipper" ? 58 : 12;
+  cylinder(kind) ? 44 : reservoir(kind) ? 76 : kind === "tipper" ? 58 : 12;
 export const waterLink = (type: LinkType) =>
   type === "tube" || type === "hose" || type === "overflow";
 export const outlets = (kind: string) =>
   kind === "junction" || reservoir(kind)
     ? 2
-    : ["pump", "tap", "elbow", "funnel"].includes(kind)
+    : ["pump", "tap", "elbow", "funnel", "gauge"].includes(kind)
       ? 1
       : 0;
 export const inlet = (kind: string) =>
+  hydraulic(kind) ||
   reservoir(kind) ||
   ["tap", "elbow", "junction", "nozzle", "tipper", "drain"].includes(kind);
 export function freeOutlet(p: Part, type: LinkType) {
@@ -95,8 +100,17 @@ export function port(p: Part, output: boolean, branch = 0, type?: LinkType) {
       dy: sign * s,
     };
   }
+  if (p.kind === "watermotor")
+    return { x: p.x, y: p.y - p.h / 2, dx: 0, dy: -1 };
+  if (cylinder(p.kind)) {
+    const side = p.mirror ? -1 : 1;
+    const dx = -side * Math.cos(rad(p.a)),
+      dy = -side * Math.sin(rad(p.a));
+    return { x: p.x + (dx * p.w) / 2, y: p.y + (dy * p.w) / 2, dx, dy };
+  }
   const horizontal =
     p.kind === "tap" ||
+    p.kind === "gauge" ||
     (output && (p.kind === "junction" || p.kind === "elbow"));
   const sign = output && (p.kind !== "junction" || branch === 1) ? 1 : -1;
   const x = horizontal ? sign * (p.mirror ? -1 : 1) : 0;

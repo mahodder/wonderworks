@@ -134,7 +134,9 @@ export function propertyPreview(modal: HTMLDialogElement, source: Part) {
             ? run.circuit.closed.has(i)
             : run.circuit.active[i],
           run.circuit.count[i],
-          run.reservoirs.level(i) ?? run.actions.visual.get(i),
+          run.hydraulics.cylinders.get(i)?.travel ??
+            run.reservoirs.level(i) ??
+            run.actions.visual.get(i),
           run.distance[i],
           run.currentNote(i),
           run.living.poses.get(i),

@@ -8,7 +8,14 @@ export function meshPair(p: Part, q: Part) {
       (q.kind === "gear" && rims.has(p.kind)))
   );
 }
-const rims = new Set(["gear", "motor", "ratchet", "turbine", "waterwheel"]);
+const rims = new Set([
+  "gear",
+  "motor",
+  "ratchet",
+  "turbine",
+  "waterwheel",
+  "watermotor",
+]);
 export function beltRatio(p: Part, q: Part, mode: Link["belt"]) {
   return mode ? ((mode === "crossed" ? -1 : 1) * p.w) / q.w : 1;
 }

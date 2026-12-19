@@ -1,4 +1,4 @@
-import { pipes, reservoir } from "./water-links.ts";
+import { cylinder, pipes, reservoir } from "./water-links.ts";
 import { electricLoad, manualControl, defs } from "./registry.ts";
 import { local } from "./builder.ts";
 import { balloonLift } from "./interactions.ts";
@@ -313,6 +313,32 @@ export function machineHint(
     const power = powerHint(r);
     if (power) return power;
   }
+  for (const [target, pressure] of r.hydraulics.pressure) {
+    const p = r.parts[target];
+    if (!pressure || r.gone.has(target)) continue;
+    if (cylinder(p.kind) && !p.fixed)
+      return {
+        target,
+        title: "The base is loose",
+        advice: "Reset and pin the hydraulic base so its plate can move.",
+      };
+    if (p.kind === "watermotor" && p.fixed)
+      return {
+        target,
+        title: "The shaft is pinned",
+        advice: "Reset and unpin the water motor to let it spin.",
+      };
+    const s = r.hydraulics.cylinders.get(target);
+    if (s?.blocked)
+      return {
+        target,
+        title: "The plate has stopped",
+        advice:
+          !Number.isFinite(s.load) || s.load === 0
+            ? "Reset and leave space ahead of the plate. Try a shorter Travel in Advanced."
+            : "Raise the pump’s Pressure or increase Piston area in Advanced. Try a lighter load.",
+      };
+  }
   for (const target of r.plumbing.blocked)
     return {
       target,
@@ -324,8 +350,9 @@ export function machineHint(
       return {
         target,
         title: "The outlet is too high",
-        advice:
-          "Move this outlet lower than the water feeding it. A pump can push water uphill.",
+        advice: r.hydraulics.pressure.has(target)
+          ? "Move the pump higher or raise Pressure in the pump’s Properties. A tank needs to be above the machine."
+          : "Move this outlet lower than the water feeding it. A pump can push water uphill.",
       };
   if (r.ticks >= 120) {
     for (const [target, p] of r.parts.entries())

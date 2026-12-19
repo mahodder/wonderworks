@@ -136,6 +136,10 @@ We prioritised reactions that children can predict from the objects themselves a
 | Sleepy cat (`cat`) | Wake Milo with a bump or nearby music. Try a mouse or loose yarn for a chase. | Will Milo wake for a sound or a toy? | **New** Wake to music and chase yarn. |
 | Toy car (`car`) | Give the car a road with grip. It coasts in the air. Wire a control to start it. | Can a car drive uphill? | Compare traction on ice and a grip mat. |
 | Bubble (`bubble`) | This fragile bubble drifts upward and pops on a bump. Leave a clear path above it. | Can a bubble float past a laser? | Use the existing burst and a timed switch. |
+| Pressure gauge (`gauge`) | Show the pressure of arriving drops. | Does height change pressure? | Lift the tank higher. |
+| Hydraulic piston (`ram`) | Push a load along a track. | Can a tap bring it back? | Stop the flow. |
+| Hydraulic lift (`hydrolift`) | Raise cargo on a moving platform. | Can a wider piston lift more? | Try steel instead of wood. |
+| Water motor (`watermotor`) | Turn an axle with flowing water. | Can it power a bulb? | Belt it to a generator. |
 | Water tank (`tank`) | Connect a pump. Tap the tank during Play to drain it. | Can it fill with the drain open? | Compare two drain speeds. |
 | Fillable pool (`basin`) | Pump in water to raise a duck. | Does a wider pool rise more slowly? | Give both pools the same flow. |
 | Drain (`drain`) | Catch drops in the grate. | Where did the water go? | Replace the grate with a tank. |

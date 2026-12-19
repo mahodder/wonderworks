@@ -181,6 +181,7 @@ initial.push(
   },
 );
 
+import { hydraulicPuzzles } from "./hydraulic-lab.ts";
 import { waterLabPuzzles } from "./water-lab.ts";
 import { storagePuzzles } from "./water-storage.ts";
 import { waterPuzzles } from "./water-workshop.ts";
@@ -191,4 +192,5 @@ export const levels: Puzzle[] = [
   ...waterPuzzles,
   ...storagePuzzles,
   ...waterLabPuzzles,
+  ...hydraulicPuzzles,
 ];

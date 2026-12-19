@@ -26,7 +26,7 @@ invention-view.ts draws the thumbnail from editable parts, cables and board dime
 
 ## Discovery Book
 
-discoveries.ts defines seventeen stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
+discoveries.ts defines twenty-one stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
 
 The optional discoveries array in the v1 profile stores only earned keys. Missing or malformed lists default to empty. A failed write leaves the published list untouched and shows an unsaved notice. Drafts, saved designs and WW1 exports have no progress or goal data. Resuming a draft opens free play. No manual migration is needed.
 
@@ -202,3 +202,9 @@ Version 1 stores only the design. Optional initialWater is a percentage, open de
 Run owns WaterControls. After Circuit.tick, probes sample water and Auto-fill checks the direct destination and drops in flight. Power.tick gates the supply before balancing loads. WaterControls.record tracks starts and alarms for goals. Plumbing then advances the drops. Sensors use the same waterline as reservoir-art.ts. water-lab.ts appends levels 81–85, examples 42–45 (zero-based) and four stable Discovery IDs.
 
 Version 1 and WW1 keep the existing wire, tube and hose endpoints. The new keys are watercontact and levelsensor. The sensor uses reverse for low-water mode. Optional pump fields autoFill, startAt and stopAt default to false, 35 and 75. Import keeps at least five percentage points between limits, with stopAt taking priority. Old pumps still run as before. No migration is needed. Wet timers, alarms and pump cycles are local to each Run and are rebuilt by replay.
+
+## Hydraulics
+
+Run owns Hydraulics. Plumbing carries the source height and pump pressure with each drop. On arrival a gauge records a reading and passes the drop on. A motor emits a free drop underneath. A fixed cylinder moves a separate Matter plate in world space. The base and its tube socket stay put. Hydraulics advances after plumbing and before the existing drive solver. hydraulic-art.ts draws the plate from its travel and the gauge from tenths of a pressure unit. hydraulic-lab.ts appends puzzles 86–90, example indices 46–49 and four Discovery pages.
+
+The stable keys are gauge, ram, hydrolift and watermotor. V1 and WW1 keep tube, hose and drive endpoints. Pump strength is still the existing multiplier. Optional cylinder fields area (0.5–3) and stroke (40–320) default to 1 and 150 for pistons or 200 for lifts. Water motor reverse changes direction. Old Piston and Elevator designs need no migration. Live pressure, fluid in transit and moving plates restart on Reset or a paused copy. Replay reconstructs the original flow from the design and input log.

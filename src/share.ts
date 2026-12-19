@@ -1,5 +1,6 @@
 import { pumpLimits } from "./water-controls.ts";
 import {
+  cylinder,
   vesselMinimum,
   reservoir,
   vessel,
@@ -79,6 +80,10 @@ export function decode(raw: string): Design {
       fixed: !!p.fixed,
     };
     if (defs[p.kind].round) q.h = q.w = Math.min(200, q.w);
+    if (cylinder(q.kind)) {
+      if (Number.isFinite(p.area)) q.area = clamp(p.area!, 0.5, 3);
+      if (Number.isFinite(p.stroke)) q.stroke = clamp(p.stroke!, 40, 320);
+    }
     if (q.kind === "pump") {
       if (p.autoFill === true) q.autoFill = true;
       const { low, high } = pumpLimits({

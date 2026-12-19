@@ -43,6 +43,10 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Effects | Sleepy cat | cat | 84 × 58 | No | 0.0007 | 0.22 | 0.52 |
 | Effects | Toy car | car | 104 × 52 | No | 0.00085 | 0.11 | 0.04 |
 | Effects | Bubble | bubble | 40 × 40 | No | 0.00005 | 0.74 | 0.01 |
+| Effects | Pressure gauge | gauge | 92 × 82 | Yes | 0.001 | 0.1 | 0.3 |
+| Machines | Hydraulic piston | ram | 66 × 106 | Yes | 0.003 | 0.02 | 0.6 |
+| Machines | Hydraulic lift | hydrolift | 174 × 76 | Yes | 0.003 | 0.02 | 0.8 |
+| Machines | Water motor | watermotor | 112 × 112 | No | 0.0008 | 0.06 | 0.5 |
 | Effects | Water pump | pump | 76 × 58 | Yes | 0.002 | 0.15 | 0.2 |
 | Effects | Water tank | tank | 174 × 154 | Yes | 0.001 | 0.08 | 0.4 |
 | Effects | Fillable pool | basin | 296 × 132 | Yes | 0.001 | 0.08 | 0.4 |
@@ -211,3 +215,5 @@ Use a voltmeter after a transformer to see the multiplier. Try a resistor upstre
 Set Starting water on tanks, fillable pools and both bucket types. Tanks and fillable pools have one bottom outlet for a tube or hose and a separate Overflow tube. Tap during Play to toggle the bottom outlet. Advanced controls change drain speed and overflow side. Use Pour left on a tipping bucket to reverse its swing.
 
 Keep these experiments in the game. Connect Battery → Water contact → Light bulb and aim a pump at the copper pads. A Water level sensor sends a signal to a bell when the water reaches the centre. Choose Signal when water is below the marker for the opposite response. A pump with a signal wire needs a power wire too. For independent Auto-fill, connect a pump directly to a tank or fillable pool. Start and stop levels are under Advanced.
+
+Feed the left side of a Pressure gauge and connect the right side to a hydraulic machine. Keep the piston or lift base pinned. Change Travel and Piston area under Advanced. Rotate a piston to change push direction. A Water motor takes water at the top and discharges below. Leave the shaft unpinned and connect a drive belt or a touching gear. Choose Reverse rotation under Advanced to change direction.

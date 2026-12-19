@@ -1,3 +1,5 @@
+import { hydraulicArt } from "./hydraulic-art.ts";
+import { hydraulic } from "./water-links.ts";
 import { details, yieldAtContact } from "./motion-details.ts";
 import { squash, wheelSpray, type PartFrame } from "./part-animation.ts";
 import { ballArt, buildArt } from "./material-art.ts";
@@ -62,6 +64,11 @@ function paint(
     d = defs[k];
   c.save();
   c.scale(p.mirror ? -1 : 1, p.flip ? -1 : 1);
+  if (hydraulic(k)) {
+    hydraulicArt(c, p, count / 10, visual);
+    c.restore();
+    return;
+  }
   if (workshopArt(c, p, t, active, frame, visual)) {
     c.restore();
     return;
@@ -189,7 +196,9 @@ export function thumbnail(
         (run?.ticks ?? 0) * 0.65,
         run?.circuit.active[i],
         run?.circuit.count[i],
-        run?.reservoirs.level(i) ?? run?.actions.visual.get(i),
+        run?.hydraulics.cylinders.get(i)?.travel ??
+          run?.reservoirs.level(i) ??
+          run?.actions.visual.get(i),
         run?.distance[i],
         run?.currentNote(i),
         run?.living.poses.get(i),

@@ -2,9 +2,17 @@ import M from "matter-js";
 import type { Part, Link } from "./registry.ts";
 import type { Run } from "./physics.ts";
 import { local } from "./builder.ts";
-import { inlet, pipes, port, waterPath, reservoir } from "./water-links.ts";
+import { pressureAt } from "./hydraulics.ts";
+import {
+  hydraulic,
+  inlet,
+  pipes,
+  port,
+  waterPath,
+  reservoir,
+} from "./water-links.ts";
 
-type Drop = { power: number; rim?: number };
+type Drop = { power: number; head?: number; rim?: number };
 type Transit = Drop & {
   from: number;
   link: Link;
@@ -61,12 +69,22 @@ export class Plumbing {
       const j = edge.to,
         q = r.parts[j];
       if (r.gone.has(j)) return false;
+      if (q.kind === "gauge") {
+        if (port(q, false).y <= rim) {
+          this.uphill.add(j);
+          return false;
+        }
+        this.uphill.delete(j);
+      }
       if (q.kind === "tap" && !r.circuit.active[j]) {
         this.blocked.add(j);
         return false;
       }
       const stop =
-        reservoir(q.kind) || q.kind === "tipper" || q.kind === "drain";
+        (hydraulic(q.kind) && q.kind !== "gauge") ||
+        reservoir(q.kind) ||
+        q.kind === "tipper" ||
+        q.kind === "drain";
       const next = this.routes.get(j);
       if (stop || !next) {
         if (port(q, !stop).y <= rim) {
@@ -105,11 +123,27 @@ export class Plumbing {
       step: 1 / Math.max(4, Math.ceil(length / (7 * Math.sqrt(water.power)))),
       power: water.power,
       rim: water.rim,
+      head: water.head,
     });
   }
   private send(r: Run, i: number, water: Drop) {
     const p = r.parts[i],
       links = this.routes.get(i);
+    if (p.kind === "pump")
+      water.head =
+        port(p, true).y - 200 * water.power * Math.min(2, r.power.level(i));
+    if (hydraulic(p.kind)) {
+      const y = port(p, false).y;
+      const pressure = pressureAt(water.rim ?? water.head ?? y, y);
+      r.hydraulics.receive(r, i, pressure);
+      if (pressure <= 0) {
+        this.uphill.add(i);
+        return;
+      }
+      this.uphill.delete(i);
+      if (p.kind === "watermotor") this.emit(r, p.x, p.y + p.h / 2 + 9, 0, 2);
+      if (p.kind !== "gauge") return;
+    }
     if (reservoir(p.kind) || p.kind === "tipper" || p.kind === "drain") {
       if (water.rim !== undefined && port(p, false).y <= water.rim) {
         this.uphill.add(i);

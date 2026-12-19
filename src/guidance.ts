@@ -257,6 +257,13 @@ export const tips: Record<string, string> = {
     "Wire a battery to the contact and the contact to a bulb. Aim drops between the copper pads to turn the bulb on. Try this only in the game.",
   levelsensor:
     "Put the centre marker inside a tank. Wire it to a bell. Move it higher to make the bell ring later. Choose Signal when water is below the marker to refill instead.",
+  ram: "Connect a pump to the side port. The plate pushes right. Rotate the piston to aim it. Stop the flow to bring it back.",
+  hydrolift:
+    "Put a crate on top and connect a pump. If it sticks, try more pump pressure or a larger piston area in Advanced.",
+  watermotor:
+    "Run a hose to the top and add a drive belt to a generator. Leave the axle unpinned. Catch the drops underneath.",
+  gauge:
+    "Connect the pump to the left and a water machine to the right. A higher source gives more pressure. Try moving the pump up.",
   pump: "Sprays drops on its own. Connect a tube to a nozzle or tank. For a tank, try Auto-fill in Properties. A blue signal wire needs a gold power wire too.",
   nozzle:
     "Start a tube or hose at the pump and tap this nozzle. Rotate the narrow end to aim the jet. Try Jet speed under Advanced.",

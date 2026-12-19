@@ -102,6 +102,14 @@ answers.push(
     { ...wired(p("levelsensor", 640, 333), 0), reverse: true },
     wired(p("battery", 100, 355), 0),
   ],
+  [pipe(p("pump", 172, 91), 0)],
+  [pipe(p("pump", 169, 124), 0)],
+  [pipe(p("pump", 119, 100), 0)],
+  [pipe({ ...p("pump", 160, 411), strength: 3 }, 0)],
+  [
+    pipe(p("pump", 133, 119), 4),
+    { ...p("watermotor", 443, 304), links: [{ type: "drive", to: 0 }] },
+  ],
 );
 levels.forEach((l, i) =>
   test(l.title, () => {
@@ -166,6 +174,16 @@ examples.forEach((e, index) =>
       assert((r.waterControls.starts.get(0) ?? 0) >= 2 && r.rings.has(5));
     else if (index === 45)
       assert(r.parts[4].y < 340 && r.reservoirs.stores.get(1)!.received > 40);
+    else if (index === 46) assert(r.parts[4].y < 220);
+    else if (index === 47) assert(r.parts[1].x > 600);
+    else if (index === 48)
+      assert(r.power.carriesCurrent(3, 4) && r.reservoirs.drains.get(5)! > 0);
+    else if (index === 49)
+      assert(
+        r.reservoirs.level(0) === 0 &&
+          r.hydraulics.cylinders.get(2)!.travel === 0 &&
+          r.plumbing.delivered.size === 2,
+      );
     else assert(r.rings.size);
     assert.deepEqual(e.parts, original);
     if (e.title.startsWith("Domino"))

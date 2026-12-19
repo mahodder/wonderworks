@@ -8,6 +8,7 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 
 | Task | Entry points | Guide | Focused tests |
 |---|---|---|---|
+| Hydraulic pistons, lifts, gauges and water motors | hydraulics.ts, hydraulic-art.ts, hydraulic-lab.ts, plumbing.ts, drives.ts | [Hydraulics](physics.md#hydraulics) | hydraulics.ts, hydraulics.mjs, drives.mjs |
 | Water contacts, level sensors and automatic pumps | water-controls.ts, electric.ts, physics.ts, water-lab.ts | [Water and wires](physics.md#water-and-wires) | water-controls.ts, water-controls.mjs, electric.ts |
 | Water tubes, levels, overflow and tipping | water-links.ts, plumbing.ts, reservoirs.ts, water.ts, reservoir-art.ts, water-storage.ts | [Water Works](physics.md#water-works) | plumbing.ts, reservoirs.ts, plumbing.mjs, reservoirs.mjs |
 | Part | registry.ts, guidance.ts, examples.ts, art.ts and behavior owner | [Checklist](interactions.md#adding-a-part), matching [library row](object-library.md) | guides.ts, interactions.ts, guides.mjs |

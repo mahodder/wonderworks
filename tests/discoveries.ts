@@ -16,6 +16,16 @@ function solves(goal: Discovery, ps: Part[], tap = -1) {
   return false;
 }
 const solutions: Record<string, (ps: Part[]) => number | void> = {
+  head: (ps) => {
+    ps[0].y = 99;
+  },
+  wideface: (ps) => {
+    ps[0].area = 2.5;
+  },
+  push: () => 5,
+  hydro: (ps) => {
+    ps[2].links = [{ type: "drive", to: 3 }];
+  },
   rainlight: (ps) => {
     ps[3].x = 495;
   },

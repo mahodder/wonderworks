@@ -12,7 +12,7 @@ Run node tests/construction.mjs after building. It opens the standalone file, wi
 
 Run `node tests/awards.mjs` after building to check chapter navigation, tablet card layouts, a three-star win, saved progress and challenge records. An optional path prefix saves screenshots. tests/awards.ts checks the scoring thresholds, chapter completion and custom puzzles.
 
-Run node tests/book.mjs for the seventeen pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
+Run node tests/book.mjs for the twenty-one pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
 
 Run `node tests/discovery.mjs` after building for the air solution and the red and blue switches on desktop and tablet. An optional argument gives the screenshot path prefix. tests/experiments.ts checks portable copies, water, air, replay and restoring white light.
 
@@ -92,3 +92,5 @@ Run node tests/plumbing.mjs after packaging for hose dragging, the Discovery sta
 Run node tests/reservoirs.mjs after packaging to check both tablet orientations, overflow connections, drain controls, puzzle stars, Discovery stamps, example machines and the challenge library. tests/reservoirs.ts covers volume, mass, replay, tilted waterlines, imported puzzles and endpoint remapping.
 
 Run node tests/water-controls.mjs on the standalone build for tablet stamps, threshold controls, a wired puzzle, examples and challenge search. Run tests/water-controls.ts through npm test for automatic stops, power, sensor placement, custom puzzles, replay and sharing.
+
+Run node tests/hydraulics.mjs after packaging for tablet controls, the locked lift puzzle, stamps, example machines and challenge search. Run node tests/drives.mjs for belt editing. tests/hydraulics.ts checks load and flow limits, replay, a tank emptying, motor direction, blocked travel, import, copies and a custom bulb puzzle.

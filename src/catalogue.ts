@@ -89,7 +89,13 @@ export function catalogue(
               drain: "water grate plumbing sink tube hose",
               tipper: "water tip pour spill weight tube hose",
               bucket: "water fill weight",
-              pump: "water tube hose plumbing auto-fill automatic tank",
+              ram: "water hydraulic piston ram push cylinder tube hose pressure",
+              hydrolift:
+                "water hydraulic lift jack elevator platform tube hose pressure",
+              watermotor:
+                "water turbine wheel hydraulic motor drive generator tube pressure",
+              gauge: "water pressure meter hydraulic tube dial",
+              pump: "water pressure hydraulic tube hose plumbing auto-fill automatic tank",
               nozzle: "water tube hose plumbing jet",
               elbow: "water tube hose plumbing bend",
               junction: "water tube hose plumbing split",

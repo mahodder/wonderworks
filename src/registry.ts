@@ -1,6 +1,8 @@
 import { starter, type Program } from "./program.ts";
 export type Part = {
   program?: Program;
+  stroke?: number;
+  area?: number;
   autoFill?: boolean;
   startAt?: number;
   stopAt?: number;
@@ -155,6 +157,10 @@ const catalog = {
   cart: define("Balls", "Shopping cart", 108, 78, "#8eadbf", 1, 0.09, 0.025),
   pulley: define("Machines", "Pulley", 70, 70, "#d69032", 2, 0.15, 0.58, true, true),
   claw: define("Machines", "Claw", 88, 67, "#fb9a43", 2, 0.12, 0.37, true),
+  gauge: define("Effects", "Pressure gauge", 92, 82, "#269db4", 1, 0.1, 0.3, true),
+  ram: define("Machines", "Hydraulic piston", 66, 106, "#e67929", 3, 0.02, 0.6, true),
+  hydrolift: define("Machines", "Hydraulic lift", 174, 76, "#27a2aa", 3, 0.02, 0.8, true),
+  watermotor: define("Machines", "Water motor", 112, 112, "#2987c1", 0.8, 0.06, 0.5, false, true),
   pump: define("Effects", "Water pump", 76, 58, "#279ab9", 2, 0.15, 0.2, true),
   tank: define("Effects", "Water tank", 174, 154, "#269fbb", 1, 0.08, 0.4, true),
   basin: define("Effects", "Fillable pool", 296, 132, "#347dd9", 1, 0.08, 0.4, true),
@@ -268,7 +274,7 @@ export function part(
   kind: string,
   x: number,
   y: number,
-  a = ["mirror", "splitter"].includes(kind) ? 45 : 0,
+  a = kind === "ram" ? 90 : ["mirror", "splitter"].includes(kind) ? 45 : 0,
   w = defs[kind].w,
   h = defs[kind].h,
 ): Part {
@@ -343,6 +349,7 @@ export const drives: string[] = [
   "generator",
   "ratchet",
   "waterwheel",
+  "watermotor",
   "flywheel",
   "windmill",
   "swing",

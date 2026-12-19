@@ -70,17 +70,24 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
     body =
       "<p>Add a second part first. Start wires at a power source or sensor. Mechanical links need at least one movable part.</p>";
   if (!puzzle && (outlets(p.kind) || inlet(p.kind))) {
-    const tip = reservoir(p.kind)
-      ? "Water tube and Flexible hose connect the bottom drain. Tap the tank or pool in Play to open it. Overflow tube carries extra drops when full."
-      : p.kind === "tipper" || p.kind === "drain"
-        ? "Connect a pump or a tank to this part, or aim falling drops into the top."
-        : p.kind === "nozzle"
-          ? "Start a tube or hose at a pump, funnel or fitting and choose this nozzle. Rotate it to aim."
-          : pipes(p).length >= outlets(p.kind)
-            ? "This outlet is connected. Remove a line below to change its destination."
-            : body.includes("Water tube")
-              ? "Choose a clear tube or a curvy hose. Drag from blue to green, or tap the next part."
-              : "Add a water nozzle or a fitting with a free inlet. To split a stream, connect a T-junction first.";
+    const tip =
+      p.kind === "gauge"
+        ? "Connect a pump to the left side. Choose a tube or hose here to send the water to another part."
+        : p.kind === "watermotor"
+          ? "Connect a pump to this motor. Choose Drive belt here to spin a generator."
+          : p.kind === "hydrolift" || p.kind === "ram"
+            ? "Start at a pump or a high tank. Choose Water tube or Flexible hose and tap this part."
+            : reservoir(p.kind)
+              ? "Water tube and Flexible hose connect the bottom drain. Tap the tank or pool in Play to open it. Overflow tube carries extra drops when full."
+              : p.kind === "tipper" || p.kind === "drain"
+                ? "Connect a pump or a tank to this part, or aim falling drops into the top."
+                : p.kind === "nozzle"
+                  ? "Start a tube or hose at a pump, funnel or fitting and choose this nozzle. Rotate it to aim."
+                  : pipes(p).length >= outlets(p.kind)
+                    ? "This outlet is connected. Remove a line below to change its destination."
+                    : body.includes("Water tube")
+                      ? "Choose a clear tube or a curvy hose. Drag from blue to green, or tap the next part."
+                      : "Add a water nozzle or a fitting with a free inlet. To split a stream, connect a T-junction first.";
     body = "<p>" + tip + "</p>" + (body.includes("button") ? body : "");
   }
   if (sendsPower.includes(p.kind) && !carriesPower(p.kind))
