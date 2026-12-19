@@ -26,7 +26,7 @@ invention-view.ts draws the thumbnail from editable parts, cables and board dime
 
 ## Discovery Book
 
-discoveries.ts defines six stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
+discoveries.ts defines nine stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
 
 The optional discoveries array in the v1 profile stores only earned keys. Missing or malformed lists default to empty. A failed write leaves the published list untouched and shows an unsaved notice. Drafts, saved designs and WW1 exports have no progress or goal data. Resuming a draft opens free play. No manual migration is needed.
 
@@ -186,3 +186,9 @@ Each Run owns the drum angle, wound length, live rope references and status in w
 depth.ts caches up to 96 small paint masks, with a single ellipse for round parts on dense boards. The renderer draws the shadows behind cables and artwork. atmosphere.ts derives workshop details from the run clock. PartAnimation owns WaterArt, which samples bodies, pellets and pump drops after integration. Each pool retains up to 20 local disturbances for 96 ticks. The rear water surface and foreground crests use the same wave records. These visual samples never feed back into the solver.
 
 editor-fx.ts keeps up to 12 temporary marks separate from selection and history. The editor repaints while a mark is pending and clears marks on reset, cancellation and undo. No profile, import or project migration is required.
+
+## Water Works
+
+water-links.ts defines ports and curves for both the editor and run. Version 1 and WW1 keep directed tube and hose links in Part.links. Each inlet takes one line. Import checks fitting types, capacity and cycles. Tap reverse means start closed. Strength defaults to 1 for tap flow (0.1–1) and nozzle speed (0.1–2). Existing projects require no migration. Older readers need updating to open new parts and links.
+
+Run owns Plumbing. Each tick it advances previous trips, catches drops and samples active pumps. Recording replays tap presses. Reset and paused copies restart the flow. subset handles all endpoints. water-workshop.ts appends puzzles 71–75 and examples 35–37 (zero-based example indices).

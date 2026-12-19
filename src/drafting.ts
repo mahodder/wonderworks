@@ -1,8 +1,9 @@
+import { waterLink, port, pipes } from "./water-links.ts";
 import { rotationPreview } from "./drives.ts";
 import { defs, rad, type Part } from "./registry.ts";
 import { anchor, slots, handle, snapSocket } from "./sockets.ts";
 import { selection, hit } from "./assembly.ts";
-import { possible } from "./graph.ts";
+import { targets } from "./graph.ts";
 type C = CanvasRenderingContext2D;
 export function paper(c: C, w: number, h: number, z: number) {
   const g = c.createLinearGradient(0, 0, 0, h);
@@ -72,9 +73,11 @@ export function sockets(
     { link, cord } = selection;
   c.save();
   c.lineWidth = 2 / z;
+  const water = link && waterLink(link);
+  const accepts = p && link ? targets(ps, p, link) : undefined;
   if (p && cord) {
-    const a = anchor(p, cord.from);
-    c.strokeStyle = "#ffda6e";
+    const a = water ? port(p, true, pipes(p).length) : anchor(p, cord.from);
+    c.strokeStyle = water ? "#70ebff" : "#ffda6e";
     c.setLineDash([6 / z, 4 / z]);
     c.beginPath();
     c.moveTo(a.x, a.y);
@@ -83,20 +86,17 @@ export function sockets(
     c.setLineDash([]);
   }
   // Use the release hit test so the preview always names the socket that wins.
-  const over =
-    link && cord && p
-      ? hit(ps, cord.x, cord.y, z, (q, i) => i !== id && possible(p, q, link))
-      : -1;
+  const over = link && cord && p ? hit(ps, cord.x, cord.y, z, accepts) : -1;
   const fraction =
     over >= 0 && cord && link
       ? snapSocket(ps[over], link, cord.x, cord.y)
       : undefined;
   if ((link && p) || blue)
     ps.forEach((q, i) => {
-      if (link && p && i !== id && !possible(p, q, link)) return;
+      if (accepts && i !== id && !accepts(q)) return;
       for (const f of slots(q, link ?? "rope")) {
         if (!link && f !== -1 && f !== 1) continue;
-        const a = anchor(q, f);
+        const a = water ? port(q, i === id, pipes(q).length) : anchor(q, f);
         const ready = over === i && fraction === f;
         if (ready) {
           c.beginPath();
@@ -108,7 +108,7 @@ export function sockets(
         }
         c.beginPath();
         c.arc(a.x, a.y, (ready ? 9 : link ? 6 : 3) / z, 0, 7);
-        c.fillStyle = i === id ? "#ffbe3f" : "#45ffbe";
+        c.fillStyle = i === id ? (water ? "#70ebff" : "#ffbe3f") : "#45ffbe";
         c.fill();
         c.strokeStyle = "#102938";
         c.stroke();

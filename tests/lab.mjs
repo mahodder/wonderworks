@@ -44,7 +44,7 @@ try {
     await click("home");
   }
   await click("puzzles");
-  assert.equal(await page.locator('[data-act^="level:"]').count(), 70);
+  assert.equal(await page.locator('[data-act^="level:"]').count(), 75);
   await click("level:50");
   await page.click("[data-kind=filter]");
   const put = async (x, y) => {
@@ -98,7 +98,7 @@ try {
   await click("reset");
   assert.deepEqual(errors, []);
   console.log(
-    "Lab examples, preview toggle, 70-puzzle list, optical and electrical wins, tablet Properties passed",
+    "Lab examples, preview toggle, 75-puzzle list, optical and electrical wins, tablet Properties passed",
   );
 } finally {
   await browser.close();

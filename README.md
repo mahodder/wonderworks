@@ -6,6 +6,14 @@ Explore the [current features](docs/features.md) or read the [roadmap](docs/road
 
 With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `npm test` and `npm run build` to check the game and create the release files. Open the generated `WonderWorks.html` directly or serve the unpacked web archive over HTTPS and install from the browser after first load.
 
+## Water Works
+
+Open **Example Machines → Twin waterfalls** and press Play. Tap one red handle. Which drops still reach the bucket? Reset, choose the tap and set **Properties → Advanced → Flow ×** to 0.5. Watch both streams at quarter speed.
+
+In Creative, find **Water pump** and **Water nozzle** under Effects. Select the pump and choose **Connect parts → Water tube** or **Flexible hose**. Tap the nozzle, drag from blue to green or use Targets. Rotate the nozzle to aim. To change a line, remove it at its starting part. Try an Elbow joint to turn a corner or a T-junction to share one stream. Connect the left outlet first.
+
+Try **Catch and carry** to send falling drops through a funnel to a lower nozzle. Move the nozzle above the funnel and check Hint. In **River of sparks**, move the jet to the opposite side of the wheel. What happens to the generator? Find five puzzles in **Puzzle Workshop → Water Works** and three stamps in **Discovery Book** under **Up the hill**, **Borrow a waterfall** and **Take turns**.
+
 ## Robotics and automation
 
 Open **Example Machines → Robot patrol** and press **Play**. Watch the right bulb when the bot reaches it. Tap the step display at the bottom, change the second step’s **Wait** to **3 s** and choose **Apply & restart**. Can you make the bot turn sooner, too? Reset and move the right sensor towards the middle of the platform.
@@ -22,7 +30,7 @@ Open **Example Machines → Quack & Roll Remix** and press **Play**. Watch the f
 
 Try [Quack & Roll](docs/machines/Quack-and-Roll.wonderworks.json) from the source package. Open **My Creations → Import file or code**, choose the file and press **Play**. A rubber duck starts the band. What keeps it playing? Try dragging the xylophone near the floor after Reset. You can take the machine apart or use any of its pieces in your own build.
 
-Open the **Discovery Book** on the home screen. Choose any of six experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
+Open the **Discovery Book** on the home screen. Choose any of nine experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
 
 In **Example Machines → Crate cascade**, follow a bowling ball through a loose crate to the red plunger. Try putting a wall between two bursts. In **Splash or pop?**, tap the left toggle to stop the air. Can you land a drop on the countdown toy before the confetti flies?
 
@@ -255,7 +263,7 @@ Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and
 - Add a rope or spring and reopen Properties on the source. Leave Length blank for automatic sizing. Shorten a spring to pull a load, add slack to a rope, or reduce tension for a softer connection. Try running a rope from a winch. A Chain is a separate connection with moving weighted links.
 - Pause a machine and drag the timeline. Release to jump to a tick. The left arrow steps back and the header step button moves forward. Seeking rebuilds the simulation from the beginning, so longer runs take longer. Playback follows recorded inputs until it catches up.
 - Open the sliders beside the timeline for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. These clips include the workshop background. Use **Cinematic replay** to include sound.
-- Puzzle Workshop has 70 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
+- Puzzle Workshop has 75 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
 
 ## Make a puzzle
 

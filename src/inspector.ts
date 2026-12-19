@@ -226,9 +226,16 @@ export function controls(p: Part) {
     (p.kind === "prism" ? check("flip", "Invert prism", p.flip) : "") +
     `<label>Paint<input type="color" id="paint" value="${p.color ?? d.color}"></label>` +
     (p.motion ? check("rest", "Start at rest") : "") +
+    (p.kind === "tap" ? check("reverse", "Start closed", p.reverse) : "") +
     (p.kind === "cage" ? check("open", "Start open", p.open) : "") +
     check("fixed", "Fixed in place", p.fixed) +
     '<details id="advanced"><summary>Advanced</summary>' +
+    (p.kind === "tap"
+      ? slider("strength", "Flow ×", p.strength ?? 1, 0.1, 1, 0.1)
+      : "") +
+    (p.kind === "nozzle"
+      ? slider("strength", "Jet speed ×", p.strength ?? 1, 0.1, 2, 0.1)
+      : "") +
     (p.kind === "battery"
       ? slider(
           "delay",

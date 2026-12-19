@@ -25,7 +25,7 @@ try {
   await click("creative");
   await click("browse");
   const result = page.locator(".resultCount");
-  assert.equal(await result.textContent(), "160 parts");
+  assert.equal(await result.textContent(), "165 parts");
   const search = page.locator(".find input");
   await page.locator('[data-filter="Machines"] img').click();
   await search.fill("motor");

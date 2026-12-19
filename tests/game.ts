@@ -78,7 +78,18 @@ const answers: Part[][] = [
   ],
 ];
 import { labAnswers } from "./lab-answers.ts";
-answers.push(...labAnswers);
+const pipe = (q: Part, ...ids: number[]): Part => ({
+  ...q,
+  links: ids.map((to) => ({ type: "tube", to })),
+});
+answers.push(
+  ...labAnswers,
+  [pipe(p("pump", 150, 110), 0)],
+  [pipe(p("pump", 150, 110), 0)],
+  [pipe(p("funnel", 175, 210), 1)],
+  [pipe(p("pump", 500, 70), 5), pipe(p("junction", 500, 170), 0, 1)],
+  [pipe(p("funnel", 500, 155), 8), pipe(p("junction", 500, 255), 1, 2)],
+);
 levels.forEach((l, i) =>
   test(l.title, () => {
     const empty = new Run(l.setup),
@@ -92,6 +103,7 @@ levels.forEach((l, i) =>
         l.stock[q.kind] >= answers[i].filter((a) => a.kind === q.kind).length,
       );
     }
+    if (i === 71) r.circuit.toggles.add(0);
     for (let t = 0; t < l.bonus * 120 && !l.win(r); t++) r.step();
     assert(l.win(r));
     assert(answers[i].length <= l.par);
@@ -117,7 +129,13 @@ examples.forEach((e, index) =>
       r.circuit.held.add(2);
       for (let t = 0; t < 120; t++) r.step();
       assert(r.power.charge[3] > 0 && r.circuit.active[5]);
-    }
+    } else if (index === 35) assert(r.machines.buckets.size === 2);
+    else if (index === 36) assert(r.actions.extinguished.has(4));
+    else if (index === 37)
+      assert(
+        r.plumbing.sprayed.has(3) &&
+          Math.abs(r.bodies[4].angularVelocity) > 0.001,
+      );
     else assert(r.rings.size);
     assert.deepEqual(e.parts, original);
     if (e.title.startsWith("Domino"))

@@ -117,3 +117,5 @@ Give each character a readable response even when muted. Show a note for listeni
 Keep coloured spill close to the beam and its contact points so children can trace separate paths. Let nearby metal, glass and water catch the light. Freeze reflections with Pause. Reduced motion keeps steady light and skips flicker, exhaust glow and burst flashes. Leave blueprint drawings clear.
 
 In Play, each workshop has its own ambient detail, from Treehouse leaves to Airship steam. Moving objects make wakes and falling objects kick up spray at the waterline. Pump droplets stretch in flight. Pause freezes workshop motion, and reduced motion retains still drops and the water fill indicator.
+
+Water tube and Flexible hose use a blue starting socket and green inlets. A ribbed edge distinguishes a hose. Arrows show direction and moving bubbles mark travelling drops. Reduced motion keeps the arrow and blue flow indicator. The tap handle lines up with the pipe when open and crosses it when closed.

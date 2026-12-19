@@ -514,6 +514,38 @@ export const interactions: Record<string, [Example, Example]> = {
       "Place the crate directly below, turn on the claw, then switch it off to drop the box.",
     ],
   ],
+  nozzle: [
+    ["pump", "Choose Flexible hose at the pump, then tap this nozzle."],
+    [
+      "waterwheel",
+      "Aim the jet just to one side of the axle to spin the wheel.",
+    ],
+  ],
+  tap: [
+    [
+      "pump",
+      "Run a tube from a pump into the tap. Press Play and tap its handle.",
+    ],
+    [
+      "bucket",
+      "Point the outlet down into a bucket. Can you let just one drop through?",
+    ],
+  ],
+  junction: [
+    ["pump", "Connect the pump to the top of the junction."],
+    ["nozzle", "Add two nozzles. Which side gets the first drop?"],
+  ],
+  funnel: [
+    ["pump", "Aim a pump into the wide mouth. Move it sideways to miss."],
+    [
+      "nozzle",
+      "Connect a hose to a lower nozzle. Raise it above the funnel and try again.",
+    ],
+  ],
+  elbow: [
+    ["pump", "Send a tube into this bend and watch the drops turn a corner."],
+    ["tap", "Put a tap on the far side of the bend to stop the flow."],
+  ],
   pump: [
     [
       "waterwheel",

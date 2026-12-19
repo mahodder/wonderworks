@@ -1,3 +1,4 @@
+import { waterLink, port, pipes } from "./water-links.ts";
 import { Theatre } from "./theatre.ts";
 import { menuMechanism } from "./title.ts";
 import { editGallery, type GalleryAction } from "./gallery.ts";
@@ -34,7 +35,7 @@ import {
 import {
   subset,
   translate,
-  possible,
+  targets,
   pairOptions,
   routeThrough,
   rotateGroup,
@@ -603,7 +604,7 @@ function renderControls() {
     prompt.prepend(tag);
   }
   if (pick.link && design.level !== 5)
-    toast("Drag gold to green or tap a target");
+    toast(waterLink(pick.link) ? "Drag blue to green or tap a fitting" : "Drag gold to green or tap a target");
   if (design.level === 5)
     $("#score").textContent = editor.run ? "" : lesson(parts(), p, !!pick.link);
   if (!editor.run && branch)
@@ -868,6 +869,8 @@ function simulate() {
     );
     clearSelection();
     if (editor.record.playing) toast("Replaying your machine");
+    else if (parts().some((p) => p.kind === "tap"))
+      toast("Tap a water tap to start or stop its stream");
     else if (
       !activeDiscovery &&
       activeExample === undefined &&
@@ -970,7 +973,7 @@ function connect(
   k = pick.link,
 ) {
   const p = parts()[source];
-  if (!k || !p || id === source || !parts()[id] || !possible(p, parts()[id], k))
+  if (!k || !p || id === source || !parts()[id] || !targets(parts(), p, k)(parts()[id]))
     return;
   if (p.links?.some((l) => l.type === k && l.to === id))
     return toast("Already connected");
@@ -991,8 +994,10 @@ function connect(
     });
     const link = p.links[p.links.length - 1],
       q = parts()[id];
-    editorFx.signal("connect", { ...p, ...anchor(p, link.from) });
-    editorFx.signal("connect", { ...q, ...anchor(q, link.end) });
+    const start = waterLink(k) ? port(p, true, pipes(p).length - 1) : anchor(p, link.from);
+    const finish = waterLink(k) ? port(q, false) : anchor(q, link.end);
+    editorFx.signal("connect", { ...p, ...start });
+    editorFx.signal("connect", { ...q, ...finish });
     clearSelection();
     editor.sel = -1;
     feedback(
@@ -1295,12 +1300,13 @@ function act(key: string) {
     case "repeat":
       editor.repeat = !editor.repeat;
       break;
-    case "ends":
+    case "ends": {
+      const accepts = targets(parts(), p, pick.link!);
       return show(
         "Connect to",
         parts()
           .map((q, j) =>
-            j !== editor.sel && possible(p, q, pick.link!)
+            accepts(q)
               ? b(
                   "end:" + j,
                   "Link",
@@ -1316,6 +1322,7 @@ function act(key: string) {
           )
           .join(""),
       );
+    }
     case "end":
       return connect(i);
     case "pair":
@@ -1631,7 +1638,7 @@ function act(key: string) {
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
           "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
-          `<p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step forward. Reset brings every part back.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Power wire and tap the bulb. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
+          `<p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step forward. Reset brings every part back.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Power wire and tap the bulb. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
           (game.hidden
             ? b(
                 "level:5",

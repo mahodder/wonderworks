@@ -21,7 +21,8 @@ export function toy(
   c: C,
   p: Part,
   t = 0,
-  active = p.kind === "planet" ||
+  active = (p.kind === "tap" && !p.reverse) ||
+    p.kind === "planet" ||
     p.kind === "wormhole" ||
     p.kind === "forcefield",
   count = 0,

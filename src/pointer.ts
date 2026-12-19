@@ -1,8 +1,9 @@
+import { waterLink } from "./water-links.ts";
 import { editorFx } from "./editor-fx.ts";
 import { snapSocket, handle } from "./sockets.ts";
 import { align } from "./placement.ts";
 import { selection as pick, clearSelection, members, hit } from "./assembly.ts";
-import { translate, possible, rotateGroup } from "./graph.ts";
+import { translate, targets, rotateGroup } from "./graph.ts";
 import { tappable, defs, part, type Part } from "./registry.ts";
 import { bound, clamp, handles, local } from "./builder.ts";
 import { canvas, view, point } from "./render.ts";
@@ -135,7 +136,7 @@ export function bindPointer(
           x,
           y,
           view.z,
-          (q, i) => i !== state.sel && possible(selected(), q, pick.link!),
+          targets(parts(), selected(), pick.link),
         );
         if (id >= 0)
           return connect(id, from, snapSocket(parts()[id], pick.link, x, y));
@@ -229,13 +230,7 @@ export function bindPointer(
     }
     if (!state.run && pick.link) {
       const k = pick.link;
-      const id = hit(
-        parts(),
-        x,
-        y,
-        view.z,
-        (q, i) => i !== state.sel && possible(selected(), q, k),
-      );
+      const id = hit(parts(), x, y, view.z, targets(parts(), selected(), k));
       if (
         id < 0 ||
         Math.hypot(x - selected().x, y - selected().y) < 12 / view.z
@@ -251,7 +246,12 @@ export function bindPointer(
           return;
         }
       }
-      if (id < 0) return toast("Drag from a gold socket to a green one");
+      if (id < 0)
+        return toast(
+          waterLink(k)
+            ? "Drag from the blue outlet to a green inlet"
+            : "Drag from a gold socket to a green one",
+        );
       return connect(id);
     }
     if (

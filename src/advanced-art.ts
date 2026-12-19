@@ -1,3 +1,5 @@
+import { drawWaterLink, fitting } from "./plumbing-art.ts";
+import { waterLink, inlet } from "./water-links.ts";
 import { current, beltMarks } from "./link-art.ts";
 import { surfaceProfile } from "./water-art.ts";
 import { carriesPower, defs, zones, type Part } from "./registry.ts";
@@ -172,6 +174,7 @@ export function special(
   const k = p.kind,
     d = defs[k],
     color = p.color ?? d.color;
+  if (inlet(k) || k === "funnel") return fitting(c, p, on);
   if (zones.includes(k) || k === "bubble") return field(c, p, t, color, frame);
   const {
     dot,
@@ -526,6 +529,8 @@ export function cables(
       const p = anchor(owner, link.from),
         q = ps[to] && anchor(ps[to], link.end);
       if (!q || run?.gone.has(i) || run?.gone.has(to)) return;
+      if (waterLink(type))
+        return drawWaterLink(c, owner, ps[to], link, run, reduced);
       const points = run?.chains.links.has(link)
         ? run.chains.points(link, ps)
         : undefined;

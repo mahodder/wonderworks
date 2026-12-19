@@ -37,12 +37,10 @@ export class Machines {
   lastHop = new Map<number, number>();
   grips = new Map<number, M.Constraint>();
   buckets = new Set<number>();
-  pumps: number[] = [];
   containers: number[] = [];
   targets: number[] = [];
   constructor(ps: Part[]) {
     ps.forEach((p, i) => {
-      if (p.kind === "pump") this.pumps.push(i);
       if (["bucket", "bin", "cart"].includes(p.kind)) this.containers.push(i);
       if (["cat", "claw", "mouse", "toy", "fish"].includes(p.kind))
         this.targets.push(i);
@@ -58,32 +56,6 @@ export class Machines {
     sound: (k: string, p: number, x?: number, mass?: number) => void,
   ) {
     this.focus.clear();
-    for (const i of this.pumps) {
-      if (!on[i] || tick % 12 !== 0) continue;
-      const b = bs[i],
-        p = ps[i],
-        s = Math.sin(b.angle),
-        c = Math.cos(b.angle);
-      const drop = Bodies.circle(
-        b.position.x - s * (p.h / 2 + 8),
-        b.position.y + c * (p.h / 2 + 8),
-        6,
-        {
-          density: 0.001,
-          restitution: 0.08,
-          friction: 0.02,
-          frictionAir: 0.002,
-        },
-      );
-      Body.setVelocity(drop, {
-        x: -s * 4 * (p.strength ?? 1),
-        y: c * 4 * (p.strength ?? 1),
-      });
-      drop.collisionFilter.category = 2;
-      this.drops.push(drop);
-      Composite.add(world, drop);
-      if (this.drops.length > 64) Composite.remove(world, this.drops.shift()!);
-    }
     for (const i of this.containers) {
       if (gone.has(i)) continue;
       if (this.buckets.has(i)) continue;

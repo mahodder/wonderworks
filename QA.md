@@ -65,3 +65,7 @@ Mute the game. Check Milo listening and batting yarn, the mouse approaching chee
 Aim two different laser colours through a glass block at a mirror. Check both contacts, disable one beam and check that only its colour disappears. Run a timer and bulb over water, pause, step and replay. Check that a rocket lights the rail beside it and that blast light fades after the explosive disappears. Repeat with reduced motion for steady reflections and no burst lighting.
 
 Compare shadows under a crate, open track and moving wheel in a small machine and a dense scene. Switch through all ten workshops in Play and check the ambient details stop on pause. Drop a steel ball into Water and send a raft along the surface. Seek back to the entry and check that the same splash appears. Try a pump above the pool. With Snap on, place, select, align, rotate and delete a plank, then undo once. Check reduced motion and Blueprint for clean guides without animated marks.
+
+## Water Works
+
+Run node tests/plumbing.mjs. Play Twin waterfalls and close either tap. Check the opposite stream continues. Pause, seek and replay the tap. In Catch and carry move the nozzle above the funnel and check Hint. Restore the lower outlet and check the candle goes out. Save, share and reload a machine with both kinds of water link. Check the Water Works chapter and three new stamps.

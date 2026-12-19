@@ -1,3 +1,4 @@
+import { waterLink, outlets, inlet, pipes } from "./water-links.ts";
 import { local } from "./builder.ts";
 import {
   defs,
@@ -9,9 +10,11 @@ import {
   type Part,
   type LinkType,
 } from "./registry.ts";
-import { pairOptions, possible, routesThrough } from "./graph.ts";
+import { pairOptions, targets, routesThrough } from "./graph.ts";
 import { btn } from "./icons.ts";
 export const names: Record<LinkType, string> = {
+  tube: "Water tube",
+  hose: "Flexible hose",
   wire: "Wire",
   rope: "Rope",
   chain: "Chain",
@@ -49,7 +52,7 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
       (k === "drive" && !drives.includes(p.kind))
     )
       continue;
-    if (!ps.some((q) => q !== p && possible(p, q, k))) continue;
+    if (!ps.some(targets(ps, p, k))) continue;
     body += btn(
       "link:" + k,
       k === "wire" ? "Cable" : "Link",
@@ -58,13 +61,24 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
           ? "Power wire"
           : "Signal wire"
         : names[k],
-      k === "wire" ? "wide mint" : "wide",
+      k === "wire" || waterLink(k) ? "wide mint" : "wide",
       true,
     );
   }
   if (!body.includes("button"))
     body =
       "<p>Add a second part first. Start wires at a power source or sensor. Mechanical links need at least one movable part.</p>";
+  if (!puzzle && (outlets(p.kind) || inlet(p.kind))) {
+    const tip =
+      p.kind === "nozzle"
+        ? "Start a tube or hose at a pump, funnel or fitting and choose this nozzle. Rotate it to aim."
+        : pipes(p).length >= outlets(p.kind)
+          ? "This outlet is connected. Remove a line below to change its destination."
+          : body.includes("Water tube")
+            ? "Choose a clear tube or a curvy hose. Drag from blue to green, or tap the next part."
+            : "Add a water nozzle or a fitting with a free inlet. To split a stream, connect a T-junction first.";
+    body = "<p>" + tip + "</p>" + (body.includes("button") ? body : "");
+  }
   if (sendsPower.includes(p.kind) && !carriesPower(p.kind))
     body +=
       "<p>A blue signal tells a device when to run. For a bulb or motor, also wire a battery to the device.</p>";
@@ -143,7 +157,9 @@ export function pairMenu(ps: Part[], ids: number[]) {
             " → " +
             label(target),
           "wide pairLink" +
-            (type === "wire" || type === "drive" ? " mint" : ""),
+            (type === "wire" || type === "drive" || waterLink(type)
+              ? " mint"
+              : ""),
           true,
         ),
       )
@@ -201,8 +217,10 @@ export function hints(
     c.setLineDash([]);
   }
   const highlighted = multi ? ids : new Set(members(ps, sel));
+  const accepts =
+    link && !waterLink(link) && ps[sel] && targets(ps, ps[sel], link);
   ps.forEach((p, i) => {
-    if (link && ps[sel] && i !== sel && possible(ps[sel], p, link)) {
+    if (accepts && accepts(p)) {
       c.beginPath();
       c.arc(p.x, p.y, 8 / z, 0, 7);
       c.fillStyle = "#067663";

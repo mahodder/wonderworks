@@ -22,6 +22,7 @@ export type Discovery = {
 // Keep these stable keys in the local profile. A player's board stays an
 // ordinary project, and each visit starts with a fresh, fully editable copy.
 const copy = (index: number) => structuredClone(examples[index].parts);
+import { waterMachines, twoStreams } from "./water-workshop.ts";
 export const discoveries: Discovery[] = [
   {
     id: "signal",
@@ -126,5 +127,58 @@ export const discoveries: Discovery[] = [
       }
       return false;
     },
+  },
+  {
+    id: "hose",
+    kind: "nozzle",
+    title: "Up the hill",
+    goal: "Make a pump send water up a hose to a higher nozzle.",
+    hint: "Select the low pump, choose Connect parts → Flexible hose and tap the nozzle.",
+    why: "A pump pushes water uphill. The nozzle turns that flow into a jet.",
+    start: () => [
+      part("pump", 155, 420),
+      part("nozzle", 765, 142),
+      { ...part("bucket", 765, 500), fixed: true },
+    ],
+    solved: (r) =>
+      r.parts.some(
+        (p) =>
+          p.kind === "pump" &&
+          p.links?.some(
+            (l) =>
+              l.type === "hose" &&
+              r.plumbing.delivered.has(l) &&
+              r.parts[l.to].kind === "nozzle" &&
+              r.parts[l.to].y < p.y,
+          ),
+      ),
+  },
+  {
+    id: "catch",
+    kind: "funnel",
+    title: "Borrow a waterfall",
+    goal: "Catch falling drops with a funnel and send them through a nozzle.",
+    hint: "Slide the funnel under the pump. Keep the nozzle below the wide mouth.",
+    why: "Gravity carries the collected water down to a lower outlet.",
+    start: () => {
+      const ps = structuredClone(waterMachines[1].parts);
+      ps[1].x = 300;
+      return ps;
+    },
+    solved: (r) => r.plumbing.gravityJets.size > 0,
+  },
+  {
+    id: "fork",
+    kind: "junction",
+    title: "Take turns",
+    goal: "Get water through both outlets of one T-junction.",
+    hint: "Select the junction. Connect a hose to the tap on the right as well.",
+    why: "The junction sends drops down each branch in turn. Each side gets half as many drops.",
+    start: () => {
+      const ps = structuredClone(waterMachines[0].parts);
+      ps[1].links!.pop();
+      return ps;
+    },
+    solved: twoStreams,
   },
 ];

@@ -1,3 +1,4 @@
+import { Plumbing } from "./plumbing.ts";
 import { withBeadSolver } from "./chain-solver.ts";
 import { buildWorld, removeBody } from "./world.ts";
 import { PartAnimation } from "./part-animation.ts";
@@ -46,6 +47,7 @@ export class Run {
   circuit: Circuit;
   trails: Trails;
   machines: Machines;
+  plumbing: Plumbing;
   fields: Fields;
   drums = new Map<number, Drum>();
   motors: Motors;
@@ -95,6 +97,7 @@ export class Run {
     this.power = new Power(parts);
     this.circuit = new Circuit(this.parts);
     this.machines = new Machines(this.parts);
+    this.plumbing = new Plumbing(this.parts);
     this.fields = new Fields(this.parts, gravity);
     this.sound = sound;
     sound = (...args) => this.sound(...args);
@@ -327,6 +330,7 @@ export class Run {
     this.power.tick(this, prev);
     this.science.prepare(this);
     this.actions.step(this);
+    this.plumbing.step(this);
     this.machines.step(
       this.engine.world,
       parts,

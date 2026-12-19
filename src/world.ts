@@ -76,7 +76,7 @@ export function buildWorld(
     });
     Body.setAngle(b, rad(a));
     restoreMotion(b, p);
-    if (kind === "mesh") b.collisionFilter.mask = 0xffffffff ^ 2;
+    if (kind === "mesh" || kind === "funnel") b.collisionFilter.mask = 0xffffffff ^ 2;
     if (kind === "waterwheel") b.frictionAir = 0.00075;
     if (kind === "flywheel") b.frictionAir = 0.00005;
     b.plugin.index = i;

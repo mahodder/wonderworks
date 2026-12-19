@@ -246,7 +246,16 @@ export const tips: Record<string, string> = {
     "Start two ropes here, one to each movable load. Or connect two pulleys by rope and hang a load from each. The heavier load pulls the lighter one up.",
   magnet:
     "Pulls steel more strongly up close. Reverse to push instead. Unpin the magnet to see both move.",
-  pump: "Releases drops from the nozzle. Rotate to aim or wire a timer to pulse.",
+  pump: "Sprays drops on its own. Place a nozzle, then select the pump and choose Connect parts → Water tube or Flexible hose. Tap the nozzle.",
+  nozzle:
+    "Start a tube or hose at the pump and tap this nozzle. Rotate the narrow end to aim the jet. Try Jet speed under Advanced.",
+  funnel:
+    "Catch falling drops in the wide end. Connect the funnel to a nozzle lower down. To go uphill, use a pump.",
+  tap: "Connect a pump to the tap, then the tap to a nozzle. Tap the red handle during Play. In line with the pipe means open. Try half flow in Advanced.",
+  junction:
+    "Connect one tube in and two out. Drops take turns going left and right. Connect the left branch first.",
+  elbow:
+    "Connect a tube to the top. Water turns and comes out of the side. Add another tube there to steer the route.",
   claw: "Grabs a loose load below it. Raise Grip strength for heavier cargo. Switch off to release.",
   cat: "Wake Milo with a bump or nearby music. Try a mouse or loose yarn for a chase.",
   mouse: "Moves toward the first piece of cheese on the board.",

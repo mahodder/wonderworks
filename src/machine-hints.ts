@@ -288,6 +288,37 @@ export function machineHint(
     const power = powerHint(r);
     if (power) return power;
   }
+  for (const target of r.plumbing.blocked)
+    return {
+      target,
+      title: "The tap is closed",
+      advice: "Tap the red handle during Play to let water through.",
+    };
+  for (const target of r.plumbing.uphill)
+    if (!r.gone.has(target))
+      return {
+        target,
+        title: "The outlet is too high",
+        advice:
+          "Lower this outlet below the funnel, or start the tube at a pump to push water uphill.",
+      };
+  if (r.ticks >= 120) {
+    for (const target of r.plumbing.dry)
+      if (!r.gone.has(target))
+        return {
+          target,
+          title: "This inlet needs water",
+          advice:
+            "Reset, select a pump or a fitting with a free outlet, then choose Connect parts → Water tube and tap this part.",
+        };
+    for (const target of r.plumbing.funnels)
+      if (!r.gone.has(target) && !r.plumbing.caught.has(target))
+        return {
+          target,
+          title: "The funnel is dry",
+          advice: "Try moving the wide end under a stream of falling drops.",
+        };
+  }
   for (const [i, board] of r.circuit.programs) {
     if (r.gone.has(i)) continue;
     if (!r.parts[i].links?.some((l) => l.type === "wire" && !r.gone.has(l.to)))

@@ -95,6 +95,8 @@ export class Circuit {
         case "cell":
           // Power updates the reservoir after sampling all previous inputs.
           return prev[i];
+        case "tap":
+          return this.toggles.has(i) === !!p.reverse;
         case "switch":
         case "button": {
           const down =

@@ -1,3 +1,4 @@
+import { validWaterLinks } from "./water-links.ts";
 import { readProgram, starter } from "./program.ts";
 import { readCover, sourceTitle } from "./inventions.ts";
 import { rules } from "./custom.ts";
@@ -59,7 +60,7 @@ export function decode(raw: string): Design {
       ? obj.frame
       : undefined;
   const board = dimensions(!!obj.portrait, scale, frame);
-  const parts = obj.parts.map((p: Part, i: number) => {
+  const parts: Part[] = obj.parts.map((p: Part, i: number) => {
     if (!isPartKey(p.kind) || ![p.x, p.y, p.w, p.h, p.a].every(Number.isFinite))
       invalid();
     const q: Part = {
@@ -105,6 +106,10 @@ export function decode(raw: string): Design {
           k === "bounce" || k === "friction" ? 0 : 0.1,
           k === "delay" ? 30 : k === "bounce" || k === "friction" ? 1 : 4,
         );
+    if (q.kind === "nozzle" && q.strength !== undefined)
+      q.strength = Math.min(2, q.strength);
+    if (q.kind === "tap" && q.strength !== undefined)
+      q.strength = Math.min(1, q.strength);
     if (
       q.kind === "motor" &&
       (p.stopMode === "coast" ||
@@ -165,6 +170,8 @@ export function decode(raw: string): Design {
         }: Link) => {
           if (
             ![
+              "tube",
+              "hose",
               "chain",
               "wire",
               "hinge",
@@ -201,6 +208,7 @@ export function decode(raw: string): Design {
     bound(q, board);
     return q;
   });
+  if (!validWaterLinks(parts)) invalid();
   const cover = readCover(obj.cover),
     remixOf = sourceTitle(obj.remixOf);
   return {

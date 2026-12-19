@@ -149,6 +149,11 @@ const catalog = {
   pulley: define("Machines", "Pulley", 70, 70, "#d69032", 2, 0.15, 0.58, true, true),
   claw: define("Machines", "Claw", 88, 67, "#fb9a43", 2, 0.12, 0.37, true),
   pump: define("Effects", "Water pump", 76, 58, "#279ab9", 2, 0.15, 0.2, true),
+  funnel: define("Effects", "Funnel", 112, 72, "#29bcb6", 1, 0.08, 0.22, true),
+  elbow: define("Effects", "Elbow joint", 64, 64, "#42bada", 2, 0.1, 0.22, true),
+  junction: define("Effects", "T-junction", 94, 60, "#42bada", 2, 0.1, 0.22, true),
+  tap: define("Effects", "Water tap", 100, 62, "#e84f42", 2, 0.1, 0.22, true),
+  nozzle: define("Effects", "Water nozzle", 52, 70, "#38a7d9", 2, 0.1, 0.22, true),
   bucket: define("Effects", "Bucket", 108, 96, "#398dc9", 1, 0.09, 0.45),
   pipe: define("Effects", "Pipe", 170, 72, "#98becd", 2, 0.01, 0.02, true),
   sticky: define("Effects", "Sticky pad", 136, 22, "#b7e65c", 1.7, 0, 1, true),
@@ -274,7 +279,15 @@ export function part(
 export const rad = (a: number) => (a * Math.PI) / 180;
 
 export type LinkType =
-  "chain" | "wire" | "rope" | "coil" | "rod" | "hinge" | "drive";
+  | "tube"
+  | "hose"
+  | "chain"
+  | "wire"
+  | "rope"
+  | "coil"
+  | "rod"
+  | "hinge"
+  | "drive";
 export type Link = {
   belt?: "open" | "crossed";
   from?: number;
@@ -323,6 +336,7 @@ export const drives: string[] = [
   "swing",
 ] satisfies PartKey[];
 export const tappable: string[] = [
+  "tap",
   "switch",
   "button",
   "plunger",

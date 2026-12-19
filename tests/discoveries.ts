@@ -16,6 +16,15 @@ function solves(goal: Discovery, ps: Part[], tap = -1) {
   return false;
 }
 const solutions: Record<string, (ps: Part[]) => number | void> = {
+  hose: (ps) => {
+    ps[0].links = [{ type: "hose", to: 1 }];
+  },
+  catch: (ps) => {
+    ps[1].x = ps[0].x;
+  },
+  fork: (ps) => {
+    ps[1].links!.push({ type: "hose", to: 3 });
+  },
   signal: (ps) => {
     ps[2].links = [{ type: "wire", to: 1 }];
   },

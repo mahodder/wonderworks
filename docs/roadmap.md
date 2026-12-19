@@ -2,7 +2,7 @@
 
 **Give builders more ways to surprise themselves with the parts they already have.** Keep Creative Workshop open for free play. A drum can make music, act as a switch and send a ball bouncing into the next part of a machine.
 
-WonderWorks has 160 parts, 70 puzzles, 34 editable examples, six Discovery Book challenges, seven Invention Challenges and ten workshops. Keep every tool available to builders aged 8–14.
+WonderWorks has 165 parts, 75 puzzles, 38 editable examples, nine Discovery Book challenges, seven Invention Challenges and ten workshops. Keep every tool available to builders aged 8–14.
 
 ## Next playtest
 
@@ -12,7 +12,7 @@ Open **Example Machines → Quack & Roll Remix**. A duck hits a drum. The drum a
 
 ## What follows
 
-Try water and electricity next. Could a splash across two contacts ring a bell, then stop when a jet blows the drops away? Start with one clear reaction a builder can repeat. Other ideas include animals interrupting a machine, bursts spinning gears, magnets moving more toys and machines making music.
+Water Works now connects pumps, fittings and nozzles. Try a tank with a changing level next, then water and electricity. Could a splash across two contacts ring a bell, then stop when a jet blows the drops away? Start with one clear reaction a builder can repeat. Other ideas include animals interrupting a machine, bursts spinning gears, magnets moving more toys and machines making music.
 
 Keep useful surprises when children can see what caused them and make them happen again. Keep experiments editable and avoid new controls when position, angle or timing can do the job.
 

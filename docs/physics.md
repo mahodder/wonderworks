@@ -3,7 +3,7 @@ Use a fixed timestep for reproducibility. Never write simulation transforms back
 
 Run advances at 120 ticks per simulated second, using nine position and seven velocity iterations. The frame accumulator caps wall-clock catch-up at 80 ms. Stars use simulated ticks. The four perimeter walls are static. Puzzle gravity always uses the default value.
 
-[How parts interact](interactions.md) is the cross-reference for all 160 keys, tuning rules, experiments and future additions. Density and geometry set mass and inertia. Air drag varies with size and Weight. Axle centres remain fixed. Vehicles require support. Conveyors use top-face contact. Magnetic force tapers with distance and free bodies receive reaction forces. Air jets reach 260 units and check fixed blockers.
+[How parts interact](interactions.md) is the cross-reference for all 165 keys, tuning rules, experiments and future additions. Density and geometry set mass and inertia. Air drag varies with size and Weight. Axle centres remain fixed. Vehicles require support. Conveyors use top-face contact. Magnetic force tapers with distance and free bodies receive reaction forces. Air jets reach 260 units and check fixed blockers.
 
 Contact events use closing speed at the point of impact, including spin. Glass uses a mass-weighted threshold. Balloon and bubble skins use half-speed thresholds of 2.5 and 0.6 respectively. Removed parts remain in the design. Basket capture checks a body's centre in local coordinates. A goal latches on first success.
 
@@ -112,3 +112,9 @@ A belt turns the drum inside the winch housing. The belt ratio uses the housing 
 For taut direct ropes, the toy load estimate adds each attached body’s mass times the component of gravity along its line times spool radius. Slack and cut lines contribute nothing. A motor supplies 240 game units of torque times its Torque setting and voltage factor. Both values are scaled by their signed shaft ratios before comparison. Excess lifting demand stops the train with Overload. This estimate excludes friction, impacts and indirect loads such as cargo resting on a platform. A coasting shaft can unwind under gravity. Brake arrests the shaft and Lock holds it immediately.
 
 The first rope to reach a configured limit stops all linked drums in that direction. A line starting outside the interval can move back toward it without jumping. A wire to a belted winch holds the drive while low. The housing stays fixed by default.
+
+## Water Works
+
+An active pump sends one drop every 12 ticks. Lines carry up to 2048 drops in total without pulling parts or colliding with scenery. Each trip uses the curve length at departure and pump strength. The hose hangs lower and follows moving ends. A T sends alternating drops down two connected branches or all drops through a single connection. A closed tap blocks arrivals while water beyond it keeps travelling. Flow × passes a fraction of incoming drops. Blocked drops are discarded, with no pressure buildup.
+
+The wide half of a funnel collects inward-moving drops. A funnel outlet must discharge below the catch height. A pump can drive an uphill route. Free ends spray physical drops within the original 64-body limit. Nozzles give a faster jet, adjustable under Advanced. Pools and bucket fill rules are unchanged.

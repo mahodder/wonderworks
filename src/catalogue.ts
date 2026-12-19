@@ -80,6 +80,12 @@ export function catalogue(
               controller:
                 "robot robotics automation program sequence code computer",
               robot: "robotics automation programmable",
+              pump: "water tube hose plumbing",
+              nozzle: "water tube hose plumbing jet",
+              elbow: "water tube hose plumbing bend",
+              junction: "water tube hose plumbing split",
+              tap: "water tube hose plumbing valve",
+              funnel: "water tube hose plumbing collect",
               popgun: "revolver gun pistol",
               laser: "lazer optics",
               filter: "color optical",

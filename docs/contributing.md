@@ -12,7 +12,7 @@ Run node tests/construction.mjs after building. It opens the standalone file, wi
 
 Run `node tests/awards.mjs` after building to check chapter navigation, tablet card layouts, a three-star win, saved progress and challenge records. An optional path prefix saves screenshots. tests/awards.ts checks the scoring thresholds, chapter completion and custom puzzles.
 
-Run node tests/book.mjs for the six pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
+Run node tests/book.mjs for the nine pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
 
 Run `node tests/discovery.mjs` after building for the air solution and the red and blue switches on desktop and tablet. An optional argument gives the screenshot path prefix. tests/experiments.ts checks portable copies, water, air, replay and restoring white light.
 
@@ -86,3 +86,5 @@ Run tests/winch.ts through npm test, then node tests/winch.mjs after packaging. 
 Run tests/properties.ts with npm test and node tests/properties.mjs after building. Check a tablet, cancel, undo, reduced motion and retained connections. Check that changing a preview never starts the board.
 
 Run `node tests/play.mjs` after building to check Milo and Heavy lifting, optional hints, keyboard and touch, original example IDs, seeking, the winch shortcut, Undo and draft isolation. Pass a Milo screenshot path as an optional argument. tests/interactions.ts checks both ways to shelter the candle. tests/machine-hints.ts checks the feedback, including when it should stay quiet, and solves Heavy lifting with one spool edit. Keep the discovery questions in [the interaction audit](interaction-audit.md) in sync with part changes.
+
+Run node tests/plumbing.mjs after packaging for hose dragging, the Discovery stamp, a locked puzzle, tap input, tablet views and challenge search. tests/plumbing.ts covers replay, flow, import, custom stock and graph edits. See water-links.ts, plumbing.ts, plumbing-art.ts and water-workshop.ts.

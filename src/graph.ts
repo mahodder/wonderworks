@@ -1,3 +1,4 @@
+import { inlet, outlets, pipes, waterLink, occupied } from "./water-links.ts";
 import {
   drives,
   generates,
@@ -12,6 +13,8 @@ import {
 import { bound } from "./builder.ts";
 
 export function possible(p: Part, q: Part, type: LinkType) {
+  if (waterLink(type))
+    return p !== q && inlet(q.kind) && pipes(p).length < outlets(p.kind);
   if (p.kind === "pulley" && type === "rope")
     return !q.fixed || q.kind === "pulley";
   if (type === "chain" || type === "rope") return true;
@@ -35,6 +38,10 @@ export function possible(p: Part, q: Part, type: LinkType) {
     return drives.includes(p.kind) && (!q.fixed || q.kind === "winch");
   return !p.fixed || !q.fixed;
 }
+export function targets(ps: Part[], p: Part, type: LinkType) {
+  const used = waterLink(type) ? occupied(ps, p) : undefined;
+  return (q: Part) => p !== q && !used?.has(q) && possible(p, q, type);
+}
 // A rope has to start at the drum or pulley to wind or share its length.
 // Wires and belts may have two meaningful directions. A rod needs only one.
 export function pairOptions(ps: Part[], ids: number[]) {
@@ -49,6 +56,8 @@ export function pairOptions(ps: Part[], ids: number[]) {
   const exists = (i: number, j: number, k: LinkType) =>
     ps[i].links?.some((l) => l.to === j && l.type === k);
   for (const type of [
+    "tube",
+    "hose",
     "wire",
     "drive",
     "rope",
@@ -57,7 +66,7 @@ export function pairOptions(ps: Part[], ids: number[]) {
     "rod",
     "hinge",
   ] as const) {
-    const directed = type === "wire" || type === "drive";
+    const directed = waterLink(type) || type === "wire" || type === "drive";
     if (!directed && (exists(a, b, type) || exists(b, a, type))) continue;
     const winding = (i: number) => ["winch", "pulley"].includes(ps[i].kind);
     const sources =
@@ -65,7 +74,7 @@ export function pairOptions(ps: Part[], ids: number[]) {
     for (const source of sources) {
       const target = source === a ? b : a;
       if (
-        !possible(ps[source], ps[target], type) ||
+        !targets(ps, ps[source], type)(ps[target]) ||
         exists(source, target, type)
       )
         continue;

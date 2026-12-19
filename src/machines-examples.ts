@@ -689,7 +689,8 @@ export const solarRecharge = {
     p("lamp", 155, 410, 0, 106, 137),
   ],
 };
-examples.push(solarRecharge);
+import { waterMachines } from "./water-workshop.ts";
+examples.push(solarRecharge, ...waterMachines);
 
 export const experiments = [
   patrolExperiment,

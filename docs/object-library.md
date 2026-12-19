@@ -44,6 +44,11 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Effects | Toy car | car | 104 × 52 | No | 0.00085 | 0.11 | 0.04 |
 | Effects | Bubble | bubble | 40 × 40 | No | 0.00005 | 0.74 | 0.01 |
 | Effects | Water pump | pump | 76 × 58 | Yes | 0.002 | 0.15 | 0.2 |
+| Effects | Funnel | funnel | 112 × 72 | Yes | 0.001 | 0.08 | 0.22 |
+| Effects | Elbow joint | elbow | 64 × 64 | Yes | 0.002 | 0.1 | 0.22 |
+| Effects | T-junction | junction | 94 × 60 | Yes | 0.002 | 0.1 | 0.22 |
+| Effects | Water tap | tap | 100 × 62 | Yes | 0.002 | 0.1 | 0.22 |
+| Effects | Water nozzle | nozzle | 52 × 70 | Yes | 0.002 | 0.1 | 0.22 |
 | Effects | Bucket | bucket | 108 × 96 | No | 0.001 | 0.09 | 0.45 |
 | Effects | Pipe | pipe | 170 × 72 | Yes | 0.002 | 0.01 | 0.02 |
 | Effects | Sticky pad | sticky | 136 × 22 | Yes | 0.0017 | 0 | 1 |
@@ -167,7 +172,7 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Power | Voltmeter | voltmeter | 100 × 84 | Yes | 0.002 | 0.12 | 0.3 |
 | Power | Ammeter | ammeter | 100 × 84 | Yes | 0.002 | 0.12 | 0.3 |
 
-Wire, rope, chain, spring, hinge, rod and drive belt are connections between parts. Select the first part and press the cable icon. To remove a connection, open the same menu at its source.
+Water tube, flexible hose, wire, rope, chain, spring, hinge, rod and drive belt are connections between parts. Select the first part and press the cable icon. To remove a connection, open the same menu at its source.
 
 The magnifier searches the display name, internal key and group. Favorites affect tray order only. Captured motion is optional on movable parts. For parts saved from a paused copy, Properties offers Start at rest to clear that motion.
 

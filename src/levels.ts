@@ -181,4 +181,10 @@ initial.push(
   },
 );
 
-export const levels: Puzzle[] = [...initial, ...campaign, ...labs];
+import { waterPuzzles } from "./water-workshop.ts";
+export const levels: Puzzle[] = [
+  ...initial,
+  ...campaign,
+  ...labs,
+  ...waterPuzzles,
+];

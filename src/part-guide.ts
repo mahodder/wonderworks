@@ -1,3 +1,4 @@
+import { inlet, outlets } from "./water-links.ts";
 import {
   manualControl,
   carriesPower,
@@ -25,6 +26,12 @@ export function partGuide(
   const draw = () => {
     const d = defs[current];
     const links = [
+      inlet(current) ? "Water inlet" : "",
+      outlets(current)
+        ? outlets(current) === 2
+          ? "Two water outlets"
+          : "Water outlet"
+        : "",
       sendsPower.includes(current)
         ? carriesPower(current)
           ? "Sends power"
@@ -61,7 +68,7 @@ export function partGuide(
  <img src="${images[k]}" alt=""><span><strong>${defs[k].name}</strong><span id="idea-${k}">${text}</span></span>${icon("ChevronRight")}</button>`,
    )
    .join("")}
- <details><summary>How do I connect parts?</summary><p>In Creative Workshop, place both parts. Select the starting part and tap the cable button. Choose a connection, then tap a green target. For a wire, start at the part that sends power. For a drive belt, start at the turning wheel.</p></details>
+ <details><summary>How do I connect parts?</summary><p>In Creative Workshop, place both parts. Select the starting part and tap the cable button. Choose a connection, then tap a green target. For a wire, start at the part that sends power. For a drive belt, start at the turning wheel. For a Water tube or Flexible hose, start at a pump, funnel or fitting with a free outlet.</p></details>
  ${choose ? '<button class="wide mint" data-place>' + icon("Plus") + "<span>Use " + d.name + "</span></button>" : ""}`;
     dialog.scrollTop = 0;
     if (dialog.open) dialog.querySelector("h2")!.focus({ preventScroll: true });
