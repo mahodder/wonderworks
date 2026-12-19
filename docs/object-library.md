@@ -78,6 +78,8 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Power | Pressure plate | plate | 125 × 22 | Yes | 0.002 | 0.02 | 0.8 |
 | Power | Program board | controller | 136 × 88 | Yes | 0.002 | 0.12 | 0.4 |
 | Power | Timer | timer | 64 × 64 | Yes | 0.002 | 0.2 | 0.4 |
+| Power | Water contact | watercontact | 86 × 46 | Yes | 0.001 | 0.1 | 0.3 |
+| Power | Water level sensor | levelsensor | 78 × 44 | Yes | 0.001 | 0.1 | 0.3 |
 | Power | Motion sensor | sensor | 74 × 42 | Yes | 0.002 | 0.1 | 0.3 |
 | Power | Light bulb | lamp | 60 × 78 | Yes | 0.001 | 0.12 | 0.4 |
 | Power | Speaker | speaker | 70 × 68 | Yes | 0.001 | 0.15 | 0.45 |
@@ -207,3 +209,5 @@ Pair optical fibre ends on the same channel (1–8). Each consecutive pair on a 
 Use a voltmeter after a transformer to see the multiplier. Try a resistor upstream of a fuse to reduce the current. Reset restores a blown fuse. Touching copper strips, steel beams and steel balls carry power. Use the generator to drive a motor or charge a rechargeable battery.
 
 Set Starting water on tanks, fillable pools and both bucket types. Tanks and fillable pools have one bottom outlet for a tube or hose and a separate Overflow tube. Tap during Play to toggle the bottom outlet. Advanced controls change drain speed and overflow side. Use Pour left on a tipping bucket to reverse its swing.
+
+Keep these experiments in the game. Connect Battery → Water contact → Light bulb and aim a pump at the copper pads. A Water level sensor sends a signal to a bell when the water reaches the centre. Choose Signal when water is below the marker for the opposite response. A pump with a signal wire needs a power wire too. For independent Auto-fill, connect a pump directly to a tank or fillable pool. Start and stop levels are under Advanced.

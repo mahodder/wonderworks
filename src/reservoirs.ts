@@ -18,7 +18,7 @@ function retained(p: Part) {
   return slope <= 1 ? 1 - slope / 2 : 0.5 / slope;
 }
 
-function filledPool(p: Part, fraction: number) {
+export function filledPool(p: Part, fraction: number) {
   const w = p.w - 24,
     h = p.h - 12,
     offset = p.flip ? 6 : -6,

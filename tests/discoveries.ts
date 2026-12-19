@@ -16,6 +16,18 @@ function solves(goal: Discovery, ps: Part[], tap = -1) {
   return false;
 }
 const solutions: Record<string, (ps: Part[]) => number | void> = {
+  rainlight: (ps) => {
+    ps[3].x = 495;
+  },
+  watermark: (ps) => {
+    ps[2].x = 493;
+  },
+  autofill: (ps) => {
+    ps[0].autoFill = true;
+  },
+  lowwater: (ps) => {
+    ps[2].reverse = true;
+  },
   empty: () => 0,
   spill: (ps) => {
     ps[1].links = [{ type: "overflow", to: 2 }];

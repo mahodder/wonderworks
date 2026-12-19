@@ -162,6 +162,30 @@ function powerHint(r: Run): MachineHint | undefined {
   for (const [i, p] of r.parts.entries()) {
     if (r.gone.has(i)) continue;
     const k = p.kind;
+    if (r.waterControls.missing.has(i))
+      return {
+        target: i,
+        title: "Auto-fill needs a tank",
+        advice:
+          "Reset and run a tube or hose straight from this pump to a Water tank or Fillable pool.",
+      };
+    if (k === "levelsensor" && !r.waterControls.inside.has(i))
+      return {
+        target: i,
+        title: "The marker is outside the water container",
+        advice:
+          "Move the centre of the sensor inside the walls of a tank or pool.",
+      };
+    if (
+      k === "watercontact" &&
+      p.links?.some((l) => l.type === "wire") &&
+      !r.circuit.sources[i].length
+    )
+      return {
+        target: i,
+        title: "The pads need power",
+        advice: "Connect a gold wire from a battery to this Water contact.",
+      };
     if (electricLoad(k) && r.power.missingSupply(i))
       return {
         target: i,
@@ -304,6 +328,19 @@ export function machineHint(
           "Move this outlet lower than the water feeding it. A pump can push water uphill.",
       };
   if (r.ticks >= 120) {
+    for (const [target, p] of r.parts.entries())
+      if (
+        p.kind === "watercontact" &&
+        !r.gone.has(target) &&
+        !r.waterControls.wet.has(target) &&
+        p.links?.some((l) => l.type === "wire")
+      )
+        return {
+          target,
+          title: "The pads are dry",
+          advice:
+            "Aim a pump at the drop between the pads, or move the contact below the waterline.",
+        };
     for (const [target, s] of r.reservoirs.stores) {
       const p = r.parts[target];
       if (!reservoir(p.kind) || r.gone.has(target)) continue;

@@ -90,6 +90,8 @@ We prioritised reactions that children can predict from the objects themselves a
 | Pressure plate (`plate`) | Place it face up on a route. A loose part resting on top keeps the signal on until it moves away. | Will a tiny marble press it? | Compare a passing ball and a parked crate. |
 | Program board (`controller`) | Wire this board to a Wind-up bot or a battery-powered bulb. Tap Program to change the steps. For Until signal, wire a battery through a button to the board, or use a sensor. | How does the bot know when to turn? | Move one sensor closer and compare the two trips. |
 | Timer (`timer`) | Alternates between off and on. Delay sets the length of each half-cycle. | How can I make a beat? | Flash the next beat on the face. |
+| Water contact (`watercontact`) | Splash the two pads to pass battery power to a bulb in the game. | Does the water supply energy? | Disconnect the battery. |
+| Water level sensor (`levelsensor`) | Move the centre mark inside a tank to choose the signal height. | Can a low level start a pump? | Choose the low-water option and add battery power to the pump. |
 | Motion sensor (`sensor`) | Detects movable parts in front of the lens. Rotate the lens to change its view. | Which side can see the car? | Show the sensing area while placing. |
 | Light bulb (`lamp`) | Wire a battery to the bulb. Add a blue wire from a timer to make it blink. Less voltage makes the bulb dimmer. | Why is the bulb dark? | Trace the first unpowered wire. |
 | Speaker (`speaker`) | Wire a battery and a timer to this speaker. Each new pulse plays a sound. Lower the voltage for a quieter sound. | What makes it play again? | Compare a timer and steady power. |
@@ -143,7 +145,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | T-junction (`junction`) | Connect two outlets to share the drops. | Does the pump make twice as much water? | Count both streams at quarter speed. |
 | Water tap (`tap`) | Tap the handle in Play to stop water. | Why are drops still coming out? | Compare long and short hoses after closing the tap. |
 | Water nozzle (`nozzle`) | Aim the narrow end. | Can I turn the wheel backwards? | Move the jet across the axle. |
-| Water pump (`pump`) | Spray drops or send water through a tube or hose. | Can falling drops put out a flame? | Use the new puff to show the wick went out. |
+| Water pump (`pump`) | Spray drops or use Auto-fill with a tube or hose straight to a tank. | Will the pump restart? | Open the tank drain and watch the gauge. |
 | Bucket (`bucket`) | Catch drops to add weight, or dip the rim in Water. Tilt to pour. | Can I catch drops while swinging? | Try a rope on a loose bucket. |
 | Pipe (`pipe`) | Line up the open ends with a moving part. Only objects narrower than the inside fit. | What fits through a narrow tube? | Compare a marble and a beach ball. |
 | Sticky pad (`sticky`) | Lay this pad across the end of a route. A strong pull or heavy impact can overcome its grip. | Will a hard hit break the bond? | Show the instant of release. |

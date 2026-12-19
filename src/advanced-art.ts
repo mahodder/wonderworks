@@ -163,6 +163,52 @@ function field(
   }
 }
 
+function probe(c: C, p: Part, on: boolean, wet: boolean) {
+  const d = defs[p.kind],
+    {
+      box,
+      screw,
+      dot,
+      steel,
+      brass,
+      enamel,
+      stroke,
+      shape,
+      cream,
+      recess,
+      ink,
+      line,
+    } = palette(c, p.color ?? d.color);
+  c.scale(p.w / d.w, p.h / d.h);
+  const half = d.w / 2;
+  box(-half + 1, -20, d.w - 2, 40, 10, steel(-20, 40), 2);
+  box(-half + 4, -17, d.w - 8, 34, 8, enamel(-17, 34), 1.5);
+  box(-half + 8, -13, d.w - 16, 26, 6, recess, 1.5);
+  if (p.kind === "watercontact") {
+    for (const side of [-1, 1]) {
+      box(side * 21 - 9, -11, 18, 22, 4, brass(-11, 22), 1.5);
+      screw(side * 21, 0, 4);
+    }
+    if (wet) line(-14, 0, 14, 0, "#6dfaff", 6);
+    shape("M0 -10 Q-14 8 0 10 Q14 8 0 -10Z", wet ? "#42dfff" : "#57748e", 1.5);
+    stroke("M-3 2Q-3 5 0 6", cream, 1.8);
+  } else {
+    for (const side of [-1, 1]) {
+      line(side * 30, 0, side * 15, 0, cream, 3);
+      line(side * 26, -6, side * 26, 6, cream, 2);
+    }
+    dot(0, 0, 13, brass(-13, 26), 2);
+    dot(0, 0, 10, wet ? "#3ee7ff" : cream, 1);
+    c.save();
+    c.scale(1, p.reverse ? -1 : 1);
+    stroke("M-5 1L0 -5L5 1M0 -5V6", ink, 3);
+    c.restore();
+  }
+  box(-13, -22, 26, 8, 4, recess, 1.5);
+  if (on) line(-8, -18, 8, -18, "#79ffac", 5);
+  else dot(0, -18, 2.5, "#f06a51");
+}
+
 export function special(
   c: C,
   p: Part,
@@ -175,6 +221,8 @@ export function special(
   const k = p.kind,
     d = defs[k],
     color = p.color ?? d.color;
+  if (k === "watercontact" || k === "levelsensor")
+    return probe(c, p, on, !!count);
   if (reservoir(k) || k === "tipper" || k === "drain")
     return vesselArt(c, p, on, charge);
   if (k === "bucket") liquid(c, p, charge);
@@ -303,6 +351,10 @@ export function special(
       screw(s * 29, -20, 3.3);
       for (let i = 0; i < 3; i++)
         box(s * 27 - 5, -11 + i * 6, 10, 3, 1, recess);
+    }
+    if (p.autoFill) {
+      box(-14, 17, 28, 12, 4, recess, 1.5);
+      label("AUTO", 0, 23, 9, on ? "#72ffba" : cream, 26);
     }
     dot(0, -7, 19, gold, 2);
     dot(0, -7, 15, cream, 1.6);

@@ -26,7 +26,7 @@ invention-view.ts draws the thumbnail from editable parts, cables and board dime
 
 ## Discovery Book
 
-discoveries.ts defines thirteen stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
+discoveries.ts defines seventeen stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
 
 The optional discoveries array in the v1 profile stores only earned keys. Missing or malformed lists default to empty. A failed write leaves the published list untouched and shows an unsaved notice. Drafts, saved designs and WW1 exports have no progress or goal data. Resuming a draft opens free play. No manual migration is needed.
 
@@ -196,3 +196,9 @@ Run owns Plumbing. Each tick it advances previous trips, catches drops and sampl
 Run also owns Reservoirs. It accepts tube arrivals and collects free drops once, updates stored amounts, mass and tipping cycles, then supplies filled regions to buoyancy, swimmers and water-sensitive toys. The waterline calculation in water.ts is shared with reservoir-art.ts. water-storage.ts adds levels 76–80, example indices 38–41 and four Discovery Book pages.
 
 Version 1 stores only the design. Optional initialWater is a percentage, open defaults to false and drainRate defaults to 15 drops per second (1–30). Each tank or basin allows one bottom connection and one overflow. Existing Water areas keep their fixed level and buckets start empty by default. No profile or save migration is needed. Reset and paused copies start from the configured water amount. A paused copy returns a tipping bucket to its resting angle. Replay reconstructs drain taps and spills.
+
+## Water controls
+
+Run owns WaterControls. After Circuit.tick, probes sample water and Auto-fill checks the direct destination and drops in flight. Power.tick gates the supply before balancing loads. WaterControls.record tracks starts and alarms for goals. Plumbing then advances the drops. Sensors use the same waterline as reservoir-art.ts. water-lab.ts appends levels 81–85, examples 42–45 (zero-based) and four stable Discovery IDs.
+
+Version 1 and WW1 keep the existing wire, tube and hose endpoints. The new keys are watercontact and levelsensor. The sensor uses reverse for low-water mode. Optional pump fields autoFill, startAt and stopAt default to false, 35 and 75. Import keeps at least five percentage points between limits, with stopAt taking priority. Old pumps still run as before. No migration is needed. Wet timers, alarms and pump cycles are local to each Run and are rebuilt by replay.

@@ -1,3 +1,4 @@
+import { pumpLimits } from "./water-controls.ts";
 import {
   vesselMinimum,
   reservoir,
@@ -78,6 +79,18 @@ export function decode(raw: string): Design {
       fixed: !!p.fixed,
     };
     if (defs[p.kind].round) q.h = q.w = Math.min(200, q.w);
+    if (q.kind === "pump") {
+      if (p.autoFill === true) q.autoFill = true;
+      const { low, high } = pumpLimits({
+        ...q,
+        startAt: Number.isFinite(p.startAt) ? p.startAt : undefined,
+        stopAt: Number.isFinite(p.stopAt) ? p.stopAt : undefined,
+      });
+      if (Number.isFinite(p.startAt) || Number.isFinite(p.stopAt)) {
+        q.startAt = low;
+        q.stopAt = high;
+      }
+    }
     if (q.kind === "battery") {
       if (Number.isFinite(p.initialCharge))
         q.initialCharge = clamp(p.initialCharge!, 0, 100);

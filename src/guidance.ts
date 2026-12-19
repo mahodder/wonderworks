@@ -253,7 +253,11 @@ export const tips: Record<string, string> = {
     "Place the grate under falling drops or connect a tube from a higher tank. Water leaves the machine here.",
   tipper:
     "Fill the bucket until it tips and pours. Leave room on the right for the splash. Choose Pour left under Advanced to switch sides.",
-  pump: "Sprays drops on its own. Place a nozzle, then select the pump and choose Connect parts → Water tube or Flexible hose. Tap the nozzle.",
+  watercontact:
+    "Wire a battery to the contact and the contact to a bulb. Aim drops between the copper pads to turn the bulb on. Try this only in the game.",
+  levelsensor:
+    "Put the centre marker inside a tank. Wire it to a bell. Move it higher to make the bell ring later. Choose Signal when water is below the marker to refill instead.",
+  pump: "Sprays drops on its own. Connect a tube to a nozzle or tank. For a tank, try Auto-fill in Properties. A blue signal wire needs a gold power wire too.",
   nozzle:
     "Start a tube or hose at the pump and tap this nozzle. Rotate the narrow end to aim the jet. Try Jet speed under Advanced.",
   funnel:

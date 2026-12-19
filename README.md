@@ -8,6 +8,17 @@ With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `
 
 ## Water Works
 
+Open **Example Machines → Refill station** and press Play. Watch the tank fill, ring the bell and drain. Can you predict when the pump will restart? Tap the tank to close the drain. Try a higher stop level under **Pump → Properties → Advanced**.
+
+Build your own with a **Water pump** and **Water tank** from Effects. Connect the pump straight to the tank with a tube or hose. Turn on **Auto-fill** in the pump’s Properties. By default it starts at 35% or below and stops near 75%. Drops already in the hose finish the job. Try a Fillable pool instead.
+
+Find two new parts under **Power**. Keep water and electricity experiments inside WonderWorks.
+
+- **Water contact** passes battery power while wet. In **Rain light**, move the pump away from the pads and see what changes.
+- **Water level sensor** sends a blue signal when the water reaches its centre. In **Rising notes**, swap the heights of two sensors. Which instrument sounds first? In **Duck on duty**, the down arrow means the sensor calls for water below its marker. The pump also has a gold wire from a battery.
+
+Try puzzles 81–85 in **Water and wires** or earn **A drop of light**, **Mark the tide**, **Stop at three quarters** and **Thirsty duck** in the Discovery Book.
+
 Open **Example Machines → Duck elevator** and press Play. Watch the duck rise. Tap the pool to open the drain. Can you keep the duck halfway up? Reset and try matching **Properties → Advanced → Drain speed** to the pump’s ten drops per second.
 
 Find **Water tank**, **Fillable pool**, **Tipping bucket** and **Drain** in Effects. Aim falling drops into the top or connect a tube. A red stop holds water in. Tap the tank or pool during Play to see a green arrow and let water out. A tube or hose carries water from the bottom. **Overflow tube** takes only the extra drops when full. Put its destination below the waterline. The original Water area stays at a fixed level.
@@ -38,7 +49,7 @@ Open **Example Machines → Quack & Roll Remix** and press **Play**. Watch the f
 
 Try [Quack & Roll](docs/machines/Quack-and-Roll.wonderworks.json) from the source package. Open **My Creations → Import file or code**, choose the file and press **Play**. A rubber duck starts the band. What keeps it playing? Try dragging the xylophone near the floor after Reset. You can take the machine apart or use any of its pieces in your own build.
 
-Open the **Discovery Book** on the home screen. Choose any of thirteen experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
+Open the **Discovery Book** on the home screen. Choose any of seventeen experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
 
 In **Example Machines → Crate cascade**, follow a bowling ball through a loose crate to the red plunger. Try putting a wall between two bursts. In **Splash or pop?**, tap the left toggle to stop the air. Can you land a drop on the countdown toy before the confetti flies?
 
@@ -271,7 +282,7 @@ Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and
 - Add a rope or spring and reopen Properties on the source. Leave Length blank for automatic sizing. Shorten a spring to pull a load, add slack to a rope, or reduce tension for a softer connection. Try running a rope from a winch. A Chain is a separate connection with moving weighted links.
 - Pause a machine and drag the timeline. Release to jump to a tick. The left arrow steps back and the header step button moves forward. Seeking rebuilds the simulation from the beginning, so longer runs take longer. Playback follows recorded inputs until it catches up.
 - Open the sliders beside the timeline for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. These clips include the workshop background. Use **Cinematic replay** to include sound.
-- Puzzle Workshop has 80 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
+- Puzzle Workshop has 85 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
 
 ## Make a puzzle
 

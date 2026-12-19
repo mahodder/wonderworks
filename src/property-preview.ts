@@ -155,6 +155,15 @@ export function propertyPreview(modal: HTMLDialogElement, source: Part) {
   }
   panel.addEventListener("input", (e) => {
     const input = e.target as HTMLInputElement;
+    if (input.id === "startAt" || input.id === "stopAt") {
+      const start = panel.querySelector<HTMLInputElement>("#startAt")!;
+      const stop = panel.querySelector<HTMLInputElement>("#stopAt")!;
+      if (+start.value >= +stop.value) {
+        const adjust = input === start ? stop : start;
+        adjust.value = String(+input.value + (input === start ? 5 : -5));
+        adjust.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }
     if (input.dataset.size) {
       const field = panel.querySelector<HTMLInputElement>(
         "#" + input.dataset.size,

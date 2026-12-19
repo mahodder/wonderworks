@@ -78,7 +78,11 @@ export function buildWorld(
       Body.setCentre(b, { x, y });
     const p = parts[i];
     Body.setDensity(b, d.density * (p.weight ?? 1));
-    if (zones.includes(kind) || kind === "scissors") b.isSensor = true;
+    if (
+      zones.includes(kind) ||
+      ["scissors", "watercontact", "levelsensor"].includes(kind)
+    )
+      b.isSensor = true;
     Body.setStatic(b, fixed);
     Object.assign(b, {
       friction: p.friction ?? d.friction,

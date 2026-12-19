@@ -1,3 +1,4 @@
+import { WaterControls } from "./water-controls.ts";
 import { Reservoirs } from "./reservoirs.ts";
 import { Plumbing } from "./plumbing.ts";
 import { withBeadSolver } from "./chain-solver.ts";
@@ -50,6 +51,7 @@ export class Run {
   machines: Machines;
   plumbing: Plumbing;
   reservoirs: Reservoirs;
+  waterControls: WaterControls;
   fields: Fields;
   drums = new Map<number, Drum>();
   motors: Motors;
@@ -108,6 +110,7 @@ export class Run {
     const built = buildWorld(world, this.parts, W, H);
     this.bodies = built.bodies;
     this.reservoirs = new Reservoirs(this);
+    this.waterControls = new WaterControls(this.parts);
     this.travelLimit = built.travelLimit;
     this.chains = new Chains(this.parts, this.bodies, world);
     this.actions = new Actions(this);
@@ -330,7 +333,9 @@ export class Run {
     const prev = this.circuit.active;
     this.actions.sample(this);
     this.circuit.tick(parts, this.gone, this.rings, this.sound);
+    this.waterControls.sample(this);
     this.power.tick(this, prev);
+    this.waterControls.record(this, prev);
     this.science.prepare(this);
     this.actions.step(this);
     this.plumbing.step(this);

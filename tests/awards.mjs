@@ -31,7 +31,7 @@ try {
   await p.goto(pathToFileURL("WonderWorks.html").href);
   await click("puzzles");
   await shot("shelf");
-  assert.equal(await p.locator(".prizeCard").count(), 80);
+  assert.equal(await p.locator(".prizeCard").count(), 85);
   for (const viewport of [tablet, tabletWide, chromebook, desktop]) {
     await p.setViewportSize(viewport);
     await p.waitForTimeout(100);
@@ -72,7 +72,7 @@ try {
   await click("home");
   await p.reload();
   await click("puzzles");
-  assert.match(await p.innerText(".tally"), /1 \/ 80 solved/);
+  assert.match(await p.innerText(".tally"), /1 \/ 85 solved/);
   await p.selectOption("#chapterJump", "50");
   await shot("progress");
   await click("close");

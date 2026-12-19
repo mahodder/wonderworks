@@ -123,3 +123,7 @@ Water tube and Flexible hose use a blue starting socket and green inlets. A ribb
 ## Fill and spill
 
 Start with Duck elevator. A child can tap the pool to reverse the duck’s movement. The red bar and green arrow distinguish closed and open even without colour. A percentage and tick marks show how full the container is. Starting water and Start drain open are in Properties. Keep drain speed, overflow side and the tipping bucket’s Pour left option under Advanced. If water runs straight out, close the drain. If a tube stalls, lower its destination.
+
+## Water and wires
+
+Show a blue centre when wet and a green bar when active. The level marker points up for high water and down for low. A contact has copper pads and a drop symbol. Keep the contact experiment in the game. Let children slide a marker inside a tank to change timing. Use Properties for low-water mode or Auto-fill and Advanced for thresholds. Keep the sliders five percentage points apart. Hint should distinguish dry pads, a misplaced marker, missing power and an unconnected automatic pump.

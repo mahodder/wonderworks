@@ -89,6 +89,14 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
   if (electricLoad(p.kind))
     body +=
       "<p>Gold wires supply power. Blue wires tell this part when to run. Connect both to use a sensor.</p>";
+  if (p.kind === "watercontact")
+    body =
+      "<p>Wire a battery to the pads, then wire the pads to a bulb. Aim drops here to let power through. Only try this in the game.</p>" +
+      body;
+  if (p.kind === "levelsensor")
+    body =
+      "<p>Place the centre mark inside a tank or pool. Move it up to wait for more water. A pump also needs a gold power wire.</p>" +
+      body;
   if (manualControl(p.kind)) {
     const options = routesThrough(ps, ps.indexOf(p));
     const note = options.length

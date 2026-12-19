@@ -264,7 +264,9 @@ export class Power {
         p = ps[to],
         k = p.kind;
       if (gone.has(to) || up.root === to || this.blown.has(to)) return;
-      if (manualControl(k) && !c.closed.has(to)) return;
+      if ((manualControl(k) || k === "watercontact") && !c.closed.has(to))
+        return;
+      if (k === "pump" && r.waterControls.stopped.has(to)) return;
       if (
         this.signals[to].length &&
         !this.signals[to].some((j) => prev[j] && !gone.has(j)) &&

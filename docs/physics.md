@@ -3,7 +3,7 @@ Use a fixed timestep for reproducibility. Never write simulation transforms back
 
 Run advances at 120 ticks per simulated second, using nine position and seven velocity iterations. The frame accumulator caps wall-clock catch-up at 80 ms. Stars use simulated ticks. The four perimeter walls are static. Puzzle gravity always uses the default value.
 
-[How parts interact](interactions.md) is the cross-reference for all 169 keys, tuning rules, experiments and future additions. Density and geometry set mass and inertia. Air drag varies with size and Weight. Axle centres remain fixed. Vehicles require support. Conveyors use top-face contact. Magnetic force tapers with distance and free bodies receive reaction forces. Air jets reach 260 units and check fixed blockers.
+[How parts interact](interactions.md) is the cross-reference for all 171 keys, tuning rules, experiments and future additions. Density and geometry set mass and inertia. Air drag varies with size and Weight. Axle centres remain fixed. Vehicles require support. Conveyors use top-face contact. Magnetic force tapers with distance and free bodies receive reaction forces. Air jets reach 260 units and check fixed blockers.
 
 Contact events use closing speed at the point of impact, including spin. Glass uses a mass-weighted threshold. Balloon and bubble skins use half-speed thresholds of 2.5 and 0.6 respectively. Removed parts remain in the design. Basket capture checks a body's centre in local coordinates. A goal latches on first success.
 
@@ -122,3 +122,9 @@ The wide half of a funnel collects inward-moving drops. A funnel outlet must dis
 A tank, fillable pool, tipping bucket or ordinary bucket stores about one drop per 800 square units inside the walls. Starting water rounds to the nearest drop. Each stored drop adds 0.8 mass units to a movable container. The original Water region remains inexhaustible and can flood a dipped bucket. Tanks and fillable pools clip buoyancy against the walls and the horizontal waterline. They do not simulate waves or raise the level for displaced toys.
 
 A tank or pool releases 15 drops per second by default while open. A closed tap or an exit above the surface holds back a direct drain line. Beyond a junction each branch follows normal tube rules. Extra drops leave an upright full vessel by Overflow tube or spill over a lip. A tilt lowers the retaining lip. A full tipping bucket swings through 104 degrees and returns in 100 ticks. Large spills respect the free-drop limit.
+
+## Water and wires
+
+The Water contact is an idealised toy switch. A passing drop bridges its pads for 18 ticks without consuming the drop. Immersion closes the switch continuously. A gold wire must bring power to the contact. The separate Water level sensor emits a blue signal at its centre, ignoring stray drops. Below mode only emits inside the container. Both probes can overlap a tank, fillable pool or the original Water region without blocking moving parts. Surrounding water does not energise ordinary wires or parts.
+
+Auto-fill accepts a single direct hose or tube to a tank or fillable pool. It waits if the tank starts between limits. At or below the low mark it starts, subject to normal power and signal controls. It stops at the upper mark rounded to the nearest drop, counting water in transit. A stopped pump draws no current. Draining as fast as the pump fills can prevent a rise. Close the drain or choose a drain speed below ten drops per second.

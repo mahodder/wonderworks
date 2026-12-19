@@ -514,6 +514,14 @@ export const interactions: Record<string, [Example, Example]> = {
       "Place the crate directly below, turn on the claw, then switch it off to drop the box.",
     ],
   ],
+  watercontact: [
+    ["battery", "Wire the battery to the contact, then wire the contact to a bulb. Aim drops at the pads."],
+    ["pump", "Move the pump across the contact. How quickly does the bulb go dark?"],
+  ],
+  levelsensor: [
+    ["tank", "Put the marker inside the tank and fill it. Move the marker higher to wait longer."],
+    ["bell", "Run a signal wire to a bell. Fill the pool until the bell rings."],
+  ],
   tank: [
     ["pump","Run a tube into the tank. Tap the tank during Play to let the water out."],
     ["basin","Use Overflow tube to send extra water to a pool below."],

@@ -1,6 +1,9 @@
 import { starter, type Program } from "./program.ts";
 export type Part = {
   program?: Program;
+  autoFill?: boolean;
+  startAt?: number;
+  stopAt?: number;
   initialWater?: number;
   drainRate?: number;
   initialCharge?: number;
@@ -123,6 +126,8 @@ const catalog = {
   plate: define("Power", "Pressure plate", 125, 22, "#dc8330", 2, 0.02, 0.8, true),
   controller: define("Power", "Program board", 136, 88, "#22ad9e", 2, 0.12, 0.4, true),
   timer: define("Power", "Timer", 64, 64, "#467abe", 2, 0.2, 0.4, true, true),
+  watercontact: define("Power", "Water contact", 86, 46, "#dc853a", 1, 0.1, 0.3, true),
+  levelsensor: define("Power", "Water level sensor", 78, 44, "#22b9be", 1, 0.1, 0.3, true),
   sensor: define("Power", "Motion sensor", 74, 42, "#1fa7be", 2, 0.1, 0.3, true),
   lamp: define("Power", "Light bulb", 60, 78, "#edb53e", 1, 0.12, 0.4, true),
   speaker: define("Power", "Speaker", 70, 68, "#825036", 1, 0.15, 0.45, true),
@@ -381,6 +386,7 @@ export const conductors: string[] = [
   "copper",
 ] satisfies PartKey[];
 export const electrical: string[] = [
+  "watercontact",
   "cell",
   "capacitor",
   "resistor",
@@ -399,6 +405,8 @@ export const sendsPower: string[] = [
   "plate",
   "switch",
   "sensor",
+  "levelsensor",
+  "watercontact",
   "and",
   "or",
   "not",
@@ -449,6 +457,7 @@ export function electricLoad(k: string) {
   return loads.has(k);
 }
 export const takesPower: string[] = [
+  "watercontact",
   "switch",
   "button",
   "battery",

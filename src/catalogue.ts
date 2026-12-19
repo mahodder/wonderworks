@@ -80,13 +80,16 @@ export function catalogue(
               controller:
                 "robot robotics automation program sequence code computer",
               robot: "robotics automation programmable",
+              watercontact:
+                "rain splash water switch wet circuit bridge electricity",
+              levelsensor: "float water high low automatic tank pool detector",
               tank: "water storage reservoir fill overflow drain weight tube hose",
               basin:
                 "water storage reservoir tank fill overflow drain tube hose",
               drain: "water grate plumbing sink tube hose",
               tipper: "water tip pour spill weight tube hose",
               bucket: "water fill weight",
-              pump: "water tube hose plumbing",
+              pump: "water tube hose plumbing auto-fill automatic tank",
               nozzle: "water tube hose plumbing jet",
               elbow: "water tube hose plumbing bend",
               junction: "water tube hose plumbing split",

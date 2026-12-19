@@ -1,3 +1,4 @@
+import { pumpLimits } from "./water-controls.ts";
 import { reservoir, vessel } from "./water-links.ts";
 import { icon } from "./icons.ts";
 import { surfaces } from "./materials.ts";
@@ -227,6 +228,12 @@ export function controls(p: Part) {
     (p.kind === "prism" ? check("flip", "Invert prism", p.flip) : "") +
     `<label>Paint<input type="color" id="paint" value="${p.color ?? d.color}"></label>` +
     (p.motion ? check("rest", "Start at rest") : "") +
+    (p.kind === "pump"
+      ? check("autoFill", "Auto-fill a connected tank or pool", p.autoFill)
+      : "") +
+    (p.kind === "levelsensor"
+      ? check("reverse", "Signal when water is below the marker", p.reverse)
+      : "") +
     (p.kind === "tap" ? check("reverse", "Start closed", p.reverse) : "") +
     (vessel(p.kind)
       ? slider(
@@ -242,6 +249,17 @@ export function controls(p: Part) {
     (p.kind === "cage" ? check("open", "Start open", p.open) : "") +
     check("fixed", "Fixed in place", p.fixed) +
     '<details id="advanced"><summary>Advanced</summary>' +
+    (p.kind === "pump"
+      ? slider(
+          "startAt",
+          "Auto-fill starts at (%)",
+          p.startAt ?? 35,
+          0,
+          95,
+          5,
+        ) +
+        slider("stopAt", "Auto-fill stops at (%)", p.stopAt ?? 75, 5, 100, 5)
+      : "") +
     (reservoir(p.kind)
       ? slider(
           "drainRate",
@@ -344,6 +362,16 @@ export function update(p: Part) {
     if (input(k)) p[k] = clamp(+input(k).value, +input(k).min, +input(k).max);
   for (const k of ["mirror", "flip", "reverse", "frozen"] as const)
     if (input(k)) p[k] = input(k).checked;
+  if (p.kind === "pump") {
+    p.autoFill = input("autoFill").checked;
+    const { low, high } = pumpLimits({
+      ...p,
+      startAt: +input("startAt").value,
+      stopAt: +input("stopAt").value,
+    });
+    p.startAt = low;
+    p.stopAt = high;
+  }
   if (p.kind === "winch") {
     p.spool = clamp(+input("spool").value, 10, 60);
     const a = clamp(+input("minRope").value, 1, 3200),

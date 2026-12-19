@@ -16,6 +16,7 @@ export const chapters: Record<number, string> = {
   67: "Gravity and motion",
   70: "Water Works",
   75: "Fill and spill",
+  80: "Water and wires",
 };
 export const campaign: Puzzle[] = [];
 function puzzle(
