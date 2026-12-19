@@ -24,6 +24,7 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 | Robotics and automation | program.ts, program-view.ts, logic.ts, interactions.ts, machines-examples.ts, share.ts | [Program board](architecture.md#program-board) | robotics.ts, robotics.mjs, play.mjs |
 | Simulation | physics.ts Run.step, world.ts, logic.ts Circuit.tick, timeline.ts reconstruct | [Physics](physics.md) | advanced.ts, phase4.ts, game.ts |
 | Optics | optics.ts, light.ts, beam-preview.ts previewLight | [Optics](physics.md#optical-paths) | science.ts, prism.ts, lab.ts |
+| Cinematic replay | cinema.ts, theatre.ts, render.ts draw, clips.ts | [Cinematic replay](architecture.md#cinematic-replay) | cinema.ts, cinema.mjs |
 | Sound | audio.ts sound, score.ts, timbres.ts | [Audio](architecture.md#sound-and-illustration) | sound.ts, showcase.mjs |
 | Layout | board.ts boardLayout, render.ts draw and point, builder.ts fitsBoard | [Design](design-ux.md) | frame.ts, frame.mjs |
 | Packaging | package.mjs, vite.config.js, main.ts worker | [Distribution](../README.md#distribution) | browser.mjs, worlds.mjs, both ZIPs |

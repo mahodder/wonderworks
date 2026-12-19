@@ -78,6 +78,10 @@ Use the oak plank and steel beam as references for timber grain, flanges and rec
 
 The remaining library uses the same illustrated materials. The water wheel has wooden paddles and the gear has exposed teeth. A bearing marks the spinner, a hinge marks the trapdoor and an upward arrow marks the elevator. Read the pressure plate at its tread, the counter at its digit windows and the xylophone at its C–B note labels. Keep force diagrams translucent and preserve the open sides of the bucket, pipe and basket. Fit individual tray images to the rotated part bounds so angled ramps and optics remain visible.
 
+## Watching a run
+
+Keep the normal Replay button and manual camera available. Offer the clapperboard during a run and Watch replay on the result card. Start with the full board, ease into movement and hold briefly on the effect. Let children turn off tracking and slow motion separately. Start with both off for reduced motion. Keep pause, restart and exit within reach. Tap the board to restore hidden controls or press Escape.
+
 ## Motion and feedback
 
 The bouncy ball compresses along the contact normal. Trampoline feet stay fixed while the bed dips near the hit. The brass conveyor link and fan blades coast briefly after power is removed. The motor housing stays fixed while its shaft follows the axle. Bell waves and cannon smoke mark individual strikes and shots. Wet paddles carry highlights away from water impacts. Milo breathes, twitches and stretches. The bulb warms and fades. These visual effects do not delay circuit events or change contact timing. Reduced motion keeps the functional shaft position and uses immediate power states without decorative transients.

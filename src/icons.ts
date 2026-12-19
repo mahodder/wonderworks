@@ -1,5 +1,6 @@
 import { workshopIcon } from "./workshop-icons.ts";
 import {
+  Clapperboard,
   Hammer,
   Search,
   Repeat,
@@ -60,6 +61,7 @@ import {
   BookOpen,
 } from "lucide";
 const icons = {
+  Clapperboard,
   Hammer,
   Search,
   Repeat,

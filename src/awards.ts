@@ -106,6 +106,7 @@ export function puzzleResult(
  ${previous > score ? `<p>Your best is still ${previous} stars.</p>` : ""}
  <div class="awardActions">
  ${next !== undefined ? btn("level:" + next, "ChevronRight", "Next puzzle", "mint", true) : ""}
+ ${btn("watch", "Clapperboard", "Watch replay", "paper", true)}
  ${btn("reset", "RotateCcw", "Improve it", "", true)}
  ${btn("puzzles", "Puzzle", "More puzzles", "", true)}
  </div></div>`;

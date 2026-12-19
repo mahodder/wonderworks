@@ -1,0 +1,93 @@
+#game.screening > :is(header, footer),
+#game.screening #field > :not(canvas, #scenery),
+body:has(.screening) #toast {
+  display: none !important;
+}
+#game.screening canvas {
+  pointer-events: none;
+}
+#cinema {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 14px;
+  pointer-events: auto;
+}
+#cinema.present .movieBar {
+  display: none;
+}
+.movieBar {
+  padding: 11px 16px;
+  border: 2px solid #e4ae5e;
+  border-radius: 20px;
+  background: linear-gradient(#204744fa, #0d272bf9);
+  box-shadow:
+    0 5px 14px #1109139c,
+    inset 0 0 0 3px #122427;
+  max-width: 100%;
+}
+.movieKeys,
+.movieTime {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: center;
+}
+.movieKeys {
+  flex-wrap: wrap;
+}
+.movieTime {
+  margin: 0 4px 9px;
+  color: #ffda88;
+  font: 18px Fredoka;
+}
+.movieTime progress {
+  height: 9px;
+  flex: 1;
+  min-width: 40px;
+  accent-color: #60e2cb;
+}
+.movieTime output {
+  min-width: 115px;
+  text-align: right;
+  font: 15px Nunito;
+  color: #fff0cc;
+}
+.movieBar [role="status"] {
+  margin-top: 8px;
+  text-align: center;
+  color: #d7eee3;
+  font-size: 14px;
+}
+.movieBar button {
+  font-size: 15px;
+  min-height: 44px;
+}
+.movieBar button[aria-pressed="true"],
+.movieBar [data-cine="pause"] {
+  background: linear-gradient(#adf2da, #45cdbc);
+  color: #0e3333;
+}
+.movieBar button[aria-pressed="true"]::before {
+  content: "✓";
+}
+.movieBar [data-cine="exit"] {
+  background: linear-gradient(#ffd887, #ffa749);
+  color: #402318;
+}
+@media (max-width: 1030px) {
+  .movieKeys
+    button:is([data-cine="restart"], [data-cine="hide"], [data-cine="exit"])
+    span {
+    display: none;
+  }
+  .movieKeys button {
+    padding-inline: 9px;
+  }
+  .movieKeys {
+    gap: 5px;
+  }
+}

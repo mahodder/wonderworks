@@ -1,3 +1,4 @@
+import type { Shot } from "./cinema.ts";
 import { activation } from "./link-art.ts";
 import { collectLights, spill, reflections } from "./lighting.ts";
 import { editorGuide, editorFx } from "./editor-fx.ts";
@@ -53,6 +54,7 @@ export function draw(
   { width: W, height: H }: { width: number; height: number },
   ghost?: Part,
   hintTarget?: number,
+  shot?: Shot,
 ) {
   const now = performance.now();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -72,10 +74,19 @@ export function draw(
     sh = layout.height + "px";
   if (scenery.style.width !== sw) scenery.style.width = sw;
   if (scenery.style.height !== sh) scenery.style.height = sh;
-  const z = (view.z = layout.z * view.zoom);
+  const z = layout.z * (shot?.zoom ?? view.zoom);
   const u = Math.max(0, (W * z - layout.innerWidth) / 2),
     v = Math.max(0, (H * z - layout.innerHeight) / 2);
-  if (run && analysisView.follow >= 0 && run.parts[analysisView.follow]) {
+  const camera = shot
+    ? { z, x: 0, y: 0, dx: (W / 2 - shot.x) * z, dy: (H / 2 - shot.y) * z }
+    : view;
+  camera.z = z;
+  if (
+    !shot &&
+    run &&
+    analysisView.follow >= 0 &&
+    run.parts[analysisView.follow]
+  ) {
     const target = run.parts[analysisView.follow];
     view.dx = clamp((W / 2 - target.x) * z, -u, u);
     view.dy = clamp((H / 2 - target.y) * z, -v, v);
@@ -88,10 +99,10 @@ export function draw(
       if (!remaining) focus = undefined;
     }
   } else focus = undefined;
-  view.dx = clamp(view.dx, -u, u);
-  view.dy = clamp(view.dy, -v, v);
-  view.x = (w - W * z) / 2 + view.dx;
-  view.y = (h - H * z) / 2 + view.dy;
+  camera.dx = clamp(camera.dx, -u, u);
+  camera.dy = clamp(camera.dy, -v, v);
+  camera.x = (w - W * z) / 2 + camera.dx;
+  camera.y = (h - H * z) / 2 + camera.dy;
   c.setTransform(d, 0, 0, d, 0, 0);
   c.clearRect(0, 0, w, h);
   if (run || !data.blueprint) {
@@ -107,7 +118,18 @@ export function draw(
     );
     c.restore();
   }
-  c.translate(view.x, view.y);
+  if (shot) {
+    c.save();
+    c.beginPath();
+    c.rect(
+      (w - layout.innerWidth) / 2,
+      (h - layout.innerHeight) / 2,
+      layout.innerWidth,
+      layout.innerHeight,
+    );
+    c.clip();
+  }
+  c.translate(camera.x, camera.y);
   c.scale(z, z);
   c.lineWidth = 1 / z;
   c.strokeStyle = "#fff4c950";
@@ -121,7 +143,7 @@ export function draw(
     for (let x = grid; x < W; x += grid)
       for (let y = grid; y < H; y += grid) c.fillRect(x, y, 1.6 / z, 1.6 / z);
   }
-  if (analysisView.ghost.length) {
+  if (!shot && analysisView.ghost.length) {
     c.save();
     c.globalAlpha = 0.28;
     for (const q of analysisView.ghost) toy(c, q);
@@ -286,7 +308,11 @@ export function draw(
     });
   spill(c, lights, true, run);
   cables(c, run?.parts ?? ps, run, true);
-  if (run) materials(c, run, z, analysisView.diagnostics);
+  if (run) materials(c, run, z, !shot && analysisView.diagnostics);
+  if (shot) {
+    c.restore();
+    return camera;
+  }
   if (run && analysisView.vectors) {
     c.save();
     c.strokeStyle = "#abffcf";

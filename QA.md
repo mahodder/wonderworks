@@ -8,6 +8,10 @@ See [contributing](docs/contributing.md) for commands and [release history](docs
 4. For rendering changes run Safari, performance and relevant feature scripts. Check chapter jumps, the goal banner, star targets and a new challenge best. Replay a completed puzzle with fewer stars and confirm the higher score survives. Check all ten environments in both builds. Measure dense scenes separately from other browser tests. See the [dense benchmark comparison](docs/history/dense-performance.md) for timings and test conditions.
 5. Run unzip -t on both ZIPs. Verify index.html at web root, standalone assets and credits, and source inclusion of navigate.mjs and both TypeScript configurations. Exclude node_modules. Test an installation after the first online load where supported.
 
+## Cinematic replay
+
+Run `node tests/cinema.mjs` after building. Watch Crate cascade through the clapperboard. Toggle the camera and slow motion independently, hide and restore the controls, then exit. Check the original tick and the puzzle result. Save a short clip and check the background, game mix and absence of controls. Verify that the timeline clip remains silent.
+
 ## Robotics and automation
 
 Run `node tests/robotics.mjs`. At 1× gravity, watch **Robot patrol** turn at both lights, then change step 2 to 3 seconds from the live display. Check Cancel, Apply & restart, Reset, Undo, shared code and a paused copy. Try the shortest and longest times, a single pass, repeated runs and an eighth step on a tablet. In **One-tap band**, hold the button through two beats and tap again after releasing. Add Wait and Go for three beats. Check missing input and output hints on a new board. Reopen the patrol offline and in Safari.

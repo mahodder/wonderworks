@@ -134,6 +134,14 @@ Choose **Example Machines → Light around the bend → Play**. The hole starts 
 
 For your own machine, aim past the core but inside the dotted circle. A closer pass or higher Strength produces a tighter curve. A beam entering the core leaves through the first matching white hole. Without one, it is absorbed.
 
+## Watch your machine like a movie
+
+Try **Example Machines → Crate cascade → Play**. After the bell rings, tap the clapperboard for **Cinematic replay**. You can also choose **Watch replay** after solving a puzzle. The movie starts at the beginning and plays to the farthest point you reached, including the switches you pressed.
+
+Turn off **Auto camera** to see the whole board or **Slow highlights** to watch at normal speed. Both start off if your device requests reduced motion. Tap the board to hide or show the controls. **Exit** takes you back to the paused machine or your puzzle result. Watching again keeps your score and parts intact.
+
+In supported browsers, **Save clip** records up to six seconds from the current movie position with the workshop and game mix. Pause to finish early. The clip leaves out the controls and never uses a microphone.
+
 ## Hear the workshop
 
 Choose **Example Machines → Boardwalk rally → Play**. Watch the skateboard, racer and locomotive roll into a bell, drum and chimes. Try moving the bell farther up the track to change the rhythm. Try headphones to follow the rolling toys across the board. Open **Settings → Try the sounds** to sample 18 parts, including the cannon, glove and laser. Audio starts after an interaction and works offline.
@@ -230,7 +238,7 @@ Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and
 - Turn Snap on to join angled rail ends. In Properties, check for overlaps or preview the first three seconds of a moving part. Gold dots show its path. Touch dragging shows a magnified detail at a fixed board scale.
 - Add a rope or spring and reopen Properties on the source. Leave Length blank for automatic sizing. Shorten a spring to pull a load, add slack to a rope, or reduce tension for a softer connection. Try running a rope from a winch. A Chain is a separate connection with moving weighted links.
 - Pause a machine and drag the timeline. Release to jump to a tick. The left arrow steps back and the header step button moves forward. Seeking rebuilds the simulation from the beginning, so longer runs take longer. Playback follows recorded inputs until it catches up.
-- Open the sliders beside the timeline for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. Clips use a plain workshop surface and the browser's video format.
+- Open the sliders beside the timeline for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. These clips include the workshop background. Use **Cinematic replay** to include sound.
 - Puzzle Workshop has 70 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
 
 ## Make a puzzle

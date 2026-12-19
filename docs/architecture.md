@@ -91,6 +91,12 @@ sockets.ts defines normalized positions along a part's major axis, world anchors
 
 Saves retain version 1 and existing profile keys. Design.scale defaults to 1 and accepts 1.5 or 2. Numeric entries in History undo board sizes alongside part snapshots. Part torque, accel and rolling, and Link from, end, damping and flex, are optional. Unspecified sockets retain the previous hinge midpoint or center attachment. Absent flex keeps the direct rope. Recent and blueprint use per-profile defaults. Thumbnails, motion previews, imports, puzzles and replays use the design's board scale. Older readers can lose larger coordinates or new attributes. No destructive migration runs.
 
+## Cinematic replay
+
+cinema.ts runs a separate Screening from the starting parts, gravity, board, recorded events and furthest tick. The Director samples the world every four ticks and eases the shot each tick. Slow highlights change the wall time per step. Physics still advances at 120 ticks per simulated second. theatre.ts owns controls, rendering and audio while main.ts suspends the editor loop. render.ts takes an optional shot and keeps the editor camera intact. Never invoke score, discovery, stock or save hooks in Screening.
+
+clips.ts composites the local workshop and canvas. Only the theatre passes recordMix, which connects the game compressor to a temporary MediaStream destination. Release its tracks after recording. No project or profile migration is needed.
+
 ## Sound and illustration
 
 The shared toy renderer delegates seven parts to toys.ts. Run holds temporary wheel travel and xylophone strike state. Animated parts bypass the static sprite cache. timbres.ts renders reusable mono waveforms at 24 kHz. audio.ts caches the buffers, pans machine events with the current viewport and routes machine, interface, music and ambience gains through a compressor. A short filtered reflection follows the workshop. Cooldowns and voice limits reserve capacity for instruments, which also lower the score temporarily. score.ts schedules three 16-bar pieces and independently timed incidental sounds. Keep the ten room entries in animation.ts environment order.

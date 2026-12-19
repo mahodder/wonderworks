@@ -5,6 +5,7 @@ import { Atmosphere, musicStep, rooms } from "./score.ts";
 import { motionLayers } from "./motion-audio.ts";
 import type { Run } from "./physics.ts";
 
+let master: DynamicsCompressorNode;
 let audio: AudioContext,
   fx: GainNode,
   ui: GainNode,
@@ -109,7 +110,7 @@ export function unlock() {
   if (!window.AudioContext) return;
   if (!audio) {
     audio = new AudioContext();
-    const master = audio.createDynamicsCompressor();
+    master = audio.createDynamicsCompressor();
     master.threshold.value = -12;
     master.knee.value = 10;
     master.ratio.value = 6;
@@ -273,4 +274,15 @@ function score() {
       play(k, music, v, p, t, x),
     );
   }
+}
+
+// Local Web Audio output only. Never request input devices.
+export function recordMix() {
+  if (!audio?.createMediaStreamDestination) return;
+  const output = audio.createMediaStreamDestination();
+  master.connect(output);
+  return {
+    track: output.stream.getAudioTracks()[0],
+    release: () => master.disconnect(output),
+  };
 }

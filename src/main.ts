@@ -1,3 +1,4 @@
+import { Theatre } from "./theatre.ts";
 import { menuMechanism } from "./title.ts";
 import { editGallery, type GalleryAction } from "./gallery.ts";
 import { galleryView, manageView, filterGallery } from "./gallery-view.ts";
@@ -277,6 +278,7 @@ function draft() {
     $("#draftStatus").hidden = commitLibrary({});
   }
 }
+let theatre: Theatre | undefined;
 let furthest = 0,
   seekID = 0;
 async function seek(tick: number) {
@@ -490,6 +492,7 @@ function renderControls() {
         (paused && data.timelineHidden
           ? b("timeline", "Clock", "Show timeline", "paper", true)
           : "") +
+        b("watch", "Clapperboard", "Cinematic replay") +
         b("replay", "RefreshCw", "Replay") +
         (paused && !l && !challenge && !branch
           ? b("branch", "Pencil", "Edit a paused copy")
@@ -1050,6 +1053,8 @@ function act(key: string) {
     }
     return;
   }
+  if (op === "watch" && recording) return toast("Finish recording first.");
+  const fromWin = modal.open && !!modal.querySelector(".award");
   modal.close();
   switch (op) {
     case "program": {
@@ -1725,6 +1730,32 @@ function act(key: string) {
             ),
           );
       break;
+    case "watch": {
+      if (!editor.run || !furthest)
+        return toast("Press Play to record a few moments first.");
+      const award = fromWin ? modal.innerHTML : undefined;
+      seekID++;
+      paused = true;
+      carry = 0;
+      refresh();
+      theatre = new Theatre(
+        parts(),
+        editor.run.engine.gravity.y,
+        editor.board,
+        editor.record.events,
+        furthest,
+        reduceMotion,
+        () => {
+          theatre = undefined;
+          refresh();
+          if (award) {
+            modal.innerHTML = award;
+            modal.showModal();
+          } else $("header [data-act=watch]").focus();
+        },
+      );
+      return;
+    }
     case "replay":
       finishScore();
       editor.record.replay();
@@ -2049,6 +2080,7 @@ const pointerInput = bindPointer(editor, {
   toast,
 });
 window.addEventListener("keydown", (e) => {
+  if (theatre) return theatre.key(e);
   if (modal.open) {
     if (
       e.key === "Enter" &&
@@ -2214,6 +2246,11 @@ let last = performance.now();
 function frame(now: number) {
   const delta = Math.min(80, now - last);
   last = now;
+  if (theatre) {
+    theatre.frame(delta);
+    requestAnimationFrame(frame);
+    return;
+  }
   paintTitle(now, !modal.open && !document.hidden, reduceMotion.matches);
   if (!game.hidden) {
     if (editor.run && !paused && !modal.open) {

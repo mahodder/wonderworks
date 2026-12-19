@@ -4,15 +4,28 @@ export function supported() {
     !!HTMLCanvasElement.prototype.captureStream
   );
 }
-// The source is the game canvas only. No camera, microphone or network.
-export async function clip(canvas: HTMLCanvasElement, valid: () => boolean) {
+// Compose the painted board over its local workshop. Exclude all controls.
+export async function clip(
+  canvas: HTMLCanvasElement,
+  valid: () => boolean,
+  mix?: () => { track: MediaStreamTrack; release: () => void } | undefined,
+  ready?: () => void,
+) {
+  const scenery = document.querySelector<HTMLElement>("#scenery")!;
+  const url = getComputedStyle(scenery).backgroundImage;
+  const image = new Image();
+  image.src = url.slice(4, -1).replace(/^["']|["']$/g, "");
+  await image.decode();
+  if (!valid()) throw Error("Recording cancelled");
   const out = document.createElement("canvas");
   const scale = Math.min(1, 1280 / Math.max(canvas.width, canvas.height));
   out.width = 2 * Math.max(1, Math.round((canvas.width * scale) / 2));
   out.height = 2 * Math.max(1, Math.round((canvas.height * scale) / 2));
   const c = out.getContext("2d")!,
     stream = out.captureStream(30);
+  const audio = mix?.();
   try {
+    if (audio) stream.addTrack(audio.track);
     const recorder = new MediaRecorder(stream),
       chunks: Blob[] = [];
     recorder.ondataavailable = (e) => chunks.push(e.data);
@@ -23,6 +36,7 @@ export async function clip(canvas: HTMLCanvasElement, valid: () => boolean) {
     });
     const start = performance.now();
     recorder.start();
+    ready?.();
     while (
       valid() &&
       performance.now() - start < 6000 &&
@@ -30,6 +44,9 @@ export async function clip(canvas: HTMLCanvasElement, valid: () => boolean) {
     ) {
       c.fillStyle = "#104540";
       c.fillRect(0, 0, out.width, out.height);
+      const w = (out.width * scenery.clientWidth) / canvas.clientWidth,
+        h = (out.height * scenery.clientHeight) / canvas.clientHeight;
+      c.drawImage(image, (out.width - w) / 2, (out.height - h) / 2, w, h);
       c.drawImage(canvas, 0, 0, out.width, out.height);
       await new Promise((done) => setTimeout(done, 32));
     }
@@ -42,6 +59,7 @@ export async function clip(canvas: HTMLCanvasElement, valid: () => boolean) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
   } finally {
+    audio?.release();
     stream.getTracks().forEach((t) => t.stop());
   }
 }
