@@ -344,12 +344,12 @@ export class Actions {
             (on &&
               parts.some((q, j) => {
                 if (
-                  q.kind !== "fan" ||
+                  (q.kind !== "fan"&&q.kind!=="airnozzle") ||
                   !active[j] ||
                   r.gone.has(j) ||
                   q.reverse ||
                   (q.strength ?? 1) <= 0 ||
-                  !inJetPath(bodies[j], q.w, wick)
+                  !inJetPath(bodies[j], q.w, wick,q.kind==="airnozzle"&&q.flip)
                 )
                   return false;
                 const block = shield(bodies, bodies[j], b, wick);

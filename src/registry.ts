@@ -31,6 +31,8 @@ export type Part = {
   weight?: number;
   friction?: number;
   bounce?: number;
+  initialAir?: number;
+  threshold?: number;
   strength?: number;
   delay?: number;
   reverse?: boolean;
@@ -161,6 +163,17 @@ const catalog = {
   ram: define("Machines", "Hydraulic piston", 66, 106, "#e67929", 3, 0.02, 0.6, true),
   hydrolift: define("Machines", "Hydraulic lift", 174, 76, "#27a2aa", 3, 0.02, 0.8, true),
   watermotor: define("Machines", "Water motor", 112, 112, "#2987c1", 0.8, 0.06, 0.5, false, true),
+  compressor: define("Effects","Air compressor",108,78,"#9854ce",2,.1,.4,true),
+  airtank: define("Effects","Air tank",156,96,"#8154cf",2,.1,.4,true),
+  airvalve: define("Effects","Air valve",94,60,"#d65386",2,.1,.4,true),
+  airsplit: define("Effects","Air splitter",78,76,"#9461cd",2,.1,.4,true),
+  airnozzle: define("Effects","Air nozzle",78,52,"#9064db",2,.1,.4,true),
+  airpiston: define("Machines","Air piston",116,76,"#9263ce",3,.02,.8,true),
+  airmotor: define("Machines","Air motor",106,106,"#935ac5",.8,.06,.5,false,true),
+  inflatable: define("Effects","Inflatable balloon",64,64,"#e44d88",.4,.55,.3,true,true),
+  airlauncher: define("Machines","Foam launcher",76,84,"#c251a1",2,.1,.4,true),
+  airwhistle: define("Effects","Air whistle",84,76,"#925ccf",2,.1,.4,true),
+  pressureswitch: define("Power","Pressure switch",104,78,"#9352c1",2,.1,.4,true),
   pump: define("Effects", "Water pump", 76, 58, "#279ab9", 2, 0.15, 0.2, true),
   tank: define("Effects", "Water tank", 174, 154, "#269fbb", 1, 0.08, 0.4, true),
   basin: define("Effects", "Fillable pool", 296, 132, "#347dd9", 1, 0.08, 0.4, true),
@@ -296,6 +309,7 @@ export function part(
 export const rad = (a: number) => (a * Math.PI) / 180;
 
 export type LinkType =
+  | "air"
   | "overflow"
   | "tube"
   | "hose"
@@ -349,6 +363,7 @@ export const drives: string[] = [
   "generator",
   "ratchet",
   "waterwheel",
+  "airmotor",
   "watermotor",
   "flywheel",
   "windmill",
@@ -357,6 +372,7 @@ export const drives: string[] = [
 export const tappable: string[] = [
   "tank",
   "basin",
+  "airvalve", "inflatable",
   "tap",
   "switch",
   "button",
@@ -406,6 +422,7 @@ export const electrical: string[] = [
   "copper",
 ] satisfies PartKey[];
 export const sendsPower: string[] = [
+  "pressureswitch",
   "battery",
   "controller",
   "timer",
@@ -458,7 +475,7 @@ export const carriesPower = (k: string) =>
   k === "battery" || generates(k) || manualControl(k) || electrical.includes(k);
 const loads = new Set<string>([
   "lamp", "speaker", "motor", "rotor", "mixer", "fan", "belt", "winch",
-  "electro", "tesla", "laser", "flashlight", "pump", "forcefield",
+  "electro", "tesla", "laser", "flashlight", "compressor", "pump", "forcefield",
 ] satisfies PartKey[]);
 export function electricLoad(k: string) {
   return loads.has(k);
@@ -493,6 +510,7 @@ export const takesPower: string[] = [
   "drag",
   "portal",
   "claw",
+  "compressor",
   "pump",
   "train",
   "toy",

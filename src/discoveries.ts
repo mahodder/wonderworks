@@ -23,6 +23,7 @@ export type Discovery = {
 // ordinary project, and each visit starts with a fresh, fully editable copy.
 const copy = (index: number) => structuredClone(examples[index].parts);
 import { waterMachines, twoStreams } from "./water-workshop.ts";
+import { airDiscoveries } from "./air-lab.ts";
 import { hydraulicDiscoveries } from "./hydraulic-lab.ts";
 import { waterLabDiscoveries } from "./water-lab.ts";
 import { storageDiscoveries } from "./water-storage.ts";
@@ -186,5 +187,5 @@ export const discoveries: Discovery[] = [
   },
   ...storageDiscoveries,
   ...waterLabDiscoveries,
-  ...hydraulicDiscoveries,
+  ...hydraulicDiscoveries, ...airDiscoveries,
 ];

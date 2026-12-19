@@ -84,6 +84,8 @@ export function decode(raw: string): Design {
       if (Number.isFinite(p.area)) q.area = clamp(p.area!, 0.5, 3);
       if (Number.isFinite(p.stroke)) q.stroke = clamp(p.stroke!, 40, 320);
     }
+    if(q.kind==="airtank"&&Number.isFinite(p.initialAir))q.initialAir=clamp(p.initialAir!,0,100);
+    if(["airlauncher","pressureswitch"].includes(q.kind)&&Number.isFinite(p.threshold))q.threshold=clamp(p.threshold!,10,90);
     if (q.kind === "pump") {
       if (p.autoFill === true) q.autoFill = true;
       const { low, high } = pumpLimits({
@@ -202,6 +204,7 @@ export function decode(raw: string): Design {
             ![
               "tube",
               "hose",
+              "air",
               "overflow",
               "chain",
               "wire",

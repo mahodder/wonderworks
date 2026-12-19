@@ -75,3 +75,7 @@ Run node tests/reservoirs.mjs. In Duck elevator, let the duck rise and tap the p
 Run node tests/water-controls.mjs. In Rain light, move the pump off the pads and check the lamp stays dark. In Rising notes, lower the top marker to change the order. In Refill station, watch two starts, pause, seek and replay. Try changing both pump limits and reloading. In Duck on duty, remove the gold wire and check the hint. Solve the Water and wires chapter and all four new Discovery pages.
 
 Run node tests/hydraulics.mjs. In Freight elevator, close the tap and watch the crate return after the last drop. Check replay and Reset. Replace the crate with steel and try a larger piston area. In Parcel pusher, check the crate moves along the track. In One tank ride, wait for the tank to empty. Check the needle falls and the platform returns. In Water power station, remove the belt and compare the bulb. Check all five Hydraulic workshop puzzles and four Discovery pages.
+
+## Air Works
+
+Run node tests/air.mjs. Open Last breath and tap the valve twice. Check that the motor coasts and restarts. Watch the battery-powered compressor cycle in Automatic air station. Tap the balloon in Balloon duet and listen for the whistle. Verify Reset restores the small size. Compare launcher heights at two trigger settings and replay the vent tap. Confirm that water inlets cannot take an Air hose.

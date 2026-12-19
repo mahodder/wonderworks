@@ -1,9 +1,11 @@
 import { rad, type Link, type LinkType, type Part } from "./registry.ts";
 
 export const cylinder = (kind: string) =>
-  kind === "ram" || kind === "hydrolift";
+  kind === "ram" || kind === "hydrolift" || kind === "airpiston";
 export const hydraulic = (kind: string) =>
-  cylinder(kind) || kind === "watermotor" || kind === "gauge";
+  (kind !== "airpiston" && cylinder(kind)) ||
+  kind === "watermotor" ||
+  kind === "gauge";
 export const reservoir = (kind: string) => kind === "tank" || kind === "basin";
 export const vessel = (kind: string) =>
   reservoir(kind) || kind === "tipper" || kind === "bucket";
@@ -13,6 +15,27 @@ export const vesselMinimum = (kind: string) =>
   cylinder(kind) ? 44 : reservoir(kind) ? 76 : kind === "tipper" ? 58 : 12;
 export const waterLink = (type: LinkType) =>
   type === "tube" || type === "hose" || type === "overflow";
+export const fluidLink = (type: LinkType) => type === "air" || waterLink(type);
+export const lines = (p: Part) =>
+  p.links?.filter((l) => fluidLink(l.type)) ?? [];
+export const airOutlets = (k: string) =>
+  k === "airsplit"
+    ? 2
+    : ["compressor", "airvalve", "airtank", "pressureswitch"].includes(k)
+      ? 1
+      : 0;
+export const airInlet = (k: string) =>
+  k !== "compressor" &&
+  (airOutlets(k) > 0 ||
+    [
+      "airmotor",
+      "airpiston",
+      "airnozzle",
+      "inflatable",
+      "airlauncher",
+      "airwhistle",
+    ].includes(k));
+export const airPart = (k: string) => k === "compressor" || airInlet(k);
 export const outlets = (kind: string) =>
   kind === "junction" || reservoir(kind)
     ? 2
@@ -38,7 +61,7 @@ export const pipes = (p: Part) =>
 // ancestor. To recirculate water, catch a free stream in a funnel.
 function parents(ps: Part[]) {
   const upstream = new Map<Part, Part>();
-  for (const p of ps) for (const l of pipes(p)) upstream.set(ps[l.to], p);
+  for (const p of ps) for (const l of lines(p)) upstream.set(ps[l.to], p);
   return upstream;
 }
 export function occupied(ps: Part[], p: Part) {
@@ -58,8 +81,15 @@ export function validWaterLinks(ps: Part[]) {
   const upstream = parents(ps);
   let count = 0;
   for (const p of ps) {
-    const links = pipes(p);
-    if (
+    const links = lines(p);
+    if (airPart(p.kind)) {
+      if (
+        links.length > airOutlets(p.kind) ||
+        links.some((l) => l.type !== "air" || !airInlet(ps[l.to].kind))
+      )
+        return false;
+    } else if (
+      links.some((l) => l.type === "air") ||
       links.length > outlets(p.kind) ||
       (reservoir(p.kind)
         ? links.length === 2 &&
@@ -100,13 +130,30 @@ export function port(p: Part, output: boolean, branch = 0, type?: LinkType) {
       dy: sign * s,
     };
   }
-  if (p.kind === "watermotor")
+  if (p.kind === "watermotor" || p.kind === "airmotor")
     return { x: p.x, y: p.y - p.h / 2, dx: 0, dy: -1 };
   if (cylinder(p.kind)) {
     const side = p.mirror ? -1 : 1;
     const dx = -side * Math.cos(rad(p.a)),
       dy = -side * Math.sin(rad(p.a));
     return { x: p.x + (dx * p.w) / 2, y: p.y + (dy * p.w) / 2, dx, dy };
+  }
+  if (airPart(p.kind)) {
+    const vertical = ["airlauncher", "airnozzle", "inflatable"].includes(
+      p.kind,
+    );
+    const x = vertical ? 0 : (output ? 1 : -1) * (p.mirror ? -1 : 1),
+      y = vertical ? (p.flip ? -1 : 1) : 0;
+    const v =
+      output && p.kind === "airsplit"
+        ? (((branch ? 1 : -1) * p.h) / 4) * (p.flip ? -1 : 1)
+        : 0;
+    const c = Math.cos(rad(p.a)),
+      s = Math.sin(rad(p.a)),
+      dx = x * c - y * s,
+      dy = x * s + y * c,
+      r = (vertical ? p.h : p.w) / 2;
+    return { x: p.x + r * dx - s * v, y: p.y + r * dy + c * v, dx, dy };
   }
   const horizontal =
     p.kind === "tap" ||
@@ -124,10 +171,10 @@ export function port(p: Part, output: boolean, branch = 0, type?: LinkType) {
 }
 
 export function waterPath(p: Part, q: Part, link: Link) {
-  const a = port(p, true, pipes(p).indexOf(link), link.type),
+  const a = port(p, true, lines(p).indexOf(link), link.type),
     b = port(q, false);
   const span = Math.hypot(b.x - a.x, b.y - a.y);
-  const hose = link.type === "hose";
+  const hose = link.type === "hose" || link.type === "air";
   const reach = Math.min(hose ? 155 : 42, span * (hose ? 0.35 : 0.22));
   const sag = hose ? Math.min(100, span * 0.3) : 0;
   const u = { x: a.x + reach * a.dx, y: a.y + reach * a.dy + sag };

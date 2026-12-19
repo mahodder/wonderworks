@@ -232,7 +232,7 @@ export function draw(
               ) ||
                 p.kind === "candle" ||
                 ((p.kind === "tank" || p.kind === "basin") && p.open) ||
-                (p.kind === "tap" && !p.reverse) ||
+                ((p.kind === "tap"||p.kind==="airvalve") && !p.reverse) ||
                 (p.kind === "switch" && p.reverse))),
         run?.circuit.count[i],
         p.kind === "blackhole" && run

@@ -6,6 +6,16 @@ Explore the [current features](docs/features.md) or read the [roadmap](docs/road
 
 With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `npm test` and `npm run build` to check the game and create the release files. Open the generated `WonderWorks.html` directly or serve the unpacked web archive over HTTPS and install from the browser after first load.
 
+## Air Works
+
+Try **Example Machines → Air cargo**. Press Play. Air flows through the violet hoses and lifts the crate. Tap the valve to close it. How far does the plate move before it starts coming down?
+
+In Creative, place an Air compressor and an Inflatable balloon. Select the compressor, choose **Connections → Air hose** and tap the balloon. Press Play. Tap the balloon once to vent it and again to refill it. Try an Air splitter to share the supply with an Air whistle.
+
+In **Last breath**, change Starting air under Advanced. Time the motor at 50% and 100%. In **Automatic air station**, follow the signal wire back to the compressor. What turns the motor when the compressor stops?
+
+Puzzles 91–100 and eight Discovery Book pages explore air storage, jets, lifting, foam balls and pressure signals. Try **Rapid fire** to investigate how the launch pressure affects each shot.
+
 ## Water Works
 
 Open **Example Machines → Freight elevator** and press Play. Watch the pressure needle move before the lift rises. Tap the red handle to stop the flow. What happens to the crate once the last drops arrive?
@@ -57,7 +67,7 @@ Open **Example Machines → Quack & Roll Remix** and press **Play**. Watch the f
 
 Try [Quack & Roll](docs/machines/Quack-and-Roll.wonderworks.json) from the source package. Open **My Creations → Import file or code**, choose the file and press **Play**. A rubber duck starts the band. What keeps it playing? Try dragging the xylophone near the floor after Reset. You can take the machine apart or use any of its pieces in your own build.
 
-Open the **Discovery Book** on the home screen. Choose any of twenty-one experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
+Open the **Discovery Book** on the home screen. Choose any of twenty-nine experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
 
 In **Example Machines → Crate cascade**, follow a bowling ball through a loose crate to the red plunger. Try putting a wall between two bursts. In **Splash or pop?**, tap the left toggle to stop the air. Can you land a drop on the countdown toy before the confetti flies?
 
@@ -290,7 +300,7 @@ Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and
 - Add a rope or spring and reopen Properties on the source. Leave Length blank for automatic sizing. Shorten a spring to pull a load, add slack to a rope, or reduce tension for a softer connection. Try running a rope from a winch. A Chain is a separate connection with moving weighted links.
 - Pause a machine and drag the timeline. Release to jump to a tick. The left arrow steps back and the header step button moves forward. Seeking rebuilds the simulation from the beginning, so longer runs take longer. Playback follows recorded inputs until it catches up.
 - Open the sliders beside the timeline for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. These clips include the workshop background. Use **Cinematic replay** to include sound.
-- Puzzle Workshop has 90 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
+- Puzzle Workshop has 100 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
 
 ## Make a puzzle
 

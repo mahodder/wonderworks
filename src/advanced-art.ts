@@ -1,6 +1,6 @@
 import { drawWaterLink, fitting } from "./plumbing-art.ts";
 import { vesselArt, liquid } from "./reservoir-art.ts";
-import { waterLink, inlet, reservoir } from "./water-links.ts";
+import { fluidLink, inlet, reservoir } from "./water-links.ts";
 import { current, beltMarks } from "./link-art.ts";
 import { surfaceProfile } from "./water-art.ts";
 import { carriesPower, defs, zones, type Part } from "./registry.ts";
@@ -585,7 +585,7 @@ export function cables(
       const p = anchor(owner, link.from),
         q = ps[to] && anchor(ps[to], link.end);
       if (!q || run?.gone.has(i) || run?.gone.has(to)) return;
-      if (waterLink(type))
+      if (fluidLink(type))
         return drawWaterLink(c, owner, ps[to], link, run, reduced);
       const points = run?.chains.links.has(link)
         ? run.chains.points(link, ps)

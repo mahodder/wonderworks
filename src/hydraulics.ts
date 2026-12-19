@@ -26,9 +26,9 @@ export class Hydraulics {
   private motors: number[] = [];
   constructor(r: Run) {
     r.parts.forEach((p, i) => {
-      if (!hydraulic(p.kind)) return;
+      if (!hydraulic(p.kind)&&p.kind!=="airmotor"&&p.kind!=="airpiston") return;
       this.pressure.set(i, 0);
-      if (p.kind === "watermotor") this.motors.push(i);
+      if (p.kind === "watermotor"||p.kind==="airmotor") this.motors.push(i);
       if (!cylinder(p.kind) || !p.fixed) return;
       const cap = M.Bodies.rectangle(p.x, p.y, p.w, 14, {
         isStatic: true,

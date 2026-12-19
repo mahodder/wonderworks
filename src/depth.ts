@@ -16,6 +16,7 @@ const flat = new Set([
   "splitter",
 ]);
 const moving = new Set([
+  "airpiston","inflatable",
   "hydrolift",
   "ram",
   "glove",

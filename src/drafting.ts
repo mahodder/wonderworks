@@ -1,4 +1,4 @@
-import { waterLink, port, pipes } from "./water-links.ts";
+import { fluidLink, port, lines } from "./water-links.ts";
 import { rotationPreview } from "./drives.ts";
 import { defs, rad, type Part } from "./registry.ts";
 import { anchor, slots, handle, snapSocket } from "./sockets.ts";
@@ -73,13 +73,13 @@ export function sockets(
     { link, cord } = selection;
   c.save();
   c.lineWidth = 2 / z;
-  const water = link && waterLink(link);
+  const water = link && fluidLink(link);
   const accepts = p && link ? targets(ps, p, link) : undefined;
   if (p && cord) {
     const a = water
-      ? port(p, true, pipes(p).length, link)
+      ? port(p, true, lines(p).length, link)
       : anchor(p, cord.from);
-    c.strokeStyle = water ? "#70ebff" : "#ffda6e";
+    c.strokeStyle = link === "air" ? "#d9a4ff" : water ? "#70ebff" : "#ffda6e";
     c.setLineDash([6 / z, 4 / z]);
     c.beginPath();
     c.moveTo(a.x, a.y);
@@ -99,7 +99,7 @@ export function sockets(
       for (const f of slots(q, link ?? "rope")) {
         if (!link && f !== -1 && f !== 1) continue;
         const a = water
-          ? port(q, i === id, pipes(q).length, link)
+          ? port(q, i === id, lines(q).length, link)
           : anchor(q, f);
         const ready = over === i && fraction === f;
         if (ready) {
@@ -112,7 +112,14 @@ export function sockets(
         }
         c.beginPath();
         c.arc(a.x, a.y, (ready ? 9 : link ? 6 : 3) / z, 0, 7);
-        c.fillStyle = i === id ? (water ? "#70ebff" : "#ffbe3f") : "#45ffbe";
+        c.fillStyle =
+          i === id
+            ? link === "air"
+              ? "#d9a4ff"
+              : water
+                ? "#70ebff"
+                : "#ffbe3f"
+            : "#45ffbe";
         c.fill();
         c.strokeStyle = "#102938";
         c.stroke();

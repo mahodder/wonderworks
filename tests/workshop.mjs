@@ -102,7 +102,7 @@ try {
   await click("reset");
   await click("home");
   await click("puzzles");
-  assert.equal(await page.locator('[data-act^="level:"]').count(), 90);
+  assert.equal(await page.locator('[data-act^="level:"]').count(), 100);
   await click("level:49");
   await shot("finale");
   await click("help");

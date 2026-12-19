@@ -313,6 +313,32 @@ export function machineHint(
     const power = powerHint(r);
     if (power) return power;
   }
+  if (r.ticks >= 120 && r.air.enabled) {
+    for (const target of r.air.missing) {
+      if (!r.gone.has(target) && r.air.pressure(target) < 0.01)
+        return {
+          target,
+          title: "Waiting for air",
+          advice:
+            r.parts[target].kind === "airtank"
+              ? "Connect a compressor or raise Starting air in Advanced."
+              : "Choose Connections on a compressor, then Air hose and tap this part.",
+        };
+    }
+    const target = r.parts.findIndex(
+      (p, i) =>
+        p.kind === "airvalve" &&
+        !r.gone.has(i) &&
+        !r.circuit.active[i] &&
+        r.air.pressure(i) > 0.1,
+    );
+    if (target >= 0)
+      return {
+        target,
+        title: "The valve is closed",
+        advice: "Tap its handle during Play to let air through.",
+      };
+  }
   for (const [target, pressure] of r.hydraulics.pressure) {
     const p = r.parts[target];
     if (!pressure || r.gone.has(target)) continue;
@@ -320,13 +346,13 @@ export function machineHint(
       return {
         target,
         title: "The base is loose",
-        advice: "Reset and pin the hydraulic base so its plate can move.",
+        advice: "Reset and pin the piston or lift base so its plate can move.",
       };
-    if (p.kind === "watermotor" && p.fixed)
+    if ((p.kind === "watermotor" || p.kind === "airmotor") && p.fixed)
       return {
         target,
         title: "The shaft is pinned",
-        advice: "Reset and unpin the water motor to let it spin.",
+        advice: "Reset and unpin the motor to let it spin.",
       };
     const s = r.hydraulics.cylinders.get(target);
     if (s?.blocked)
@@ -336,7 +362,9 @@ export function machineHint(
         advice:
           !Number.isFinite(s.load) || s.load === 0
             ? "Reset and leave space ahead of the plate. Try a shorter Travel in Advanced."
-            : "Raise the pump’s Pressure or increase Piston area in Advanced. Try a lighter load.",
+            : p.kind === "airpiston"
+              ? "Increase Piston area in Advanced or try a lighter load."
+              : "Raise the pump’s Pressure or increase Piston area in Advanced. Try a lighter load.",
       };
   }
   for (const target of r.plumbing.blocked)

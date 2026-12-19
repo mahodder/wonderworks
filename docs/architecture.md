@@ -26,7 +26,7 @@ invention-view.ts draws the thumbnail from editable parts, cables and board dime
 
 ## Discovery Book
 
-discoveries.ts defines twenty-one stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
+discoveries.ts defines twenty-nine stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
 
 The optional discoveries array in the v1 profile stores only earned keys. Missing or malformed lists default to empty. A failed write leaves the published list untouched and shows an unsaved notice. Drafts, saved designs and WW1 exports have no progress or goal data. Resuming a draft opens free play. No manual migration is needed.
 
@@ -208,3 +208,7 @@ Version 1 and WW1 keep the existing wire, tube and hose endpoints. The new keys 
 Run owns Hydraulics. Plumbing carries the source height and pump pressure with each drop. On arrival a gauge records a reading and passes the drop on. A motor emits a free drop underneath. A fixed cylinder moves a separate Matter plate in world space. The base and its tube socket stay put. Hydraulics advances after plumbing and before the existing drive solver. hydraulic-art.ts draws the plate from its travel and the gauge from tenths of a pressure unit. hydraulic-lab.ts appends puzzles 86–90, example indices 46–49 and four Discovery pages.
 
 The stable keys are gauge, ram, hydrolift and watermotor. V1 and WW1 keep tube, hose and drive endpoints. Pump strength is still the existing multiplier. Optional cylinder fields area (0.5–3) and stroke (40–320) default to 1 and 150 for pistons or 200 for lifts. Water motor reverse changes direction. Old Piston and Elevator designs need no migration. Live pressure, fluid in transit and moving plates restart on Reset or a paused copy. Replay reconstructs the original flow from the design and input log.
+
+## Air Works
+
+Run owns Air. The power pass feeds compressors. Air transfers between nodes before actions and shares mechanical plates and shafts with Hydraulics. Water links and air links use the same direction, cycle, socket and subset rules. Only water links enter Plumbing. The portable air link uses type `air`. V1 and WW1 keep existing keys and need no migration. Starting air uses initialAir (0–100, default 0). The launcher and pressure switch use threshold (10–90, default 60). Valve, motor and switch use reverse. Compressor speed uses strength. Reset and paused copies start with design settings. Recording replays valve and vent taps. air-lab.ts appends puzzles 91–100 and examples 50–57.

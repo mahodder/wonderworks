@@ -4,10 +4,10 @@ See [How parts interact](interactions.md) for the part families, collision and p
 
 ## Play
 
-- The **Discovery Book** has twenty-one open challenges. Send a jet uphill, catch falling water or split a stream. Ring a bell with a wire, put out a flame, restore a white beam, break a crate, beat a countdown or lift two crates. Earn a local stamp with a short explanation. Every page is available immediately.
-- Creative Workshop with 175 illustrated parts across Balls, Build, Machines, Power, Effects, Toys, Action and Science. The ten connection types are additional tools. A complete table is in object-library.md.
-- Puzzle Workshop has 90 levels with limited stock, protected starting parts and three stars for completion, parts and time. The illustrated cards show each goal and the player’s best stars. Jump between 17 chapters and see the number solved in each. The results show both targets and mark each earned star. Help includes a guided wiring puzzle.
-- Fifty editable machines include six featured experiments. Program **Robot patrol** to wait at a light or add a beat to **One-tap band**. Keep Milo’s candle lit, lift a bigger crate, use air or water in **Candle rescue**, or switch colours out of a beam in **Rainbow mystery**. Each question has a folded clue in the list and in **How to play**. All parts are available.
+- The **Discovery Book** has twenty-nine open challenges. Send a jet uphill, catch falling water or split a stream. Ring a bell with a wire, put out a flame, restore a white beam, break a crate, beat a countdown or lift two crates. Earn a local stamp with a short explanation. Every page is available immediately.
+- Creative Workshop with 186 illustrated parts across Balls, Build, Machines, Power, Effects, Toys, Action and Science. The eleven connection types are additional tools. A complete table is in object-library.md.
+- Puzzle Workshop has 100 levels with limited stock, protected starting parts and three stars for completion, parts and time. The illustrated cards show each goal and the player’s best stars. Jump between 19 chapters and see the number solved in each. The results show both targets and mark each earned star. Help includes a guided wiring puzzle.
+- Fifty-eight editable machines include six featured experiments. Program **Robot patrol** to wait at a light or add a beat to **One-tap band**. Keep Milo’s candle lit, lift a bigger crate, use air or water in **Candle rescue**, or switch colours out of a beam in **Rainbow mystery**. Each question has a folded clue in the list and in **How to play**. All parts are available.
 - A moving arrow follows powered wires. Taut ropes brighten, compressed coils widen and warning marks appear around a struggling motor. Reduced motion keeps the direction arrow and warning marks still.
 - During Play or Pause, an optional **Hint** points to a part and suggests one change. Look for a motor or gear that cannot turn, a heavy load on a winch or balloon, a ball missing a basket, an air jet blocked on its way to a flame or a bulb missing power. Close the hint with **×** or Escape. On an editable overloaded winch, **Reset & edit winch** goes straight to Spool diameter. Apply commits the edit and Undo reverses it.
 - Invention Challenges stores personal bests for tower height, colliding parts, marble distance, crate elevation, sustained motion, marble sprint and wheel turns. Challenge cards show the goal and best score. The trophy lights up when a run beats its starting record. Challenges use normal gravity. See challenges.ts for the exact scoring rules.
@@ -20,10 +20,11 @@ The illustrated library keeps the category tabs and matching count visible while
 
 ## Part guides
 
-All 175 parts have illustrated instructions and two linked examples each. Follow the 350 examples in either the building library or the reference library in Help. Properties opens the same guide over the selected part. Only the building library offers placement. The guide needs no network access.
+All 186 parts have illustrated instructions and two linked examples each. Follow the 372 examples in either the building library or the reference library in Help. Properties opens the same guide over the selected part. Only the building library offers placement. The guide needs no network access.
 
 ## Build and run
 
+- **Air Works** adds compressors, tanks, valves, splitters, nozzles, pistons, motors and violet Air hoses. **Air inventions** adds balloons, foam launchers, whistles and pressure switches. Each chapter includes five puzzles, four examples and four Discovery Book pages.
 - **Hydraulic workshop** adds five puzzles, four machines and four Discovery Book experiments. An inline gauge shows pressure. Hydraulic pistons push loads and lifts raise cargo. Change piston area and travel under Advanced. Water motors drive gears and belts, with a free stream below the axle.
 - **Water and wires** adds five puzzles, four example machines and four Discovery Book experiments. Use a wet Water contact to pass battery power or a Water level sensor to signal above or below a marker. Auto-fill pumps watch a directly connected tank or pool. Set start and stop percentages under Advanced.
 - **Fill and spill** adds five puzzles, four example machines and four Discovery Book experiments. Fill a Water tank or Fillable pool through a tube or from above. Watch a duck rise, route the overflow, tap to drain or lift a load with a heavy bucket. Tipping buckets pour and return automatically. Drain grates remove drops.
@@ -56,7 +57,7 @@ The Action category adds 13 toys and shares Balloon with Balls. Balloon breakout
 - Precision tools include angled endpoint snapping, alignment, distribution, repeated straight or curved assemblies with live preview, a domino tool, touch detail, overlap warnings and predicted paths.
 - Rope and spring controls, swinging chains, motor-driven winches with adjustable spools, travel limits and overload feedback, steam and wind power, polarity, animal pursuit, optical signals, water extinguishing flames, contact switches, musical circuits and animated feedback.
 - Pause for timeline seeking, backward stepping, vectors, comparison ghosts, camera following and browser video export. Replay is computed locally.
-- Seventeen campaign chapters with hints and 90 tested solutions. A local editor supports seven goals, selectable supplies, star thresholds and portable puzzle codes. The gallery supports stars, folders and animated previews.
+- Nineteen campaign chapters with hints and 100 tested solutions. A local editor supports seven goals, selectable supplies, star thresholds and portable puzzle codes. The gallery supports stars, folders and animated previews.
 
 ## Precision, physics and illustration
 

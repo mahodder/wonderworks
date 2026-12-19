@@ -28,8 +28,14 @@ export function shielded(...args: Parameters<typeof shield>) {
 }
 
 const jetReach = 260;
-export function inJetPath(fan: M.Body, width: number, point: M.Vector) {
+export function inJetPath(
+  fan: M.Body,
+  width: number,
+  point: M.Vector,
+  flip = false,
+) {
   const d = V.rotate(V.sub(point, fan.position), -fan.angle);
+  if (flip) d.y *= -1;
   return d.y < 0 && d.y > -jetReach && Math.abs(d.x) <= width / 2;
 }
 
@@ -39,8 +45,11 @@ export function inJet(
   width: number,
   target: M.Body,
   point = target.position,
+  flip = false,
 ) {
-  return inJetPath(fan, width, point) && !shielded(bs, fan, target, point);
+  return (
+    inJetPath(fan, width, point, flip) && !shielded(bs, fan, target, point)
+  );
 }
 
 function airResponse(width: number, mass: number) {
@@ -156,7 +165,11 @@ export function machinery(r: Run) {
     const factor =
       (p.strength ?? 1) *
       (p.reverse ? -1 : 1) *
-      (k === "belt" || k === "fan" ? r.power.level(i) : 1);
+      (k === "airnozzle"
+        ? 2 * r.air.pressure(i)
+        : k === "belt" || k === "fan"
+          ? r.power.level(i)
+          : 1);
     if (["car", "robot", "train"].includes(k))
       traction(
         r,
@@ -165,19 +178,22 @@ export function machinery(r: Run) {
           factor *
           (r.circuit.backwards.has(i) ? -1 : 1),
       );
-    if (!magnets.has(k) && !["belt", "fan", "bin"].includes(k)) return;
+    if (!magnets.has(k) && !["belt", "fan", "airnozzle", "bin"].includes(k))
+      return;
     const axis = { x: Math.cos(b.angle), y: Math.sin(b.angle) },
-      up = V.perp(axis, true);
-    if (k === "fan") {
+      up = V.perp(axis, k !== "airnozzle" || !p.flip);
+    if (k === "fan" || k === "airnozzle") {
       const blow = (o: M.Body) => {
-        if (!inJet(bodies, b, p.w, o)) return;
+        if (!inJet(bodies, b, p.w, o, o.position, k === "airnozzle" && p.flip))
+          return;
         Body.applyForce(o, o.position, V.mult(up, 0.0025 * factor * o.mass));
       };
       for (const { b: slat, wood } of r.materials.shards) if (wood) blow(slat);
       for (const drop of r.machines.drops) blow(drop);
 
       const push = (o: M.Body, part?: Part) => {
-        if (!inJet(bodies, b, p.w, o)) return;
+        if (!inJet(bodies, b, p.w, o, o.position, k === "airnozzle" && p.flip))
+          return;
         // Foam balls and corks are temporary circles with no editable part.
         const response = part
           ? exposure(part, o, up)

@@ -24,7 +24,12 @@ export function hydraulicArt(
       label,
       shade,
     } = palette(c, p.color ?? d.color);
-  const blue = pressure > 0 ? "#4decff" : "#538ca9";
+  const blue =
+    pressure > 0
+      ? p.kind.startsWith("air")
+        ? "#efbaff"
+        : "#4decff"
+      : "#538ca9";
   if (p.kind === "gauge") {
     c.scale(p.w / d.w, p.h / d.h);
     box(-46, -10, 92, 20, 3, steel(-10, 20), 2);
@@ -53,7 +58,7 @@ export function hydraulicArt(
     label(pressure.toFixed(1), 0, 0, 14, cream, 30);
     return;
   }
-  if (p.kind === "watermotor") {
+  if (p.kind === "watermotor" || p.kind === "airmotor") {
     c.scale(p.w / 112, p.h / 112);
     // The hose stays on the stationary housing while the shaft turns.
     const a = rad(p.a) * (p.mirror ? -1 : 1) * (p.flip ? -1 : 1);
@@ -82,7 +87,7 @@ export function hydraulicArt(
   const x = p.w / 2,
     y = p.h / 2,
     top = -y - travel;
-  const lift = p.kind === "hydrolift";
+  const lift = p.kind === "hydrolift" || p.kind === "airpiston";
   const barrel = Math.min(x - 5, (lift ? 26 : 19) * Math.sqrt(p.area ?? 1));
   // Fixed housing stays behind the striped plate as the shaft extends.
   box(-x + 1, -y + 1, p.w - 2, p.h - 2, 5, steel(-y, p.h), 2);

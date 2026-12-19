@@ -46,6 +46,17 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Effects | Pressure gauge | gauge | 92 × 82 | Yes | 0.001 | 0.1 | 0.3 |
 | Machines | Hydraulic piston | ram | 66 × 106 | Yes | 0.003 | 0.02 | 0.6 |
 | Machines | Hydraulic lift | hydrolift | 174 × 76 | Yes | 0.003 | 0.02 | 0.8 |
+| Effects | Air compressor | compressor | 108 × 78 | Yes | 0.002 | 0.1 | 0.4 |
+| Effects | Air tank | airtank | 156 × 96 | Yes | 0.002 | 0.1 | 0.4 |
+| Effects | Air valve | airvalve | 94 × 60 | Yes | 0.002 | 0.1 | 0.4 |
+| Effects | Air splitter | airsplit | 78 × 76 | Yes | 0.002 | 0.1 | 0.4 |
+| Effects | Air nozzle | airnozzle | 78 × 52 | Yes | 0.002 | 0.1 | 0.4 |
+| Machines | Air piston | airpiston | 116 × 76 | Yes | 0.003 | 0.02 | 0.8 |
+| Machines | Air motor | airmotor | 106 × 106 | No | 0.0008 | 0.06 | 0.5 |
+| Effects | Inflatable balloon | inflatable | 64 × 64 | Yes | 0.0004 | 0.55 | 0.3 |
+| Machines | Foam launcher | airlauncher | 76 × 84 | Yes | 0.002 | 0.1 | 0.4 |
+| Effects | Air whistle | airwhistle | 84 × 76 | Yes | 0.002 | 0.1 | 0.4 |
+| Power | Pressure switch | pressureswitch | 104 × 78 | Yes | 0.002 | 0.1 | 0.4 |
 | Machines | Water motor | watermotor | 112 × 112 | No | 0.0008 | 0.06 | 0.5 |
 | Effects | Water pump | pump | 76 × 58 | Yes | 0.002 | 0.15 | 0.2 |
 | Effects | Water tank | tank | 174 × 154 | Yes | 0.001 | 0.08 | 0.4 |
@@ -217,3 +228,5 @@ Set Starting water on tanks, fillable pools and both bucket types. Tanks and fil
 Keep these experiments in the game. Connect Battery → Water contact → Light bulb and aim a pump at the copper pads. A Water level sensor sends a signal to a bell when the water reaches the centre. Choose Signal when water is below the marker for the opposite response. A pump with a signal wire needs a power wire too. For independent Auto-fill, connect a pump directly to a tank or fillable pool. Start and stop levels are under Advanced.
 
 Feed the left side of a Pressure gauge and connect the right side to a hydraulic machine. Keep the piston or lift base pinned. Change Travel and Piston area under Advanced. Rotate a piston to change push direction. A Water motor takes water at the top and discharges below. Leave the shaft unpinned and connect a drive belt or a touching gear. Choose Reverse rotation under Advanced to change direction.
+
+For Air Works search pneumatic. Start at the compressor or a charged air tank. Use a splitter to supply two paths. Feed an air motor and connect a drive belt to a generator. A pressure switch sends a signal. Add battery power as well for electrical loads.

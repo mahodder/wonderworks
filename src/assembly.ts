@@ -1,4 +1,11 @@
-import { waterLink, outlets, inlet, pipes, reservoir } from "./water-links.ts";
+import {
+  airPart,
+  fluidLink,
+  outlets,
+  inlet,
+  pipes,
+  reservoir,
+} from "./water-links.ts";
 import { local } from "./builder.ts";
 import {
   defs,
@@ -15,6 +22,7 @@ import { btn } from "./icons.ts";
 export const names: Record<LinkType, string> = {
   tube: "Water tube",
   hose: "Flexible hose",
+  air: "Air hose",
   overflow: "Overflow tube",
   wire: "Wire",
   rope: "Rope",
@@ -62,13 +70,16 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
           ? "Power wire"
           : "Signal wire"
         : names[k],
-      k === "wire" || waterLink(k) ? "wide mint" : "wide",
+      k === "wire" || fluidLink(k) ? "wide mint" : "wide",
       true,
     );
   }
   if (!body.includes("button"))
     body =
       "<p>Add a second part first. Start wires at a power source or sensor. Mechanical links need at least one movable part.</p>";
+  if (!puzzle && airPart(p.kind))
+    body +=
+      "<p>Start an Air hose at a compressor or air tank. Choose a green inlet. Use a splitter for two paths.</p>";
   if (!puzzle && (outlets(p.kind) || inlet(p.kind))) {
     const tip =
       p.kind === "gauge"
@@ -176,7 +187,7 @@ export function pairMenu(ps: Part[], ids: number[]) {
             " → " +
             label(target),
           "wide pairLink" +
-            (type === "wire" || type === "drive" || waterLink(type)
+            (type === "wire" || type === "drive" || fluidLink(type)
               ? " mint"
               : ""),
           true,
@@ -237,7 +248,7 @@ export function hints(
   }
   const highlighted = multi ? ids : new Set(members(ps, sel));
   const accepts =
-    link && !waterLink(link) && ps[sel] && targets(ps, ps[sel], link);
+    link && !fluidLink(link) && ps[sel] && targets(ps, ps[sel], link);
   ps.forEach((p, i) => {
     if (accepts && accepts(p)) {
       c.beginPath();

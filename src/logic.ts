@@ -98,6 +98,7 @@ export class Circuit {
         case "tank":
         case "basin":
           return this.toggles.has(i) !== !!p.open;
+        case "airvalve":
         case "tap":
           return this.toggles.has(i) === !!p.reverse;
         case "switch":

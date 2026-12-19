@@ -11,7 +11,7 @@ export class Recording {
   }
   apply(run: Run, id: number, down: boolean) {
     const c = run.circuit;
-    if (["switch", "tap", "tank", "basin"].includes(run.parts[id].kind)) {
+    if (["switch", "airvalve", "inflatable", "tap", "tank", "basin"].includes(run.parts[id].kind)) {
       if (down) {
         if (c.toggles.has(id)) c.toggles.delete(id);
         else c.toggles.add(id);

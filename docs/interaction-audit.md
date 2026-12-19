@@ -139,6 +139,17 @@ We prioritised reactions that children can predict from the objects themselves a
 | Pressure gauge (`gauge`) | Show the pressure of arriving drops. | Does height change pressure? | Lift the tank higher. |
 | Hydraulic piston (`ram`) | Push a load along a track. | Can a tap bring it back? | Stop the flow. |
 | Hydraulic lift (`hydrolift`) | Raise cargo on a moving platform. | Can a wider piston lift more? | Try steel instead of wood. |
+| Air compressor (`compressor`) | Choose Air hose and tap a green inlet to pump air. Add a power wire to control it. | Fill a tank and watch its pressure climb. | Wire a battery through the switch to stop the compressor. |
+| Air tank (`airtank`) | Store air for later. A bigger tank fills slowly and runs a machine for longer. | Close the valve while the tank fills. | Set Starting air to 100% in Advanced and run the motor. |
+| Air valve (`airvalve`) | Tap during Play to open or close the air path. | Attach a hose from the compressor to the valve. | Close the valve and watch the plate come down. |
+| Air splitter (`airsplit`) | Attach two Air hoses to share one supply. | Run two motors from one compressor. | Close one branch and watch the other speed up. |
+| Air nozzle (`airnozzle`) | Use an Air hose to make a jet. Rotate it to aim at a light object. | Rest the marble just above the nozzle. | Aim the nozzle up at the blades. |
+| Air piston (`airpiston`) | Pin the base and supply air to move its plate. Rotate to push sideways. | Set a crate on the plate before you press Play. | Cut the air to let the plate slide back down. |
+| Air motor (`airmotor`) | Connect an Air hose to spin this axle. Leave the motor unpinned. | Add a drive belt to make electricity. | Fill the tank first and time the spin. |
+| Inflatable balloon (`inflatable`) | Supply air to grow this balloon. Tap to vent it and tap again to fill. | Put a crate on top and watch it rise. | Compare two balloons on the same supply. |
+| Foam launcher (`airlauncher`) | Build pressure and fire a foam ball. Raise Trigger pressure in Advanced for higher shots. | Aim up at a bell to hear a hit. | Start with a full tank and count the shots. |
+| Air whistle (`airwhistle`) | Supply air for a whistle. Watch for sound waves even when muted. | Tap the valve to play a short note. | Run a motor and whistle together. |
+| Pressure switch (`pressureswitch`) | Connect an Air hose and send a signal when pressure reaches the trigger. | Wire the switch to ring the bell as a tank fills. | Select Signal below trigger and wire to a battery-powered compressor. |
 | Water motor (`watermotor`) | Turn an axle with flowing water. | Can it power a bulb? | Belt it to a generator. |
 | Water tank (`tank`) | Connect a pump. Tap the tank during Play to drain it. | Can it fill with the drain open? | Compare two drain speeds. |
 | Fillable pool (`basin`) | Pump in water to raise a duck. | Does a wider pool rise more slowly? | Give both pools the same flow. |

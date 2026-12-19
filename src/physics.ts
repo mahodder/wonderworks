@@ -1,3 +1,4 @@
+import { Air } from "./air.ts";
 import { Hydraulics } from "./hydraulics.ts";
 import { WaterControls } from "./water-controls.ts";
 import { Reservoirs } from "./reservoirs.ts";
@@ -53,6 +54,7 @@ export class Run {
   plumbing: Plumbing;
   reservoirs: Reservoirs;
   waterControls: WaterControls;
+  air: Air;
   hydraulics: Hydraulics;
   fields: Fields;
   drums = new Map<number, Drum>();
@@ -113,6 +115,7 @@ export class Run {
     this.bodies = built.bodies;
     this.reservoirs = new Reservoirs(this);
     this.waterControls = new WaterControls(this.parts);
+    this.air = new Air(this.parts);
     this.hydraulics = new Hydraulics(this);
     this.travelLimit = built.travelLimit;
     this.chains = new Chains(this.parts, this.bodies, world);
@@ -338,6 +341,7 @@ export class Run {
     this.circuit.tick(parts, this.gone, this.rings, this.sound);
     this.waterControls.sample(this);
     this.power.tick(this, prev);
+    this.air.step(this);
     this.waterControls.record(this, prev);
     this.science.prepare(this);
     this.actions.step(this);

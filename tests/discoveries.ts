@@ -16,6 +16,26 @@ function solves(goal: Discovery, ps: Part[], tap = -1) {
   return false;
 }
 const solutions: Record<string, (ps: Part[]) => number | void> = {
+  airlift: (ps) => {
+    ps[0].links = [{ type: "air", to: 1 }];
+  },
+  reserve: (ps) => {
+    ps[0].initialAir = 100;
+  },
+  twins: (ps) => {
+    ps[1].links!.push({ type: "air", to: 3 });
+  },
+  airlight: () => 1,
+  exhale: () => 1,
+  quickshot: (ps) => {
+    ps[1].threshold = 25;
+  },
+  whistle: (ps) => {
+    ps[1].links!.push({ type: "air", to: 2 });
+  },
+  ready: (ps) => {
+    ps[2].links = [{ type: "wire", to: 3 }];
+  },
   head: (ps) => {
     ps[0].y = 99;
   },

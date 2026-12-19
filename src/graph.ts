@@ -1,4 +1,13 @@
-import { inlet, freeOutlet, waterLink, occupied } from "./water-links.ts";
+import {
+  inlet,
+  freeOutlet,
+  waterLink,
+  occupied,
+  fluidLink,
+  airOutlets,
+  airInlet,
+  lines,
+} from "./water-links.ts";
 import {
   drives,
   generates,
@@ -13,6 +22,8 @@ import {
 import { bound } from "./builder.ts";
 
 export function possible(p: Part, q: Part, type: LinkType) {
+  if (type === "air")
+    return p !== q && airInlet(q.kind) && lines(p).length < airOutlets(p.kind);
   if (waterLink(type)) return p !== q && inlet(q.kind) && freeOutlet(p, type);
   if (p.kind === "pulley" && type === "rope")
     return !q.fixed || q.kind === "pulley";
@@ -38,7 +49,7 @@ export function possible(p: Part, q: Part, type: LinkType) {
   return !p.fixed || !q.fixed;
 }
 export function targets(ps: Part[], p: Part, type: LinkType) {
-  const used = waterLink(type) ? occupied(ps, p) : undefined;
+  const used = fluidLink(type) ? occupied(ps, p) : undefined;
   return (q: Part) => p !== q && !used?.has(q) && possible(p, q, type);
 }
 // A rope has to start at the drum or pulley to wind or share its length.
@@ -57,6 +68,7 @@ export function pairOptions(ps: Part[], ids: number[]) {
   for (const type of [
     "tube",
     "hose",
+    "air",
     "overflow",
     "wire",
     "drive",
@@ -66,7 +78,7 @@ export function pairOptions(ps: Part[], ids: number[]) {
     "rod",
     "hinge",
   ] as const) {
-    const directed = waterLink(type) || type === "wire" || type === "drive";
+    const directed = fluidLink(type) || type === "wire" || type === "drive";
     if (!directed && (exists(a, b, type) || exists(b, a, type))) continue;
     const winding = (i: number) => ["winch", "pulley"].includes(ps[i].kind);
     const sources =

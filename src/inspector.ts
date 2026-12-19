@@ -237,7 +237,9 @@ export function controls(p: Part) {
     (p.kind === "levelsensor"
       ? check("reverse", "Signal when water is below the marker", p.reverse)
       : "") +
-    (p.kind === "tap" ? check("reverse", "Start closed", p.reverse) : "") +
+    (p.kind === "airvalve" || p.kind === "tap"
+      ? check("reverse", "Start closed", p.reverse)
+      : "") +
     (vessel(p.kind)
       ? slider(
           "initialWater",
@@ -255,9 +257,28 @@ export function controls(p: Part) {
     (cylinder(p.kind)
       ? slider("stroke", "Travel", strokeLimit(p), 40, 320, 10) +
         slider("area", "Piston area ×", p.area ?? 1, 0.5, 3, 0.1) +
-        "<p>A larger piston pushes harder but needs more water to move the same distance.</p>"
+        "<p>A larger piston pushes harder but needs more air or water to move the same distance.</p>"
       : "") +
-    (p.kind === "watermotor"
+    (p.kind === "airtank"
+      ? slider("initialAir", "Starting air (%)", p.initialAir ?? 0, 0, 100, 1)
+      : "") +
+    (p.kind === "compressor"
+      ? slider("strength", "Filling speed ×", p.strength ?? 1, 0.1, 4, 0.1)
+      : "") +
+    (p.kind === "pressureswitch" || p.kind === "airlauncher"
+      ? slider(
+          "threshold",
+          "Trigger pressure (%)",
+          p.threshold ?? 60,
+          10,
+          90,
+          1,
+        )
+      : "") +
+    (p.kind === "pressureswitch"
+      ? check("reverse", "Signal below trigger", p.reverse)
+      : "") +
+    (p.kind === "airmotor" || p.kind === "watermotor"
       ? check("reverse", "Reverse rotation", p.reverse)
       : "") +
     (p.kind === "pump"
@@ -353,6 +374,8 @@ export function update(p: Part) {
   const input = (key: string) =>
     document.getElementById(key) as HTMLInputElement;
   for (const k of [
+    "initialAir",
+    "threshold",
     "initialWater",
     "drainRate",
     "stroke",

@@ -1,4 +1,4 @@
-import { waterLink } from "./water-links.ts";
+import { fluidLink } from "./water-links.ts";
 import { Drum } from "./winch.ts";
 import type { Motors, StopCause } from "./motor.ts";
 import { driveGroups } from "./drives.ts";
@@ -38,7 +38,7 @@ export function mechanics(
           link.flex &&
           p.kind !== "winch" &&
           p.kind !== "pulley") ||
-        waterLink(type) ||
+        fluidLink(type) ||
         type === "wire" ||
         type === "chain" ||
         !ps[j]

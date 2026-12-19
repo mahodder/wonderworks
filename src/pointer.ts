@@ -1,4 +1,4 @@
-import { vesselMinimum, waterLink } from "./water-links.ts";
+import { vesselMinimum, fluidLink } from "./water-links.ts";
 import { editorFx } from "./editor-fx.ts";
 import { snapSocket, handle } from "./sockets.ts";
 import { align } from "./placement.ts";
@@ -215,7 +215,11 @@ export function bindPointer(
     const [x, y] = point(e);
     if (state.run) {
       const id = hit(
-        state.run.parts,
+        state.run.parts.map((p, i) => {
+          if (p.kind !== "inflatable") return p;
+          const size = p.w * (1 + 1.1 * state.run!.air.pressure(i));
+          return { ...p, w: size, h: size };
+        }),
         x,
         y,
         view.z,
@@ -248,7 +252,7 @@ export function bindPointer(
       }
       if (id < 0)
         return toast(
-          waterLink(k)
+          fluidLink(k)
             ? "Drag from the blue outlet to a green inlet"
             : "Drag from a gold socket to a green one",
         );

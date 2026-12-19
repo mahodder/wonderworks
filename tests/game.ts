@@ -10,6 +10,13 @@ import {
 } from "../src/machines-examples.ts";
 import { part as p, defs, type Part } from "../src/registry.ts";
 import { History } from "../src/builder.ts";
+const air = (q: Part, ...ends: number[]): Part => ({
+  ...q,
+  links: ends.map((to) => ({ type: "air", to })),
+});
+const supply = (to = 0) => air(p("compressor", 137, 232), to);
+const splitAir = () => [supply(3), air(p("airsplit", 363, 292), 0, 1)];
+const stored = () => air({ ...p("airtank", 165, 246), initialAir: 100 }, 0);
 const answers: Part[][] = [
   [p("plank", 300, 210, 35)],
   [p("belt", 390, 300, 20)],
@@ -110,6 +117,16 @@ answers.push(
     pipe(p("pump", 133, 119), 4),
     { ...p("watermotor", 443, 304), links: [{ type: "drive", to: 0 }] },
   ],
+  [supply()],
+  [supply()],
+  splitAir(),
+  [stored()],
+  [supply()],
+  [supply()],
+  [stored()],
+  [supply()],
+  [supply(2), wired(p("pressureswitch", 426, 278), 0)],
+  splitAir(),
 );
 levels.forEach((l, i) =>
   test(l.title, () => {
@@ -184,6 +201,15 @@ examples.forEach((e, index) =>
           r.hydraulics.cylinders.get(2)!.travel === 0 &&
           r.plumbing.delivered.size === 2,
       );
+    else if (index === 50) assert(r.parts[3].y < 250);
+    else if (index === 51) assert(r.air.pressure(0) < 0.1);
+    else if (index === 52) assert(r.circuit.active[2] && r.circuit.active[3]);
+    else if (index === 53) assert(r.power.carriesCurrent(3, 4));
+    else if (index === 54)
+      assert(r.circuit.active[2] && r.air.pressure(3) > 0.8);
+    else if (index === 55) assert(r.air.shots.get(1)! > 10 && r.rings.has(2));
+    else if (index === 57)
+      assert(r.air.pressure(1) > 0.4 && r.air.pressure(1) < 0.8);
     else assert(r.rings.size);
     assert.deepEqual(e.parts, original);
     if (e.title.startsWith("Domino"))

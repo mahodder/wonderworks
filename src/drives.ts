@@ -14,6 +14,7 @@ const rims = new Set([
   "ratchet",
   "turbine",
   "waterwheel",
+  "airmotor",
   "watermotor",
 ]);
 export function beltRatio(p: Part, q: Part, mode: Link["belt"]) {

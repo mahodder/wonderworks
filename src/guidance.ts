@@ -260,6 +260,17 @@ export const tips: Record<string, string> = {
   ram: "Connect a pump to the side port. The plate pushes right. Rotate the piston to aim it. Stop the flow to bring it back.",
   hydrolift:
     "Put a crate on top and connect a pump. If it sticks, try more pump pressure or a larger piston area in Advanced.",
+  compressor: "Choose Air hose and tap a green inlet to pump air. Add a power wire to control it.",
+  airtank: "Store air for later. A bigger tank fills slowly and runs a machine for longer.",
+  airvalve: "Tap during Play to open or close the air path.",
+  airsplit: "Attach two Air hoses to share one supply.",
+  airnozzle: "Use an Air hose to make a jet. Rotate it to aim at a light object.",
+  airpiston: "Pin the base and supply air to move its plate. Rotate to push sideways.",
+  airmotor: "Connect an Air hose to spin this axle. Leave the motor unpinned.",
+  inflatable: "Supply air to grow this balloon. Tap to vent it and tap again to fill.",
+  airlauncher: "Build pressure and fire a foam ball. Raise Trigger pressure in Advanced for higher shots.",
+  airwhistle: "Supply air for a whistle. Watch for sound waves even when muted.",
+  pressureswitch: "Connect an Air hose and send a signal when pressure reaches the trigger.",
   watermotor:
     "Run a hose to the top and add a drive belt to a generator. Leave the axle unpinned. Catch the drops underneath.",
   gauge:

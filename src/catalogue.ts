@@ -92,6 +92,17 @@ export function catalogue(
               ram: "water hydraulic piston ram push cylinder tube hose pressure",
               hydrolift:
                 "water hydraulic lift jack elevator platform tube hose pressure",
+              compressor: "air pneumatic pressure hose compressor",
+              airtank: "air pneumatic pressure hose airtank",
+              airvalve: "air pneumatic pressure hose airvalve",
+              airsplit: "air pneumatic pressure hose airsplit",
+              airnozzle: "air pneumatic pressure hose airnozzle",
+              airpiston: "air pneumatic pressure hose airpiston",
+              airmotor: "air pneumatic pressure hose airmotor",
+              inflatable: "air pneumatic pressure hose inflatable",
+              airlauncher: "air pneumatic pressure hose airlauncher",
+              airwhistle: "air pneumatic pressure hose airwhistle",
+              pressureswitch: "air pneumatic pressure hose pressureswitch",
               watermotor:
                 "water turbine wheel hydraulic motor drive generator tube pressure",
               gauge: "water pressure meter hydraulic tube dial",

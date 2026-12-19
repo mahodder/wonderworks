@@ -101,7 +101,8 @@ export function drawWaterLink(
 ) {
   const { a, b, u, v, point } = waterPath(p, q, link);
   const stream = run?.plumbing.streams.get(link);
-  const hose = link.type === "hose";
+  const air = link.type === "air",
+    hose = air || link.type === "hose";
   c.save();
   c.lineCap = "round";
   c.beginPath();
@@ -113,16 +114,23 @@ export function drawWaterLink(
     c.stroke();
   }
   stroke("#092033bb", hose ? 22 : 18);
-  stroke(hose ? "#319cac" : "#a7ebff", hose ? 18 : 14);
+  stroke(air ? "#9154cb" : hose ? "#319cac" : "#a7ebff", hose ? 18 : 14);
   if (hose) {
     c.lineCap = "butt";
     c.setLineDash([3, 7]);
-    stroke("#96f7e7", 18);
+    stroke(air ? "#dfbbff" : "#96f7e7", 18);
     c.setLineDash([]);
     c.lineCap = "round";
   }
   stroke("#143a56", 12);
-  stroke(stream?.length ? "#0787db" : "#426278", 10);
+  stroke(air ? "#623b91" : stream?.length ? "#0787db" : "#426278", 10);
+  if (air && run?.air.flow.has(link)) {
+    c.save();
+    c.setLineDash([9, 22]);
+    c.lineDashOffset = reduced ? 0 : -run.ticks * 1.6;
+    stroke("#fff0fe", 4);
+    c.restore();
+  }
   c.save();
   c.translate(0, -4);
   stroke("#eaffff8a", 1.8);

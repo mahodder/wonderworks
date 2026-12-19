@@ -131,3 +131,5 @@ Show a blue centre when wet and a green bar when active. The level marker points
 ## Hydraulic workshop
 
 Start with Freight elevator. Follow the blue stream, gauge needle and striped plate. A gauge pairs the needle with a numeric reading. A piston starts facing right and a lift starts facing up. Give a stuck builder a concrete choice between more pressure, a larger piston area and a lighter load. Keep Travel, Piston area and Reverse rotation under Advanced. The default lift should raise a wooden crate with a nearby pump.
+
+Violet hoses carry air from the arrow tail to a green inlet. Moving marks indicate flow. Reduced motion keeps fixed marks. Read the percentage on tanks and pressure switches. Leave starting air, trigger, compressor rate and piston size in Advanced.
