@@ -231,7 +231,7 @@ Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and
 - Add a rope or spring and reopen Properties on the source. Leave Length blank for automatic sizing. Shorten a spring to pull a load, add slack to a rope, or reduce tension for a softer connection. Try running a rope from a winch. A Chain is a separate connection with moving weighted links.
 - Pause a machine and drag the timeline. Release to jump to a tick. The left arrow steps back and the header step button moves forward. Seeking rebuilds the simulation from the beginning, so longer runs take longer. Playback follows recorded inputs until it catches up.
 - Open the sliders beside the timeline for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. Clips use a plain workshop surface and the browser's video format.
-- Puzzle Workshop has 70 levels. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
+- Puzzle Workshop has 70 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
 
 ## Make a puzzle
 

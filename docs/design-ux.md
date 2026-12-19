@@ -10,7 +10,7 @@ When two parts are selected, offer **Connect pair** with named endpoints and sho
 
 ## Discovery pages
 
-Offer every page immediately. Give each one a concrete goal and an optional clue in How to play. A stamp explains what happened while the machine keeps running. Mark earned pages with words, colour and a star. Keep the book accessible from Home and Invention Challenges.
+Offer every page immediately. Give puzzle cards readable goals, accessible star counts and direct access to every chapter. Keep progress visible as cards scroll. On success, show which targets were met even when the player has reduced motion enabled. Give each one a concrete goal and an optional clue in How to play. A stamp explains what happened while the machine keeps running. Mark earned pages with words, colour and a star. Keep the book accessible from Home and Invention Challenges.
 
 ## Who plays
 

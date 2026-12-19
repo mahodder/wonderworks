@@ -10,6 +10,8 @@ Run node tests/inventions.mjs after building to check naming, picture choices, s
 
 Run node tests/construction.mjs after building. It opens the standalone file, wires a bell from a reversed selection, checks a stamp and exercises previews, touch, cancellation, alignment, turns, linked copies and Undo. Pass an optional screenshot path prefix. tests/construction.ts covers geometry, graph direction, history and portable copies. The offline browser and Safari checks include keyboard selection.
 
+Run `node tests/awards.mjs` after building to check chapter navigation, tablet card layouts, a three-star win, saved progress and challenge records. An optional path prefix saves screenshots. tests/awards.ts checks the scoring thresholds, chapter completion and custom puzzles.
+
 Run node tests/book.mjs for the six pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
 
 Run `node tests/discovery.mjs` after building for the air solution and the red and blue switches on desktop and tablet. An optional argument gives the screenshot path prefix. tests/experiments.ts checks portable copies, water, air, replay and restoring white light.

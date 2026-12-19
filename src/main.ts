@@ -8,7 +8,12 @@ import { overlaps, previewRun } from "./preview.ts";
 import { clip, supported } from "./clips.ts";
 import { objectives, custom, rules, type Rules } from "./custom.ts";
 import type { Level } from "./levels.ts";
-import { chapters } from "./campaign.ts";
+import {
+  chapterFor,
+  puzzleShelf,
+  challengeShelf,
+  puzzleResult,
+} from "./awards.ts";
 import { analysisView, reconstruct } from "./timeline.ts";
 import { layoutControls, bindLayout, proposeLayout } from "./layout-view.ts";
 import { captureMotion } from "./motion.ts";
@@ -57,6 +62,7 @@ import { environments } from "./animation.ts";
 import { Recording } from "./replay.ts";
 import "./style.css";
 import "./workshop.css";
+import "./awards.css";
 import { btn as b, icon, home, esc } from "./icons.ts";
 import {
   data,
@@ -115,6 +121,7 @@ let history = new History(),
   speed = 1,
   won = false,
   clipboard: Part[] | undefined;
+let startingBest = 0;
 let score = new Score(),
   branch: Design | undefined,
   originalHistory: History | undefined;
@@ -393,6 +400,7 @@ function reset() {
     editor.sel = -1;
   }
   $("#score").textContent = "";
+  $("#score").classList.remove("record");
   editor.run = undefined;
   paused = false;
   won = false;
@@ -581,6 +589,15 @@ function renderControls() {
         (parts().length
           ? ""
           : "Drag a part here or tap a part, then tap the board"));
+  if (prompt.textContent && (l || challenge)) {
+    const tag = document.createElement("strong");
+    tag.className = "missionTag";
+    tag.innerHTML = challenge
+      ? icon("Trophy") + " Challenge"
+      : icon("Puzzle") +
+        (design.level >= 0 ? " Puzzle " + (design.level + 1) : " Goal");
+    prompt.prepend(tag);
+  }
   if (pick.link && design.level !== 5)
     toast("Drag gold to green or tap a target");
   if (design.level === 5)
@@ -672,18 +689,24 @@ function show(title: string, body: string) {
   modal.scrollTop = 0;
 }
 function list(mode: string) {
-  if (mode === "puzzles")
-    show(
-      "Puzzle Workshop",
-      levels
-        .map(
-          (l, i) =>
-            (chapters[i] ? `<h3>${chapters[i]}</h3>` : "") +
-            `<button class="wide" data-act="level:${i}">${i + 1}. ${l.title}<span class="stars">${[1, 2, 3].map((n) => icon("Star").replace("none", (data.stars[i] || 0) >= n ? "currentColor" : "none")).join("")}</span></button>`,
-        )
-        .join(""),
-    );
-  else if (mode === "examples") show("Example Machines", exampleList());
+  if (mode === "puzzles") {
+    show("Puzzle Workshop", puzzleShelf(data.stars, images));
+    const jump = modal.querySelector<HTMLSelectElement>("#chapterJump")!;
+    const jumpTo = (start: number) => {
+      modal
+        .querySelector<HTMLButtonElement>('[data-act="level:' + start + '"]')!
+        .focus({ preventScroll: true });
+      modal
+        .querySelector("#chapter-" + start)!
+        .scrollIntoView({ block: "start" });
+    };
+    jump.onchange = () => {
+      if (jump.value !== "") jumpTo(Number(jump.value));
+      jump.value = "";
+    };
+    const currentChapter = chapterFor(design.level);
+    if (!game.hidden && currentChapter) jumpTo(currentChapter.start);
+  } else if (mode === "examples") show("Example Machines", exampleList());
   else show("My Creations", galleryView(data));
 }
 function config() {
@@ -828,6 +851,7 @@ function simulate() {
       furthest = 0;
       analysisView.follow = -1;
     }
+    startingBest = data.best[design.challenge ?? -1] || 0;
     score = new Score();
     editor.run = new Run(
       parts(),
@@ -893,11 +917,22 @@ function step() {
     const id = design.challenge;
     score.step(id, editor.run);
     if (editor.run.ticks % 12 === 0) {
-      $("#score").textContent =
+      const meter = $("#score"),
+        unit = challenges[id].unit;
+      const record = score.best > startingBest;
+      const text =
         score.best +
-        challenges[id].unit +
-        " · Best " +
-        Math.max(data.best[id] || 0, score.best);
+        unit +
+        " · " +
+        (record
+          ? "New best!"
+          : "Best " + Math.max(data.best[id] || 0, score.best) + unit);
+      if (meter.textContent !== text) {
+        if (!meter.firstElementChild)
+          meter.innerHTML = icon("Trophy") + "<span></span>";
+        meter.lastElementChild!.textContent = text;
+        meter.classList.toggle("record", record);
+      }
       if (editor.run.ticks % 120 === 0) finishScore();
     }
   }
@@ -907,28 +942,19 @@ function step() {
     paused = true;
     const count = parts().length - l.setup.length,
       time = editor.run.ticks / 120;
-    const score = 1 + Number(count <= l.par) + Number(time <= l.bonus);
-    let chapter = false;
-    if (design.level >= 0 && !data.stars[design.level]) {
-      let start = design.level,
-        end = start + 1;
-      while (start > 0 && !chapters[start]) start--;
-      while (end < levels.length && !chapters[end]) end++;
-      chapter = levels
-        .slice(start, end)
-        .every(
-          (_, i) => start + i === design.level || data.stars[start + i] > 0,
-        );
-    }
+    const { score, body, chapter } = puzzleResult(
+      l,
+      design.level,
+      count,
+      time,
+      data.stars,
+    );
     if (design.level >= 0)
       data.stars[design.level] = Math.max(score, data.stars[design.level] || 0);
     save();
     celebrate(score, chapter);
     refresh();
-    show(
-      chapter ? "Chapter complete!" : "It works!",
-      `<div class="stars earned">${icon("Star").replace("none", "currentColor").repeat(score)}</div><p>${count} parts · ${time.toFixed(2)} seconds</p>Bonus stars for ≤ ${l.par} parts and ≤ ${l.bonus} seconds.${b("puzzles", "Puzzle", "More puzzles", "wide mint", true)}${b("reset", "RotateCcw", "Improve it", "wide", true)}`,
-    );
+    show(chapter ? "Chapter complete!" : "It works!", body);
   }
 }
 function connect(
@@ -1119,21 +1145,7 @@ function act(key: string) {
       );
     }
     case "challenges":
-      return show(
-        "Invention Challenges",
-        b("book", "BookOpen", "Discovery Book", "wide paper", true) +
-          challenges
-            .map((ch, id) =>
-              b(
-                "challenge:" + id,
-                "Trophy",
-                ch.title + " · " + (data.best[id] || 0) + ch.unit,
-                "wide",
-                true,
-              ),
-            )
-            .join(""),
-      );
+      return show("Invention Challenges", challengeShelf(data.best, images));
     case "challenge": {
       const ch = challenges[i];
       return start({

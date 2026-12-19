@@ -1,0 +1,427 @@
+/* A fixed progress strip above the scrollable chapter pages. */
+dialog:has(.puzzleShelf, .challengeShelf) {
+  width: min(94vw, 948px);
+}
+dialog[open]:has(.puzzleShelf) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: min(91dvh, 850px);
+}
+dialog:has(.puzzleShelf, .challengeShelf, .award) > .row {
+  margin-bottom: 12px;
+}
+.puzzleShelf {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.puzzleNav,
+.tally,
+.tally span,
+.puzzlePages h3,
+.puzzlePages h3 small,
+.prizeCopy small,
+.awardCase span,
+.awardActions,
+.targetRow,
+.missionTag,
+#score:has(svg) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.puzzleNav {
+  gap: 16px;
+  padding: 10px 12px;
+  background: #061e23a6;
+  border-radius: 16px;
+  box-shadow: inset 0 2px 5px #031819;
+}
+.tally {
+  flex: 1;
+  white-space: nowrap;
+}
+.tally progress {
+  appearance: none;
+  height: 12px;
+  min-width: 50px;
+  width: auto;
+  flex: 1;
+  background: #11282c;
+  border: 1px solid #79938b;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.tally progress::-webkit-progress-bar {
+  background: #11282c;
+}
+.tally progress::-webkit-progress-value {
+  background: linear-gradient(#8cffd4, #23b7a6);
+}
+.tally span {
+  color: #ffda79;
+}
+.tally span svg,
+.targetRow.met svg {
+  fill: #ffc342;
+  color: #fff1a1;
+}
+#chapterJump {
+  font-size: 15px;
+  max-width: 42%;
+  min-height: 44px;
+}
+.puzzlePages {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 9px 10px 4px;
+  min-height: 0;
+  scrollbar-color: #e1ad62 #102c2f;
+}
+.puzzlePages h3 {
+  margin: 0;
+  padding: 18px 2px 10px;
+  color: #ffdfa0;
+  font: 22px Fredoka;
+}
+.puzzlePages h3 span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #512e1a;
+  width: 30px;
+  height: 30px;
+  font: 18px Fredoka;
+  border: 2px solid #9d5a2a;
+  box-shadow: 0 2px #071b1d;
+}
+.puzzlePages h3 small {
+  margin-left: auto;
+  font: 15px Nunito;
+  color: #a2ebd7;
+}
+.prizeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.prizeCard {
+  position: relative;
+  height: auto;
+  min-height: 100px;
+  padding: 12px 14px;
+  gap: 12px;
+  white-space: normal;
+  text-align: left;
+  justify-content: start;
+  border-color: #84623c;
+  border-radius: 17px;
+  background: linear-gradient(130deg, #fff9dd, #f6deb1 78%, #e7bf7e);
+  color: #38251b;
+  text-shadow: none;
+  box-shadow:
+    inset 0 2px #fff9ea,
+    inset 0 -3px #bc8648,
+    0 4px #061c20;
+}
+.prizeCard:focus-visible {
+  outline-color: #6bffda;
+}
+.prizeArt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  background: radial-gradient(circle at 50% 49%, #427876, #173c42 68%, #0c2527);
+  border: 3px solid #cc8944;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 3px 5px #0009,
+    0 2px #fff8cf;
+}
+.prizeArt img {
+  max-width: none;
+  filter: drop-shadow(0 3px 1px #10242ba6);
+}
+dialog .prizeCard span {
+  overflow: visible;
+}
+.prizeCopy {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  font: 14px/1.23 Nunito;
+  color: #5a4029;
+}
+.prizeCopy strong {
+  font: 19px/1.12 Fredoka;
+  color: #31212a;
+}
+.puzzleShelf .prizeCopy strong {
+  padding-right: 68px;
+}
+.prizeCopy small {
+  font: 14px Nunito;
+  color: #105957;
+}
+.prizeCopy small svg {
+  width: 18px;
+  height: 18px;
+}
+.medals {
+  display: inline-flex;
+  gap: 2px;
+}
+.prizeCard .medals {
+  position: absolute;
+  right: 12px;
+  top: 13px;
+  background: #573c2c;
+  border-radius: 20px;
+  padding: 3px 5px;
+  box-shadow: inset 0 2px 3px #301804;
+}
+.medals svg {
+  width: 17px;
+  height: 17px;
+  stroke: #c9a581;
+  fill: #72523e;
+}
+.medals .lit {
+  stroke: #fff1a1;
+  fill: #ffb720;
+  filter: drop-shadow(0 2px 0 #a95114);
+}
+.challengeShelf .paper {
+  height: auto;
+  min-height: 56px;
+  font: 21px Fredoka;
+}
+.missionTag {
+  display: inline-flex;
+  vertical-align: middle;
+  color: #ffdc80;
+  margin-right: 9px;
+  font: 16px Fredoka;
+  gap: 4px;
+}
+.missionTag svg {
+  width: 19px;
+  height: 19px;
+}
+#score:has(svg) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 0 0 2px #bb955e,
+    0 3px #181716;
+}
+#score.record {
+  background: var(--gold);
+  color: #41251b;
+}
+#stamp .paper {
+  border: 2px solid #c48532;
+  box-shadow:
+    inset 0 0 0 3px #fff5d3,
+    0 4px #653f22,
+    0 7px 12px #07191b88;
+}
+#stamp .paper svg:first-child {
+  background: #24645c;
+  color: #ffdf82;
+  border-radius: 50%;
+  padding: 7px;
+  width: 44px;
+  height: 44px;
+  border: 3px double #ffda80;
+}
+dialog:has(.award) {
+  width: min(94vw, 550px);
+}
+.awardCase {
+  background: radial-gradient(ellipse at center top, #256963, #0a3034 80%);
+  border: 2px solid #d3944b;
+  box-shadow: inset 0 4px 8px #011b2099;
+  border-radius: 20px;
+  text-align: center;
+  padding: 14px 10px;
+}
+.awardCase span {
+  justify-content: center;
+  color: #ffdb78;
+}
+.awardCase strong {
+  display: block;
+  margin: 8px 0 4px;
+  font: 25px/1.1 Fredoka;
+  overflow-wrap: anywhere;
+}
+.awardCase .medals {
+  gap: 12px;
+  margin: 3px 0 6px;
+}
+.awardCase .medals svg {
+  width: 59px;
+  height: 59px;
+  filter: drop-shadow(0 4px #723a1b) drop-shadow(0 6px 4px #0004);
+}
+.awardCase .medals svg:nth-child(2) {
+  width: 72px;
+  height: 72px;
+}
+.awardCase .medals svg:not(.lit) {
+  fill: #143438;
+  stroke: #709997;
+  animation: none;
+}
+.targets {
+  margin: 14px 0;
+  background: #0a2529a6;
+  border-radius: 14px;
+  padding: 0 12px;
+}
+.targetRow {
+  padding: 11px 0;
+  display: grid;
+  grid-template-columns: 23px 1fr auto;
+  gap: 2px 9px;
+  font-size: 16px;
+}
+.targetRow + .targetRow {
+  border-top: 1px solid #ffffff27;
+}
+.targetRow svg {
+  grid-row: span 2;
+  color: #83a6a1;
+}
+.targetRow small {
+  grid-column: 2/-1;
+  font: 14px Nunito;
+  color: #bddad3;
+}
+.targetRow span {
+  color: #ffe0a6;
+}
+.targetRow.met span {
+  color: #8ceacf;
+}
+.awardActions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.awardActions button {
+  flex: 1;
+  font-size: 16px;
+  min-height: 46px;
+}
+.awardActions button.mint {
+  flex-basis: 100%;
+  font: 20px Fredoka;
+  flex-direction: row-reverse;
+}
+@media (max-width: 880px) {
+  .prizeArt {
+    width: 56px;
+    height: 56px;
+  }
+
+  .prizeCard {
+    padding: 12px 10px;
+    gap: 9px;
+  }
+  .puzzleShelf .prizeCopy strong {
+    padding: 0;
+  }
+  .prizeCard .medals {
+    position: static;
+    grid-column: 2;
+    justify-self: start;
+  }
+  .puzzleShelf .prizeCard {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 6px;
+  }
+  .puzzleShelf .prizeArt {
+    grid-row: span 2;
+  }
+  .tally progress {
+    width: 60px;
+  }
+}
+@media (max-height: 740px) {
+  dialog:has(.award) {
+    padding-block: 14px;
+  }
+  .awardCase {
+    padding: 6px;
+  }
+  .awardCase .medals svg {
+    height: 44px;
+    width: 44px;
+  }
+  .awardCase .medals svg:nth-child(2) {
+    height: 52px;
+    width: 52px;
+  }
+  .targetRow {
+    padding: 7px 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prizeArt img {
+    transition: transform 0.2s ease-out;
+  }
+  .prizeCard:is(:hover, :focus-visible) img {
+    transform: translateY(-3px) rotate(-5deg);
+  }
+  #stamp .paper svg:first-child,
+  #score.record svg {
+    animation: seal 0.38s ease-out;
+  }
+  @keyframes seal {
+    from {
+      transform: scale(1.5) rotate(-18deg);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(0.92) rotate(5deg);
+    }
+  }
+}
+
+.awardCase .medals {
+  position: relative;
+}
+.awardCase .medals::before,
+.awardCase .medals::after {
+  content: "";
+  height: 38px;
+  width: 64px;
+  background: linear-gradient(90deg, transparent, #ffcd6388);
+  clip-path: polygon(
+    0 0,
+    100% 45%,
+    100% 48%,
+    0 20%,
+    0 42%,
+    100% 50%,
+    100% 53%,
+    0 61%,
+    0 84%,
+    100% 56%,
+    100% 60%,
+    0 100%
+  );
+}
+.awardCase .medals::after {
+  transform: scaleX(-1);
+}
