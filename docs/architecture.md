@@ -103,6 +103,8 @@ The shared toy renderer delegates seven parts to toys.ts. Run holds temporary wh
 
 Run sound callbacks supply a key, power, optional world x and optional mass. A mass identifies a material contact so bumping a cannon cannot play its firing cue. motion-audio.ts reads contacts, active signals and transient animation levels about 15 times per second. The strongest source in each movement family controls one loop. Pausing, opening a dialog or resetting fades movement. Ambience uses its own loop even when a machine uses the same sample. Random variation lives in the audio renderer and never changes replay state.
 
+accents.ts rotates five strike variations, tracks short chains across the board and supplies ten stereo responses to score.ts. The chain phrase uses the music channel and resets when playback stops. Character cues use transitions in living.ts. Motion layers use gear rotation, drum speed, load and rope movement. These cues and the preview buttons share the machine channel.
+
 Profiles keep the wonderworks.v1 keys. On read, missing interfaceVolume inherits volume and a three-entry unmute array gains the original effects level as its fourth entry. Normal profile saves persist this additive change. WW1 files, draft designs, part keys and import limits are unchanged.
 
 ## Part reference

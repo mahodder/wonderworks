@@ -1,3 +1,4 @@
+import { ChainPhrase, Variations } from "./accents.ts";
 import { data } from "./storage.ts";
 import { environments } from "./animation.ts";
 import { rate, synth, voice, material } from "./timbres.ts";
@@ -22,6 +23,22 @@ let busy = 0,
   scene = 0,
   running = false;
 const atmosphere = new Atmosphere();
+const strikes = new Variations();
+let chain = new ChainPhrase();
+const expressive = new Set([
+  "quack",
+  "squeak",
+  "mrrp",
+  "pip",
+  "paw",
+  "step",
+  "windup",
+  "whistle",
+  "bubble",
+  "servo",
+  "splash",
+]);
+
 let offset = 0,
   scale = 0;
 export function audioView(left: number, zoom: number, width: number) {
@@ -189,15 +206,29 @@ export function sound(k: string, power = 0.55, x?: number, mass?: number) {
     : key === "metal" || key === "clink"
       ? 0.17
       : 0.245;
+  const variation = hit || expressive.has(key) ? strikes.next(key) : undefined;
+  if (data.music && x !== undefined && (hit || accent) && power > 0.25) {
+    const phrase = chain.note(now, x);
+    if (phrase)
+      for (const [i, n] of phrase.entries())
+        play(
+          "marimba",
+          music,
+          0.132 - i * 0.012,
+          2 ** (n / 12),
+          now + 0.04 + 0.084 * i,
+          pan(x) * (0.9 - i * 0.25),
+        );
+  }
   const clip = play(
     key,
     fx,
     level * power,
-    accent ? 1 : weight * (0.94 + Math.random() * 0.12),
+    weight * (variation?.pitch ?? 1),
     now,
     pan(x),
     false,
-    hit ? Math.floor(Math.random() * 3) : 0,
+    variation?.variant ?? 0,
   );
   busy++;
   if (!accent) impacts++;
@@ -212,7 +243,18 @@ export function feedback(key: string, power = 0.55) {
     id = "ui:" + key;
   if (now - (last.get(id) ?? -1) < (key === "turn" ? 0.066 : 0.09)) return;
   last.set(id, now);
-  play(key, ui, 0.205 * power, 1, now);
+  const strike = strikes.next(id);
+  play(key, ui, 0.205 * power, strike.pitch, now, 0, false, strike.variant);
+  if (
+    ["turn", "snap", "wire", "pickup", "remove", "start", "reset"].includes(key)
+  )
+    play(
+      "latch",
+      ui,
+      0.095 * power,
+      key === "pickup" ? 1.35 : key === "remove" ? 0.76 : 1,
+      now + 0.025,
+    );
 }
 export function placeSound(kind: string) {
   feedback(material(kind), 0.39);
@@ -242,6 +284,7 @@ let nextScan = 0;
 const active = new Set<string>();
 export function motionAudio(run?: Run) {
   if (!audio) return;
+  if (!run && running) chain = new ChainPhrase();
   running = !!run;
   if (!data.volume || document.hidden) run = undefined;
   if (!run && !active.size) return;

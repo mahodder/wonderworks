@@ -1,3 +1,4 @@
+import { roomAnswers } from "./accents.ts";
 // Beds, incidental sounds, musical colours and early reflection time, in workshop order.
 export const rooms = [
   ["air", 0.72, "tick", "metal", "creak", "pluck", "reed", 0.049],
@@ -42,13 +43,18 @@ export class Atmosphere {
             ? 0.62
             : 1) *
       (0.88 + Math.random() * 0.22);
+    const side = Math.random() < 0.5 ? -1 : 1;
+    const placement = side * (0.27 + 0.44 * Math.random());
+    play(key, key === "tick" ? 0.05 : 0.067, pitch, now, placement);
+    const [answer, tone, delay] = roomAnswers[scene];
     play(
-      key,
-      key === "tick" ? 0.05 : 0.067,
-      pitch,
-      now,
-      Math.random() * 1.36 - 0.68,
+      answer,
+      clock ? 0.033 : 0.047,
+      tone * (0.97 + Math.random() * 0.06),
+      now + delay,
+      -placement,
     );
+
     this.index =
       clock && Math.random() < 0.76 ? 0 : 1 + Math.floor(Math.random() * 2);
     if (!clock && Math.random() < 0.43) this.index = 0;

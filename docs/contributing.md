@@ -33,7 +33,7 @@ Run node tests/workshop.mjs for pattern preview, puzzle editing, gallery filters
 
 Run node tests/studio.mjs against the packaged standalone file for blueprint mode, changing board size, history, socket dragging, recent parts and diagnostics. Include tests/phase5.ts through npm test. Recheck the first 50 puzzle solutions when changing motors, gravity, collisions or contact thresholds.
 
-After building, run `node tests/cinema.mjs` for replay, touch, reduced motion, unchanged positions, scores and saved data across modes, including imported puzzles. Pass an optional output path to inspect a recorded clip. tests/cinema.ts checks tick accuracy and framing.
+After building, run `node tests/cinema.mjs` for replay, touch, reduced motion, unchanged positions, scores and saved data across modes, including imported puzzles. Pass an optional output path to inspect a recorded clip. tests/cinema.ts checks tick accuracy and framing. tests/sound.ts covers waveform samples, load, characters, variations, stereo responses and chain timing.
 
 After npm run build, run node tests/showcase.mjs in Chrome. Inspect the enlarged parts, moving rally and tablet sound panel screenshots. The test meters the game's Web Audio master output without microphone access. Check stereo balance in Boardwalk rally, filtered mono output, each mix channel, quiet tails after muting, the ten backgrounds and restoration of old muted profiles. Listen on physical speakers and headphones when available. Keep tests/sound.ts in the Node suite to catch invalid samples, incorrect bar assignment and wheel replay drift.
 

@@ -144,9 +144,11 @@ In supported browsers, **Save clip** records up to six seconds from the current 
 
 ## Hear the workshop
 
-Choose **Example Machines → Boardwalk rally → Play**. Watch the skateboard, racer and locomotive roll into a bell, drum and chimes. Try moving the bell farther up the track to change the rhythm. Try headphones to follow the rolling toys across the board. Open **Settings → Try the sounds** to sample 18 parts, including the cannon, glove and laser. Audio starts after an interaction and works offline.
+Choose **Example Machines → Boardwalk rally → Play**. Watch the skateboard, racer and locomotive roll into a bell, drum and chimes. Try moving the bell farther up the track to change the rhythm. Try headphones to follow the rolling toys across the board. Open **Settings → Try the sounds** to sample 24 parts, including the cat, mouse, gear and winch. Audio starts after an interaction and works offline.
 
 **Machine sounds** controls movement, collisions, instruments, previews and victory music. **Interface sounds** controls tools, placement and buttons. Turn on **Ambience** and switch workshops to compare the Clockwork Tower with the Underwater Laboratory. Turn on **Music** to hear three rotating pieces. Play adds percussion and picks up the pace. The backing music quiets down when your instruments play.
+
+Listen for the ratchet and the creak of a loaded rope in **Construction crane**. Compare repeated bounces on different surfaces. Turn up **Music** and run **Crate cascade** to hear a four-note reply when three strong hits travel across the board. With **Ambience** on, listen for a sound on one side of the workshop answering the other.
 
 Each player keeps all four levels. The main menu speaker mutes and restores the mix. Existing players start with their old effects level on both machine and interface sliders, including a saved mute. No project conversion is needed.
 

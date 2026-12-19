@@ -82,6 +82,8 @@ The remaining library uses the same illustrated materials. The water wheel has w
 
 Keep the normal Replay button and manual camera available. Offer the clapperboard during a run and Watch replay on the result card. Start with the full board, ease into movement and hold briefly on the effect. Let children turn off tracking and slow motion separately. Start with both off for reduced motion. Keep pause, restart and exit within reach. Tap the board to restore hidden controls or press Escape.
 
+Use sound to make causes audible. A faster winch clicks faster and a strained rope creaks. Vary repeated impacts without changing musical notes. Keep the four-note chain response on the optional music slider and room replies on ambience. Preserve visible cues when muted.
+
 ## Motion and feedback
 
 The bouncy ball compresses along the contact normal. Trampoline feet stay fixed while the bed dips near the hit. The brass conveyor link and fan blades coast briefly after power is removed. The motor housing stays fixed while its shaft follows the axle. Bell waves and cannon smoke mark individual strikes and shots. Wet paddles carry highlights away from water impacts. Milo breathes, twitches and stretches. The bulb warms and fades. These visual effects do not delay circuit events or change contact timing. Reduced motion keeps the functional shaft position and uses immediate power states without decorative transients.

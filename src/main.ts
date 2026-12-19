@@ -725,7 +725,7 @@ function config() {
  <label>Machine sounds<input type="range" id="volume" min="0" max="1" step=".05" value="${data.volume}"></label>
  <label>Interface sounds<input type="range" id="interfaceVolume" min="0" max="1" step=".05" value="${data.interfaceVolume}"></label>
  <details class="soundBench"><summary>Try the sounds</summary><p id="volumeHint" role="status" ${data.volume ? "hidden" : ""}>Turn up Machine sounds to listen.</p>
- <div>${["plank", "steel", "rubber", "spring", "drum", "snare", "gong", "cymbal", "chimes", "bell", "bubble", "balloon", "rocket", "glove", "cannon", "popgun", "dynamite", "laser"].map((k) => '<button class="paper" data-act="listen:' + k + '"><img alt="" src="' + images[k] + '">' + defs[k].name + "</button>").join("")}</div>
+ <div>${["plank", "steel", "rubber", "spring", "drum", "snare", "gong", "cymbal", "chimes", "bell", "bubble", "balloon", "rocket", "glove", "cannon", "popgun", "dynamite", "laser", "cat", "mouse", "duck", "robot", "gear", "winch"].map((k) => '<button class="paper" data-act="listen:' + k + '"><img alt="" src="' + images[k] + '">' + defs[k].name + "</button>").join("")}</div>
  </details>
  <label>Preview beams<input id="beamPreview" type="checkbox" ${data.beamPreview ? "checked" : ""}></label>
  <label>Motion trails<input id="trailSetting" type="checkbox" ${data.trails ? "checked" : ""}></label>
@@ -1951,7 +1951,18 @@ document.addEventListener("click", (e) => {
       if (!data.volume) $("#volume").focus();
       else {
         const key = el.dataset.act!.slice(7);
-        sound(key === "dynamite" ? "blast" : key, 1);
+        const preview: Record<string, string> = {
+          dynamite: "blast",
+          cat: "mrrp",
+          mouse: "squeak",
+          duck: "quack",
+          robot: "pip",
+          gear: "gearTick",
+          winch: "ratchetLoop",
+        };
+        if (["plank", "steel", "rubber"].includes(key))
+          sound(key, 1, undefined, 2);
+        else sound(preview[key] ?? key, key === "winch" ? 0.45 : 1);
       }
       return;
     }

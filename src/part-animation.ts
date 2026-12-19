@@ -154,6 +154,7 @@ export class PartAnimation {
         }
         if (k === "winch") {
           const drum = r.drums.get(i)!;
+          s.speed = drum.angle - s.travel;
           s.travel = drum.angle;
           s.wound = drum.wound;
         }

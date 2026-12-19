@@ -136,3 +136,70 @@ test("The rally has three separate moving sources and contact materials have var
   ])
     assert.notDeepEqual(synth(k, 0), synth(k, 2), k);
 });
+
+import { ChainPhrase, Variations, roomAnswers } from "../src/accents.ts";
+test("Every sound variant is finite, bounded and quiet at its edges", () => {
+  for (const k of voices)
+    for (let i = 1; i < 5; i++) {
+      const a = synth(k, i);
+      assert(
+        a.length > 0 && a.every((x) => Number.isFinite(x) && Math.abs(x) <= 1),
+        k,
+      );
+      assert(Math.abs(a[0]) < 0.01 && Math.abs(a.at(-1)!) < 0.01, k);
+    }
+  const v = new Variations();
+  assert.equal(
+    new Set(Array.from({ length: 5 }, () => v.next("steel").variant)).size,
+    5,
+  );
+  assert.equal(roomAnswers.length, rooms.length);
+  for (const [key] of roomAnswers) assert.equal(voice(key), key);
+});
+test("A short travelling sequence earns one musical answer, with a rest between phrases", () => {
+  const c = new ChainPhrase();
+  assert.equal(c.note(0, 10), undefined);
+  assert.equal(c.note(0.01, 300), undefined);
+  assert.equal(c.note(0.18, 10), undefined);
+  assert.equal(c.note(0.34, 100), undefined);
+  assert.deepEqual(c.note(0.58, 220), [0, 4, 7, 12]);
+  for (const t of [0.68, 0.82, 1, 1.2])
+    assert.equal(c.note(t, t * 800), undefined);
+});
+test("Winding, load and gear sounds follow real shafts and fade when removed", () => {
+  const ps = [
+    part("motor", 120, 90),
+    part("winch", 470, 90),
+    part("crate", 470, 380),
+    part("gear", 209, 90),
+  ];
+  ps[0].links = [{ type: "drive", to: 1, belt: "open" }];
+  ps[1].links = [{ type: "rope", to: 2 }];
+  const r = new Run(ps);
+  for (let i = 0; i < 64; i++) r.step();
+  const effects = motionLayers(r);
+  for (const k of ["gearLoop", "ratchetLoop", "tensionLoop"])
+    assert(effects.has(k), k);
+  r.gone.add(1);
+  r.gone.add(3);
+  r.step();
+  assert(
+    !motionLayers(r).has("gearLoop") && !motionLayers(r).has("ratchetLoop"),
+  );
+});
+test("A wake, a mouse reaching cheese and a bot starting give distinct calls", () => {
+  const sounds: string[] = [];
+  const r = new Run(
+    [
+      part("cat", 200, 200),
+      part("mouse", 300, 200),
+      part("cheese", 381, 200),
+      part("robot", 550, 200),
+    ],
+    0,
+    (k) => sounds.push(k),
+  );
+  for (let i = 0; i < 45; i++) r.step();
+  for (const key of ["mrrp", "squeak", "pip"])
+    assert.equal(sounds.filter((x) => x === key).length, 1, key);
+});

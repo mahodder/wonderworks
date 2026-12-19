@@ -55,12 +55,31 @@ export function motionLayers(r: Run) {
         return;
       }
       const speed = Math.abs(r.bodies[i].angularVelocity) * 75;
+      if (k === "gear")
+        add("gearLoop", Math.min(0.057, speed * 0.009), 0.5 + speed * 0.14, x);
       add(
         "motorLoop",
         Math.min(0.062, (speed - 0.5) * 0.009),
         0.65 + speed * 0.09,
         x,
       );
+    } else if (k === "winch") {
+      const drum = r.drums.get(i)!;
+      const rate = Math.abs(r.animation.get(i)?.speed ?? 0) * drum.radius;
+      const strain = Math.min(
+        1,
+        drum.load(r.actions.ropes, r.engine.gravity.y) / 400,
+      );
+      if (drum.status === "Overload") add("tensionLoop", 0.062, 0.57, x);
+      else if (rate > 0.001) {
+        add("ratchetLoop", Math.min(0.059, rate * 0.13), 0.6 + rate * 1.14, x);
+        add(
+          "tensionLoop",
+          strain * 0.067,
+          0.94 - 0.32 * strain + rate * 0.24,
+          x,
+        );
+      }
     } else if (k === "fan" || k === "belt") {
       const level = r.animation.get(i)?.level ?? 0;
       add(
@@ -77,5 +96,27 @@ export function motionLayers(r: Run) {
     else if (k === "dynamite" && r.actions.start.has(i))
       add("fuseLoop", 0.08, 1, x);
   });
+  for (const joint of r.actions.ropes.keys()) {
+    const a = joint.bodyA!,
+      b = joint.bodyB!;
+    const dx = b.position.x + joint.pointB.x - a.position.x - joint.pointA.x;
+    const dy = b.position.y + joint.pointB.y - a.position.y - joint.pointA.y;
+    const d = Math.hypot(dx, dy);
+    if (d + 1 < joint.length || !d) continue;
+    const motion = Math.hypot(
+      a.velocity.x - b.velocity.x,
+      a.velocity.y - b.velocity.y,
+    );
+    const strain = Math.min(
+      1,
+      (Math.abs(dy) / d) * 0.4 + Math.max(0, d - joint.length) * 0.6,
+    );
+    add(
+      "tensionLoop",
+      Math.min(0.044, motion * 0.014) * strain,
+      0.65 + strain * 0.34 + motion * 0.035,
+      (a.position.x + b.position.x) / 2,
+    );
+  }
   return sounds;
 }

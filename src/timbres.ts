@@ -63,6 +63,16 @@ export function material(kind: string) {
   return materials[kind] ?? "thud";
 }
 export const voices = new Set([
+  "mrrp",
+  "squeak",
+  "pip",
+  "gearTick",
+  "ratchetLoop",
+  "tensionLoop",
+  "gearLoop",
+  "latch",
+  "paw",
+  "chimes",
   "rocket",
   "cannon",
   "popgun",
@@ -220,6 +230,55 @@ export function synth(k: string, variant = 0) {
       );
   }
   switch (k) {
+    case "mrrp":
+      // A soft upward chirrup followed by a lower, breathier vowel.
+      for (let h = 1; h <= 5; h++) {
+        layer((490 + variant * 9) * h, 0.46 / h, 0.3, 0, -214 * h, 0, 7 * h);
+        layer(317 * h, 0.32 / h, 0.34, 0.14, 158 * h, 0, 10 * h);
+      }
+      layer(0, 0.14, 0.23, 0.03, 0, 0.1);
+      break;
+    case "squeak":
+      layer(1190, 0.55, 0.12, 0, -471, 0, 34);
+      layer(1520, 0.39, 0.135, 0.094, 302, 0, 25);
+      layer(0, 0.19, 0.09, 0, 0, 0.27);
+      break;
+    case "pip":
+      layer(523, 0.64, 0.14, 0, -115);
+      layer(784, 0.51, 0.22, 0.1, -70);
+      layer(1568, 0.11, 0.16, 0.105);
+      break;
+    case "paw":
+      layer(116, 0.8, 0.11, 0, 146);
+      layer(0, 0.45, 0.103, 0.007, 0, 0.14);
+      break;
+    case "gearTick":
+      layer(402, 0.61, 0.091, 0, 168);
+      layer(1230, 0.26, 0.046, 0.027);
+      layer(0, 0.41, 0.064, 0, 0, 0.31);
+      break;
+    case "latch":
+      layer(244, 0.76, 0.105, 0, 184);
+      layer(0, 0.49, 0.055, 0, 0, 0.33);
+      layer(1070, 0.33, 0.056, 0.033, -217);
+      break;
+    case "gearLoop":
+      layer(122, 0.18, 2);
+      layer(367, 0.12, 2);
+      pulses(18, 608, 0.5, 0.042);
+      pulses(9, 0, 0.31, 0.033, 0.27);
+      break;
+    case "ratchetLoop":
+      pulses(14, 320, 0.6, 0.074);
+      pulses(14, 0, 0.32, 0.094, 0.21);
+      layer(176, 0.25, 2);
+      break;
+    case "tensionLoop":
+      layer(88, 0.32, 2, 0, 0, 0, 3);
+      layer(174, 0.2, 2, 0, 0, 0, 6);
+      layer(6, 0.43, 2, 0, 0, 0.085);
+      pulses(6, 212, 0.34, 0.23);
+      break;
     case "clack":
       ring(740, 0.079, [1, 1.68, 2.8]);
       layer(352, 0.63, 0.065, 0.009);
@@ -323,9 +382,12 @@ export function synth(k: string, variant = 0) {
       break;
     case "pickup":
       layer(664, 0.54, 0.109, 0, -378);
+      layer(0, 0.28, 0.092, 0, 0, 0.19);
       break;
     case "snap":
+      layer(0, 0.33, 0.033, 0, 0, 0.54);
       layer(1358, 0.5, 0.043);
+      layer(715, 0.31, 0.115, 0.032, -185);
       layer(476, 0.73, 0.07, 0.008);
       break;
     case "wire":
@@ -400,11 +462,14 @@ export function synth(k: string, variant = 0) {
       break;
     case "click":
       layer(980, 0.6, 0.043, 0, 410);
+      layer(199, 0.66, 0.091, 0.005, 52);
       layer(460, 0.45, 0.05, 0.018);
       layer(0, 0.3, 0.022, 0, 0, 0.56);
       break;
     case "wood":
       ring(316, 0.126, [1, 1.61, 2.86]);
+      layer(154 + variant * 6, 0.47, 0.16, 0.009, 43);
+      layer(0, 0.21, 0.048, 0.024, 0, 0.17);
       layer(0, 0.36, 0.06, 0, 0, 0.23);
       break;
     case "clink":
@@ -412,6 +477,8 @@ export function synth(k: string, variant = 0) {
       break;
     case "metal":
       ring(580, 0.47, [1, 1.38, 2.67, 4.16]);
+      layer(218 + variant * 4, 0.34, 0.39, 0.006, 37);
+      layer(1162 + variant * 6, 0.15, 0.58, 0.017);
       break;
     case "glass":
       for (let i = 0; i < 8; i++)
@@ -420,6 +487,7 @@ export function synth(k: string, variant = 0) {
       break;
     case "bounce":
       layer(122, 1, 0.22, 0, 312);
+      layer(104 + variant * 6, 0.42, 0.24, 0.022, 97);
       layer(0, 0.23, 0.095, 0, 0, 0.13);
       break;
     case "pop":
@@ -476,7 +544,7 @@ export function synth(k: string, variant = 0) {
       layer(65, 0.6, 0.22, 0.11, 127);
       break;
     case "quack":
-      for (const d of [0, 0.19]) {
+      for (const d of [0, 0.155 + variant * 0.018]) {
         for (let j = 1; j < 6; j++)
           layer(
             (335 - d * 180) * j,

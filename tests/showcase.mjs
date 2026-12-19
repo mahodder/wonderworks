@@ -90,6 +90,15 @@ try {
       return d.scrollWidth <= d.clientWidth;
     }),
   );
+  assert.equal(
+    await page.locator(".soundBench [data-act^='listen:']").count(),
+    24,
+  );
+  for (const key of ["cat", "mouse", "duck", "robot", "gear", "winch"]) {
+    await click("listen:" + key);
+    await page.waitForFunction(() => window.peak() > 0.005);
+    await page.waitForFunction(() => window.peak() < 0.0001);
+  }
   await click("listen:bell");
   await page.waitForFunction(() => window.peak() > 0.01);
   console.log("Bell peak", await page.evaluate(() => window.peak()));

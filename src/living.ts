@@ -73,6 +73,7 @@ export class Living {
         M.Body.setVelocity(other, { x: dir * 5, y: -4 });
         M.Body.setAngularVelocity(other, dir * 0.16);
         a.lastBat = r.ticks;
+        r.sound("paw", 0.52, b.position.x);
         break;
       }
     }
@@ -96,14 +97,28 @@ export class Living {
         const near = target
           ? Math.max(0, 1 - (distance - (p.w + target.w) / 2) / 150)
           : 0;
+        const prior = a.interest ?? 0;
         a.interest = (a.interest ?? 0) * 0.86 + 0.14 * Math.min(1, near);
+        if (
+          k === "mouse" &&
+          prior < 0.52 &&
+          a.interest >= 0.52 &&
+          r.ticks - a.call > 180
+        ) {
+          r.sound("squeak", 0.43, p.x);
+          a.call = r.ticks;
+        }
         a.lookY =
           (a.lookY ?? 0) * 0.86 +
           0.14 * (target ? (target.y - p.y) / Math.max(1, distance) : 0);
       }
       a.stride += Math.abs(vx) * 0.05;
       const on = r.circuit.active[i];
-      if ((k === "cat" || k === "robot") && on && !a.running) a.wake = r.ticks;
+      if ((k === "cat" || k === "robot") && on && !a.running) {
+        if (r.ticks - a.wake > 120)
+          r.sound(k === "cat" ? "mrrp" : "pip", 0.48, p.x);
+        a.wake = r.ticks;
+      }
       if (
         k === "train" &&
         on &&
@@ -131,7 +146,11 @@ export class Living {
           a.call = r.ticks;
           r.sound("quack", 0.56, p.x);
         }
-        if (wet && !a.wet) a.entered = r.ticks;
+        if (wet && !a.wet) {
+          if (k === "fish" && r.ticks - (a.entered ?? -1000) > 120)
+            r.sound("bubble", 0.34, p.x);
+          a.entered = r.ticks;
+        }
         a.wet = wet;
       }
       if (k === "toy") a.call = r.machines.lastHop.get(i) ?? -1000;
