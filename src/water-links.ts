@@ -1,14 +1,31 @@
 import { rad, type Link, type LinkType, type Part } from "./registry.ts";
 
-export const waterLink = (type: LinkType) => type === "tube" || type === "hose";
+export const reservoir = (kind: string) => kind === "tank" || kind === "basin";
+export const vessel = (kind: string) =>
+  reservoir(kind) || kind === "tipper" || kind === "bucket";
+// Leave room for both walls, the drain switch and the level gauge.
+// Keep the original size range for existing bucket designs.
+export const vesselMinimum = (kind: string) =>
+  reservoir(kind) ? 76 : kind === "tipper" ? 58 : 12;
+export const waterLink = (type: LinkType) =>
+  type === "tube" || type === "hose" || type === "overflow";
 export const outlets = (kind: string) =>
-  kind === "junction"
+  kind === "junction" || reservoir(kind)
     ? 2
     : ["pump", "tap", "elbow", "funnel"].includes(kind)
       ? 1
       : 0;
 export const inlet = (kind: string) =>
-  ["tap", "elbow", "junction", "nozzle"].includes(kind);
+  reservoir(kind) ||
+  ["tap", "elbow", "junction", "nozzle", "tipper", "drain"].includes(kind);
+export function freeOutlet(p: Part, type: LinkType) {
+  const links = pipes(p);
+  if (reservoir(p.kind))
+    return !links.some(
+      (l) => (l.type === "overflow") === (type === "overflow"),
+    );
+  return type !== "overflow" && links.length < outlets(p.kind);
+}
 export const pipes = (p: Part) =>
   p.links?.filter((l) => waterLink(l.type)) ?? [];
 
@@ -39,6 +56,10 @@ export function validWaterLinks(ps: Part[]) {
     const links = pipes(p);
     if (
       links.length > outlets(p.kind) ||
+      (reservoir(p.kind)
+        ? links.length === 2 &&
+          (links[0].type === "overflow") === (links[1].type === "overflow")
+        : links.some((l) => l.type === "overflow")) ||
       links.some((l) => !inlet(ps[l.to].kind))
     )
       return false;
@@ -61,7 +82,19 @@ export function validWaterLinks(ps: Part[]) {
 }
 
 // Normals point out of the fitting, including on a mirrored or rotated part.
-export function port(p: Part, output: boolean, branch = 0) {
+export function port(p: Part, output: boolean, branch = 0, type?: LinkType) {
+  if (output && type === "overflow") {
+    const sign = p.mirror ? -1 : 1,
+      s = Math.sin(rad(p.a)),
+      c = Math.cos(rad(p.a));
+    const h = (p.flip ? 1 : -1) * (p.h / 2 - 10);
+    return {
+      x: p.x + (sign * c * p.w) / 2 - s * h,
+      y: p.y + (sign * s * p.w) / 2 + c * h,
+      dx: sign * c,
+      dy: sign * s,
+    };
+  }
   const horizontal =
     p.kind === "tap" ||
     (output && (p.kind === "junction" || p.kind === "elbow"));
@@ -77,7 +110,7 @@ export function port(p: Part, output: boolean, branch = 0) {
 }
 
 export function waterPath(p: Part, q: Part, link: Link) {
-  const a = port(p, true, pipes(p).indexOf(link)),
+  const a = port(p, true, pipes(p).indexOf(link), link.type),
     b = port(q, false);
   const span = Math.hypot(b.x - a.x, b.y - a.y);
   const hose = link.type === "hose";

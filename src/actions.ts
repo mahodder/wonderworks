@@ -1,3 +1,4 @@
+import { inWater } from "./water.ts";
 import { inJetPath, shield, shielded } from "./interactions.ts";
 import { fibreLinks, mix, right as heading } from "./light.ts";
 import { type Ray, traceLaser } from "./optics.ts";
@@ -37,6 +38,7 @@ function pop(r: Run, i: number) {
 }
 function touchesWater(r: Run, point: M.Vector) {
   return (
+    r.reservoirs.pools.some((q) => inWater(q, point.x, point.y)) ||
     r.machines.drops.some((d) => V.magnitude(V.sub(d.position, point)) < 14) ||
     r.parts.some((q, j) => {
       if (q.kind !== "pool" || r.gone.has(j)) return false;

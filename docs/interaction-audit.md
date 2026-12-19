@@ -134,13 +134,17 @@ We prioritised reactions that children can predict from the objects themselves a
 | Sleepy cat (`cat`) | Wake Milo with a bump or nearby music. Try a mouse or loose yarn for a chase. | Will Milo wake for a sound or a toy? | **New** Wake to music and chase yarn. |
 | Toy car (`car`) | Give the car a road with grip. It coasts in the air. Wire a control to start it. | Can a car drive uphill? | Compare traction on ice and a grip mat. |
 | Bubble (`bubble`) | This fragile bubble drifts upward and pops on a bump. Leave a clear path above it. | Can a bubble float past a laser? | Use the existing burst and a timed switch. |
+| Water tank (`tank`) | Connect a pump. Tap the tank during Play to drain it. | Can it fill with the drain open? | Compare two drain speeds. |
+| Fillable pool (`basin`) | Pump in water to raise a duck. | Does a wider pool rise more slowly? | Give both pools the same flow. |
+| Drain (`drain`) | Catch drops in the grate. | Where did the water go? | Replace the grate with a tank. |
+| Tipping bucket (`tipper`) | Fill to tip and return. | How often does it pour? | Try a smaller bucket. |
 | Funnel (`funnel`) | Catch falling drops and connect a lower nozzle. | Can water climb back up? | Raise the outlet above the mouth. |
 | Elbow joint (`elbow`) | Route a tube into the top and out one side. | Where does it go when I turn it? | Rotate a free end. |
 | T-junction (`junction`) | Connect two outlets to share the drops. | Does the pump make twice as much water? | Count both streams at quarter speed. |
 | Water tap (`tap`) | Tap the handle in Play to stop water. | Why are drops still coming out? | Compare long and short hoses after closing the tap. |
 | Water nozzle (`nozzle`) | Aim the narrow end. | Can I turn the wheel backwards? | Move the jet across the axle. |
 | Water pump (`pump`) | Spray drops or send water through a tube or hose. | Can falling drops put out a flame? | Use the new puff to show the wick went out. |
-| Bucket (`bucket`) | Catch falling objects. Lower the rim underwater to fill it, then tip it to pour out the extra weight. | Can I catch drops while swinging? | Try a rope on a loose bucket. |
+| Bucket (`bucket`) | Catch drops to add weight, or dip the rim in Water. Tilt to pour. | Can I catch drops while swinging? | Try a rope on a loose bucket. |
 | Pipe (`pipe`) | Line up the open ends with a moving part. Only objects narrower than the inside fit. | What fits through a narrow tube? | Compare a marble and a beach ball. |
 | Sticky pad (`sticky`) | Lay this pad across the end of a route. A strong pull or heavy impact can overcome its grip. | Will a hard hit break the bond? | Show the instant of release. |
 | Whirlpool (`vortex`) | Start a loose toy to one side of the center. The whirlpool pushes it around as long as it stays inside. | Can I make a spiral of balls? | Compare opposite starting positions. |

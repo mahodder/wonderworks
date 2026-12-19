@@ -4,11 +4,35 @@ import { defs, rad, type Part } from "./registry.ts";
 import { immersion } from "./integration.ts";
 const { Vector: V, Body } = M;
 
+// Invert the area under a horizontal cut through a rotated rectangle.
+// At a corner the submerged region is triangular, then trapezoidal.
+export function surface(w: number, h: number, angle: number, f: number) {
+  const x = Math.abs(Math.sin(angle)) * w,
+    y = Math.abs(Math.cos(angle)) * h;
+  const small = Math.min(x, y),
+    large = Math.max(x, y),
+    a = Math.min(f, 1 - f);
+  const depth =
+    2 * a * large < small
+      ? Math.sqrt(2 * a * small * large)
+      : a * large + small / 2;
+  return ((x + y) / 2 - depth) * (f < 0.5 ? 1 : -1);
+}
+
+export type Pool = Part & { surfaceY?: number };
+export function inWater(q: Pool, x: number, y: number) {
+  if (q.surfaceY !== undefined && y < q.surfaceY) return false;
+  const [u, v] = local(q, x, y);
+  return Math.abs(u) < q.w / 2 && Math.abs(v) < q.h / 2;
+}
 // Clip the footprint against four pool edges, accumulating signed triangle areas.
-export function displaced(p: Part, pool: Part) {
+export function displaced(p: Part, pool: Pool) {
   const [x, y] = local(pool, p.x, p.y);
   const approx = immersion(p, pool, x, y);
-  if (!approx || defs[p.kind].round || approx >= 1)
+  if (
+    !approx ||
+    (pool.surfaceY === undefined && (defs[p.kind].round || approx >= 1))
+  )
     return { wet: approx, point: { x: p.x, y: p.y } };
   const center = { x, y };
   let poly = [
@@ -22,21 +46,31 @@ export function displaced(p: Part, pool: Part) {
       V.rotate({ x: (p.w * u) / 2, y: (p.h * v) / 2 }, rad(p.a - pool.a)),
     ),
   );
-  for (const axis of ["x", "y"] as const)
-    for (const sign of [-1, 1]) {
-      const edge = (axis === "x" ? pool.w : pool.h) / 2;
-      const result: M.Vector[] = [];
-      for (let i = 0; i < poly.length; i++) {
-        const a = poly[i],
-          b = poly[(i + 1) % poly.length],
-          da = edge - sign * a[axis],
-          db = edge - sign * b[axis];
-        if (da >= 0) result.push(a);
-        if (da < 0 !== db < 0)
-          result.push(V.add(a, V.mult(V.sub(b, a), da / (da - db))));
-      }
-      poly = result;
+  const planes = [
+    [-1, 0, pool.w / 2],
+    [1, 0, pool.w / 2],
+    [0, -1, pool.h / 2],
+    [0, 1, pool.h / 2],
+  ];
+  if (pool.surfaceY !== undefined)
+    planes.push([
+      -Math.sin(rad(pool.a)),
+      -Math.cos(rad(pool.a)),
+      pool.y - pool.surfaceY,
+    ]);
+  for (const [nx, ny, edge] of planes) {
+    const result: M.Vector[] = [];
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i],
+        b = poly[(i + 1) % poly.length],
+        da = edge - nx * a.x - ny * a.y,
+        db = edge - nx * b.x - ny * b.y;
+      if (da >= 0) result.push(a);
+      if (da < 0 !== db < 0)
+        result.push(V.add(a, V.mult(V.sub(b, a), da / (da - db))));
     }
+    poly = result;
+  }
   let area = 0,
     sum = { x: 0, y: 0 };
   poly.forEach((a, i) => {
@@ -67,7 +101,7 @@ export class Water {
         wet = hit.wet;
         point = hit.point;
       }
-      if (vessel && hit.wet > 0)
+      if (vessel && p.kind !== "bucket" && pool.kind === "pool" && hit.wet > 0)
         for (const sign of [-1, 1]) {
           const rim = V.add(
             b.position,
@@ -78,7 +112,7 @@ export class Water {
             submerged = true;
         }
     }
-    if (vessel) {
+    if (vessel && p.kind !== "bucket") {
       const dry = this.dry.get(b) ?? b.mass;
       this.dry.set(b, dry);
       const old = this.fill.get(b) ?? 0;

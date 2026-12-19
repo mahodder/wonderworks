@@ -16,6 +16,16 @@ function solves(goal: Discovery, ps: Part[], tap = -1) {
   return false;
 }
 const solutions: Record<string, (ps: Part[]) => number | void> = {
+  empty: () => 0,
+  spill: (ps) => {
+    ps[1].links = [{ type: "overflow", to: 2 }];
+  },
+  pour: (ps) => {
+    ps[0].x = 450;
+  },
+  waterload: (ps) => {
+    ps[4].x = 270;
+  },
   hose: (ps) => {
     ps[0].links = [{ type: "hose", to: 1 }];
   },

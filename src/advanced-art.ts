@@ -1,5 +1,6 @@
 import { drawWaterLink, fitting } from "./plumbing-art.ts";
-import { waterLink, inlet } from "./water-links.ts";
+import { vesselArt, liquid } from "./reservoir-art.ts";
+import { waterLink, inlet, reservoir } from "./water-links.ts";
 import { current, beltMarks } from "./link-art.ts";
 import { surfaceProfile } from "./water-art.ts";
 import { carriesPower, defs, zones, type Part } from "./registry.ts";
@@ -174,6 +175,9 @@ export function special(
   const k = p.kind,
     d = defs[k],
     color = p.color ?? d.color;
+  if (reservoir(k) || k === "tipper" || k === "drain")
+    return vesselArt(c, p, on, charge);
+  if (k === "bucket") liquid(c, p, charge);
   if (inlet(k) || k === "funnel") return fitting(c, p, on);
   if (zones.includes(k) || k === "bubble") return field(c, p, t, color, frame);
   const {

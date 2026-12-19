@@ -1,6 +1,8 @@
 import { starter, type Program } from "./program.ts";
 export type Part = {
   program?: Program;
+  initialWater?: number;
+  drainRate?: number;
   initialCharge?: number;
   currentLimit?: number;
   channel?: number;
@@ -149,6 +151,10 @@ const catalog = {
   pulley: define("Machines", "Pulley", 70, 70, "#d69032", 2, 0.15, 0.58, true, true),
   claw: define("Machines", "Claw", 88, 67, "#fb9a43", 2, 0.12, 0.37, true),
   pump: define("Effects", "Water pump", 76, 58, "#279ab9", 2, 0.15, 0.2, true),
+  tank: define("Effects", "Water tank", 174, 154, "#269fbb", 1, 0.08, 0.4, true),
+  basin: define("Effects", "Fillable pool", 296, 132, "#347dd9", 1, 0.08, 0.4, true),
+  drain: define("Effects", "Drain", 108, 30, "#49899f", 2, 0.1, 0.36, true),
+  tipper: define("Effects", "Tipping bucket", 120, 98, "#eb9539", 1, 0.08, 0.4, true),
   funnel: define("Effects", "Funnel", 112, 72, "#29bcb6", 1, 0.08, 0.22, true),
   elbow: define("Effects", "Elbow joint", 64, 64, "#42bada", 2, 0.1, 0.22, true),
   junction: define("Effects", "T-junction", 94, 60, "#42bada", 2, 0.1, 0.22, true),
@@ -279,6 +285,7 @@ export function part(
 export const rad = (a: number) => (a * Math.PI) / 180;
 
 export type LinkType =
+  | "overflow"
   | "tube"
   | "hose"
   | "chain"
@@ -336,6 +343,8 @@ export const drives: string[] = [
   "swing",
 ] satisfies PartKey[];
 export const tappable: string[] = [
+  "tank",
+  "basin",
   "tap",
   "switch",
   "button",

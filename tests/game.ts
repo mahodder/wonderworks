@@ -89,6 +89,11 @@ answers.push(
   [pipe(p("funnel", 175, 210), 1)],
   [pipe(p("pump", 500, 70), 5), pipe(p("junction", 500, 170), 0, 1)],
   [pipe(p("funnel", 500, 155), 8), pipe(p("junction", 500, 255), 1, 2)],
+  [p("pump", 410, 83)],
+  [pipe(p("pump", 190, 90), 0)],
+  [{ ...p("tank", 245, 250), links: [{ type: "overflow", to: 1 }] }],
+  [p("pump", 270, 172)],
+  [pipe(p("pump", 126, 88), 0)],
 );
 levels.forEach((l, i) =>
   test(l.title, () => {
@@ -103,7 +108,7 @@ levels.forEach((l, i) =>
         l.stock[q.kind] >= answers[i].filter((a) => a.kind === q.kind).length,
       );
     }
-    if (i === 71) r.circuit.toggles.add(0);
+    if (i === 71 || i === 76) r.circuit.toggles.add(0);
     for (let t = 0; t < l.bonus * 120 && !l.win(r); t++) r.step();
     assert(l.win(r));
     assert(answers[i].length <= l.par);
@@ -135,6 +140,16 @@ examples.forEach((e, index) =>
       assert(
         r.plumbing.sprayed.has(3) &&
           Math.abs(r.bodies[4].angularVelocity) > 0.001,
+      );
+    else if (index === 38) assert(r.parts[2].y < 300);
+    else if (index === 39)
+      assert(
+        r.reservoirs.stores.get(3)!.tips >= 2 && r.machines.buckets.has(4),
+      );
+    else if (index === 40) assert(r.parts[3].y < 320);
+    else if (index === 41)
+      assert(
+        r.reservoirs.drains.get(4)! > 0 && r.reservoirs.drains.get(5)! > 0,
       );
     else assert(r.rings.size);
     assert.deepEqual(e.parts, original);

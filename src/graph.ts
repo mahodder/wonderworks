@@ -1,4 +1,4 @@
-import { inlet, outlets, pipes, waterLink, occupied } from "./water-links.ts";
+import { inlet, freeOutlet, waterLink, occupied } from "./water-links.ts";
 import {
   drives,
   generates,
@@ -13,8 +13,7 @@ import {
 import { bound } from "./builder.ts";
 
 export function possible(p: Part, q: Part, type: LinkType) {
-  if (waterLink(type))
-    return p !== q && inlet(q.kind) && pipes(p).length < outlets(p.kind);
+  if (waterLink(type)) return p !== q && inlet(q.kind) && freeOutlet(p, type);
   if (p.kind === "pulley" && type === "rope")
     return !q.fixed || q.kind === "pulley";
   if (type === "chain" || type === "rope") return true;
@@ -58,6 +57,7 @@ export function pairOptions(ps: Part[], ids: number[]) {
   for (const type of [
     "tube",
     "hose",
+    "overflow",
     "wire",
     "drive",
     "rope",

@@ -514,6 +514,22 @@ export const interactions: Record<string, [Example, Example]> = {
       "Place the crate directly below, turn on the claw, then switch it off to drop the box.",
     ],
   ],
+  tank: [
+    ["pump","Run a tube into the tank. Tap the tank during Play to let the water out."],
+    ["basin","Use Overflow tube to send extra water to a pool below."],
+  ],
+  basin: [
+    ["duck","Put a duck inside, then pump water in to raise it."],
+    ["drain","Run a hose to a lower drain and tap the pool during Play."],
+  ],
+  drain: [
+    ["tank","Connect the bottom outlet to the grate. Tap the tank to open it."],
+    ["nozzle","Aim the nozzle at the grate and watch the drops disappear."],
+  ],
+  tipper: [
+    ["pump","Fill the bucket with a hose. Time two tips in a row."],
+    ["bucket","Put a second bucket lower and to the right to catch the splash."],
+  ],
   nozzle: [
     ["pump", "Choose Flexible hose at the pump, then tap this nozzle."],
     [

@@ -44,6 +44,10 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Effects | Toy car | car | 104 × 52 | No | 0.00085 | 0.11 | 0.04 |
 | Effects | Bubble | bubble | 40 × 40 | No | 0.00005 | 0.74 | 0.01 |
 | Effects | Water pump | pump | 76 × 58 | Yes | 0.002 | 0.15 | 0.2 |
+| Effects | Water tank | tank | 174 × 154 | Yes | 0.001 | 0.08 | 0.4 |
+| Effects | Fillable pool | basin | 296 × 132 | Yes | 0.001 | 0.08 | 0.4 |
+| Effects | Drain | drain | 108 × 30 | Yes | 0.002 | 0.1 | 0.36 |
+| Effects | Tipping bucket | tipper | 120 × 98 | Yes | 0.001 | 0.08 | 0.4 |
 | Effects | Funnel | funnel | 112 × 72 | Yes | 0.001 | 0.08 | 0.22 |
 | Effects | Elbow joint | elbow | 64 × 64 | Yes | 0.002 | 0.1 | 0.22 |
 | Effects | T-junction | junction | 94 × 60 | Yes | 0.002 | 0.1 | 0.22 |
@@ -172,7 +176,7 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Power | Voltmeter | voltmeter | 100 × 84 | Yes | 0.002 | 0.12 | 0.3 |
 | Power | Ammeter | ammeter | 100 × 84 | Yes | 0.002 | 0.12 | 0.3 |
 
-Water tube, flexible hose, wire, rope, chain, spring, hinge, rod and drive belt are connections between parts. Select the first part and press the cable icon. To remove a connection, open the same menu at its source.
+Water tube, flexible hose, overflow tube, wire, rope, chain, spring, hinge, rod and drive belt are connections between parts. Select the first part and press the cable icon. To remove a connection, open the same menu at its source.
 
 The magnifier searches the display name, internal key and group. Favorites affect tray order only. Captured motion is optional on movable parts. For parts saved from a paused copy, Properties offers Start at rest to clear that motion.
 
@@ -201,3 +205,5 @@ White hole uses Channel, rotation, horizontal mirroring and Strength. Wormhole u
 Pair optical fibre ends on the same channel (1–8). Each consecutive pair on a channel connects in creation order. Rotate the exit to aim the outgoing beam. Adjust the splitter fraction to share light between paths. A colour filter passes its selected primary. The RGB combiner can produce yellow, cyan, magenta or white. Choose the matching colour on the receiver.
 
 Use a voltmeter after a transformer to see the multiplier. Try a resistor upstream of a fuse to reduce the current. Reset restores a blown fuse. Touching copper strips, steel beams and steel balls carry power. Use the generator to drive a motor or charge a rechargeable battery.
+
+Set Starting water on tanks, fillable pools and both bucket types. Tanks and fillable pools have one bottom outlet for a tube or hose and a separate Overflow tube. Tap during Play to toggle the bottom outlet. Advanced controls change drain speed and overflow side. Use Pour left on a tipping bucket to reverse its swing.

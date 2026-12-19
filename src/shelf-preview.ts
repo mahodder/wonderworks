@@ -65,7 +65,7 @@ export function shelfPreview(shelf: HTMLElement) {
             t * 0.65,
             run.circuit.active[0],
             run.circuit.count[0],
-            run.actions.visual.get(0),
+            run.reservoirs.level(0) ?? run.actions.visual.get(0),
             run.distance[0],
             run.currentNote(0),
             run.living.poses.get(0),

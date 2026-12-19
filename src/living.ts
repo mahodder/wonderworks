@@ -1,3 +1,4 @@
+import { inWater } from "./water.ts";
 import M from "matter-js";
 import type { Run } from "./physics.ts";
 import { instruments, type Part } from "./registry.ts";
@@ -130,14 +131,18 @@ export class Living {
         a.call = r.ticks;
       }
       if (k === "duck" || k === "fish") {
-        const wet = this.pools.some((j) => {
-          const q = r.parts[j];
-          return (
-            !r.gone.has(j) &&
-            Math.abs(p.x - q.x) < q.w / 2 &&
-            Math.abs(p.y - q.y) < (q.h + p.h) / 2
-          );
-        });
+        const wet =
+          r.reservoirs.pools.some(
+            (q) => inWater(q, p.x, p.y) || inWater(q, p.x, p.y + p.h / 2),
+          ) ||
+          this.pools.some((j) => {
+            const q = r.parts[j];
+            return (
+              !r.gone.has(j) &&
+              Math.abs(p.x - q.x) < q.w / 2 &&
+              Math.abs(p.y - q.y) < (q.h + p.h) / 2
+            );
+          });
         if (
           k === "duck" &&
           r.ticks - a.call > 210 &&

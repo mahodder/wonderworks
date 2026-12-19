@@ -76,7 +76,9 @@ export function sockets(
   const water = link && waterLink(link);
   const accepts = p && link ? targets(ps, p, link) : undefined;
   if (p && cord) {
-    const a = water ? port(p, true, pipes(p).length) : anchor(p, cord.from);
+    const a = water
+      ? port(p, true, pipes(p).length, link)
+      : anchor(p, cord.from);
     c.strokeStyle = water ? "#70ebff" : "#ffda6e";
     c.setLineDash([6 / z, 4 / z]);
     c.beginPath();
@@ -96,7 +98,9 @@ export function sockets(
       if (accepts && i !== id && !accepts(q)) return;
       for (const f of slots(q, link ?? "rope")) {
         if (!link && f !== -1 && f !== 1) continue;
-        const a = water ? port(q, i === id, pipes(q).length) : anchor(q, f);
+        const a = water
+          ? port(q, i === id, pipes(q).length, link)
+          : anchor(q, f);
         const ready = over === i && fraction === f;
         if (ready) {
           c.beginPath();

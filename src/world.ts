@@ -30,7 +30,11 @@ export function buildWorld(
         Math.max(5, Math.min(w, h) * 0.65),
         ["pipe", "curve", "pump"].includes(kind) ? 7 : 13,
       );
-    const hatchSide = kind === "cage" && parts[i].flip ? -1 : 1;
+    const hatchSide =
+      ["cage", "tank", "basin", "tipper", "bucket"].includes(kind) &&
+      parts[i].flip
+        ? -1
+        : 1;
     const b =
       kind === "plunger"
         ? plungerBody(parts[i])
@@ -38,7 +42,15 @@ export function buildWorld(
           ? Bodies.circle(x, y, w / 2, {}, 48)
           : ["curve", "pipe"].includes(kind)
             ? track(parts[i])
-            : ["bin", "bucket", "cart", "cage"].includes(kind)
+            : [
+                  "bin",
+                  "bucket",
+                  "cart",
+                  "cage",
+                  "tank",
+                  "basin",
+                  "tipper",
+                ].includes(kind)
               ? Body.create({
                   parts: [
                     ...(kind === "cage" && !parts[i].open
@@ -58,7 +70,11 @@ export function buildWorld(
                   ],
                 })
               : Bodies.rectangle(x, y, w, h);
-    if (["bin", "bucket", "cart", "cage"].includes(kind))
+    if (
+      ["bin", "bucket", "cart", "cage", "tank", "basin", "tipper"].includes(
+        kind,
+      )
+    )
       Body.setCentre(b, { x, y });
     const p = parts[i];
     Body.setDensity(b, d.density * (p.weight ?? 1));
@@ -76,7 +92,8 @@ export function buildWorld(
     });
     Body.setAngle(b, rad(a));
     restoreMotion(b, p);
-    if (kind === "mesh" || kind === "funnel") b.collisionFilter.mask = 0xffffffff ^ 2;
+    if (kind === "mesh" || kind === "funnel" || kind === "drain")
+      b.collisionFilter.mask = 0xffffffff ^ 2;
     if (kind === "waterwheel") b.frictionAir = 0.00075;
     if (kind === "flywheel") b.frictionAir = 0.00005;
     b.plugin.index = i;

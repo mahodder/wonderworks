@@ -1,3 +1,4 @@
+import { reservoir, vessel } from "./water-links.ts";
 import { icon } from "./icons.ts";
 import { surfaces } from "./materials.ts";
 import {
@@ -227,9 +228,30 @@ export function controls(p: Part) {
     `<label>Paint<input type="color" id="paint" value="${p.color ?? d.color}"></label>` +
     (p.motion ? check("rest", "Start at rest") : "") +
     (p.kind === "tap" ? check("reverse", "Start closed", p.reverse) : "") +
+    (vessel(p.kind)
+      ? slider(
+          "initialWater",
+          "Starting water (%)",
+          p.initialWater ?? 0,
+          0,
+          100,
+          1,
+        )
+      : "") +
+    (reservoir(p.kind) ? check("open", "Start drain open", p.open) : "") +
     (p.kind === "cage" ? check("open", "Start open", p.open) : "") +
     check("fixed", "Fixed in place", p.fixed) +
     '<details id="advanced"><summary>Advanced</summary>' +
+    (reservoir(p.kind)
+      ? slider(
+          "drainRate",
+          "Drain speed (drops/s)",
+          p.drainRate ?? 15,
+          1,
+          30,
+          1,
+        )
+      : "") +
     (p.kind === "tap"
       ? slider("strength", "Flow ×", p.strength ?? 1, 0.1, 1, 0.1)
       : "") +
@@ -284,7 +306,15 @@ export function controls(p: Part) {
           : slider("weight", "Weight ×", p.weight ?? 1, 0.1, 4, 0.1) +
             slider("bounce", "Bounce", p.bounce ?? d.bounce, 0, 1, 0.01)) +
         slider("friction", "Friction", p.friction ?? d.friction, 0, 1, 0.001)) +
-    check("mirror", "Mirror artwork", p.mirror) +
+    check(
+      "mirror",
+      p.kind === "tipper"
+        ? "Pour left"
+        : reservoir(p.kind)
+          ? "Overflow on left"
+          : "Mirror artwork",
+      p.mirror,
+    ) +
     (p.kind === "prism" ? "" : check("flip", "Flip artwork", p.flip)) +
     check("frozen", "Lock in editor", p.frozen) +
     "</details>"
@@ -294,6 +324,8 @@ export function update(p: Part) {
   const input = (key: string) =>
     document.getElementById(key) as HTMLInputElement;
   for (const k of [
+    "initialWater",
+    "drainRate",
     "initialCharge",
     "currentLimit",
     "intensity",
@@ -327,6 +359,6 @@ export function update(p: Part) {
   if (input("band")) p.band = +input("band").value;
   if (input("powered")) p.powered = input("powered").checked;
   if (input("assist")) p.assist = input("assist").checked;
-  if (p.kind === "cage") p.open = input("open").checked;
+  if (p.kind === "cage" || reservoir(p.kind)) p.open = input("open").checked;
   p.color = input("paint").value;
 }

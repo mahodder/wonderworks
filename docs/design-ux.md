@@ -119,3 +119,7 @@ Keep coloured spill close to the beam and its contact points so children can tra
 In Play, each workshop has its own ambient detail, from Treehouse leaves to Airship steam. Moving objects make wakes and falling objects kick up spray at the waterline. Pump droplets stretch in flight. Pause freezes workshop motion, and reduced motion retains still drops and the water fill indicator.
 
 Water tube and Flexible hose use a blue starting socket and green inlets. A ribbed edge distinguishes a hose. Arrows show direction and moving bubbles mark travelling drops. Reduced motion keeps the arrow and blue flow indicator. The tap handle lines up with the pipe when open and crosses it when closed.
+
+## Fill and spill
+
+Start with Duck elevator. A child can tap the pool to reverse the duck’s movement. The red bar and green arrow distinguish closed and open even without colour. A percentage and tick marks show how full the container is. Starting water and Start drain open are in Properties. Keep drain speed, overflow side and the tipping bucket’s Pour left option under Advanced. If water runs straight out, close the drain. If a tube stalls, lower its destination.

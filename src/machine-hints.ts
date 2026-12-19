@@ -1,3 +1,4 @@
+import { pipes, reservoir } from "./water-links.ts";
 import { electricLoad, manualControl, defs } from "./registry.ts";
 import { local } from "./builder.ts";
 import { balloonLift } from "./interactions.ts";
@@ -300,9 +301,31 @@ export function machineHint(
         target,
         title: "The outlet is too high",
         advice:
-          "Lower this outlet below the funnel, or start the tube at a pump to push water uphill.",
+          "Move this outlet lower than the water feeding it. A pump can push water uphill.",
       };
   if (r.ticks >= 120) {
+    for (const [target, s] of r.reservoirs.stores) {
+      const p = r.parts[target];
+      if (!reservoir(p.kind) || r.gone.has(target)) continue;
+      if (s.received && s.released && s.amount <= 1 && r.circuit.active[target])
+        return {
+          target,
+          title: "Water runs straight out",
+          advice:
+            "Tap the tank or pool to close the drain. Watch the level rise.",
+        };
+      if (
+        s.amount &&
+        !r.circuit.active[target] &&
+        pipes(p).some((l) => l.type !== "overflow")
+      )
+        return {
+          target,
+          title: "The bottom drain is closed",
+          advice:
+            "Tap the tank or pool during Play to send water down the tube.",
+        };
+    }
     for (const target of r.plumbing.dry)
       if (!r.gone.has(target))
         return {

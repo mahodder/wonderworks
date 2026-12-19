@@ -47,10 +47,11 @@ test("Travel takes time, a tap stops new arrivals and replay drains the same dow
   assert.deepEqual(ps, line());
   const slow = line();
   slow[1].strength = 0.5;
-  assert.equal(
-    advance(new Run(slow), 400).machines.drops.length,
-    Math.floor(advance(new Run(ps), 400).machines.drops.length / 2),
-  );
+  const delivered = (parts: Part[]) => {
+    const run = advance(new Run(parts), 400);
+    return run.plumbing.delivered.get(run.parts[1].links![0])!;
+  };
+  assert.equal(delivered(slow), Math.floor(delivered(ps) / 2));
 });
 test("Funnel needs a falling drop and lower exit. A pump can lift water. A wired pump waits for power.", () => {
   const ps = structuredClone(waterMachines[1].parts);

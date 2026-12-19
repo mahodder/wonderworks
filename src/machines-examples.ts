@@ -690,7 +690,8 @@ export const solarRecharge = {
   ],
 };
 import { waterMachines } from "./water-workshop.ts";
-examples.push(solarRecharge, ...waterMachines);
+import {storageMachines} from "./water-storage.ts";
+examples.push(solarRecharge, ...waterMachines,...storageMachines);
 
 export const experiments = [
   patrolExperiment,

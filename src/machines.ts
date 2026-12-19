@@ -1,3 +1,4 @@
+import { inWater } from "./water.ts";
 import { shielded } from "./interactions.ts";
 import M from "matter-js";
 import { type Part } from "./registry.ts";
@@ -54,6 +55,7 @@ export class Machines {
     tick: number,
     gone: Set<number>,
     sound: (k: string, p: number, x?: number, mass?: number) => void,
+    pools: Part[] = [],
   ) {
     this.focus.clear();
     for (const i of this.containers) {
@@ -164,12 +166,13 @@ export class Machines {
         }
       } else if (
         p.kind === "fish" &&
-        ps.some(
-          (q) =>
-            q.kind === "pool" &&
-            Math.abs(p.x - q.x) < q.w / 2 &&
-            Math.abs(p.y - q.y) < q.h / 2,
-        )
+        (pools.some((q) => inWater(q, p.x, p.y)) ||
+          ps.some(
+            (q) =>
+              q.kind === "pool" &&
+              Math.abs(p.x - q.x) < q.w / 2 &&
+              Math.abs(p.y - q.y) < q.h / 2,
+          ))
       ) {
         speed = 3 * Math.cos(tick * 0.023);
         Body.applyForce(b, b.position, {

@@ -127,7 +127,7 @@ export const tips: Record<string, string> = {
     "Set the deck parallel to a slope. Lower Friction to zero for a fast downhill run.",
   cart: "Load small objects through the open top. Use a push or a slope to get the cart moving.",
   bucket:
-    "Catch falling objects. Lower the rim underwater to fill it, then tip it to pour out the extra weight.",
+    "Catch falling drops to add weight, or dip the rim in Water. Tip the bucket to pour the water out.",
   pipe: "Line up the open ends with a moving part. Only objects narrower than the inside fit.",
   cheese:
     "Put this movable snack on the floor. Mice head toward the first piece you placed.",
@@ -246,6 +246,13 @@ export const tips: Record<string, string> = {
     "Start two ropes here, one to each movable load. Or connect two pulleys by rope and hang a load from each. The heavier load pulls the lighter one up.",
   magnet:
     "Pulls steel more strongly up close. Reverse to push instead. Unpin the magnet to see both move.",
+  tank: "Pump water into the top. Tap the tank in Play to drain it. Add an Overflow tube to send extra drops to a lower tank.",
+  basin:
+    "Fill this pool with a pump. Float a duck inside and tap the pool to lower the water. A green arrow means the drain is open.",
+  drain:
+    "Place the grate under falling drops or connect a tube from a higher tank. Water leaves the machine here.",
+  tipper:
+    "Fill the bucket until it tips and pours. Leave room on the right for the splash. Choose Pour left under Advanced to switch sides.",
   pump: "Sprays drops on its own. Place a nozzle, then select the pump and choose Connect parts → Water tube or Flexible hose. Tap the nozzle.",
   nozzle:
     "Start a tube or hose at the pump and tap this nozzle. Rotate the narrow end to aim the jet. Try Jet speed under Advanced.",

@@ -1,4 +1,4 @@
-import { waterLink } from "./water-links.ts";
+import { vesselMinimum, waterLink } from "./water-links.ts";
 import { editorFx } from "./editor-fx.ts";
 import { snapSocket, handle } from "./sockets.ts";
 import { align } from "./placement.ts";
@@ -450,7 +450,7 @@ export function bindPointer(
       if (drag === "size") {
         p.w = clamp(
           Math.round(ox + 2 * Math.hypot(x - p.x, y - p.y)),
-          12,
+          vesselMinimum(p.kind),
           defs[p.kind].round ? 200 : 500,
         );
         if (defs[p.kind].round) p.h = p.w;

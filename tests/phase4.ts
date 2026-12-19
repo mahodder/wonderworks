@@ -123,8 +123,8 @@ test("custom puzzles have typed goals, bounded stock and portable v1 data", () =
   assert.throws(() =>
     decode(encode({ ...d, puzzle: { ...d.puzzle, stock: { missing: 1 } } })),
   );
-  assert.equal(levels.length, 75);
-  assert.equal(Object.keys(defs).length, 165);
+  assert.equal(levels.length, 80);
+  assert.equal(Object.keys(defs).length, 169);
 });
 test("physical chain bends and transmits weight without changing the saved link", () => {
   const d = {

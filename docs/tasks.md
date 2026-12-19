@@ -8,6 +8,7 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 
 | Task | Entry points | Guide | Focused tests |
 |---|---|---|---|
+| Water tubes, levels, overflow and tipping | water-links.ts, plumbing.ts, reservoirs.ts, water.ts, reservoir-art.ts, water-storage.ts | [Water Works](physics.md#water-works) | plumbing.ts, reservoirs.ts, plumbing.mjs, reservoirs.mjs |
 | Part | registry.ts, guidance.ts, examples.ts, art.ts and behavior owner | [Checklist](interactions.md#adding-a-part), matching [library row](object-library.md) | guides.ts, interactions.ts, guides.mjs |
 | Construction tools | layout-view.ts, precision.ts, builder.ts, sockets.ts, graph.ts pairOptions, assembly.ts, main.ts | [Precision workshop](architecture.md#precision-workshop) | construction.ts, construction.mjs, workshop.mjs, studio.mjs |
 | Clipboard or gestures | editor.ts, graph.ts subset, pointer.ts end, main.ts commitEdit, builder.ts History | [Editing](architecture.md#content-and-editing) | architecture.ts, advanced.ts, gestures.mjs, studio.mjs |

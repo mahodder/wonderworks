@@ -2,7 +2,7 @@ import M from "matter-js";
 import type { Part, Link } from "./registry.ts";
 import type { Run } from "./physics.ts";
 import { local } from "./builder.ts";
-import { inlet, pipes, port, waterPath } from "./water-links.ts";
+import { inlet, pipes, port, waterPath, reservoir } from "./water-links.ts";
 
 type Drop = { power: number; rim?: number };
 type Transit = Drop & {
@@ -34,7 +34,12 @@ export class Plumbing {
     ps.forEach((p, i) => {
       if (p.kind === "pump") this.pumps.push(i);
       if (p.kind === "funnel") this.funnels.push(i);
-      if (inlet(p.kind)) this.dry.add(i);
+      if (
+        inlet(p.kind) &&
+        !reservoir(p.kind) &&
+        !["tipper", "drain"].includes(p.kind)
+      )
+        this.dry.add(i);
       const links = pipes(p);
       if (links.length) this.routes.set(i, links);
     });
@@ -42,9 +47,78 @@ export class Plumbing {
       for (const l of links) this.dry.delete(l.to);
   }
 
+  // Check the drain path before withdrawing a stored drop. A closed tap
+  // or high exit holds water in the tank instead of consuming it.
+  release(r: Run, i: number, overflow: boolean, rim: number) {
+    const link = this.routes
+      .get(i)
+      ?.find((l) => (l.type === "overflow") === overflow);
+    if (!link && overflow) return false;
+    let edge = link;
+    let remaining = r.parts.length;
+    while (edge) {
+      if (!remaining--) return false;
+      const j = edge.to,
+        q = r.parts[j];
+      if (r.gone.has(j)) return false;
+      if (q.kind === "tap" && !r.circuit.active[j]) {
+        this.blocked.add(j);
+        return false;
+      }
+      const stop =
+        reservoir(q.kind) || q.kind === "tipper" || q.kind === "drain";
+      const next = this.routes.get(j);
+      if (stop || !next) {
+        if (port(q, !stop).y <= rim) {
+          this.uphill.add(j);
+          return false;
+        }
+        this.uphill.delete(j);
+        break;
+      }
+      if (next.length > 1) break;
+      edge = next[0];
+    }
+    if (link) this.launch(r, i, link, { power: 1, rim });
+    else {
+      const p = port(r.parts[i], true);
+      this.emit(r, p.x + 8 * p.dx, p.y + 8 * p.dy, p.dx * 3, p.dy * 3);
+    }
+    return true;
+  }
+
+  private launch(r: Run, i: number, link: Link, water: Drop) {
+    const p = r.parts[i];
+    if (r.gone.has(link.to) || this.travelling.length >= 2048) return;
+    const path = waterPath(p, r.parts[link.to], link);
+    let length = 0,
+      prev: M.Vector = path.a;
+    for (let j = 1; j <= 12; j++) {
+      const point = path.point(j / 12);
+      length += Math.hypot(point.x - prev.x, point.y - prev.y);
+      prev = point;
+    }
+    this.travelling.push({
+      from: i,
+      link,
+      progress: 0,
+      step: 1 / Math.max(4, Math.ceil(length / (7 * Math.sqrt(water.power)))),
+      power: water.power,
+      rim: water.rim,
+    });
+  }
   private send(r: Run, i: number, water: Drop) {
     const p = r.parts[i],
       links = this.routes.get(i);
+    if (reservoir(p.kind) || p.kind === "tipper" || p.kind === "drain") {
+      if (water.rim !== undefined && port(p, false).y <= water.rim) {
+        this.uphill.add(i);
+        return;
+      }
+      this.uphill.delete(i);
+      r.reservoirs.accept(r, i);
+      return;
+    }
     if (p.kind === "tap") {
       if (!r.circuit.active[i]) {
         this.blocked.add(i);
@@ -63,23 +137,7 @@ export class Plumbing {
         else this.next.add(i);
       }
       const link = links[branch];
-      if (r.gone.has(link.to) || this.travelling.length >= 2048) return;
-      const path = waterPath(p, r.parts[link.to], link);
-      let length = 0,
-        prev: M.Vector = path.a;
-      for (let j = 1; j <= 12; j++) {
-        const point = path.point(j / 12);
-        length += Math.hypot(point.x - prev.x, point.y - prev.y);
-        prev = point;
-      }
-      this.travelling.push({
-        from: i,
-        link,
-        progress: 0,
-        step: 1 / Math.max(4, Math.ceil(length / (7 * Math.sqrt(water.power)))),
-        power: water.power,
-        rim: water.rim,
-      });
+      this.launch(r, i, link, water);
       return;
     }
     // Preserve the original unconnected pump, whose flip was cosmetic.
@@ -103,13 +161,16 @@ export class Plumbing {
     }
     if (p.kind === "nozzle") this.sprayed.add(i);
     const { x, y, dx, dy } = outlet;
-    const drop = M.Bodies.circle(x + 8 * dx, y + 8 * dy, 6, {
+    this.emit(r, x + 8 * dx, y + 8 * dy, dx * speed, dy * speed);
+  }
+  emit(r: Run, x: number, y: number, vx: number, vy: number) {
+    const drop = M.Bodies.circle(x, y, 6, {
       density: 0.001,
       restitution: 0.08,
       friction: 0.02,
       frictionAir: 0.002,
     });
-    M.Body.setVelocity(drop, { x: dx * speed, y: dy * speed });
+    M.Body.setVelocity(drop, { x: vx, y: vy });
     drop.collisionFilter.category = 2;
     const drops = r.machines.drops;
     drops.push(drop);
@@ -118,8 +179,11 @@ export class Plumbing {
   }
 
   step(r: Run) {
-    if (!this.pumps.length && !this.funnels.length) return;
-    if (!this.routes.size && !this.funnels.length && r.ticks % 12 !== 0) return;
+    if (!r.reservoirs.stores.size && !r.reservoirs.drains.size) {
+      if (!this.pumps.length && !this.funnels.length) return;
+      if (!this.routes.size && !this.funnels.length && r.ticks % 12 !== 0)
+        return;
+    }
     for (const i of this.blocked)
       if (r.circuit.active[i] || r.gone.has(i)) this.blocked.delete(i);
     // Advance the old list first. Crossing a fitting always starts a fresh
@@ -166,6 +230,7 @@ export class Plumbing {
       for (const i of this.pumps)
         if (!r.gone.has(i) && r.circuit.active[i])
           this.send(r, i, { power: r.parts[i].strength ?? 1 });
+    r.reservoirs.step(r);
     this.streams.clear();
     for (const d of this.travelling) {
       let stream = this.streams.get(d.link);

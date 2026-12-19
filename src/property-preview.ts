@@ -1,3 +1,4 @@
+import { vesselMinimum } from "./water-links.ts";
 import { manualControl, part, defs, type Part } from "./registry.ts";
 import { controls, update } from "./inspector.ts";
 import { clamp } from "./builder.ts";
@@ -12,7 +13,7 @@ export function dimensionsControls(p: Part) {
     value: number,
     max: number,
   ) {
-    return `<div class="partSize"><label for="${key}">${title}</label><input type="range" aria-label="${title} slider" data-size="${key}" min="12" max="${max}" value="${value}"><input id="${key}" type="number" min="12" max="${max}" value="${value}"></div>`;
+    return `<div class="partSize"><label for="${key}">${title}</label><input type="range" aria-label="${title} slider" data-size="${key}" min="${vesselMinimum(p.kind)}" max="${max}" value="${value}"><input id="${key}" type="number" min="${vesselMinimum(p.kind)}" max="${max}" value="${value}"></div>`;
   }
   return (
     size(
@@ -133,7 +134,7 @@ export function propertyPreview(modal: HTMLDialogElement, source: Part) {
             ? run.circuit.closed.has(i)
             : run.circuit.active[i],
           run.circuit.count[i],
-          run.actions.visual.get(i),
+          run.reservoirs.level(i) ?? run.actions.visual.get(i),
           run.distance[i],
           run.currentNote(i),
           run.living.poses.get(i),

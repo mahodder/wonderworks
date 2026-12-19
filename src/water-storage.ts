@@ -1,0 +1,247 @@
+import { part as p, type Part } from "./registry.ts";
+import type { Puzzle } from "./levels.ts";
+import type { Run } from "./physics.ts";
+import type { Discovery } from "./discoveries.ts";
+
+const line = (
+  part: Part,
+  to: number,
+  type: "tube" | "hose" | "overflow" = "tube",
+): Part => ({ ...part, links: [{ type, to }] });
+const full = (part: Part): Part => ({ ...part, initialWater: 100 });
+const fixedBucket = (x: number) => ({
+  ...p("bucket", x, 505, 0, 166, 116),
+  fixed: true,
+});
+function hoist(): Part[] {
+  return [
+    {
+      ...p("pulley", 270, 80),
+      links: [
+        { type: "rope", to: 2 },
+        { type: "rope", to: 1 },
+      ],
+    },
+    { ...p("pulley", 735, 80), links: [{ type: "rope", to: 3 }] },
+    p("bucket", 270, 315),
+    { ...p("crate", 735, 350), weight: 2 },
+  ];
+}
+function raised(r: Run) {
+  return (r.reservoirs.stores.get(2)?.received ?? 0) > 0 && r.parts[3].y < 320;
+}
+const tipped = (r: Run, i: number) => r.reservoirs.stores.get(i)?.tips ?? 0;
+export const storageMachines: { title: string; parts: Part[] }[] = [
+  {
+    title: "Duck elevator",
+    parts: [
+      line(p("pump", 142, 143), 1, "hose"),
+      line(p("basin", 585, 340, 0, 380, 208), 3),
+      p("duck", 670, 396),
+      p("drain", 585, 540, 0, 174, 38),
+      p("platform", 855, 239, 0, 130, 24),
+    ],
+  },
+  {
+    title: "The splash staircase",
+    parts: [
+      line(p("pump", 85, 65), 1, "hose"),
+      line({ ...p("tank", 320, 165), initialWater: 65 }, 2, "overflow"),
+      line(p("tank", 635, 226, 0, 150, 128), 3, "overflow"),
+      p("tipper", 760, 359),
+      fixedBucket(893),
+      p("drain", 320, 492),
+      p("drain", 635, 492),
+    ],
+  },
+  {
+    title: "Water wins a tug of war",
+    parts: [
+      ...hoist(),
+      p("pump", 270, 172),
+      p("platform", 735, 523),
+      p("pool", 270, 570, 0, 270, 60),
+    ],
+  },
+  {
+    title: "Drain race",
+    parts: [
+      ...[250, 750].map((x, i) =>
+        line(
+          { ...full(p("tank", x, 165)), open: true, drainRate: i ? 20 : 5 },
+          2 + i,
+        ),
+      ),
+      p("nozzle", 250, 335),
+      p("nozzle", 750, 335),
+      p("drain", 250, 515),
+      p("drain", 750, 515),
+    ],
+  },
+];
+
+export const storagePuzzles: Puzzle[] = [
+  {
+    title: "Float the duck",
+    goal: "Raise the duck above the end of the platform.",
+    hint: "Fill the pool with a pump. Keep the drain closed. Try a tube if the duck gets in the way.",
+    setup: [
+      p("basin", 500, 430, 0, 300, 190),
+      p("duck", 535, 480),
+      p("platform", 765, 415, 0, 180, 18),
+    ],
+    stock: { pump: 1, nozzle: 1 },
+    par: 1,
+    bonus: 6,
+    win: (r) =>
+      !r.gone.has(1) &&
+      r.parts[1].y < 406 &&
+      (r.reservoirs.level(0) ?? 0) > 0.45,
+  },
+  {
+    title: "Plug the leak",
+    goal: "Fill the leaking tank to the top.",
+    hint: "Aim a pump into the tank. Tap the tank in Play to turn the green arrow into a red stop.",
+    setup: [
+      line({ ...p("tank", 640, 275), open: true }, 1),
+      p("drain", 640, 498),
+    ],
+    stock: { pump: 1 },
+    par: 1,
+    bonus: 6,
+    win: (r) => r.reservoirs.level(0) === 1,
+  },
+  {
+    title: "Only the extra",
+    goal: "Send five extra drops down an Overflow tube to the drain.",
+    hint: "Place a tank below the pump. Choose Connect parts → Overflow tube on the tank, then tap the drain.",
+    setup: [p("pump", 245, 75), p("drain", 805, 488)],
+    stock: { tank: 1, basin: 1 },
+    par: 1,
+    bonus: 6,
+    win: (r) =>
+      r.parts.some((p) =>
+        p.links?.some(
+          (l) =>
+            l.type === "overflow" &&
+            l.to === 1 &&
+            (r.plumbing.delivered.get(l) ?? 0) >= 5,
+        ),
+      ),
+  },
+  {
+    title: "Heavy water",
+    goal: "Use water in the hanging bucket to lift the crate by 30 units.",
+    hint: "Place a pump between the left pulley and the bucket. Aim it at the middle of the bucket.",
+    setup: hoist(),
+    stock: { pump: 1, nozzle: 1 },
+    par: 1,
+    bonus: 6,
+    win: raised,
+  },
+  {
+    title: "Double downpour",
+    goal: "Tip the orange bucket twice and catch a splash in the blue bucket.",
+    hint: "Connect a pump to the tipping bucket. Aim the hose at the inlet and wait for two pours.",
+    setup: [p("tipper", 416, 225), fixedBucket(555)],
+    stock: { pump: 1, tank: 1 },
+    par: 1,
+    bonus: 6,
+    win: (r) => tipped(r, 0) >= 2 && r.machines.buckets.has(1),
+  },
+];
+
+export const storageDiscoveries: Discovery[] = [
+  {
+    id: "empty",
+    kind: "drain",
+    title: "Down the drain",
+    goal: "Empty a full tank through a tube into a drain.",
+    hint: "Press Play and tap the tank. Watch the red stop turn into a green arrow.",
+    why: "The open outlet lets water run downhill. The tank empties because nothing replaces the water.",
+    start: () => [
+      line(full(p("tank", 296, 190)), 1, "hose"),
+      p("drain", 710, 472),
+    ],
+    solved: (r) =>
+      r.parts.some(
+        (p, i) =>
+          p.kind === "tank" &&
+          p.initialWater === 100 &&
+          !r.reservoirs.level(i) &&
+          p.links?.some(
+            (l) =>
+              r.parts[l.to].kind === "drain" &&
+              (r.plumbing.delivered.get(l) ?? 0) >=
+                r.reservoirs.stores.get(i)!.size,
+          ),
+      ),
+  },
+  {
+    id: "spill",
+    kind: "tank",
+    title: "Save the spill",
+    goal: "Use an Overflow tube to feed a second tank.",
+    hint: "Connect the left tank to the lower tank with an Overflow tube. Leave both bottom drains closed.",
+    why: "The high outlet only gets water when the first tank is full. A lower tank can collect the extra drops.",
+    start: () => [
+      line(p("pump", 118, 80), 1),
+      { ...p("tank", 385, 213), initialWater: 60 },
+      p("tank", 764, 423),
+    ],
+    solved: (r) =>
+      r.parts.some(
+        (p) =>
+          p.kind === "tank" &&
+          p.links?.some(
+            (l) =>
+              l.type === "overflow" &&
+              r.parts[l.to].kind === "tank" &&
+              r.plumbing.delivered.has(l) &&
+              (r.reservoirs.level(l.to) ?? 0) > 0,
+          ),
+      ),
+  },
+  {
+    id: "pour",
+    kind: "tipper",
+    title: "Splash rhythm",
+    goal: "Make one tipping bucket pour twice.",
+    hint: "Move the pump over the orange bucket. What happens if you make the bucket wider?",
+    why: "Each pour empties the bucket. A wider bucket needs more drops before it tips again.",
+    start: () => [p("pump", 150, 70), p("tipper", 450, 232), fixedBucket(596)],
+    solved: (r) => [...r.reservoirs.stores.values()].some((s) => s.tips >= 2),
+  },
+  {
+    id: "waterload",
+    kind: "bucket",
+    title: "Lift with drops",
+    goal: "Fill the hanging bucket to lift the crate by 30 units.",
+    hint: "Move the pump below the left pulley and over the bucket.",
+    why: "Each drop makes the bucket heavier. When it outweighs the crate, the ropes pull the crate up.",
+    start: () => [...hoist(), p("pump", 501, 172)],
+    solved: (r, ps) =>
+      r.parts.some(
+        (p, i) =>
+          p.kind === "pulley" &&
+          p.links?.some(
+            (l) =>
+              l.type === "rope" &&
+              r.parts[l.to].kind === "bucket" &&
+              (r.reservoirs.stores.get(l.to)?.received ?? 0) > 0,
+          ) &&
+          p.links.some(
+            (l) =>
+              l.type === "rope" &&
+              r.parts[l.to].kind === "pulley" &&
+              r.parts[l.to].links?.some(
+                (k) =>
+                  k.type === "rope" &&
+                  r.parts[k.to].kind === "crate" &&
+                  !r.gone.has(k.to) &&
+                  ps[k.to].y - r.parts[k.to].y >= 30,
+              ),
+          ),
+      ),
+  },
+];

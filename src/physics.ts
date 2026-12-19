@@ -1,3 +1,4 @@
+import { Reservoirs } from "./reservoirs.ts";
 import { Plumbing } from "./plumbing.ts";
 import { withBeadSolver } from "./chain-solver.ts";
 import { buildWorld, removeBody } from "./world.ts";
@@ -48,6 +49,7 @@ export class Run {
   trails: Trails;
   machines: Machines;
   plumbing: Plumbing;
+  reservoirs: Reservoirs;
   fields: Fields;
   drums = new Map<number, Drum>();
   motors: Motors;
@@ -105,6 +107,7 @@ export class Run {
     this.engine.gravity.y = gravity;
     const built = buildWorld(world, this.parts, W, H);
     this.bodies = built.bodies;
+    this.reservoirs = new Reservoirs(this);
     this.travelLimit = built.travelLimit;
     this.chains = new Chains(this.parts, this.bodies, world);
     this.actions = new Actions(this);
@@ -339,6 +342,7 @@ export class Run {
       this.ticks,
       this.gone,
       this.sound,
+      this.reservoirs.pools,
     );
     this.living.react(this, prev);
     this.mechanics(

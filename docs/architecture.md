@@ -26,7 +26,7 @@ invention-view.ts draws the thumbnail from editable parts, cables and board dime
 
 ## Discovery Book
 
-discoveries.ts defines nine stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
+discoveries.ts defines thirteen stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
 
 The optional discoveries array in the v1 profile stores only earned keys. Missing or malformed lists default to empty. A failed write leaves the published list untouched and shows an unsaved notice. Drafts, saved designs and WW1 exports have no progress or goal data. Resuming a draft opens free play. No manual migration is needed.
 
@@ -189,6 +189,10 @@ editor-fx.ts keeps up to 12 temporary marks separate from selection and history.
 
 ## Water Works
 
-water-links.ts defines ports and curves for both the editor and run. Version 1 and WW1 keep directed tube and hose links in Part.links. Each inlet takes one line. Import checks fitting types, capacity and cycles. Tap reverse means start closed. Strength defaults to 1 for tap flow (0.1–1) and nozzle speed (0.1–2). Existing projects require no migration. Older readers need updating to open new parts and links.
+water-links.ts defines ports and curves for both the editor and run. Version 1 and WW1 keep directed tube, hose and overflow links in Part.links. Each inlet takes one line. Import checks fitting types, capacity and cycles. Tap reverse means start closed. Strength defaults to 1 for tap flow (0.1–1) and nozzle speed (0.1–2). Existing projects require no migration. Older readers need updating to open new parts and links.
 
 Run owns Plumbing. Each tick it advances previous trips, catches drops and samples active pumps. Recording replays tap presses. Reset and paused copies restart the flow. subset handles all endpoints. water-workshop.ts appends puzzles 71–75 and examples 35–37 (zero-based example indices).
+
+Run also owns Reservoirs. It accepts tube arrivals and collects free drops once, updates stored amounts, mass and tipping cycles, then supplies filled regions to buoyancy, swimmers and water-sensitive toys. The waterline calculation in water.ts is shared with reservoir-art.ts. water-storage.ts adds levels 76–80, example indices 38–41 and four Discovery Book pages.
+
+Version 1 stores only the design. Optional initialWater is a percentage, open defaults to false and drainRate defaults to 15 drops per second (1–30). Each tank or basin allows one bottom connection and one overflow. Existing Water areas keep their fixed level and buckets start empty by default. No profile or save migration is needed. Reset and paused copies start from the configured water amount. A paused copy returns a tipping bucket to its resting angle. Replay reconstructs drain taps and spills.

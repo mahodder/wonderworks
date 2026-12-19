@@ -1,4 +1,9 @@
-import { validWaterLinks } from "./water-links.ts";
+import {
+  vesselMinimum,
+  reservoir,
+  vessel,
+  validWaterLinks,
+} from "./water-links.ts";
 import { readProgram, starter } from "./program.ts";
 import { readCover, sourceTitle } from "./inventions.ts";
 import { rules } from "./custom.ts";
@@ -67,8 +72,8 @@ export function decode(raw: string): Design {
       kind: p.kind,
       x: p.x,
       y: p.y,
-      w: clamp(p.w, 12, board.width),
-      h: clamp(p.h, 12, board.height),
+      w: clamp(p.w, vesselMinimum(p.kind), board.width),
+      h: clamp(p.h, vesselMinimum(p.kind), board.height),
       a: p.a % 360,
       fixed: !!p.fixed,
     };
@@ -144,6 +149,13 @@ export function decode(raw: string): Design {
     if (q.kind === "planet" && typeof p.assist === "boolean")
       q.assist = p.assist;
     if (q.kind === "cage" && p.open) q.open = true;
+    if (vessel(q.kind) && Number.isFinite(p.initialWater))
+      q.initialWater = clamp(p.initialWater!, 0, 100);
+    if (reservoir(q.kind)) {
+      if (p.open === true) q.open = true;
+      if (Number.isFinite(p.drainRate))
+        q.drainRate = clamp(p.drainRate!, 1, 30);
+    }
     if (p.motion) {
       const { x, y, spin } = p.motion;
       if (![x, y, spin].every(Number.isFinite)) invalid();
@@ -172,6 +184,7 @@ export function decode(raw: string): Design {
             ![
               "tube",
               "hose",
+              "overflow",
               "chain",
               "wire",
               "hinge",

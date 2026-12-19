@@ -231,6 +231,7 @@ export function draw(
                 p.kind,
               ) ||
                 p.kind === "candle" ||
+                ((p.kind === "tank" || p.kind === "basin") && p.open) ||
                 (p.kind === "tap" && !p.reverse) ||
                 (p.kind === "switch" && p.reverse))),
         run?.circuit.count[i],
@@ -247,7 +248,7 @@ export function draw(
             ? run.power.reading(i, p.kind)
             : run && p.kind === "spring" && !reduce
               ? run.materials.compression(i, run.ticks)
-              : run?.actions.visual.get(i),
+              : (run?.reservoirs.level(i) ?? run?.actions.visual.get(i)),
         run?.distance[i],
         run?.currentNote(i),
         reduce ? undefined : run?.living.poses.get(i),

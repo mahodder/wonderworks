@@ -80,6 +80,12 @@ export function catalogue(
               controller:
                 "robot robotics automation program sequence code computer",
               robot: "robotics automation programmable",
+              tank: "water storage reservoir fill overflow drain weight tube hose",
+              basin:
+                "water storage reservoir tank fill overflow drain tube hose",
+              drain: "water grate plumbing sink tube hose",
+              tipper: "water tip pour spill weight tube hose",
+              bucket: "water fill weight",
               pump: "water tube hose plumbing",
               nozzle: "water tube hose plumbing jet",
               elbow: "water tube hose plumbing bend",

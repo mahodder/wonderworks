@@ -21,12 +21,13 @@ export function toy(
   c: C,
   p: Part,
   t = 0,
-  active = (p.kind === "tap" && !p.reverse) ||
+  active = ((p.kind === "tank" || p.kind === "basin") && !!p.open) ||
+    (p.kind === "tap" && !p.reverse) ||
     p.kind === "planet" ||
     p.kind === "wormhole" ||
     p.kind === "forcefield",
   count = 0,
-  visual = p.kind === "battery" ? 1 : 0,
+  visual = p.kind === "battery" ? 1 : (p.initialWater ?? 0) / 100,
   distance = 0,
   note = -1,
   pose?: Pose,
@@ -188,7 +189,7 @@ export function thumbnail(
         (run?.ticks ?? 0) * 0.65,
         run?.circuit.active[i],
         run?.circuit.count[i],
-        run?.actions.visual.get(i),
+        run?.reservoirs.level(i) ?? run?.actions.visual.get(i),
         run?.distance[i],
         run?.currentNote(i),
         run?.living.poses.get(i),

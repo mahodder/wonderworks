@@ -24,9 +24,11 @@ export class Fields {
     const pools = r.parts.filter(
       (p, i) => p.kind === "pool" && r.circuit.active[i] && !r.gone.has(i),
     );
+    pools.push(...r.reservoirs.pools);
     if (!pools.length && !this.water.fill.size) return;
     r.bodies.forEach((b, i) => {
       if (b.isStatic || b.isSensor || r.gone.has(i)) return;
+      if (["tank", "basin"].includes(r.parts[i].kind)) return;
       this.water.apply(
         r.parts[i],
         b,

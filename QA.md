@@ -69,3 +69,5 @@ Compare shadows under a crate, open track and moving wheel in a small machine an
 ## Water Works
 
 Run node tests/plumbing.mjs. Play Twin waterfalls and close either tap. Check the opposite stream continues. Pause, seek and replay the tap. In Catch and carry move the nozzle above the funnel and check Hint. Restore the lower outlet and check the candle goes out. Save, share and reload a machine with both kinds of water link. Check the Water Works chapter and three new stamps.
+
+Run node tests/reservoirs.mjs. In Duck elevator, let the duck rise and tap the pool to lower it. Reset and confirm the water starts empty. In The splash staircase, watch both tanks fill before the orange bucket tips twice. Share and reopen the machine and check the two overflow lines. Try Pour left and move the catch bucket. Compare the two streams in Drain race. Check Lift with drops and the five Fill and spill puzzles.
