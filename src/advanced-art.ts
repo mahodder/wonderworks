@@ -1,3 +1,4 @@
+import { current, beltMarks } from "./link-art.ts";
 import { surfaceProfile } from "./water-art.ts";
 import { defs, zones, type Part } from "./registry.ts";
 import type { Run } from "./physics.ts";
@@ -571,11 +572,8 @@ export function cables(
               : "#a2b6d3";
       c.stroke();
       if (type === "drive") {
-        c.setLineDash([4, 6]);
-        c.lineDashOffset = -(owner.a % 360) * 0.25;
-        c.strokeStyle = "#ffe490";
-        c.lineWidth = 2.2;
-        c.stroke();
+        const distance = link.belt ? (owner.w * 0.33 * Math.PI) / 180 : 0.25;
+        beltMarks(c, reduced ? 0 : owner.a * distance);
       }
       if (crank) {
         for (const x of [0, len]) {
@@ -598,28 +596,31 @@ export function cables(
         c.strokeStyle = lit ? "#fff" : "#fffa";
         c.lineDashOffset = lit && !reduced ? -run!.ticks * 0.5 : 0;
         c.stroke();
-        // Follow the cable's cubic curve. Direction stays visible when still.
-        if (lit && len > 95) {
-          const t = reduced ? 0.5 : (run!.ticks % 108) / 108;
-          const u = 1 - t;
-          c.translate(
-            len * (3 * u * u * t * 0.35 + 3 * u * t * t * 0.65 + t * t * t),
-            120 * t * u,
+        if (lit && len > 65)
+          current(
+            c,
+            len,
+            run!.ticks - (run!.animation.get(i)?.poweredAt ?? 0),
+            reduced,
           );
-          c.rotate(Math.atan2(120 * (1 - 2 * t), len * (1.05 - 0.3 * t * u)));
-          c.setLineDash([]);
+      }
+      if (type === "rope" && taut && !points && len > 65 && len >= length) {
+        c.setLineDash([]);
+        c.save();
+        c.rotate(Math.atan2(q.y - p.y, q.x - p.x));
+        for (const sign of [-1, 1]) {
           c.beginPath();
-          c.moveTo(-7, -6);
-          c.lineTo(6, 0);
-          c.lineTo(-7, 6);
-          c.lineJoin = "round";
-          c.lineWidth = 6;
-          c.strokeStyle = "#553414";
+          c.moveTo(len / 2 + sign * 9, -5);
+          c.lineTo(len / 2 + sign * 16, 0);
+          c.lineTo(len / 2 + sign * 9, 5);
+          c.lineWidth = 4;
+          c.strokeStyle = "#693923";
           c.stroke();
-          c.lineWidth = 3;
-          c.strokeStyle = "#fff995";
+          c.lineWidth = 2;
+          c.strokeStyle = "#fff4ac";
           c.stroke();
         }
+        c.restore();
       }
       c.restore();
     }),

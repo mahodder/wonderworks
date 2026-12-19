@@ -1,3 +1,4 @@
+import { activation } from "./link-art.ts";
 import { collectLights, spill, reflections } from "./lighting.ts";
 import { editorGuide, editorFx } from "./editor-fx.ts";
 import { shadePart } from "./depth.ts";
@@ -120,7 +121,7 @@ export function draw(
   const shown = run?.parts ?? (ghost ? [...ps, ghost] : ps);
   const preview =
     !run && !blue && data.beamPreview ? previewLight(shown, W, H) : undefined;
-  labWires(c, shown, run ?? preview);
+  labWires(c, shown, run ?? preview, reduce);
   cables(c, run?.parts || ps, run, false, reduce);
   if (preview) {
     c.save();
@@ -188,6 +189,20 @@ export function draw(
           : motion,
       );
     reflections(c, p, lights, clock);
+    if (
+      run &&
+      !reduce &&
+      motion?.poweredAt !== undefined &&
+      run.circuit.sources[i].length &&
+      run.circuit.active[i]
+    )
+      activation(
+        c,
+        p.x,
+        p.y,
+        Math.max(p.w, p.h) * 0.51,
+        run.ticks - motion.poweredAt,
+      );
     const fill = run?.fields.water.fill.get(run.bodies[i]);
     if (fill && !blue && p.w > 24 && p.h > 12) {
       c.save();
@@ -203,6 +218,7 @@ export function draw(
   });
   if (run && !reduce && !blue) {
     run.animation.water.draw(c, run);
+    run.animation.impacts.draw(c, run.ticks);
     drawCaptures(c, run);
   }
   if (run)

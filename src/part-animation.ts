@@ -1,3 +1,4 @@
+import { Impacts } from "./impact-art.ts";
 import { WaterArt, type Wave } from "./water-art.ts";
 import { defs, instruments, rad, type Part } from "./registry.ts";
 import type { Run } from "./physics.ts";
@@ -11,6 +12,7 @@ export type PartFrame = {
   clock?: number;
   progress?: number;
   edge?: number;
+  poweredAt?: number;
   wound?: number;
   ropeLength?: number;
   needle?: number;
@@ -39,6 +41,7 @@ const dedicatedTracks = new Set([
 ]);
 export class PartAnimation {
   readonly water: WaterArt;
+  readonly impacts = new Impacts();
   private states = new Map<number, State>();
   constructor(parts: Part[]) {
     this.water = new WaterArt(parts);
@@ -75,6 +78,7 @@ export class PartAnimation {
   }
   step(r: Run, prev: boolean[]) {
     this.water.step(r);
+    this.impacts.step(r.ticks);
     for (const s of this.states.values()) if (s.lights) s.lights = undefined;
     for (const ray of r.actions.rays) {
       const s = this.states.get(ray.target);
@@ -96,6 +100,7 @@ export class PartAnimation {
         on = r.circuit.active[i],
         b = r.bodies[i];
       const k = p.kind;
+      if (on && !prev[i]) s.poweredAt = r.ticks;
       if (!dedicatedTracks.has(k)) {
         const count = r.circuit.count[i];
         const rise = on && !prev[i];

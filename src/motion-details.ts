@@ -261,7 +261,29 @@ export function details(
     const v = Math.min(1, Math.abs(f.speed) * 14);
     if (v < 0.025) return;
     c.globalAlpha *= v * 0.85;
-    if (k === "rotor" || k === "mixer") {
+    if (k === "gear") {
+      const sign = Math.sign(f.speed) * (!!p.mirror !== !!p.flip ? -1 : 1);
+      c.save();
+      c.scale(1, sign);
+      c.globalAlpha = Math.min(1, v * 1.8);
+      for (let j = 0; j < 2; j++) {
+        c.rotate(Math.PI);
+        const d = r * 0.72;
+        arc(c, 0, 0, d, -0.86, 0.86, "#452d23", 5);
+        arc(c, 0, 0, d, -0.86, 0.86, "#fff3b5", 2.4);
+        c.beginPath();
+        c.moveTo(d - 5, -4);
+        c.lineTo(d, 3);
+        c.lineTo(d + 5, -4);
+        c.strokeStyle = "#452d23";
+        c.lineWidth = 5;
+        c.stroke();
+        c.strokeStyle = "#fff3b5";
+        c.lineWidth = 2.5;
+        c.stroke();
+      }
+      c.restore();
+    } else if (k === "rotor" || k === "mixer") {
       for (const s of [-1, 1])
         arc(
           c,

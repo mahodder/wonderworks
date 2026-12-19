@@ -87,6 +87,7 @@ export function chainArt(
   bs?: M.Vector[],
 ) {
   const points = bs ?? [a, b];
+  let linkIndex = 0;
   for (let i = 1; i < points.length; i++) {
     const start = points[i - 1],
       end = points[i],
@@ -98,17 +99,26 @@ export function chainArt(
     c.rotate(Math.atan2(dy, dx));
     const n = Math.max(1, Math.round(d / 13));
     for (let j = 0; j < n; j++) {
+      const thin = linkIndex++ % 2,
+        x = ((j + 0.5) * d) / n,
+        rx = (d / n) * 0.64,
+        ry = thin ? 2 : 5;
       c.beginPath();
-      c.ellipse(((j + 0.5) * d) / n, 0, (d / n) * 0.64, j % 2 ? 2 : 5, 0, 0, 7);
+      c.ellipse(x, 0, rx, ry, 0, 0, 7);
       for (const [col, w] of [
         ["#33232c", 6],
-        ["#8eb0c9", 3.4],
-        ["#fff7dc", 1],
+        [thin ? "#68899f" : "#afcfe0", 3.4],
       ] as const) {
         c.strokeStyle = col;
         c.lineWidth = w;
         c.stroke();
       }
+      const light = -Math.atan2(dy, dx) - 2;
+      c.beginPath();
+      c.ellipse(x, 0, rx, ry, 0, light - 0.9, light + 0.9);
+      c.lineWidth = 1.5;
+      c.strokeStyle = "#fff7dc";
+      c.stroke();
     }
     c.restore();
   }

@@ -412,7 +412,7 @@ export function labArt(
     }
   }
 }
-export function labWires(c: C, parts: Part[], run?: Run) {
+export function labWires(c: C, parts: Part[], run?: Run, reduced = false) {
   const links = run?.actions.fibres ?? fibreLinks(parts);
   c.save();
   for (const [i, j] of links) {
@@ -445,12 +445,17 @@ export function labWires(c: C, parts: Part[], run?: Run) {
       b = parts[j];
     c.beginPath();
     c.moveTo(a.x, a.y);
+    const phase = reduced ? 0 : Math.floor(run!.ticks / 5);
     for (let n = 1; n < 12; n++)
       c.lineTo(
-        a.x + ((b.x - a.x) * n) / 12 + 9 * Math.sin(n * 22 + run!.ticks),
-        a.y + ((b.y - a.y) * n) / 12 + 9 * Math.cos(n * 19 + run!.ticks),
+        a.x + ((b.x - a.x) * n) / 12 + 9 * Math.sin(n * 22 + phase),
+        a.y + ((b.y - a.y) * n) / 12 + 9 * Math.cos(n * 19 + phase),
       );
     c.lineTo(b.x, b.y);
+    c.lineJoin = "round";
+    c.strokeStyle = "#ab7aff38";
+    c.lineWidth = 17;
+    c.stroke();
     c.strokeStyle = "#ac65ff";
     c.lineWidth = 7;
     c.stroke();

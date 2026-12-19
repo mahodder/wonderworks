@@ -151,6 +151,8 @@ The remaining parts use the same per-run animation map. Local contact points com
 
 lighting.ts samples bulb heat, lit candles, exhaust, burst ages and traced ray paths. The board paints halos behind parts, reflections in part order and a faint tint before foreground cables and diagnostics. Returning beams share nearby spots. PartAnimation retains up to 24 distinct contact accents per part per tick. Light has no collision, sensor or save state. Tests in tests/lighting.ts and tests/part-animation.ts cover source lifetimes, placement and simultaneous contacts.
 
+impact-art.ts keeps at most 32 world-space impacts for 56 ticks. Materials passes the contact point, normal and approach speed once per collision start. WaterArt uses the previous depth for entry and exit spray. burst-art.ts paints smoke, splinters and rings around existing burst events. Decorative particles never enter the solver. link-art.ts follows the actual wire curve, source activation tick and drive angle. Wire arrows show direction and receiver rays mark the actual rising edge. Neither changes signal timing.
+
 ## Motor stop settings
 
 Motor stopMode is optional in v1 profiles and WW1 projects. Missing or unrecognised values use brake. Other options are coast and lock. No migration is required. Each Run owns its Motors readings and locked angles. The solver records mechanical causes, then motor.ts samples motion after integration. Reset and timeline reconstruction rebuild these readings.

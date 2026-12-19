@@ -14,6 +14,8 @@ See [How parts interact](interactions.md) for the part families, collision and p
 - Bulbs, candles and beams light nearby surfaces. Metal, glass and water catch reflections. Rocket exhaust, cannon and popgun shots and explosions briefly light the workshop.
 - Ten environments including the Inventor’s Workshop, Backyard Treehouse, Toy Factory, Science Laboratory, Clockwork Tower, Underwater Laboratory, Space Station, Candy Factory, Jungle Workshop and Steampunk Airship.
 
+Drop a ball on different surfaces to see sparks, chips, dust or ice flakes. Follow a belt marking, gear arrow or power signal. A tight straight rope shows outward marks. Water splashes on entry and exit, moving rafts leave foam, and broken crates and explosions scatter different debris.
+
 ## Part guides
 
 All 160 parts have illustrated instructions and two linked examples each. Follow the 320 examples in either the building library or the reference library in Help. Properties opens the same guide over the selected part. Only the building library offers placement. The guide needs no network access.

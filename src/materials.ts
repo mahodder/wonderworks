@@ -60,6 +60,16 @@ export class Materials {
     }
     const pa = r.parts[a.plugin.index],
       pb = r.parts[b.plugin.index];
+    if (pa && pb && c.supports[0])
+      r.animation.impacts.add(
+        r.ticks,
+        c.supports[0],
+        c.normal,
+        speed,
+        pa,
+        pb,
+        b.isStatic || (!a.isStatic && b.mass > a.mass),
+      );
     const loss =
       (surfaces[pa?.kind]?.[0] ?? 1) * (surfaces[pb?.kind]?.[0] ?? 1);
     const bounce = (body: M.Body) => {
