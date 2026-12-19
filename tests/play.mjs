@@ -1,4 +1,9 @@
-import { tablet, tabletWide, largeTablet } from "./viewports.mjs";
+import {
+  creativeScale,
+  tablet,
+  tabletWide,
+  largeTablet,
+} from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -93,7 +98,7 @@ try {
   await click("choose:wall");
   assert(!(await question.isVisible()));
   const box = await page.locator("canvas").boundingBox();
-  const scale = Math.min((box.width * 0.86) / 1000, (box.height * 0.89) / 600);
+  const scale = creativeScale(box);
   await page.touchscreen.tap(
     box.x + box.width / 2 + 215 * scale,
     box.y + box.height / 2,

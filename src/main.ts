@@ -303,6 +303,7 @@ async function seek(tick: number) {
 function editorFrame() {
   return frameRatio(canvas.clientWidth, canvas.clientHeight);
 }
+let freshBoard = false;
 let activeExample: number | undefined;
 let activeDiscovery: Discovery | undefined;
 const activeExperiment = () =>
@@ -313,6 +314,7 @@ function start(
   d: Design,
   options: { fresh?: boolean; example?: number; discovery?: Discovery } = {},
 ) {
+  freshBoard = !!options.fresh;
   activeExample = options.example;
   activeDiscovery = options.discovery;
   $("#draftStatus").hidden = true;
@@ -689,7 +691,7 @@ function config() {
     "Settings",
     `<label>Workshop<select id="environment">${options(environments, data.environment)}</select></label>
  ${game.hidden ? b("players", "UserRound", esc(profiles[current]), "wide", true) : ""}
- ${!game.hidden && !editor.run && !level() && design.challenge === undefined && !branch ? `<label>Board size<select id="boardSize">${["Standard", "Large", "Extra large"].map((name, i) => '<option value="' + (1 + i * 0.5) + '" ' + ((design.scale ?? 1) === 1 + i * 0.5 ? "selected" : "") + ">" + name + "</option>").join("")}</select></label>${b("fitFrame", "Maximize", "Fit board to frame", "wide", true)}` : ""}
+ ${!game.hidden && !editor.run && !level() && design.challenge === undefined && !branch ? `<label>Board size<select id="boardSize">${["Standard", "Large", "Extra large"].map((name, i) => '<option value="' + (1 + i * 0.5) + '" ' + ((design.scale ?? 1) === 1 + i * 0.5 ? "selected" : "") + ">" + name + "</option>").join("")}</select></label>${b("fitFrame", "Maximize", "Resize walls to fit", "wide", true)}<small>The view fits automatically. This moves the walls and floor. You can undo it.</small>` : ""}
  <label>Blueprint<input id="blueSetting" type="checkbox" ${data.blueprint ? "checked" : ""}></label>
  <label>Music<input type="range" id="music" min="0" max="1" step=".05" value="${data.music}"></label>
  <label>Ambience<input type="range" id="ambience" min="0" max="1" step=".05" value="${data.ambience}"></label>
@@ -1753,10 +1755,7 @@ function act(key: string) {
       view.zoom = 1;
       draft();
       toast(
-        "Board fitted to editor · " +
-          editor.board.width +
-          " × " +
-          editor.board.height,
+        "Board resized · " + editor.board.width + " × " + editor.board.height,
       );
       break;
     }
@@ -2171,7 +2170,30 @@ window.addEventListener("keydown", (e) => {
       });
   }
 });
-new ResizeObserver(() => (editor.dirty = true)).observe(canvas);
+new ResizeObserver(() => {
+  editor.dirty = true;
+  // Only a pristine new board can change shape. Even an empty Undo state
+  // can contain parts in Redo that depend on the original walls.
+  if (
+    !freshBoard ||
+    game.hidden ||
+    collapsed ||
+    editor.run ||
+    branch ||
+    parts().length ||
+    history.back.length ||
+    history.forward.length ||
+    !canvas.clientWidth ||
+    !canvas.clientHeight
+  )
+    return;
+  const frame = editorFrame();
+  if (frame === design.frame) return;
+  history.frame = design.frame = frame;
+  editor.board = dimensions(design.portrait, design.scale, frame);
+  editor.ghost = undefined;
+  draft();
+}).observe(canvas);
 const paintTitle = menuMechanism(menu);
 let lastIdle = 0;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -2223,7 +2245,8 @@ function frame(now: number) {
         data.grid,
         editor.board,
         editor.ghost,
-        !!design.frame,
+        !!design.frame ||
+          (design.level === -1 && design.challenge === undefined),
         guide.target,
       );
       audioView(view.x, view.z, canvas.clientWidth);

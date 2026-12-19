@@ -1,3 +1,4 @@
+import { creativeScale } from "./viewports.mjs";
 // Exercise both cached receiver states and the live beam through two power changes.
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
@@ -40,7 +41,7 @@ try {
   const canvas = page.locator("canvas");
   async function point(x, y) {
     const rect = await canvas.boundingBox();
-    const z = Math.min((rect.width * 0.86) / 1000, (rect.height * 0.89) / 600);
+    const z = creativeScale(rect);
     await page.mouse.click(
       rect.x + rect.width / 2 + (x - 500) * z,
       rect.y + rect.height / 2 + (y - 300) * z,
@@ -55,29 +56,32 @@ try {
   async function check(on) {
     // Wait for the aperture to settle before sampling the cached artwork.
     await page.waitForTimeout(900);
-    const result = await canvas.evaluate((el) => {
-      const ctx = el.getContext("2d");
-      const z = Math.min((el.width * 0.86) / 1000, (el.height * 0.89) / 600);
-      function pixel(x, y) {
-        return [
-          ...ctx.getImageData(
-            el.width / 2 + (x - 500) * z,
-            el.height / 2 + (y - 300) * z,
-            1,
-            1,
-          ).data,
-        ];
-      }
-      const [red, green] = pixel(859, 300);
-      const beam = Array.from({ length: 9 }, (_, i) =>
-        pixel(640, 296 + i),
-      ).some(([r, g]) => r > 190 && g < 110);
-      // The powered lens has a white core even when motion is reduced.
-      const lens = pixel(175, 300)
-        .slice(0, 3)
-        .every((channel) => channel > 185);
-      return { eye: green > red, beam, lens };
-    });
+    const result = await canvas.evaluate(
+      (el, scale) => {
+        const ctx = el.getContext("2d");
+        const z = (scale * el.width) / el.clientWidth;
+        function pixel(x, y) {
+          return [
+            ...ctx.getImageData(
+              el.width / 2 + (x - 500) * z,
+              el.height / 2 + (y - 300) * z,
+              1,
+              1,
+            ).data,
+          ];
+        }
+        const [red, green] = pixel(859, 300);
+        const beam = Array.from({ length: 9 }, (_, i) =>
+          pixel(640, 296 + i),
+        ).some(([r, g]) => r > 190 && g < 110);
+        // The powered lens has a white core even when motion is reduced.
+        const lens = pixel(175, 300)
+          .slice(0, 3)
+          .every((channel) => channel > 185);
+        return { eye: green > red, beam, lens };
+      },
+      creativeScale(await canvas.boundingBox()),
+    );
     assert.deepEqual(result, { eye: on, beam: on, lens: on });
   }
   await check(false);

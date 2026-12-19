@@ -32,7 +32,7 @@ Keep the rolling marble, robot gaze and wave aligned with the cover crop. A tap 
 
 The main menu uses original robot artwork, Fredoka lettering and Nunito body text. Preserve contrast on the shaded side. Maintain clear focus indicators and reduced-motion support. Avoid external font requests.
 
-New Creative builds fit the inner frame with the tray open at creation. Older builds use 600 × 1000 or 1000 × 600 at standard size. Keep render and input scales uniform. The paused timeline overlays the board. Its close button leaves a clock in the header for reopening. Resizing the window fits the existing world without rearranging parts. Keep puzzles in landscape coordinates for consistent goals. Wheel zoom is limited to 1–3×. Panning is clamped to available overflow. Two-finger motion changes translation only.
+Fit the visible frame automatically for all Creative builds. Only an untouched new board follows changes to the editor shape with the tray open. Label the manual boundary change “Resize walls to fit” so children know it can change where a ball lands. Older builds use 600 × 1000 or 1000 × 600 at standard size. Keep render and input scales uniform. The paused timeline overlays the board. Its close button leaves a clock in the header for reopening. Resizing the window fits the existing world without rearranging parts. Keep puzzles in landscape coordinates for consistent goals. Wheel zoom is limited to 1–3×. Panning is clamped to available overflow. Two-finger motion changes translation only.
 
 Use the curved handle for 5° increments, the toolbar for 15° steps and Properties for explicit values. Keep large handles outside small parts. Hide editing controls while physics runs.
 

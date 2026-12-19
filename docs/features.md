@@ -74,7 +74,7 @@ Unpinned black holes hover and can drift within the board. The field bends nearb
 
 Science includes 21 parts after the move of Black hole. New lasers start white. Four laser colours, mirrors, splitters, lenses and prisms support branching light paths. Colour sensors and solar panels send wire signals. Force fields, wormholes and gravity planets accept switch signals. A white hole redirects objects and light captured on its channel. Rainbow wormholes is example 18 and routes a single prism branch through both kinds of pair. Rainbow relay, Solar switchyard, Through the cosmos and Orbital chimes are editable examples 14–17.
 
-New Creative boards fit the editor with the parts tray visible. Settings offers an undoable Fit board to frame command for editable creations. The paused timeline can be closed and restored without advancing the simulation.
+Creative automatically fits the view to new and saved machines. With the tray open, a fresh board follows window changes until you start building. Use Settings → Resize walls to fit to change the physical boundaries intentionally. Undo restores the old walls. The paused timeline can be closed and restored without advancing the simulation.
 
 Examples 19 and 20 are Newton’s single colour and Back to white. A colour sensor can now require white. Rainbow relay and Rainbow wormholes have updated positions for the new angle model.
 

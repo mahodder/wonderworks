@@ -1,4 +1,4 @@
-import { largeTablet } from "./viewports.mjs";
+import { creativeScale, largeTablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -25,7 +25,7 @@ try {
   };
   const at = async (x, y) => {
     const b = await page.locator("#field canvas").boundingBox();
-    const z = Math.min((b.width * 0.86) / 1000, (b.height * 0.89) / 600);
+    const z = creativeScale(b);
     return [
       b.x + b.width / 2 + (x - 500) * z,
       b.y + b.height / 2 + (y - 300) * z,

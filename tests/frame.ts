@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dimensions, frameRatio, miniView } from "../src/board.ts";
+import {
+  dimensions,
+  frameRatio,
+  miniView,
+  boardLayout,
+  usableWidth,
+  usableHeight,
+} from "../src/board.ts";
 import { History } from "../src/builder.ts";
 import { Run } from "../src/physics.ts";
 import { part } from "../src/registry.ts";
@@ -9,7 +16,7 @@ test("1280 by 1010 Play uses the top and bottom of the green surface", () => {
   const frame = frameRatio(1280, 947);
   const board = dimensions(false, 1, frame);
   assert.equal(board.width, 1000);
-  assert(Math.abs(board.height - 766) < 2);
+  assert(Math.abs(board.height - 815) < 2);
   const parts = [part("marble", 500, 22)];
   const run = new Run(parts, 1, undefined, board);
   for (let i = 0; i < 460; i++) run.step();
@@ -48,7 +55,6 @@ test("Fitted thumbnails contain both corners in every orientation", () => {
   }
 });
 
-import { boardLayout, usableWidth, usableHeight } from "../src/board.ts";
 test("The painted rails meet the usable bounds with the tray open, collapsed and in Play", () => {
   for (const [width, height] of [
     [1792, 922],
@@ -67,9 +73,41 @@ test("The painted rails meet the usable bounds with the tray open, collapsed and
       assert(
         Math.abs(layout.height * usableHeight - world.height * layout.z) < 0.01,
       );
-      assert(layout.z * world.width >= 0.858 * width);
+      assert(layout.z * world.width >= (usableWidth - 0.002) * width);
       assert(layout.z * world.width <= width);
       assert(layout.z * world.height <= h);
+    }
+  }
+});
+
+test("Creative fits both legacy and saved boards without changing their dimensions", () => {
+  for (const frame of [undefined, 0.4, 0.68, 1, 1.5, 2.5]) {
+    for (const scale of [1, 1.5, 2]) {
+      const world = dimensions(false, scale, frame);
+      for (const [w, h] of [
+        [768, 854],
+        [1024, 598],
+        [1366, 600],
+        [1600, 920],
+      ]) {
+        const layout = boardLayout(w, h, world.width, world.height, true);
+        assert(
+          Math.abs(
+            (layout.width * (3840 - 614)) / 3840 - world.width * layout.z,
+          ) < 0.01,
+        );
+        assert(
+          Math.abs((layout.height * 2000) / 2160 - world.height * layout.z) <
+            0.01,
+        );
+        assert(
+          layout.innerWidth <= w * 0.96 + 0.01 && layout.height <= h + 0.01,
+        );
+        assert(
+          Math.abs(layout.innerWidth - w * 0.96) < 0.01 ||
+            Math.abs(layout.height - h) < 0.01,
+        );
+      }
     }
   }
 });

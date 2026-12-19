@@ -1,4 +1,4 @@
-import { largeTablet } from "./viewports.mjs";
+import { creativeScale, largeTablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
@@ -105,10 +105,7 @@ try {
   await page.waitForTimeout(2200);
   const canvas = page.locator("canvas");
   const rect = await canvas.boundingBox();
-  const scale = Math.min(
-    (0.86 * rect.width) / 1000,
-    (0.89 * rect.height) / 600,
-  );
+  const scale = creativeScale(rect);
   const beam = () =>
     canvas.evaluate((el, offset) => {
       const ctx = el.getContext("2d");

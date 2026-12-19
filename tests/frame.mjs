@@ -1,4 +1,4 @@
-import { tablet } from "./viewports.mjs";
+import { tablet, tabletWide, chromebook } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -25,24 +25,40 @@ try {
       () => JSON.parse(localStorage.getItem("wonderworks.v1")).draft,
     );
   await click("creative");
+  const first = (await draft()).frame;
+  await page.setViewportSize(tablet);
+  await page.waitForFunction(
+    () => JSON.parse(localStorage.getItem("wonderworks.v1")).draft.frame < 1,
+  );
+  await page.setViewportSize({ width: 1280, height: 1010 });
+  await page.waitForFunction(
+    (expected) =>
+      JSON.parse(localStorage.getItem("wonderworks.v1")).draft.frame ===
+      expected,
+    first,
+  );
   const frame = (await draft()).frame;
   console.log("frame", frame);
   const canvas = page.locator("canvas");
   const rect = await canvas.boundingBox();
-  assert(Math.abs(frame - (rect.width * 0.86) / (rect.height * 0.89)) < 0.001);
+  assert(
+    Math.abs(
+      frame - (rect.width * (3226 / 3840)) / (rect.height * (2000 / 2160)),
+    ) < 0.001,
+  );
   const checkRails = async (label) => {
     await shot(label);
     const box = await canvas.boundingBox(),
       wood = await page.locator("#scenery").boundingBox();
-    const width = wood.width * 0.86,
-      height = wood.height * 0.89;
+    const width = wood.width * (3226 / 3840),
+      height = wood.height * (2000 / 2160);
     assert(Math.abs(width / height - frame) < 0.002);
-    assert(width >= box.width * 0.858 && width < box.width);
-    assert(height <= box.height * 0.891);
+    assert(width >= box.width * 0.838 && width < box.width);
+    assert(height <= box.height * 0.927);
     assert.equal((await draft()).frame, frame);
   };
   await checkRails("editor");
-  for (const fraction of [0.075, 0.925]) {
+  for (const fraction of [0.081, 0.919]) {
     await page.click("[data-kind=marble]");
     await page.mouse.click(
       rect.x + rect.width * fraction,
@@ -52,11 +68,46 @@ try {
   const edges = (await draft()).parts;
   assert.equal(edges.length, 2);
   assert(edges[0].x < 23 && edges[1].x > 977);
+  const checkSaved = async (expected, ratio) => {
+    await page.waitForFunction((ratio) => {
+      const wood = document.querySelector("#scenery").getBoundingClientRect();
+      const box = document
+        .querySelector("#field canvas")
+        .getBoundingClientRect();
+      const w = (wood.width * 3226) / 3840,
+        h = (wood.height * 2000) / 2160;
+      return (
+        Math.abs(w / h - ratio) < 0.002 &&
+        Math.abs(
+          w - Math.min(box.width * 0.96, ((box.height * 2000) / 2160) * ratio),
+        ) < 1.5
+      );
+    }, ratio);
+    assert.deepEqual(await draft(), expected);
+  };
+  const placed = await draft();
+  for (const viewport of [
+    tablet,
+    tabletWide,
+    chromebook,
+    { width: 1280, height: 1010 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await checkSaved(placed, frame);
+  }
   await click("collapse");
   await checkRails("collapsed");
   await click("collapse");
   await click("undo");
   await click("undo");
+  const undone = await draft();
+  await page.setViewportSize(tablet);
+  await checkSaved(undone, frame);
+  await click("redo");
+  assert.deepEqual((await draft()).parts, edges.slice(0, 1));
+  await click("undo");
+  await page.setViewportSize({ width: 1280, height: 1010 });
+  await checkSaved(undone, frame);
   await page.click("[data-kind=marble]");
   await page.mouse.click(380, 147);
   assert((await draft()).parts[0].y < 70);
@@ -77,6 +128,15 @@ try {
   await click("examples");
   await click("example:13");
   assert.equal((await draft()).frame, undefined);
+  const legacy = await draft();
+  await checkSaved(legacy, 1000 / 600);
+  await click("home");
+  await page.setViewportSize(tablet);
+  await click("creative");
+  await click("resume");
+  await checkSaved(legacy, 1000 / 600);
+  await page.setViewportSize({ width: 1280, height: 1010 });
+  await checkSaved(legacy, 1000 / 600);
   await click("config");
   await click("fitFrame");
   assert.equal((await draft()).frame, frame);

@@ -6,7 +6,7 @@ import { dropArt } from "./water-art.ts";
 import { labWires } from "./lab-art.ts";
 import { previewLight } from "./beam-preview.ts";
 import { labParts } from "./registry.ts";
-import { boardLayout, usableWidth, usableHeight } from "./board.ts";
+import { boardLayout } from "./board.ts";
 import { planetReach } from "./science.ts";
 import { idleParts } from "./living.ts";
 import { reach } from "./black-hole.ts";
@@ -75,8 +75,8 @@ export function draw(
   if (scenery.style.height !== sh) scenery.style.height = sh;
   scenery.classList.toggle("fitted", fitted);
   const z = (view.z = layout.z * view.zoom);
-  const u = Math.max(0, (W * z - layout.width * usableWidth) / 2),
-    v = Math.max(0, (H * z - layout.height * usableHeight) / 2);
+  const u = Math.max(0, (W * z - layout.innerWidth) / 2),
+    v = Math.max(0, (H * z - layout.innerHeight) / 2);
   if (run && analysisView.follow >= 0 && run.parts[analysisView.follow]) {
     const target = run.parts[analysisView.follow];
     view.dx = clamp((W / 2 - target.x) * z, -u, u);
@@ -93,7 +93,7 @@ export function draw(
   view.dx = clamp(view.dx, -u, u);
   view.dy = clamp(view.dy, -v, v);
   view.x = (w - W * z) / 2 + view.dx;
-  view.y = (h - H * z) / 2 + view.dy + layout.offsetY;
+  view.y = (h - H * z) / 2 + view.dy;
   c.setTransform(d, 0, 0, d, 0, 0);
   c.clearRect(0, 0, w, h);
   if (run || !data.blueprint) {

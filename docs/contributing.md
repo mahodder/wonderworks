@@ -43,7 +43,7 @@ Light around the bend is example 12 (zero-based). Run tests/living.ts through np
 
 Use node tests/science.mjs after building to exercise the Science category, seven example launches and tablet Properties. Include tests/science.ts in the normal npm test run. When changing optics, compare the visible branches to actual target hits and check the branch budget with opposing mirrors.
 
-Run node tests/frame.mjs on the packaged standalone build for placement at the top and both rails, frame alignment with the tray open, collapsed and hidden, fitting an older board, undo and redo, hiding and reopening the timeline, stepping and a portrait tablet layout.
+Run node tests/frame.mjs on the packaged standalone build for blank board resizing, automatic fitting after rotation, preserved draft and redo coordinates, rail alignment in Edit and Play, legacy examples, intentional resizing, undo and the paused timeline.
 
 Run tests/prism.ts through npm test. Verify successive monochromatic bends, full and incomplete recombination, both vertical flip and 180° rotation, and the white sensor import round trip.
 

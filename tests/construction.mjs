@@ -1,4 +1,9 @@
-import { tablet, tabletWide, largeTablet } from "./viewports.mjs";
+import {
+  creativeScale,
+  tablet,
+  tabletWide,
+  largeTablet,
+} from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -31,7 +36,7 @@ try {
     );
   const tap = async (x, y) => {
     const r = await page.locator("#field canvas").boundingBox();
-    const z = Math.min((r.width * 0.86) / 1000, (r.height * 0.89) / 600);
+    const z = creativeScale(r);
     await page.touchscreen.tap(
       r.x + r.width / 2 + (x - 500) * z,
       r.y + r.height / 2 + (y - 300) * z,

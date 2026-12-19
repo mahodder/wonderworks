@@ -104,7 +104,7 @@ In **Science**, place two wormholes with matching channel numbers. Aim a laser a
 
 Tap the robot on the main menu to light its antenna. In a build, choose **Settings → Workshop** to change the scenery. Press **Play** and see if you can spot a clockwork firefly, a passing satellite or a tiny airship. Press **Pause** for a closer look.
 
-New Creative boards fit the wooden frame with the parts tray open. For a current draft or older machine, return to construction and choose **Settings → Fit board to frame**. This changes the physics boundaries while keeping part coordinates. Use Undo to restore the previous floor. The saved shape stays the same when you resize the window. Hiding the tray or pressing Play enlarges the framed surface without moving the walls. If a refit would cut off parts, move them inside the new bounds first.
+Creative automatically fits the view when you open a machine, rotate a tablet, resize the window or hide the tray. A new blank board can change shape with the tray open until you start building. After that, the walls, floor and parts stay in place. A wide machine on a tall screen can leave space above and below it. To change the actual boundaries, choose **Settings → Resize walls to fit**. Move any parts that would fall outside the new walls first. Undo restores the previous boundaries.
 
 During Pause, use **×** on the time slider to hide it. The **Show timeline** clock in the header brings it back. Each local player keeps their preference.
 

@@ -1,5 +1,6 @@
-export const usableWidth = 0.86,
-  usableHeight = 0.89;
+// The 3840 × 2160 artwork has 307 px side cabinets and 80 px top/bottom rails.
+export const usableWidth = 1 - (2 * 307) / 3840,
+  usableHeight = 1 - (2 * 80) / 2160;
 export function frameRatio(w: number, h: number) {
   return Math.max(
     0.4,
@@ -31,11 +32,17 @@ export function boardLayout(
   H: number,
   fitted: boolean,
 ) {
-  const z = Math.min(
-    (w * (fitted ? 0.96 : usableWidth)) / W,
-    (h * usableHeight) / H,
-  );
-  const width = fitted ? (W * z) / usableWidth : w;
-  const height = fitted ? (H * z) / usableHeight : h;
-  return { z, width, height, offsetY: fitted ? -0.015 * height : 0 };
+  // Keep the original camera for fixed puzzles and challenges.
+  const availableWidth = w * (fitted ? 0.96 : 0.86);
+  const availableHeight = h * (fitted ? usableHeight : 0.89);
+  const z = Math.min(availableWidth / W, availableHeight / H);
+  const innerWidth = fitted ? W * z : availableWidth;
+  const innerHeight = fitted ? H * z : availableHeight;
+  return {
+    z,
+    width: fitted ? innerWidth / usableWidth : w,
+    height: fitted ? innerHeight / usableHeight : h,
+    innerWidth,
+    innerHeight,
+  };
 }
