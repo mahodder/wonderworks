@@ -1,3 +1,4 @@
+import { collectLights, spill, reflections } from "./lighting.ts";
 import { editorGuide, editorFx } from "./editor-fx.ts";
 import { shadePart } from "./depth.ts";
 import { dropArt } from "./water-art.ts";
@@ -97,39 +98,15 @@ export function draw(
   }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (run) animate(c, run, W, H);
+  const clock = reduce ? 0 : (run?.ticks ?? performance.now() * 0.12);
+  const lights = blue
+    ? []
+    : collectLights(run?.parts ?? ps, run, reduce, clock);
   if (!blue) {
+    spill(c, lights, false);
     c.save();
     for (const [i, p] of (run?.parts ?? ps).entries()) {
       if (run?.gone.has(i)) continue;
-      const heat =
-        p.kind === "lamp" && run && !reduce
-          ? run.animation.get(i)?.level
-          : undefined;
-      if (
-        (p.kind === "lamp" || p.kind === "candle") &&
-        (heat ?? (run ? run.circuit.active[i] : p.kind === "candle"))
-      ) {
-        const x = p.x,
-          y = p.y - p.h * 0.3,
-          r =
-            p.kind === "lamp"
-              ? 95
-              : 95 +
-                (reduce
-                  ? 0
-                  : 6 *
-                    Math.sin(
-                      run ? run.ticks * 0.05 : performance.now() * 0.006,
-                    ));
-        const glow = c.createRadialGradient(x, y, 0, x, y, r);
-        glow.addColorStop(0, "#ffd86088");
-        glow.addColorStop(1, "#ffab2000");
-        c.save();
-        c.globalAlpha *= heat ?? 1;
-        c.fillStyle = glow;
-        c.fillRect(x - r, y - r, r * 2, r * 2);
-        c.restore();
-      }
       shadePart(
         c,
         p,
@@ -210,6 +187,7 @@ export function draw(
             : undefined
           : motion,
       );
+    reflections(c, p, lights, clock);
     const fill = run?.fields.water.fill.get(run.bodies[i]);
     if (fill && !blue && p.w > 24 && p.h > 12) {
       c.save();
@@ -248,6 +226,7 @@ export function draw(
       if (!run?.gone.has(i) && (p.kind === "plank" || p.kind === "beam"))
         surface(c, p);
     });
+  spill(c, lights, true, run);
   cables(c, run?.parts ?? ps, run, true);
   if (run) materials(c, run, z, analysisView.diagnostics);
   if (run && analysisView.vectors) {

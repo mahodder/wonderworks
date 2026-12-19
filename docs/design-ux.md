@@ -96,4 +96,6 @@ With separately wired coasting motors, dashed arrows preview the selected motor 
 
 Keep shadows behind the artwork and clear of transparent zones. A raised placement preview has corner marks. Mint diamonds identify alignment guides, and the rotate handle has a tick scale during rotation. A brief outline confirms a selection or placement. Deleted parts shrink away without delaying the edit. Blueprint and reduced motion omit these transient marks. Keep the handles and touch targets at the existing scale.
 
+Keep coloured spill close to the beam and its contact points so children can trace separate paths. Let nearby metal, glass and water catch the light. Freeze reflections with Pause. Reduced motion keeps steady light and skips flicker, exhaust glow and burst flashes. Leave blueprint drawings clear.
+
 In Play, each workshop has its own ambient detail, from Treehouse leaves to Airship steam. Moving objects make wakes and falling objects kick up spray at the waterline. Pump droplets stretch in flight. Pause freezes workshop motion, and reduced motion retains still drops and the water fill indicator.

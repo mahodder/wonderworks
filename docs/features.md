@@ -11,6 +11,7 @@ See [How parts interact](interactions.md) for the part families, collision and p
 - A moving arrow follows powered wires. Taut ropes brighten, compressed coils widen and warning marks appear around a struggling motor. Reduced motion keeps the direction arrow and warning marks still.
 - During Play or Pause, an optional **Hint** points to a part and suggests one change. Look for a motor or gear that cannot turn, a heavy load on a winch or balloon, a ball missing a basket, an air jet blocked on its way to a flame or a bulb missing power. Close the hint with **×** or Escape. On an editable overloaded winch, **Reset & edit winch** goes straight to Spool diameter. Apply commits the edit and Undo reverses it.
 - Invention Challenges stores personal bests for tower height, colliding parts, marble distance, crate elevation, sustained motion, marble sprint and wheel turns. Challenges use normal gravity. See challenges.ts for the exact scoring rules.
+- Bulbs, candles and beams light nearby surfaces. Metal, glass and water catch reflections. Rocket exhaust, cannon and popgun shots and explosions briefly light the workshop.
 - Ten environments including the Inventor’s Workshop, Backyard Treehouse, Toy Factory, Science Laboratory, Clockwork Tower, Underwater Laboratory, Space Station, Candy Factory, Jungle Workshop and Steampunk Airship.
 
 ## Part guides

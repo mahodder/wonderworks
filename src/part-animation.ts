@@ -7,7 +7,7 @@ type Splash = { age: number; angle: number; spin: number; rotation: number };
 export type PartFrame = {
   waves?: Wave[];
   contact?: { x: number; y: number };
-  light?: { x: number; y: number; band: number };
+  lights?: { x: number; y: number; band: number }[];
   clock?: number;
   progress?: number;
   edge?: number;
@@ -75,12 +75,20 @@ export class PartAnimation {
   }
   step(r: Run, prev: boolean[]) {
     this.water.step(r);
-    for (const s of this.states.values()) if (s.light) s.light = undefined;
+    for (const s of this.states.values()) if (s.lights) s.lights = undefined;
     for (const ray of r.actions.rays) {
       const s = this.states.get(ray.target);
       if (!s) continue;
       const pt = ray.points[ray.points.length - 1];
-      s.light = { x: pt.x, y: pt.y, band: ray.band };
+      const contacts = (s.lights ??= []);
+      // Merge repeat hits from a returning beam and keep wide torches legible.
+      if (
+        contacts.length < 24 &&
+        !contacts.some(
+          (q) => q.band === ray.band && Math.hypot(q.x - pt.x, q.y - pt.y) < 10,
+        )
+      )
+        contacts.push({ x: pt.x, y: pt.y, band: ray.band });
     }
     for (const [i, s] of this.states) {
       if (r.gone.has(i)) continue;

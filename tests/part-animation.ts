@@ -119,13 +119,13 @@ test("Optical highlights match traced endpoints and clear when the laser goes da
   advance(r, 4);
   const ray = r.actions.rays[0];
   assert.equal(ray.target, 2);
-  assert.deepEqual(r.animation.get(2)?.light, {
+  assert.deepEqual(r.animation.get(2)?.lights?.[0], {
     ...ray.points.at(-1),
     band: ray.band,
   });
   r.circuit.toggles.clear();
   advance(r, 4);
-  assert.equal(r.animation.get(2)?.light, undefined);
+  assert.equal(r.animation.get(2)?.lights, undefined);
 });
 
 test("A held signal strikes chimes once and the meter needle smoothly follows its live reading", () => {
@@ -172,4 +172,23 @@ test("Visual timer progress follows the circuit clock including a disconnected i
   r.circuit.toggles.clear();
   advance(r, 3);
   assert.equal(r.animation.get(1)!.progress, 0);
+});
+
+test("A returning beam keeps each coloured contact once on both glass faces", () => {
+  const r = new Run(
+    [
+      { ...part("laser", 100, 210), band: 0 },
+      { ...part("laser", 100, 265), band: 2 },
+      part("glassblock", 500, 240),
+      part("mirror", 700, 240, 90, 200, 22),
+    ],
+    0,
+  );
+  advance(r, 4);
+  const contacts = r.animation.get(2)?.lights;
+  assert.deepEqual(
+    contacts?.map((q) => q.band),
+    [0, 0, 2, 2],
+  );
+  assert.equal(new Set(contacts?.map((q) => q.x)).size, 2);
 });

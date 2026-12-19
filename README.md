@@ -26,6 +26,8 @@ Open the **Discovery Book** on the home screen. Choose any of six experiments. *
 
 In **Example Machines → Crate cascade**, follow a bowling ball through a loose crate to the red plunger. Try putting a wall between two bursts. In **Splash or pop?**, tap the left toggle to stop the air. Can you land a drop on the countdown toy before the confetti flies?
 
+Try shining two lasers of different colours at different spots on a glass block. Press **Play** and follow both colours through the glass. If the beams overlap, move one laser up a little.
+
 Try **Example Machines → Candle rescue**. A falling crate starts an air jet and a water pump. Can you put out the flame by moving just one part? Try a second solution using the other machine.
 
 In **Rainbow mystery**, follow the colours between the prisms. Press Play and tap either toggle. Predict what will happen to the bulb before you tap it again.

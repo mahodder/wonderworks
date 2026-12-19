@@ -149,6 +149,8 @@ Run creates a PartAnimation instance for each playthrough. It samples contacts, 
 
 The remaining parts use the same per-run animation map. Local contact points come from the collision manifold, and optical highlights use the actual ray endpoint and band. Circuit elapsed ticks, count changes, meter readings, joint travel and angular velocity drive the moving details. The renderer supplies these values to the artwork and draws short-lived accents in motion-details.ts. Removed parts can still leave a short burst through burst-art.ts. The state is rebuilt on replay and excluded from saved projects. Large boards transform cached ball illustrations during impacts and paint the contact details separately. Build parts with active contacts bypass the cache for 48 ticks so individual segments can move.
 
+lighting.ts samples bulb heat, lit candles, exhaust, burst ages and traced ray paths. The board paints halos behind parts, reflections in part order and a faint tint before foreground cables and diagnostics. Returning beams share nearby spots. PartAnimation retains up to 24 distinct contact accents per part per tick. Light has no collision, sensor or save state. Tests in tests/lighting.ts and tests/part-animation.ts cover source lifetimes, placement and simultaneous contacts.
+
 ## Motor stop settings
 
 Motor stopMode is optional in v1 profiles and WW1 projects. Missing or unrecognised values use brake. Other options are coast and lock. No migration is required. Each Run owns its Motors readings and locked angles. The solver records mechanical causes, then motor.ts samples motion after integration. Reset and timeline reconstruction rebuild these readings.

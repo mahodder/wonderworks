@@ -407,41 +407,40 @@ export function details(
     k === "laser" ||
     k === "flashlight" ||
     k === "forcefield" ||
-    (g === "Science" && f.light) ||
+    (g === "Science" && f.lights) ||
     k === "colorsensor" ||
     k === "solar" ||
     k === "photocell" ||
     k === "receiver"
   ) {
-    const pt = f.light;
-    if (!pt && !on) return;
-    const a = rad(p.a),
-      dx = pt ? pt.x - p.x : 0,
-      dy = pt ? pt.y - p.y : 0;
-    const px = pt
-      ? (dx * Math.cos(a) + dy * Math.sin(a)) * (p.mirror ? -1 : 1)
-      : k === "laser" || k === "flashlight"
-        ? x * 0.87
-        : 0;
-    const py = pt
-      ? (dy * Math.cos(a) - dx * Math.sin(a)) * (p.flip ? -1 : 1)
-      : 0;
-    const col = spectrum[pt?.band ?? p.band ?? 0] ?? mint;
-    if (k === "forcefield") {
-      for (let j = 0; j < 4; j++)
-        star(
-          c,
-          x * (clock(f.travel / 90 + j / 4) * 1.8 - 0.9),
-          Math.sin(t * 0.1 + j) * y * 0.4,
-          4,
-          cream,
-        );
-    } else {
-      const v = clock(t / 64);
-      c.globalAlpha = (1 - v) * 0.82;
-      arc(c, px, py, 4 + v * 16, 0, tau, col, 2);
-      c.globalAlpha = 0.95;
-      star(c, px, py, 7 + 3 * Math.sin(t * 0.12), cream);
+    if (!f.lights && !on) return;
+    for (const pt of f.lights ?? [undefined]) {
+      const a = rad(p.a),
+        dx = pt ? pt.x - p.x : 0,
+        dy = pt ? pt.y - p.y : 0;
+      const px = pt
+        ? dx * Math.cos(a) + dy * Math.sin(a)
+        : k === "laser" || k === "flashlight"
+          ? x * 0.87 * (p.mirror ? -1 : 1)
+          : 0;
+      const py = pt ? dy * Math.cos(a) - dx * Math.sin(a) : 0;
+      const col = spectrum[pt?.band ?? p.band ?? 0] ?? mint;
+      if (k === "forcefield") {
+        for (let j = 0; j < 4; j++)
+          star(
+            c,
+            x * (clock(f.travel / 90 + j / 4) * 1.8 - 0.9),
+            Math.sin(t * 0.1 + j) * y * 0.4,
+            4,
+            cream,
+          );
+      } else {
+        const v = clock(t / 64);
+        c.globalAlpha = (1 - v) * 0.82;
+        arc(c, px, py, 4 + v * 16, 0, tau, col, 2);
+        c.globalAlpha = 0.95;
+        star(c, px, py, 9 + 2 * Math.sin(t * 0.12), cream);
+      }
     }
     return;
   }
