@@ -57,7 +57,7 @@ Run npm test for tests/lab.ts and the campaign solutions in tests/lab-answers.ts
 
 ## Electrical checks
 
-Run `node tests/electric.mjs` after building. An optional argument prefixes screenshot paths. Check the Solar recharge example, a direct wire around a switch, Undo and Redo, capacity and offline reload. tests/electric.ts covers charging sources, series and parallel branches, custom goals, portable copies, seeking and replay. Run construction.mjs and lab.mjs too.
+Run `node --experimental-strip-types --test tests/electric.ts tests/game.ts tests/lab.ts` for a focused electrical and puzzle check. Run `node tests/electric.mjs` after building. An optional argument prefixes screenshot paths. Check the Solar recharge example, a direct wire around a switch, Undo and Redo, capacity and offline reload. tests/electric.ts covers charging sources, series and parallel branches, custom goals, portable copies, seeking and replay. Run construction.mjs and lab.mjs too.
 
 ## Motor checks
 

@@ -46,9 +46,9 @@ pointer.ts captures an undo snapshot on the first editing movement beyond the dr
 
 ## Switched power
 
-logic.ts keeps the mechanical state of a Toggle or Button in Circuit.closed. Power in electric.ts tracks the source and voltage at each stage, applies the load and publishes live charge and flow for drawing. Only the Run owns charge. Seeking and cinematic replay reproduce it from the design and input ticks. Starting a new run, including a paused copy, restores the starting charge.
+logic.ts keeps the mechanical state of a Toggle or Button in Circuit.closed. registry.ts classifies a wire by its sender. Power in electric.ts resolves source routes, computes demand upstream, then supplies terminal voltage and branch current downstream. Charging inputs and storage outputs use distinct nodes. The optical pass supplies light for the next tick. The renderer uses the resulting per-wire current flags. Only the Run owns charge. Seeking and cinematic replay reproduce it from the design and input ticks. Starting a new run, including a paused copy, restores the starting charge.
 
-The standard battery reuses the existing optional delay field for seconds at one load, defaulting to 20. The lab cell keeps its strength field. The v1 profile, WW1 format, part identifiers, import limits and subset mapping are unchanged. Existing machines retain their wiring. Older unpowered controls need an input. The Connect parts repair in graph.ts reroutes the chosen direct feed. If exactly two loose controls have one output each to the same device, a second option connects both in series. Other links stay intact. Avoid rewiring saved or locked parts automatically.
+The battery uses delay for seconds at 10 W (default 20), initialCharge for the starting percentage (0–100, default 100) and currentLimit for maximum amps (0.1–10, default 5). The lab cell keeps its strength field. The v1 profile, WW1 format, part identifiers, import limits and subset mapping are unchanged. All designs follow the same rules. A signal-only wired bulb or motor needs an additional supply. The Connect parts repair in graph.ts reroutes the chosen direct feed. If exactly two loose controls have one output each to the same device, a second option connects both in series. Other links stay intact. Avoid rewiring saved or locked parts automatically.
 
 ## Program board
 

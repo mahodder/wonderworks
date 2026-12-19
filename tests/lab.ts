@@ -129,9 +129,10 @@ test("Storage discharges after the switch opens and the fuse stays blown until r
   const ps = [
     w({ ...p("switch", 130, 320), reverse: true }, 1, 2),
     w(p("cell", 350, 320), 3),
-    { ...p("fuse", 350, 450), strength: 0.5 },
+    w({ ...p("fuse", 350, 450), strength: 0.5 }, 5),
     p("lamp", 750, 320),
     w(p("battery", 130, 160), 0),
+    p("lamp", 750, 450),
   ];
   const r = run(ps, 90);
   assert(r.power.blown.has(2));

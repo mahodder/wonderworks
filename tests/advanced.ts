@@ -39,7 +39,7 @@ test("logic clocks switch inputs and inverts OR", () => {
     wired(p("or", 350, 160), 3),
     wired(p("not", 510, 160), 4),
     p("lamp", 740, 160),
-    wired(p("battery", 240, 380), 0, 1),
+    wired(p("battery", 240, 380), 0, 1, 4),
   ]);
   advance(r, 5);
   assert(r.circuit.active[4]);

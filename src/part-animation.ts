@@ -204,7 +204,7 @@ export class PartAnimation {
             : on
               ? 8
               : 10;
-        s.level += (Number(on) - s.level) / duration;
+        s.level += ((on ? r.power.level(i) : 0) - s.level) / duration;
         if (s.level < 0.001) s.level = 0;
         if (!lamp) {
           const direction = p.reverse ? -1 : 1;

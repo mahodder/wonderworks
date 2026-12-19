@@ -97,18 +97,22 @@ initial.push(
   },
   {
     title: "Under pressure",
-    hint: "Start the wire on a pressure plate directly under the crate.",
-    goal: "Wire a pressure plate to the bulb. Catch the crate on the plate.",
+    hint: "Wire the battery and the plate separately to the bulb. The crate closes the plate.",
+    goal: "Use a battery and a pressure plate to light the bulb when the crate lands.",
     setup: [p("lamp", 735, 180), p("crate", 340, 75)],
-    stock: { plate: 1, plank: 2, belt: 1 },
-    par: 1,
+    stock: { battery: 1, plate: 1, plank: 2, belt: 1 },
+    par: 2,
     bonus: 1.8,
-    win: (r) => r.circuit.active[0],
+    win: (r) =>
+      r.circuit.active[0] &&
+      r.circuit.sources[0].some(
+        (i) => r.parts[i].kind === "plate" && r.circuit.active[i],
+      ),
   },
   {
     title: "Two keys",
-    hint: "Combine constant power with a clock.",
-    goal: "Wire two sources into an AND gate. Wire the gate to the bulb.",
+    hint: "Wire the battery to both the bulb and the AND gate. Wire a timer to the gate.",
+    goal: "Power the bulb with a battery. Control it with a two-input AND gate.",
     setup: [p("lamp", 800, 300)],
     stock: { battery: 1, timer: 1, switch: 1, and: 1 },
     par: 3,

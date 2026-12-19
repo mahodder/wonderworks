@@ -15,7 +15,7 @@ export const tips: Record<string, string> = {
   fibre:
     "Place two ends on one channel. Shine light into one centre. The partner sends it along its arrow. Rotate to aim and adjust Cable bend to shape the cord.",
   photocell:
-    "Wire this switch to a device. It turns on when the combined light reaching the lens meets the threshold.",
+    "Connect this light switch and a battery to a bulb. The switch sends a signal when enough light reaches its lens.",
   glassblock:
     "Light bends as it crosses glass. Rotate the block for a sideways shift. A parallel pair of faces restores the direction.",
   polarizer:
@@ -30,9 +30,9 @@ export const tips: Record<string, string> = {
     "Supply power by wire to pull steel. Stronger voltage means stronger pull. Reverse polarity to change the interaction with magnets.",
   cell: "Starts empty. Wire a battery or generator into the cell to charge it. A bulb uses its reserve when the input stops. Disconnect the bulb to save charge.",
   capacitor:
-    "Charge builds gradually. The capacitor sends power once it reaches 5 V. It keeps working briefly after disconnection. Adjust Charge time.",
+    "Charge it with a battery. Open the switch and watch the bulb fade. A second bulb uses the stored energy faster. Signals turn on at 5 V.",
   resistor:
-    "Reduces the signal reaching a ten-ohm load. A setting of 1 adds ten ohms and halves the voltage.",
+    "A setting of 1 adds 10 ohms. Put it before one bulb to halve the voltage. Add another bulb after the resistor and watch both dim.",
   fuse: "If the current exceeds the amp limit, this safety link opens until Reset. A broken link shows a red cross.",
   transformer:
     "Multiplies incoming voltage by its turns ratio. Try 2 for double or 0.5 for half. This toy circuit caps the result at 40 V.",
@@ -41,9 +41,9 @@ export const tips: Record<string, string> = {
   copper:
     "A powered strip conducts through touching metal. Use a wire to feed the first contact and take a signal from the last.",
   voltmeter:
-    "Connect a wire from any supply to read its voltage. The meter also passes the signal along to another device.",
+    "Tap a power wire into this meter to read volts. It takes no power. Try measuring both sides of a resistor feeding a bulb.",
   ammeter:
-    "Reads the current for a ten-ohm test load. A 10 V signal reads 1 A. The meter passes the signal onward.",
+    "Put this meter between the battery and a bulb. One bulb draws 1 A. Connect a second bulb to the meter to read their combined current.",
   mirror:
     "Rotate the silver strip to steer a laser. At 45° a beam coming from the left turns down. At −45° it turns up.",
   prism:
@@ -52,9 +52,9 @@ export const tips: Record<string, string> = {
   splitter:
     "One beam keeps going straight. The second bounces like a mirror. Rotate the strip to aim the reflected beam. Set Reflected share to divide its intensity.",
   colorsensor:
-    "Choose red, green, blue or white in Properties. A matching beam powers the wire. Choose white to test a pair of inverted prisms.",
+    "Choose red, green, blue or white in Properties. A matching beam sends a signal. Choose white to test a pair of inverted prisms.",
   solar:
-    "Aim any laser colour at this panel. Wire it to a device to supply power until something blocks the beam.",
+    "Aim a laser straight at the panel and wire it to a motor. Try a dimmer beam or tilt the panel. Does the motor slow down?",
   whitehole:
     "Choose the same channel as a black hole. Captured toys and light emerge along the arrow. Rotate to aim and raise Strength to launch faster. Only the first matching outlet is used.",
   wormhole:
@@ -106,7 +106,7 @@ export const tips: Record<string, string> = {
   piston:
     "Rotate to aim the stroke. Heavy loads slow it down and solid stops can block it.",
   speaker:
-    "Wire a signal into the speaker. Each change from off to on plays a short sound.",
+    "Wire a battery and a timer to this speaker. Each new pulse plays a sound. Lower the voltage for a quieter sound.",
   gravity:
     "Inside this area, loose parts get an extra upward push. Rotate the zone to aim the force.",
   drag: "Place this area across a fast route. Moving parts lose speed while they are inside.",
@@ -153,8 +153,8 @@ export const tips: Record<string, string> = {
     "Turn a long press into one short signal. Set its length with Delay in Properties.",
   toggle:
     "The first pulse switches the output on. The next switches it off. Release the input between pulses.",
-  nand: "Connect two or more controls. Power flows unless all of them are on together.",
-  nor: "Connect several controls. Power flows only when every control is off.",
+  nand: "Connect two or more controls. It sends a signal unless all of them are on together.",
+  nor: "Connect several controls. It sends a signal only when every control is off.",
   waterwheel:
     "Aim a pump at either side of the rim to turn it. Add a drive belt to a generator.",
   winch:
@@ -176,17 +176,17 @@ export const tips: Record<string, string> = {
   float:
     "Gravity stops pulling while a toy is inside. Moving toys keep drifting, so start one at rest to make it hover.",
   receiver:
-    "Point a laser at this eye. Wire the eye to another part to power it while illuminated.",
+    "Point a laser at this eye. Wire this eye and a battery to a bulb. The eye tells the bulb when to light.",
   turbine:
     "Place above a steaming spout. Use a drive belt to spin a load, or wire it to a lamp.",
   generator:
-    "Connect a drive belt from a spinning part. Wire this wheel to power another toy as it turns. Spin faster or raise Voltage to increase the output.",
+    "Connect a drive belt from a spinning part. Wire this wheel to power another toy as it turns. Spin faster to raise the voltage. Adding bulbs makes the wheel harder to turn.",
   ratchet:
     "Transmits clockwise rotation only. Connect the output with a drive belt.",
   relay:
-    "Hold power for the delay in Properties. Releases immediately when power stops.",
+    "Keep the input on for the delay in Properties. The signal ends as soon as the input goes off.",
   latch: "A single pulse keeps the output on until Reset.",
-  xor: "Sends power when exactly one wire is active.",
+  xor: "Sends a signal when exactly one wire is active.",
   drum: instrumentTip,
   chimes: instrumentTip,
   snare: instrumentTip,
@@ -198,7 +198,7 @@ export const tips: Record<string, string> = {
     "Place the brass pivot over a rope. Tap during Play or send power to cut it.",
   cage: "Place a balloon inside. Tap or send power to open the hatch. Flip to release from below.",
   plunger:
-    "Drop a ball or crate on the handle to press it. A resting load keeps power on. You can also tap it or wire a signal into it.",
+    "Drop a ball or crate on the handle to press it. A resting load keeps the signal on. You can also tap it or wire a signal into it.",
   dynamite:
     "Starts a countdown on Play or when powered. Land a water drop on top to stop the confetti until Reset.",
   tnt: "Wire a plunger here for a burst of confetti. A nearby burst can set it off too. Try a wall between them.",
@@ -225,7 +225,7 @@ export const tips: Record<string, string> = {
   button:
     "Wire a battery to the button, then the button to a device. Hold it during Play to let power through. Release to stop.",
   battery:
-    "Starts full. Wire Battery → Toggle → Bulb. Each powered device uses charge. A spinning generator, turbine or lit solar panel can refill it. Change its life in Advanced.",
+    "Starts full. Wire Battery → Toggle → Bulb. Each powered device uses charge. A spinning generator, turbine or lit solar panel can refill it. Change starting charge, run time and current limit in Advanced.",
   sensor:
     "Detects movable parts in front of the lens. Rotate the lens to change its view.",
   plate:
@@ -233,13 +233,13 @@ export const tips: Record<string, string> = {
   counter:
     "Counts each change from off to on. Its output stays on after reaching the chosen count.",
   controller:
-    "Wire this board to a Wind-up bot or bulb. Tap Program to change the steps. For Until signal, wire a battery through a button to the board, or use a sensor.",
+    "Wire this board to a Wind-up bot or a battery-powered bulb. Tap Program to change the steps. For Until signal, wire a battery through a button to the board, or use a sensor.",
   timer:
     "Alternates between off and on. Delay sets the length of each half-cycle.",
   and: "Connect at least two sources. All inputs must be on.",
-  or: "Turns on when any input receives power.",
+  or: "Turns on when any input is on.",
   not: "Use this gate to reverse a signal. Turn the input off to turn the output on.",
-  lamp: "Run a wire from a power source to light the bulb.",
+  lamp: "Wire a battery to the bulb. Add a blue wire from a timer to make it blink. Less voltage makes the bulb dimmer.",
   gate: "Opens after a delay. If wired, opens only while powered.",
   party: "Wire a battery through a toggle or connect a timer to fire confetti.",
   pulley:
@@ -286,7 +286,7 @@ export function lesson(ps: Part[], p: Part | undefined, link: boolean) {
         : "")
     );
   if (link) return "2 of 3 · Tap the bulb’s green dot.";
-  if (p) return "2 of 3 · Tap the cable button and choose Wire.";
+  if (p) return "2 of 3 · Tap the cable button and choose Power wire.";
   return ps.length === 1
     ? "1 of 3 · Place a battery."
     : "2 of 3 · Select your power source.";

@@ -1,5 +1,7 @@
 import {
   manualControl,
+  carriesPower,
+  electricLoad,
   defs,
   sendsPower,
   takesPower,
@@ -23,8 +25,16 @@ export function partGuide(
   const draw = () => {
     const d = defs[current];
     const links = [
-      sendsPower.includes(current) ? "Sends power" : "",
-      takesPower.includes(current) ? "Takes power" : "",
+      sendsPower.includes(current)
+        ? carriesPower(current)
+          ? "Sends power"
+          : "Sends a signal"
+        : "",
+      takesPower.includes(current)
+        ? electricLoad(current) || carriesPower(current)
+          ? "Takes power"
+          : "Takes a signal"
+        : "",
       current === "winch"
         ? "Accepts a drive belt"
         : drives.includes(current)
@@ -40,6 +50,7 @@ export function partGuide(
  <div><strong>${d.group}</strong>${links.map((s) => "<span>" + s + "</span>").join("")}</div></div>
  <h3>How to use it</h3><p>${tips[current]}</p>
  ${!manualControl(current) && interactions[current].some(([k]) => manualControl(k)) ? "<p>Using a toggle or button? Wire a battery to it first.</p>" : ""}
+ ${electricLoad(current) ? "<p>Using a sensor or a timer? Add a gold wire from a battery as well as the blue signal wire.</p>" : ""}
  <h3>Try it with</h3>
  ${interactions[current]
    .map(

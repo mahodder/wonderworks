@@ -1,6 +1,6 @@
 import { current, beltMarks } from "./link-art.ts";
 import { surfaceProfile } from "./water-art.ts";
-import { defs, zones, type Part } from "./registry.ts";
+import { carriesPower, defs, zones, type Part } from "./registry.ts";
 import type { Run } from "./physics.ts";
 import { palette } from "./palette.ts";
 type C = CanvasRenderingContext2D;
@@ -534,7 +534,13 @@ export function cables(
         return;
       }
       const wire = type === "wire",
-        lit = wire && run?.circuit.active[i];
+        signal = wire && !carriesPower(owner.kind),
+        lit =
+          wire &&
+          (signal
+            ? run?.circuit.active[i]
+            : (run?.power.volts[i] ?? 0) >= 0.05),
+        moving = signal ? lit : wire && run?.power.carriesCurrent(i, to);
       c.save();
       c.translate(p.x, p.y);
       if (type !== "rope") c.rotate(Math.atan2(q.y - p.y, q.x - p.x));
@@ -567,9 +573,13 @@ export function cables(
       c.stroke();
       c.lineWidth = taut ? 5 : 4;
       c.strokeStyle = wire
-        ? lit
-          ? "#fff476"
-          : "#27ccc9"
+        ? signal
+          ? lit
+            ? "#8bffff"
+            : "#27a4b3"
+          : lit
+            ? "#fff476"
+            : "#d79237"
         : type === "rope"
           ? taut
             ? "#ffca57"
@@ -600,12 +610,12 @@ export function cables(
         }
       }
       if (wire || type === "rope") {
-        c.setLineDash([4, 9]);
+        c.setLineDash(signal ? [2, 5] : [4, 9]);
         c.lineWidth = 2;
         c.strokeStyle = lit ? "#fff" : "#fffa";
-        c.lineDashOffset = lit && !reduced ? -run!.ticks * 0.5 : 0;
+        c.lineDashOffset = moving && !reduced ? -run!.ticks * 0.5 : 0;
         c.stroke();
-        if (lit && len > 65)
+        if (moving && !signal && len > 65)
           current(
             c,
             len,

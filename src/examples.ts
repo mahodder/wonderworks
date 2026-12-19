@@ -16,7 +16,7 @@ export const interactions: Record<string, [Example, Example]> = {
     ["laser", "Put a blue filter across a white beam and watch blue emerge."],
     [
       "colorsensor",
-      "Catch the filtered ray on a matching target to power a wire.",
+      "Catch the filtered ray on a matching target to send a signal.",
     ],
   ],
   combiner: [
@@ -36,7 +36,7 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   photocell: [
     ["splitter", "Change the reflected share to turn the switch on or off."],
-    ["lamp", "Wire the switch to a bulb, then interrupt the beam."],
+    ["lamp", "Wire the light switch and a battery to a bulb, then interrupt the beam."],
   ],
   glassblock: [
     [
@@ -87,7 +87,7 @@ export const interactions: Record<string, [Example, Example]> = {
     ["fuse", "Lower the current before it reaches a sensitive fuse."],
   ],
   fuse: [
-    ["transformer", "Boost the voltage before the fuse to see it trip."],
+    ["transformer", "Boost the voltage to a bulb through the fuse to see it trip."],
     ["resistor", "Insert resistance upstream to keep the fuse intact."],
   ],
   transformer: [
@@ -363,7 +363,7 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   plate: [
     ["crate", "Set the box above the plate to hold it down."],
-    ["lamp", "Wire the plate to the bulb to show when a delivery arrives."],
+    ["lamp", "Wire the plate and a battery to the bulb to show when a delivery arrives."],
   ],
   controller: [
     [
@@ -381,15 +381,15 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   sensor: [
     ["car", "Run the car just above the lens to detect its arrival."],
-    ["speaker", "Wire the sensor to the speaker for a passing chime."],
+    ["speaker", "Wire the sensor and a battery to the speaker for a passing chime."],
   ],
   lamp: [
     ["battery", "Wire a battery to the bulb. How long before it runs out?"],
-    ["timer", "Use a timer instead to make a flashing beacon."],
+    ["timer", "Add a timer to a battery-powered bulb to make a flashing beacon."],
   ],
   speaker: [
     ["button", "Wire the button to the speaker for a doorbell."],
-    ["timer", "Connect a timer instead for a repeating reminder."],
+    ["timer", "Connect a timer and a battery for a repeating reminder."],
   ],
   counter: [
     [
@@ -403,18 +403,18 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   and: [
     ["switch", "Wire two toggles into the gate and turn both on."],
-    ["lamp", "Wire the gate to the bulb. Turn either toggle off to darken it."],
+    ["lamp", "Wire the gate and a battery to the bulb. Turn either toggle off to darken it."],
   ],
   or: [
     [
       "button",
       "Connect two buttons to make two ways to start the same machine.",
     ],
-    ["fan", "Wire the gate to the jet so either button makes wind."],
+    ["fan", "Wire the gate and a battery to the jet so either button makes wind."],
   ],
   not: [
     ["plate", "Wire the plate to the gate. An empty plate gives an on signal."],
-    ["lamp", "Connect the gate to a bulb that goes dark when a box arrives."],
+    ["lamp", "Connect the gate and a battery to a bulb that goes dark when a box arrives."],
   ],
   pool: [
     ["duck", "Set the duck just above the surface to see it float."],
@@ -456,7 +456,7 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   cat: [
     ["mouse", "Place a mouse nearby to start a chase."],
-    ["bell", "Ring a bell nearby to wake Milo. Wire Milo to a lamp."],
+    ["bell", "Ring a bell nearby to wake Milo. Wire Milo and a battery to a lamp."],
   ],
   car: [
     ["sensor", "Drive above a sensor to trigger a finish signal."],
@@ -633,7 +633,7 @@ export const interactions: Record<string, [Example, Example]> = {
     ["switch", "Wire a toggle to the mixer to start the paddle when ready."],
   ],
   laser: [
-    ["receiver", "Aim the beam at the eye and wire the eye to a bulb."],
+    ["receiver", "Aim the beam at the eye. Wire the eye and a battery to the bulb."],
     [
       "blackhole",
       "Aim just above the core. Raise Strength to curve the beam down toward a laser eye.",
@@ -657,18 +657,18 @@ export const interactions: Record<string, [Example, Example]> = {
     ["button", "Wire in a button and hold it longer than Delay."],
     [
       "lamp",
-      "Wire the relay to a bulb. Release the button to turn it off immediately.",
+      "Wire the relay and a battery to a bulb. Release the button to turn it off immediately.",
     ],
   ],
   latch: [
     ["button", "Send one short tap into the latch."],
-    ["lamp", "Wire the latch to a bulb so it stays lit after the tap."],
+    ["lamp", "Wire the latch and a battery to a bulb so it stays lit after the tap."],
   ],
   xor: [
     ["switch", "Connect two toggles and turn on just one."],
     [
       "lamp",
-      "Wire the gate to the bulb. Turn on both toggles to see it go dark.",
+      "Wire the gate and a battery to the bulb. Turn on both toggles to see it go dark.",
     ],
   ],
   generator: [
@@ -698,7 +698,7 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   chimes: [
     ["train", "Let the train bump the chimes at the end of its journey."],
-    ["lamp", "Wire the chimes to a light to show a signal with the sound."],
+    ["lamp", "Wire the chimes and a battery to a lamp to see the beat."],
   ],
   gong: [
     ["bowl", "Roll the ball downhill into the gong for a low ringing sound."],
@@ -769,12 +769,12 @@ export const interactions: Record<string, [Example, Example]> = {
     ["switch", "Wire in two toggles and turn both on to stop the output."],
     [
       "lamp",
-      "Connect the output to a light that comes back on when either toggle goes off.",
+      "Connect the output and a battery to a bulb. Turn one toggle off to light it.",
     ],
   ],
   nor: [
     ["button", "Wire in two buttons. Pressing either one stops the signal."],
-    ["lamp", "Wire the gate to the bulb to show when neither button is held."],
+    ["lamp", "Wire the gate and a battery to the bulb. Release both buttons to light it."],
   ],
   pulse: [
     [
@@ -783,14 +783,14 @@ export const interactions: Record<string, [Example, Example]> = {
     ],
     [
       "fan",
-      "Wire Pulse to an air jet and set Delay for the length of each blast.",
+      "Wire Pulse and a battery to an air jet and set Delay for the length of each blast.",
     ],
   ],
   toggle: [
     ["button", "Wire a button to the flip-flop and give it two separate taps."],
     [
       "lamp",
-      "Wire the flip-flop to a bulb. One tap lights it and the next turns it off.",
+      "Wire the flip-flop and a battery to a bulb. One tap lights it and the next turns it off.",
     ],
   ],
   vortex: [

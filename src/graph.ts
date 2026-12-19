@@ -4,6 +4,7 @@ import {
   electrical,
   manualControl,
   sendsPower,
+  carriesPower,
   takesPower,
   type Part,
   type LinkType,
@@ -22,6 +23,12 @@ export function possible(p: Part, q: Part, type: LinkType) {
         p.kind !== "cell" &&
         p.kind !== "capacitor")
     );
+  if (
+    type === "wire" &&
+    (manualControl(q.kind) || electrical.includes(q.kind)) &&
+    !carriesPower(p.kind)
+  )
+    return false;
   if (type === "wire")
     return sendsPower.includes(p.kind) && takesPower.includes(q.kind);
   if (type === "drive")

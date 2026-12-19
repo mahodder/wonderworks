@@ -70,7 +70,7 @@ test("A stopped branch prevents white even when the second prism spans the full 
   const parts = structuredClone(examples[19].parts);
   parts.push(p("marble", 470, 244));
   const rays = trace(parts);
-  assert.equal(rays[1].target, 6);
+  assert.equal(rays[1].target, parts.length - 1);
   assert.deepEqual(
     rays.map((q) => q.band),
     [3, 0, 1, 2, 1, 2],

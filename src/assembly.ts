@@ -2,6 +2,8 @@ import { local } from "./builder.ts";
 import {
   defs,
   sendsPower,
+  carriesPower,
+  electricLoad,
   manualControl,
   drives,
   type Part,
@@ -51,7 +53,11 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
     body += btn(
       "link:" + k,
       k === "wire" ? "Cable" : "Link",
-      names[k],
+      k === "wire"
+        ? carriesPower(p.kind)
+          ? "Power wire"
+          : "Signal wire"
+        : names[k],
       k === "wire" ? "wide mint" : "wide",
       true,
     );
@@ -59,6 +65,12 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
   if (!body.includes("button"))
     body =
       "<p>Add a second part first. Start wires at a power source or sensor. Mechanical links need at least one movable part.</p>";
+  if (sendsPower.includes(p.kind) && !carriesPower(p.kind))
+    body +=
+      "<p>A blue signal tells a device when to run. For a bulb or motor, also wire a battery to the device.</p>";
+  if (electricLoad(p.kind))
+    body +=
+      "<p>Gold wires supply power. Blue wires tell this part when to run. Connect both to use a sensor.</p>";
   if (manualControl(p.kind)) {
     const options = routesThrough(ps, ps.indexOf(p));
     const note = options.length
@@ -121,7 +133,15 @@ export function pairMenu(ps: Part[], ids: number[]) {
         btn(
           "join:" + index,
           type === "wire" ? "Cable" : "Link",
-          names[type] + " · " + label(source) + " → " + label(target),
+          (type === "wire"
+            ? carriesPower(ps[source].kind)
+              ? "Power Wire"
+              : "Signal Wire"
+            : names[type]) +
+            " · " +
+            label(source) +
+            " → " +
+            label(target),
           "wide pairLink" +
             (type === "wire" || type === "drive" ? " mint" : ""),
           true,

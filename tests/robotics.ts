@@ -147,14 +147,18 @@ test("Until signal listens for a fresh edge on each wire, at most once per tick"
 });
 
 test("Starter runs on Play. Each timed step delivers exact power ticks in either part order and a single run ends off", () => {
-  const ps = [wired(p("controller", 200, 200), 1), p("lamp", 800, 200)];
+  const ps = [
+    wired(p("controller", 200, 200), 1),
+    p("lamp", 800, 200),
+    wired(p("battery", 800, 440), 1),
+  ];
   assert.deepEqual(ps[0].program, starter());
   assert(possible(ps[0], ps[1], "wire"));
   assert(possible(p("sensor", 10, 10), ps[0], "wire"));
   ps[0].program!.loop = false;
   for (const order of [
-    [0, 1],
-    [1, 0],
+    [0, 1, 2],
+    [1, 0, 2],
   ]) {
     const r = new Run(subset(ps, order));
     const [board, lamp] = order;

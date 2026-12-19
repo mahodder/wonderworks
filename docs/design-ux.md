@@ -36,7 +36,7 @@ Fit the visible frame automatically in every gameplay mode. Only an untouched ne
 
 Use the curved handle for 5° increments, the toolbar for 15° steps and Properties for explicit values. Keep large handles outside small parts. Hide editing controls while physics runs.
 
-Wire selection begins at a source. Highlight compatible endpoints with green dots and active wires with yellow moving dashes. Indicate power at receiving controls with lights or motion. Keep group selection separate from physical attachment. Brackets cycle through parts and arrow keys move a selection. Respect reduced-motion preferences for decorative particles. Use the same art functions for thumbnails and live pieces.
+Wire selection begins at a source. Highlight compatible endpoints with green dots and signal wires with blue dashes. Show power wires in gold and use moving arrows only where current flows. Indicate power at receiving controls with lights or motion. Keep group selection separate from physical attachment. Brackets cycle through parts and arrow keys move a selection. Respect reduced-motion preferences for decorative particles. Use the same art functions for thumbnails and live pieces.
 
 Each workshop has its own 3840 × 2160 WebP in src. In environment order these are board, tree, clock, space, toy, laboratory, underwater, candy, jungle and airship. Keep the CSS scene numbers and workshop-worlds.ts in that order. The detailed cabinets occupy the outer 7% on each side. Anchor glows to the painted lights and keep the play area free of prominent decoration. Verify text wrapping, tray access and the top and bottom toolbars in narrow layouts.
 
@@ -86,7 +86,7 @@ Use sound to make causes audible. A faster winch clicks faster and a strained ro
 
 ## Power feedback
 
-Show a control’s physical position separately from whether it has power. Gold wires trace live outputs. A battery has charge bars and a percentage with a direction arrow while filling or draining. Keep the reading upright and visible with reduced motion. Explain missing supplies, a direct wire around a switch and an empty battery in the live hint. Offer a reversible route through an editable control when both wires lead to the same device.
+Show a control’s physical position separately from whether it has power. Gold wires trace live outputs. A battery has charge bars and a percentage with a direction arrow while filling or draining. Keep the reading upright and visible with reduced motion. Give a concrete next step for a signal without power, an open fuse, a wire around a switch or an empty battery. A timer and a battery can both feed the same lamp. Offer a reversible route through an editable control when both wires lead to the same device.
 
 ## Motion and feedback
 

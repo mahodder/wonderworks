@@ -181,7 +181,11 @@ test("Bulb hints distinguish missing wires and off toggles, leaving delayed ligh
     assert.equal(
       machineHint(
         advance(
-          new Run([wired({ ...p(kind, 200, 300), delay: 5 }, 1), bulb]),
+          new Run([
+            wired({ ...p(kind, 200, 300), delay: 5 }, 1),
+            bulb,
+            ...(kind === "battery" ? [] : [wired(p("battery", 500, 130), 1)]),
+          ]),
           130,
         ),
       ),

@@ -153,7 +153,10 @@ export function machinery(r: Run) {
       });
     }
     if (!r.circuit.active[i]) return;
-    const factor = (p.strength ?? 1) * (p.reverse ? -1 : 1);
+    const factor =
+      (p.strength ?? 1) *
+      (p.reverse ? -1 : 1) *
+      (k === "belt" || k === "fan" ? r.power.level(i) : 1);
     if (["car", "robot", "train"].includes(k))
       traction(
         r,

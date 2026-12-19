@@ -84,40 +84,40 @@ We prioritised reactions that children can predict from the objects themselves a
 
 | Part | Workshop tip | What might a child ask? | Experiment or proposed change |
 | --- | --- | --- | --- |
-| Battery (`battery`) | Starts full. Feed a toggle and bulb. Wire a generator, turbine or solar panel into the battery to refill it. | Can one battery light two bulbs? | Show both outgoing wires together. |
+| Battery (`battery`) | Starts full. Wire Battery → Toggle → Bulb. Each powered device uses charge. A spinning generator, turbine or lit solar panel can refill it. Change starting charge, run time and current limit in Advanced. | Can one battery light two bulbs? | Show both outgoing wires together. |
 | Toggle (`switch`) | Wire Battery → Toggle → Bulb. Tap the toggle during Play to open or close the path. | Will a tap keep the light on? | Compare it with a button. |
 | Button (`button`) | Wire a battery to the button. Hold it down during Play to pass power to a device. | Can I make a short blast of air? | Show the pulse leaving the button. |
 | Pressure plate (`plate`) | Place it face up on a route. A loose part resting on top keeps the signal on until it moves away. | Will a tiny marble press it? | Compare a passing ball and a parked crate. |
-| Program board (`controller`) | Wire this board to a Wind-up bot or bulb. Tap Program to change the steps. For Until signal, wire a button or sensor into the board. | How does the bot know when to turn? | Move one sensor closer and compare the two trips. |
+| Program board (`controller`) | Wire this board to a Wind-up bot or a battery-powered bulb. Tap Program to change the steps. For Until signal, wire a battery through a button to the board, or use a sensor. | How does the bot know when to turn? | Move one sensor closer and compare the two trips. |
 | Timer (`timer`) | Alternates between off and on. Delay sets the length of each half-cycle. | How can I make a beat? | Flash the next beat on the face. |
 | Motion sensor (`sensor`) | Detects movable parts in front of the lens. Rotate the lens to change its view. | Which side can see the car? | Show the sensing area while placing. |
-| Light bulb (`lamp`) | Run a wire from a power source to light the bulb. | Why is the bulb dark? | Trace the first unpowered wire. |
-| Speaker (`speaker`) | Wire a signal into the speaker. Each change from off to on plays a short sound. | What makes it play again? | Compare a timer and steady power. |
+| Light bulb (`lamp`) | Wire a battery to the bulb. Add a blue wire from a timer to make it blink. Less voltage makes the bulb dimmer. | Why is the bulb dark? | Trace the first unpowered wire. |
+| Speaker (`speaker`) | Wire a battery and a timer to this speaker. Each new pulse plays a sound. Lower the voltage for a quieter sound. | What makes it play again? | Compare a timer and steady power. |
 | Counter (`counter`) | Counts each change from off to on. Its output stays on after reaching the chosen count. | Can I celebrate every third hit? | Explain when a latched count resets. |
 | AND gate (`and`) | Connect at least two sources. All inputs must be on. | Must both switches be on? | Show two input lights. |
-| OR gate (`or`) | Turns on when any input receives power. | Will either button work? | Compare with AND on a second bulb. |
+| OR gate (`or`) | Turns on when any input is on. | Will either button work? | Compare with AND on a second bulb. |
 | NOT gate (`not`) | Use this gate to reverse a signal. Turn the input off to turn the output on. | Can the light turn off when I arrive? | Put a plate before the gate. |
-| Laser eye (`receiver`) | Point a laser at this eye. Wire the eye to another part to power it while illuminated. | What if the beam misses? | Use the existing beam preview. |
-| Relay (`relay`) | Hold power for the delay in Properties. Releases immediately when power stops. | How long must I hold the button? | Mark the elapsed delay. |
+| Laser eye (`receiver`) | Point a laser at this eye. Wire this eye and a battery to a bulb. The eye tells the bulb when to light. | What if the beam misses? | Use the existing beam preview. |
+| Relay (`relay`) | Keep the input on for the delay in Properties. The signal ends as soon as the input goes off. | How long must I hold the button? | Mark the elapsed delay. |
 | Latch (`latch`) | A single pulse keeps the output on until Reset. | Will it remember a quick tap? | Show how Reset clears memory. |
-| XOR gate (`xor`) | Sends power when exactly one wire is active. | What happens if both buttons are held? | Try all four input combinations. |
-| Generator (`generator`) | Connect a drive belt from a spinning part. Wire this wheel to power another toy as it turns. Spin faster or raise Voltage to increase the output. | Does faster spinning make more voltage? | Compare a meter at two speeds. |
-| NAND gate (`nand`) | Connect two or more controls. Power flows unless all of them are on together. | Which switch pair turns the light off? | Compare the opposite AND output. |
-| NOR gate (`nor`) | Connect several controls. Power flows only when every control is off. | Can a lamp show that nobody pressed a button? | Try both inputs separately. |
+| XOR gate (`xor`) | Sends a signal when exactly one wire is active. | What happens if both buttons are held? | Try all four input combinations. |
+| Generator (`generator`) | Connect a drive belt from a spinning part. Wire this wheel to power another toy as it turns. Spin faster to raise the voltage. Adding bulbs makes the wheel harder to turn. | Does faster spinning make more voltage? | Compare a meter at two speeds. |
+| NAND gate (`nand`) | Connect two or more controls. It sends a signal unless all of them are on together. | Which switch pair turns the light off? | Compare the opposite AND output. |
+| NOR gate (`nor`) | Connect several controls. It sends a signal only when every control is off. | Can a lamp show that nobody pressed a button? | Try both inputs separately. |
 | Pulse (`pulse`) | Turn a long press into one short signal. Set its length with Delay in Properties. | Can holding a switch make just one beat? | Trace the leading edge. |
 | Flip-flop (`toggle`) | The first pulse switches the output on. The next switches it off. Release the input between pulses. | Can one button act like a switch? | Show the stored on or off state. |
 | North magnet (`north`) | A north pole attracts a south pole and repels another north pole. Both poles pull steel. Unpin one part so it can move. | Which end pushes another magnet away? | **New** Compare another pole with the metal bot. |
 | South magnet (`south`) | A south pole attracts a north pole and repels another south pole. Increase Strength to change the force. | Does changing the pole push the bot away? | **New** Both poles attract the bot. |
 | Electromagnet (`electro`) | Supply power by wire to pull steel. Stronger voltage means stronger pull. Reverse polarity to change the interaction with magnets. | Can I release a bot by cutting power? | **New** Switch magnetic pull on and off. |
 | Rechargeable battery (`cell`) | Starts empty and charges from an input. After disconnecting the supply, a load uses the reserve. | How long can the lamp stay lit? | Mark the remaining charge. |
-| Capacitor (`capacitor`) | Charge builds gradually. The capacitor sends power once it reaches 5 V. It keeps working briefly after disconnection. Adjust Charge time. | Why is the light late? | Compare charge time with the relay. |
-| Resistor (`resistor`) | Reduces the signal reaching a ten-ohm load. A setting of 1 adds ten ohms and halves the voltage. | How do I keep the fuse intact? | Compare before and after meter readings. |
+| Capacitor (`capacitor`) | Charge it with a battery. Open the switch and watch the bulb fade. A second bulb uses the stored energy faster. Signals turn on at 5 V. | Why is the light late? | Compare charge time with the relay. |
+| Resistor (`resistor`) | A setting of 1 adds 10 ohms. Put it before one bulb to halve the voltage. Add another bulb after the resistor and watch both dim. | How do I keep the fuse intact? | Compare before and after meter readings. |
 | Fuse (`fuse`) | If the current exceeds the amp limit, this safety link opens until Reset. A broken link shows a red cross. | Why did the circuit suddenly stop? | Show how to reset the blown fuse. |
 | Transformer (`transformer`) | Multiplies incoming voltage by its turns ratio. Try 2 for double or 0.5 for half. This toy circuit caps the result at 40 V. | Can I double a meter reading? | Try half and double on the same supply. |
 | Lightning generator (`tesla`) | Wire it to power. The top sends short lightning pulses to the nearest conductor in reach. Change Reach in Properties. | Which conductor gets the spark? | Show the nearest reachable target. |
 | Copper strip (`copper`) | A powered strip conducts through touching metal. Use a wire to feed the first contact and take a signal from the last. | Can touching metal complete the circuit? | Highlight a tiny gap between strips. |
-| Voltmeter (`voltmeter`) | Connect a wire from any supply to read its voltage. The meter also passes the signal along to another device. | Does the reading change after a transformer? | Label the units in its guide. |
-| Ammeter (`ammeter`) | Reads the current for a ten-ohm test load. A 10 V signal reads 1 A. The meter passes the signal onward. | Why does resistance change this number? | Try a fixed supply and two resistors. |
+| Voltmeter (`voltmeter`) | Tap a power wire into this meter to read volts. It takes no power. Try measuring both sides of a resistor feeding a bulb. | Does the reading change after a transformer? | Label the units in its guide. |
+| Ammeter (`ammeter`) | Put this meter between the battery and a bulb. One bulb draws 1 A. Connect a second bulb to the meter to read their combined current. | Why does resistance change this number? | Try a fixed supply and two resistors. |
 
 ## Effects
 
@@ -166,7 +166,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | --- | --- | --- | --- |
 | Scissors (`scissors`) | Place the brass pivot over a rope. Tap during Play or send power to cut it. | Can I release a hanging load on cue? | Show the existing cut radius. |
 | Cage (`cage`) | Place a balloon inside. Tap or send power to open the hatch. Flip to release from below. | What changes if I turn the cage upside down? | Compare a balloon and a marble. |
-| Plunger (`plunger`) | Drop a ball or crate on the handle to press it. A resting load keeps power on. You can also tap it or wire a signal into it. | Can a falling crate press a switch? | Keep the cap travel easy to see. |
+| Plunger (`plunger`) | Drop a ball or crate on the handle to press it. A resting load keeps the signal on. You can also tap it or wire a signal into it. | Can a falling crate press a switch? | Keep the cap travel easy to see. |
 | Dynamite (`dynamite`) | Aim water at the top to stop a confetti countdown. | Will a wall protect the dominoes? | Compare two rows at the same distance. |
 | Remote TNT (`tnt`) | A signal or a nearby burst can start this confetti toy. | Can I trigger a burst from across the board? | Use the plunger as a remote. |
 | Candle (`candle`) | The flame pops balloons and bubbles. Water or an air jet puts it out until Reset. | Can I put it out without water? | **New** Blow across the wick and watch for a puff. |
@@ -186,8 +186,8 @@ We prioritised reactions that children can predict from the objects themselves a
 | Prism (`prism`) | White splits into red, green and blue. A single colour bends toward the base and stays the same colour. To get white back, invert a second prism of equal Strength and catch all three rays directly. | Can a second prism make white again? | Start with Back to white. |
 | Lens (`lens`) | Send a beam through the lens above or below centre. Raise Strength for a sharper turn, or choose Spread rays to bend outward. | Can light rays meet at one point? | Mark the point of closest approach. |
 | Beam splitter (`splitter`) | One beam keeps going straight. The second bounces like a mirror. Rotate the strip to aim the reflected beam. Set Reflected share to divide its intensity. | Can one beam power two toys? | Compare the branches on two solar panels. |
-| Colour sensor (`colorsensor`) | Choose red, green, blue or white in Properties. A matching beam powers the wire. Choose white to test a pair of inverted prisms. | Can I make only the green beam ring a bell? | Try a mismatched colour first. |
-| Solar panel (`solar`) | Aim any laser colour at this panel. Wire it to a device to supply power until something blocks the beam. | Can a shadow stop a motor? | Slide a crate across the beam. |
+| Colour sensor (`colorsensor`) | Choose red, green, blue or white in Properties. A matching beam sends a signal. Choose white to test a pair of inverted prisms. | Can I make only the green beam ring a bell? | Try a mismatched colour first. |
+| Solar panel (`solar`) | Aim a laser straight at the panel and wire it to a motor. Try a dimmer beam or tilt the panel. Does the motor slow down? | Can a shadow stop a motor? | Slide a crate across the beam. |
 | Black hole (`blackhole`) | Pulls loose parts into its center and swallows them until Reset. Add a white hole on the same channel to send toys back out. Adjust Strength in Properties. Resize to change the dotted reach. Unpin it to drift with wind. Stronger holes bend nearby lasers more. A beam hitting the core exits a matching white hole or is absorbed if none matches. | Will light bend before it disappears? | Compare grazing and central rays. |
 | White hole (`whitehole`) | Choose the same channel as a black hole. Captured toys and light emerge along the arrow. Rotate to aim and raise Strength to launch faster. Only the first matching outlet is used. | Where does the missing ball return? | Label the paired channel. |
 | Wormhole (`wormhole`) | Place two on one channel. Aim through the centre. Lasers keep their colour and direction. Moving toys keep their speed and spin. Add a third for a loop in placement order. Wire a switch to close one. | Can I make a shortcut for light and balls? | Rotate the exit to steer both. |
@@ -199,7 +199,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | RGB combiner (`combiner`) | Aim several beams into this mixer. Its right socket emits their combined colour. Rotate to steer the output. | Can two colours make yellow? | Try red and green before adding blue. |
 | Diffraction grating (`grating`) | Splits light into a centre ray and two spectra. Red spreads furthest. Adjust Separation to change the spacing. | Can I make two rainbows at once? | Change the gap between the spectra. |
 | Optical fibre (`fibre`) | Place two ends on one channel. Shine light into one centre. The partner sends it along its arrow. Rotate to aim and adjust Cable bend to shape the cord. | Can light travel around a corner? | Pair two ends on one channel. |
-| Light switch (`photocell`) | Wire this switch to a device. It turns on when the combined light reaching the lens meets the threshold. | How bright must a beam be to switch on a bulb? | Move the threshold across the light level. |
+| Light switch (`photocell`) | Connect this light switch and a battery to a bulb. The switch sends a signal when enough light reaches its lens. | How bright must a beam be to switch on a bulb? | Move the threshold across the light level. |
 | Glass block (`glassblock`) | Light bends as it crosses glass. Rotate the block for a sideways shift. A parallel pair of faces restores the direction. | Why does the beam come out sideways? | Compare straight and tilted entry. |
 | Polarising filter (`polarizer`) | The first polarising filter halves the light. A second one passes most at matching angles and blocks at 90° apart. Set Polarisation or rotate the housing. | Can I turn light off by rotating a filter? | Turn the second filter through a quarter turn. |
 | Flashlight (`flashlight`) | Shines a fan of rays. Adjust the cone, light colour, intensity and beam width. Wire a switch for on and off. | Can one lamp reach several solar panels? | Compare narrow and wide cones. |

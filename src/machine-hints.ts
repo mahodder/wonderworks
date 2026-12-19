@@ -1,4 +1,4 @@
-import { manualControl, defs } from "./registry.ts";
+import { electricLoad, manualControl, defs } from "./registry.ts";
 import { local } from "./builder.ts";
 import { balloonLift } from "./interactions.ts";
 import type { Run } from "./physics.ts";
@@ -161,6 +161,20 @@ function powerHint(r: Run): MachineHint | undefined {
   for (const [i, p] of r.parts.entries()) {
     if (r.gone.has(i)) continue;
     const k = p.kind;
+    if (electricLoad(k) && r.power.missingSupply(i))
+      return {
+        target: i,
+        title: "A signal needs power too",
+        advice:
+          "Keep the blue signal wire. Add a gold wire from a battery to this device.",
+      };
+    if (k === "fuse" && r.power.blown.has(i))
+      return {
+        target: i,
+        title: "Too much current",
+        advice:
+          "Try one fewer device after this fuse or add a resistor. Reset to replace the fuse.",
+      };
     if (k === "battery" && !r.power.charge[i]) {
       const button = r.circuit.sources[i].find(
         (j) =>
@@ -178,7 +192,7 @@ function powerHint(r: Run): MachineHint | undefined {
         target: i,
         title: "Battery empty",
         advice:
-          "Reset for a full battery. To recharge during Play, wire a spinning generator or a lit solar panel to it.",
+          "Wire a spinning generator or a lit solar panel to it. You can also raise Starting charge in Advanced.",
       };
     }
     if (!manualControl(k) || p.locked || p.frozen) continue;

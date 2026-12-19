@@ -10,6 +10,8 @@ See [contributing](docs/contributing.md) for commands and [release history](docs
 
 ## Electrical controls and charge
 
+Check **Under pressure** and **Two keys** with the battery alone, then complete the required signal path. In Creative wire a timer alone to a bulb, confirm the missing power hint and add a battery. The bulb should blink. Repeat in a custom lamp puzzle. Check a meter with zero, one and two bulbs for 0, 1 and 2 A. A 1.5 A fuse should open only with both bulbs. Check that a separate branch stays on. Test a dim beam on a solar motor and watch a capacitor discharge into one bulb, then two. Repeat with reduced motion.
+
 Run `node tests/electric.mjs`. Try Battery → Toggle → Button → Light bulb. Check that both controls must be closed. Remove the supply wire and check that the controls move but the bulb stays dark. Reset and try a battery, toggle and button each wired directly to one bulb. Use Connect parts on the toggle to route the battery through both controls. Test Undo. Compare one bulb with two. In Solar recharge check the empty hint, recharge while holding the button and try a replay. Verify that Reset starts full and the lab cell still starts empty.
 
 ## Cinematic replay and Sound Design 2.0

@@ -70,7 +70,7 @@ In My Creations choose Import file or code and open [Bounce and press](WonderWor
 
 Drop a tennis ball on a trampoline. Each bounce gets smaller until the ball rests. To keep launching it, open Properties and enable **Powered trampoline**. A lightning bolt marks powered pads. Older saved trampolines, Air circus and the Up and away puzzle keep the boost. Turn it off in an older creation to try passive bounces.
 
-Wire a **Plunger** to a light bulb. Drop a crate or ball on the red handle to push it down. The lamp stays on under load. The handle rises when the load leaves. Taps and wires still work.
+Wire a **Plunger** and a battery separately to a light bulb. Drop a crate or ball on the red handle to push it down. The lamp stays on under load. The handle rises when the load leaves. Taps and wires still work.
 
 Try slack rope on a winch, a heavy weight on a lift, a car on ice or a bucket dipped into water. A stalled spinner needs clearance. Older saves still open, but check timing-sensitive machines after the change. Paused copies restart the water fill and moving controls.
 
@@ -80,13 +80,15 @@ Try slack rope on a winch, a heavy weight on a lift, a car on ice or a bucket di
 
 Choose **Example Machines → Solar recharge → Play**. The bulb uses up the battery in five seconds. Hold the red button to connect the solar panel. Watch the percentage rise and the bulb come back on. Flip the green toggle off while charging. Does the battery fill faster?
 
-In Creative, place a Battery, a Toggle and a Light bulb. Use **Connect parts → Wire** twice. Start the first wire at the battery and end it at the toggle. Start the second at the toggle and end it at the bulb. Press Play and tap the toggle. Try a Button in place of the Toggle for power only while you press it.
+In Creative, place a Battery, a Toggle and a Light bulb. Use **Connect parts → Power wire** twice. Start the first wire at the battery and end it at the toggle. Start the second at the toggle and end it at the bulb. Press Play and tap the toggle. Try a Button in place of the Toggle for power only while you press it.
 
 A direct battery wire to the bulb keeps it on even when the switch is open. If the switch and battery both go to the bulb, select the switch and use **Connect parts → Route Battery → Toggle → Light bulb**. If a loose toggle and button both lead to the bulb, you can also choose **Route Battery → Toggle → Button → Light bulb**. Turn the toggle on and hold the button to light it. Undo restores the old wires.
 
-A Battery starts full. One bulb lasts 20 seconds by default. Two use the charge twice as fast. Open **Properties → Advanced** to change the time for one device. A spinning Generator, spinning Turbine or lit Solar panel can feed the battery. The smaller reserve in the Rechargeable battery starts empty. Both keep unused charge during a run. Reset restores the starting charge.
+A full battery runs one bulb for about 20 seconds. Two bulbs use the charge twice as fast. In **Properties → Advanced**, change the starting charge, time for one bulb or maximum current. Try limiting the battery to 1 A with two bulbs connected. What happens to their brightness? Reset restores the starting charge. A spinning generator, turbine or lit solar panel can recharge a battery. The smaller rechargeable cell starts empty.
 
-Older projects keep their parts and wires. A toggle or button that used to work by itself now needs a supply. Add a wire from a battery to the control. Saved designs store the battery setting and replay rebuilds the charge from the beginning.
+**Gold wires supply power. Blue wires send signals.** Connect a battery and a timer separately to the same bulb. The battery supplies the energy and the timer makes the bulb blink. Disconnect the battery. The timer keeps ticking, but the bulb stays dark. The same rule applies to sensors, gates and the Program board. To control a motor with a toggle, keep the toggle between the battery and motor.
+
+**Try a meter.** Wire Battery → Ammeter → Bulb. Read 1 A. Wire a second bulb to the same ammeter and look for 2 A. Try a 1.5 A fuse before both bulbs, then add a resistor and reset. A voltmeter can read the voltage anywhere along the path without using up the battery.
 
 ## Try the light and power labs
 
@@ -206,7 +208,7 @@ Original workshop paintings were generated for this project. Canvas renders the 
 
 Open Example Machines → Clockwork carnival to see a timer drive a motor, release a marble and switch on lights. For a hands-on lesson, open the question mark on the main menu and choose Try the wiring lesson.
 
-- Select a part and tap its cable icon. Choose Wire, Rope, Chain, Spring, Hinge, Rigid rod or Drive belt. Tap a green endpoint. Reopen the source menu to remove a link. Powered wires turn yellow.
+- Select a part and tap its cable icon. Choose Power wire, Signal wire, Rope, Chain, Spring, Hinge, Rigid rod or Drive belt. Tap a green endpoint. Reopen the source menu to remove a link. Gold wires brighten when live. Moving arrows show where current flows.
 - To make a swinging weight, pin a plank above a steel ball. Select the plank and add a rope to the ball. To make a pulley, start two ropes on the pulley and connect each to a different movable load.
 - To make a circuit, wire Battery → Toggle → Motor. Press Play and tap the toggle. Put gears against the motor rim to turn them. Buttons pass incoming power while held or briefly when struck.
 - Select Layers or Shift-click to select multiple parts. Tap more parts to change the selection. Group to move, rotate or duplicate them together. To reuse an assembly, press the disk in multi-select mode, name it, then open the tray's library button. Internal links come along.
@@ -246,7 +248,7 @@ The candle and laser pop bubbles and balloons, the mixer spins its paddle and th
 
 ## Living machines
 
-Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and a drive belt turn a generator. The generator powers a relay that delays the laser. Block the beam with a wall and try again.
+Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and a drive belt turn a generator. The generator triggers a relay that tells the battery-powered laser when to shine. Block the beam with a wall and try again.
 
 - For a curved domino run, place one domino and open **Properties → Build a domino run**. Set the total, spacing, direction and turn per copy. Review the preview and place the copies. One Undo removes the run. Other parts have **Arrange or repeat**. The grid button in Layers aligns and distributes selected pieces.
 - Turn Snap on to join angled rail ends. In Properties, check for overlaps or preview the first three seconds of a moving part. Gold dots show its path. Touch dragging shows a magnified detail at a fixed board scale.

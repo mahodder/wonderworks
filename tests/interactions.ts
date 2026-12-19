@@ -327,6 +327,7 @@ test("Plunger cap carries the load down, holds one signal, releases and replays"
       p(k, 500, 190),
       p("lamp", 700, 200),
       p("counter", 800, 300),
+      wired(p("battery", 920, 100), 2),
     ];
     const r = new Run(ps);
     const raised = r.bodies[0].parts[3].position.y;

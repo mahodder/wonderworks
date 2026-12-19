@@ -51,7 +51,7 @@ export function collectLights(
       colour = "#ffcb52";
     if (k === "lamp") {
       power = reduce
-        ? Number(!!run?.circuit.active[i])
+        ? (run?.power.level(i) ?? 0)
         : (run?.animation.get(i)?.level ?? 0);
       if (!power) continue;
       y = -0.145 * p.h;

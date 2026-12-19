@@ -24,6 +24,7 @@ type MotorState = {
 // Only a Run owns these readings. Never store transient stalls in a design.
 export class Motors {
   states = new Map<number, MotorState>();
+  drives = new Map<number, ReadonlyMap<number, number>>();
   held = new Map<M.Body, number>();
   constructor(parts: Part[]) {
     parts.forEach((p, i) => {

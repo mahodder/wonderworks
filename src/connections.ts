@@ -121,6 +121,7 @@ export function mechanics(
     for (const [i, f] of group.members) {
       const state = motors.states.get(i);
       if (state) state.train = group.members;
+      if (motorIds.has(i)) motors.drives.set(i, group.members);
       const drum = drums.get(i);
       if (drum) {
         standalone.delete(i);
@@ -190,7 +191,12 @@ export function mechanics(
     for (const [i, drum] of standalone) {
       drum.status = "";
       if (on[i]) {
-        const turn = drum.allowed((ps[i].strength ?? 1) / 20, ropeMap);
+        const turn = drum.allowed(
+          ((ps[i].strength ?? 1) *
+            (volts && sources?.[i]?.length ? Math.min(2, volts[i] / 10) : 1)) /
+            20,
+          ropeMap,
+        );
         drum.move(turn, ropeMap);
       }
     }
@@ -246,12 +252,7 @@ export function mechanics(
         )
           continue;
         const supply =
-          volts && sources?.[i]?.length
-            ? Math.min(
-                2,
-                sources[i].reduce((v, j) => Math.max(v, volts[j]), 0) / 10,
-              )
-            : 1;
+          volts && sources?.[i]?.length ? Math.min(2, volts[i] / 10) : 1;
         const goal = on[i]
           ? ((p.reverse ? -1 : 1) * 0.045 * (p.strength ?? 1) * supply) / f
           : 0;

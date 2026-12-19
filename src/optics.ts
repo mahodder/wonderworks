@@ -208,7 +208,9 @@ export function traceLaser(
       band: seed?.band ?? emitter.band ?? 0,
       ignore: -1,
       remaining: seed?.remaining ?? 3200,
-      energy: seed?.energy ?? (emitter.intensity ?? 1) * (torch ? 0.42 : 1),
+      energy:
+        seed?.energy ??
+        (emitter.intensity ?? 1) * (torch ? 0.42 : 1) * r.power.level(index),
     },
   ]);
   const rays: Ray[] = [];

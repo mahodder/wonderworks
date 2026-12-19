@@ -1,6 +1,8 @@
 import { starter, type Program } from "./program.ts";
 export type Part = {
   program?: Program;
+  initialCharge?: number;
+  currentLimit?: number;
   channel?: number;
   band?: number;
   intensity?: number;
@@ -414,6 +416,15 @@ export const sendsPower: string[] = [
 export const manualControl = (k: string) => k === "switch" || k === "button";
 export const generates = (k: string) => k === "generator" || k === "solar" || k === "turbine";
 export const batterySeconds = 20;
+export const carriesPower = (k: string) =>
+  k === "battery" || generates(k) || manualControl(k) || electrical.includes(k);
+const loads = new Set<string>([
+  "lamp", "speaker", "motor", "rotor", "mixer", "fan", "belt", "winch",
+  "electro", "tesla", "laser", "flashlight", "pump", "forcefield",
+] satisfies PartKey[]);
+export function electricLoad(k: string) {
+  return loads.has(k);
+}
 export const takesPower: string[] = [
   "switch",
   "button",

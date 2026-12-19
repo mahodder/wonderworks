@@ -41,6 +41,38 @@ try {
     );
   await page.context().setOffline(true);
   await page.goto(pathToFileURL("WonderWorks.html").href);
+  // Solve the two opening control puzzles through their real stock and links.
+  const place = async (kind, x, y) => {
+    await page.locator('[data-kind="' + kind + '"]:visible').tap();
+    await tap(x, y);
+  };
+  const connect = async (x, y) => {
+    await click("connections");
+    await click("link:wire");
+    await tap(x, y);
+  };
+  await click("puzzles");
+  await click("level:7");
+  await place("plate", 340, 410);
+  await connect(735, 180);
+  await place("battery", 760, 390);
+  await connect(735, 180);
+  await click("play");
+  await page.getByText("It works!").waitFor();
+  await click("puzzles");
+  await click("level:8");
+  await place("and", 465, 240);
+  await connect(800, 300);
+  await place("timer", 170, 380);
+  await connect(465, 240);
+  await place("battery", 170, 100);
+  await connect(465, 240);
+  await tap(170, 100);
+  await connect(800, 300);
+  await click("play");
+  await page.getByText("It works!").waitFor();
+  await click("close");
+  await click("home");
   await click("examples");
   await click("example:34");
   await click("play");
@@ -102,9 +134,13 @@ try {
   await click("props");
   await page.click("#advanced summary");
   await page.locator("#delay").fill("7");
+  await page.locator("#initialCharge").fill("65");
+  await page.locator("#currentLimit").fill("2.5");
   await shot("capacity");
   await click("apply");
   assert.equal((await draft())[0].delay, 7);
+  assert.equal((await draft())[0].initialCharge, 65);
+  assert.equal((await draft())[0].currentLimit, 2.5);
   await page.setViewportSize(chromebook);
   await click("save");
   await click("store");
@@ -167,7 +203,7 @@ try {
   await page.locator(".award").waitFor();
   assert.deepEqual(errors, []);
   console.log(
-    "Solar recharge, series wiring, undo, capacity, offline save, challenge and imported puzzle passed",
+    "Under pressure, Two keys, Solar recharge, series wiring, battery settings, challenge and imported puzzle passed",
   );
 } finally {
   await b.close();

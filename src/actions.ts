@@ -417,6 +417,7 @@ export class Actions {
           mixers.set(target, inputs);
         }
         if (q.kind === "blackhole") r.holes.lit.add(target);
+        if (q.kind === "solar") r.power.illuminate(r, ray);
         const sum = (totals.get(target) ?? 0) + energy;
         totals.set(target, sum);
         if (
@@ -447,6 +448,7 @@ export class Actions {
         3,
         inputs.reduce((v, a) => v + a.energy, 0) * 0.94,
       );
+      r.power.combine(r, i, inputs, energy);
       accept(
         traceLaser(r, r.bodies[i], heading(r.parts[i]), {
           band,

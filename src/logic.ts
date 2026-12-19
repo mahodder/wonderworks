@@ -28,7 +28,9 @@ export class Circuit {
       });
     });
     // A full battery already has a potential when the first button tap arrives.
-    this.active = parts.map((p) => p.kind === "battery");
+    this.active = parts.map(
+      (p) => p.kind === "battery" && p.initialCharge !== 0,
+    );
     parts.forEach((p, i) => {
       if (p.kind === "switch" && p.reverse) this.closed.add(i);
     });
@@ -172,7 +174,7 @@ export class Circuit {
           }
           return rings.has(i);
         case "speaker":
-          if (any && !prev[i]) sound("speaker", 1, p.x);
+          // The power pass sounds a speaker after checking its supply.
           return any;
         case "lamp":
         case "party":

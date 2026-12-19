@@ -72,6 +72,12 @@ export function decode(raw: string): Design {
       fixed: !!p.fixed,
     };
     if (defs[p.kind].round) q.h = q.w = Math.min(200, q.w);
+    if (q.kind === "battery") {
+      if (Number.isFinite(p.initialCharge))
+        q.initialCharge = clamp(p.initialCharge!, 0, 100);
+      if (Number.isFinite(p.currentLimit))
+        q.currentLimit = clamp(p.currentLimit!, 0.1, 10);
+    }
     if (q.kind === "controller")
       q.program = p.program === undefined ? starter() : readProgram(p.program);
     if (q.kind === "winch") {

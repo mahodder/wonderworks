@@ -46,6 +46,7 @@ test("The current follows the curved wire and restarts on each rising edge", () 
   const r = new Run([
     { ...p("timer", 100, 100), delay: 0.5, links: [{ type: "wire", to: 1 }] },
     p("lamp", 300, 100),
+    { ...p("battery", 300, 330), links: [{ type: "wire", to: 1 }] },
   ]);
   step(r, 75);
   assert.equal(r.animation.get(1)?.poweredAt, 61);

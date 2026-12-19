@@ -324,8 +324,6 @@ export class Run {
     const prev = this.circuit.active;
     this.actions.sample(this);
     this.circuit.tick(parts, this.gone, this.rings, this.sound);
-    // Circuit inputs and their voltages must come from the same tick.
-    const sourceVolts = this.power.volts;
     this.power.tick(this, prev);
     this.science.prepare(this);
     this.actions.step(this);
@@ -342,7 +340,7 @@ export class Run {
     this.mechanics(
       this.circuit.active,
       this.engine.gravity.y,
-      sourceVolts,
+      this.power.volts,
       this.circuit.sources,
     );
     this.fields.step(

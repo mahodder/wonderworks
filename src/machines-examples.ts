@@ -65,6 +65,7 @@ examples.push(
       p("bell", 700, 545),
       p("rotor", 395, 425),
       p("rubber", 355, 315),
+      wired(p("battery", 295, 80), 1, 2, 8, 9),
     ],
   },
   {
@@ -79,6 +80,7 @@ examples.push(
       p("bell", 675, 513),
       p("cat", 835, 555),
       p("plank", 700, 595, 0, 500),
+      wired(p("battery", 340, 252), 3),
     ],
   },
   {
@@ -147,6 +149,7 @@ examples.push({
     wired({ ...p("timer", 388, 465), delay: 0.45 }, 9, 10),
     p("drum", 555, 467),
     p("chimes", 708, 464),
+    wired(p("battery", 367, 110), 4),
   ],
 });
 examples.push({
@@ -167,6 +170,7 @@ examples.push({
     },
     p("wood", 760, 448),
     wired(p("latch", 559, 208), 3, 4, 7),
+    wired(p("battery", 564, 75), 3, 7),
   ],
 });
 examples.push({
@@ -202,6 +206,7 @@ examples.push({
     p("balloon", 827, 506),
     p("balloon", 624, 534),
     p("cannon", 405, 525, -31),
+    wired(p("battery", 590, 83), 4, 5),
   ],
 });
 examples.push({
@@ -214,7 +219,7 @@ examples.push({
     p("bell", 867, 235),
     p("lamp", 705, 480),
     wired({ ...p("switch", 266, 433), reverse: true }, 1),
-    wired(p("battery", 100, 433), 6),
+    wired(p("battery", 100, 433), 6, 5),
   ],
 });
 examples.push(
@@ -229,6 +234,7 @@ examples.push(
       wired(p("and", 831, 300), 6, 7),
       p("bell", 867, 157),
       p("lamp", 867, 443),
+      wired(p("battery", 901, 536), 7),
     ],
   },
   {
@@ -239,7 +245,7 @@ examples.push(
       wired(p("solar", 830, 135), 6),
       p("mirror", 400, 435, 45),
       p("lens", 596, 396),
-      wired(p("solar", 830, 389), 6),
+      wired(p("solar", 830, 389), 6, 8),
       wired(p("and", 830, 260), 7, 8),
       p("bell", 650, 260),
       p("forcefield", 230, 411, -10),
@@ -311,6 +317,7 @@ examples.push(
       wired({ ...p("colorsensor", 790, 284), band: 3 }, 4, 5),
       p("bell", 898, 173),
       p("lamp", 898, 395),
+      wired(p("battery", 780, 442), 5),
     ],
   },
 );
@@ -334,7 +341,7 @@ examples.push(
       ...[0, 1, 2].map((i) =>
         wired({ ...p("switch", 95 + i * 155, 95), reverse: true }, i),
       ),
-      wired(p("battery", 547, 95), 11, 12, 13),
+      wired(p("battery", 547, 95), 11, 12, 13, 8, 9),
     ],
   },
   {
@@ -349,6 +356,7 @@ examples.push(
       wired({ ...p("photocell", 314, 443), strength: 0.1 }, 7, 8),
       p("bell", 123, 441),
       p("lamp", 314, 296),
+      wired(p("battery", 168, 285), 8),
     ],
   },
   {
@@ -416,7 +424,7 @@ examples.push(
         p("beam", 468, 139 + i * 88, i % 2 ? 53 : -53, 108, 16),
       ),
       p("beam", 495, 50, 0, 605, 26),
-      wired(p("battery", 249, 458), 0, 6),
+      wired({ ...p("battery", 249, 458), delay: 30 }, 0, 6, 2, 9),
       p("beam", 602, 194, -55, 335, 22),
       p("platform", 745, 556, 0, 181, 28),
     ],
@@ -447,6 +455,7 @@ examples.push({
     p("fan", 620, 293, 90),
     p("plank", 805, 378, 0, 120),
     p("plank", 500, 580, 0, 950),
+    wired(p("battery", 283, 310), 1, 7),
   ],
 });
 
@@ -486,6 +495,7 @@ for (const x of [0, 500]) {
     p("platform", x + 258, 574, 0, 224, 26),
   );
 }
+hoists.push(wired(p("battery", 501, 469), 5, 12));
 examples.push({ title: "Heavy lifting", parts: hoists });
 
 export const candleExperiment = {
@@ -511,6 +521,7 @@ examples.push({
     p("plank", 640, 404, 0, 136),
     { ...p("bucket", 859, 466), fixed: true },
     p("platform", 138, 530, 0, 177, 28),
+    wired(p("battery", 411, 118), 3, 4),
   ],
 });
 
@@ -537,7 +548,7 @@ examples.push({
     p("forcefield", 470, 234, 90, 32, 18),
     wired(p("switch", 436, 477), 9),
     p("forcefield", 475, 294, 90, 32, 18),
-    wired(p("battery", 223, 462), 6, 8),
+    wired(p("battery", 223, 462), 6, 8, 5),
   ],
 });
 // The first Remote TNT fires from the plunger. The others wait for a nearby
@@ -558,7 +569,7 @@ examples.push(
       wired(p("bell", 842, 160), 10),
       p("lamp", 927, 280),
       wired(p("switch", 716, 497), 6, 7, 8),
-      wired(p("battery", 900, 497), 11),
+      wired(p("battery", 900, 497), 11, 10),
     ],
   },
   {
@@ -573,7 +584,7 @@ examples.push(
       p("platform", 475, 453, 0, 126, 28),
       { ...p("bucket", 636, 509, 0, 160, 115), fixed: true },
       p("platform", 345, 423, 0, 144, 18),
-      wired(p("battery", 100, 96), 5),
+      wired(p("battery", 100, 96), 5, 4),
     ],
   },
 );
@@ -614,6 +625,7 @@ examples.push({
     p("drum", 77, 269),
     p("chimes", 929, 269),
     p("platform", 500, 510, 0, 900, 46),
+    wired(p("battery", 500, 283), 4, 5),
   ],
 });
 export const signalExperiment = {
@@ -648,7 +660,7 @@ examples.push({
     wired(p("button", 180, 300, 0, 118, 82), 0),
     p("lamp", 780, 155, 0, 90, 117),
     p("drum", 780, 425, 0, 168, 120),
-    wired(p("battery", 180, 133), 1),
+    wired(p("battery", 180, 133), 1, 2),
   ],
 });
 export const quackRemix = {

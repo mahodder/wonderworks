@@ -232,10 +232,26 @@ export function controls(p: Part) {
     (p.kind === "battery"
       ? slider(
           "delay",
-          "Seconds for one device",
+          "Seconds for one bulb",
           p.delay ?? batterySeconds,
           0.1,
           30,
+          0.1,
+        ) +
+        slider(
+          "initialCharge",
+          "Starting charge (%)",
+          p.initialCharge ?? 100,
+          0,
+          100,
+          1,
+        ) +
+        slider(
+          "currentLimit",
+          "Maximum current (A)",
+          p.currentLimit ?? 5,
+          0.1,
+          10,
           0.1,
         )
       : "") +
@@ -271,6 +287,8 @@ export function update(p: Part) {
   const input = (key: string) =>
     document.getElementById(key) as HTMLInputElement;
   for (const k of [
+    "initialCharge",
+    "currentLimit",
     "intensity",
     "beamWidth",
     "split",

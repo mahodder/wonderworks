@@ -18,9 +18,9 @@ const answers: Part[][] = [
   [p("plank", 245, 210, 45), p("plank", 755, 210, -45)],
   [wired(p("battery", 240, 245), 0)],
   [p("plank", 260, 190, 35)],
-  [wired(p("plate", 335, 410), 0)],
+  [wired(p("plate", 335, 410), 0), wired(p("battery", 760, 390), 0)],
   [
-    wired(p("battery", 170, 100), 3),
+    wired(p("battery", 170, 100), 3, 0),
     wired(p("timer", 170, 380), 3),
     wired(p("and", 465, 240), 0),
   ],

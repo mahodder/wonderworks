@@ -86,6 +86,21 @@
       "h": 52,
       "a": 0,
       "fixed": true
+    },
+    {
+      "kind": "battery",
+      "x": 335,
+      "y": 439,
+      "w": 54,
+      "h": 78,
+      "a": 0,
+      "fixed": true,
+      "links": [
+        {
+          "to": 6,
+          "type": "wire"
+        }
+      ]
     }
   ]
 }
