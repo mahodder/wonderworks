@@ -104,7 +104,7 @@ In **Science**, place two wormholes with matching channel numbers. Aim a laser a
 
 Tap the robot on the main menu to light its antenna. In a build, choose **Settings → Workshop** to change the scenery. Press **Play** and see if you can spot a clockwork firefly, a passing satellite or a tiny airship. Press **Pause** for a closer look.
 
-Creative automatically fits the view when you open a machine, rotate a tablet, resize the window or hide the tray. A new blank board can change shape with the tray open until you start building. After that, the walls, floor and parts stay in place. A wide machine on a tall screen can leave space above and below it. To change the actual boundaries, choose **Settings → Resize walls to fit**. Move any parts that would fall outside the new walls first. Undo restores the previous boundaries.
+Every gameplay mode automatically fits the view when you open a machine or puzzle, rotate a tablet, resize the window or hide the tray. A new blank board can change shape with the tray open until you start building. After that, the walls, floor and parts stay in place. A wide machine on a tall screen can leave space above and below it. To change the actual boundaries in Creative, choose **Settings → Resize walls to fit**. Move any parts that would fall outside the new walls first. Undo restores the previous boundaries.
 
 During Pause, use **×** on the time slider to hide it. The **Show timeline** clock in the header brings it back. Each local player keeps their preference.
 

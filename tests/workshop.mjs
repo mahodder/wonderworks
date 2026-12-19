@@ -1,4 +1,4 @@
-import { tablet } from "./viewports.mjs";
+import { checkFit, tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -44,6 +44,8 @@ try {
   await page.fill("[data-stock=marble]", "1");
   await click("savePuzzle");
   assert.equal((await state()).saves[0].puzzle.stock.marble, 1);
+  const puzzleFrame = (await state()).saves[0].frame;
+  await checkFit(page, puzzleFrame);
   await click("home");
   await click("saves");
   await click("manage:0");
@@ -64,6 +66,10 @@ try {
   await click("import");
   await page.fill("textarea", code);
   await click("receive");
+  await page.setViewportSize(tablet);
+  await checkFit(page, puzzleFrame);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await checkFit(page, puzzleFrame);
   assert.equal(await page.locator("[data-kind]").count(), 2);
   await click("home");
   await click("examples");

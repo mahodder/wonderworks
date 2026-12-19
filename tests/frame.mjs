@@ -1,4 +1,4 @@
-import { tablet, tabletWide, chromebook } from "./viewports.mjs";
+import { checkFit, tablet, tabletWide, chromebook } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -69,20 +69,7 @@ try {
   assert.equal(edges.length, 2);
   assert(edges[0].x < 23 && edges[1].x > 977);
   const checkSaved = async (expected, ratio) => {
-    await page.waitForFunction((ratio) => {
-      const wood = document.querySelector("#scenery").getBoundingClientRect();
-      const box = document
-        .querySelector("#field canvas")
-        .getBoundingClientRect();
-      const w = (wood.width * 3226) / 3840,
-        h = (wood.height * 2000) / 2160;
-      return (
-        Math.abs(w / h - ratio) < 0.002 &&
-        Math.abs(
-          w - Math.min(box.width * 0.96, ((box.height * 2000) / 2160) * ratio),
-        ) < 1.5
-      );
-    }, ratio);
+    await checkFit(page, ratio);
     assert.deepEqual(await draft(), expected);
   };
   const placed = await draft();
@@ -155,6 +142,30 @@ try {
   await shot("hidden");
   await click("timeline");
   assert(await page.locator("#seek").isVisible());
+  await click("reset");
+  await click("home");
+  for (const [menu, entry] of [
+    ["puzzles", "level:0"],
+    ["puzzles", "level:69"],
+    ["challenges", "challenge:0"],
+    ["book", "discover:prism"],
+  ]) {
+    await click(menu);
+    await click(entry);
+    for (const viewport of [tablet, tabletWide, chromebook]) {
+      await page.setViewportSize(viewport);
+      await checkFit(page, 1000 / 600);
+    }
+    await click("play");
+    await checkFit(page, 1000 / 600);
+    await click("play");
+    await page.setViewportSize(tablet);
+    await checkFit(page, 1000 / 600);
+    await click("reset");
+    await checkFit(page, 1000 / 600);
+    await click("home");
+    console.log(entry, "fits in edit, play, pause and reset");
+  }
   assert.deepEqual(errors, []);
   console.log("Placement, frame, undo, timeline, step and tablet passed");
 } finally {

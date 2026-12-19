@@ -25,23 +25,15 @@ export function miniView(portrait = false, scale = 1, frame?: number) {
 // Scale the whole painted frame with the physics surface. During Play the
 // tray's height becomes available, so crop the outer shelves before adding
 // any surround. Keep both brass rails visible and one uniform world scale.
-export function boardLayout(
-  w: number,
-  h: number,
-  W: number,
-  H: number,
-  fitted: boolean,
-) {
-  // Keep the original camera for fixed puzzles and challenges.
-  const availableWidth = w * (fitted ? 0.96 : 0.86);
-  const availableHeight = h * (fitted ? usableHeight : 0.89);
-  const z = Math.min(availableWidth / W, availableHeight / H);
-  const innerWidth = fitted ? W * z : availableWidth;
-  const innerHeight = fitted ? H * z : availableHeight;
+export function boardLayout(w: number, h: number, W: number, H: number) {
+  // Fit every mode to its existing world, including fixed puzzle layouts.
+  const z = Math.min((w * 0.96) / W, (h * usableHeight) / H);
+  const innerWidth = W * z;
+  const innerHeight = H * z;
   return {
     z,
-    width: fitted ? innerWidth / usableWidth : w,
-    height: fitted ? innerHeight / usableHeight : h,
+    width: innerWidth / usableWidth,
+    height: innerHeight / usableHeight,
     innerWidth,
     innerHeight,
   };

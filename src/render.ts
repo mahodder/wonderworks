@@ -52,7 +52,6 @@ export function draw(
   grid: number,
   { width: W, height: H }: { width: number; height: number },
   ghost?: Part,
-  fitted = false,
   hintTarget?: number,
 ) {
   const now = performance.now();
@@ -68,12 +67,11 @@ export function draw(
     canvas.width = Math.round(w * d);
     canvas.height = Math.round(h * d);
   }
-  const layout = boardLayout(w, h, W, H, fitted);
+  const layout = boardLayout(w, h, W, H);
   const sw = layout.width + "px",
     sh = layout.height + "px";
   if (scenery.style.width !== sw) scenery.style.width = sw;
   if (scenery.style.height !== sh) scenery.style.height = sh;
-  scenery.classList.toggle("fitted", fitted);
   const z = (view.z = layout.z * view.zoom);
   const u = Math.max(0, (W * z - layout.innerWidth) / 2),
     v = Math.max(0, (H * z - layout.innerHeight) / 2);

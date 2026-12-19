@@ -66,7 +66,7 @@ test("The painted rails meet the usable bounds with the tray open, collapsed and
     const frame = frameRatio(width, height);
     const world = dimensions(false, 1, frame);
     for (const h of [height, height + 106]) {
-      const layout = boardLayout(width, h, world.width, world.height, true);
+      const layout = boardLayout(width, h, world.width, world.height);
       assert(
         Math.abs(layout.width * usableWidth - world.width * layout.z) < 0.01,
       );
@@ -80,7 +80,7 @@ test("The painted rails meet the usable bounds with the tray open, collapsed and
   }
 });
 
-test("Creative fits both legacy and saved boards without changing their dimensions", () => {
+test("The shared camera fits fixed, legacy and saved boards without changing their dimensions", () => {
   for (const frame of [undefined, 0.4, 0.68, 1, 1.5, 2.5]) {
     for (const scale of [1, 1.5, 2]) {
       const world = dimensions(false, scale, frame);
@@ -90,7 +90,7 @@ test("Creative fits both legacy and saved boards without changing their dimensio
         [1366, 600],
         [1600, 920],
       ]) {
-        const layout = boardLayout(w, h, world.width, world.height, true);
+        const layout = boardLayout(w, h, world.width, world.height);
         assert(
           Math.abs(
             (layout.width * (3840 - 614)) / 3840 - world.width * layout.z,

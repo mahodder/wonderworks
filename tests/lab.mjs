@@ -1,4 +1,4 @@
-import { tablet } from "./viewports.mjs";
+import { creativeScale, tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
@@ -49,7 +49,7 @@ try {
   await page.click("[data-kind=filter]");
   const put = async (x, y) => {
     const b = await page.locator("canvas").boundingBox(),
-      z = Math.min((b.width * 0.86) / 1000, (b.height * 0.89) / 600);
+      z = creativeScale(b);
     await page.mouse.click(
       b.x + b.width / 2 + (x - 500) * z,
       b.y + b.height / 2 + (y - 300) * z,

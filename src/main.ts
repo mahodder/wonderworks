@@ -2258,8 +2258,6 @@ function frame(now: number) {
         data.grid,
         editor.board,
         editor.ghost,
-        !!design.frame ||
-          (design.level === -1 && design.challenge === undefined),
         guide.target,
       );
       audioView(view.x, view.z, canvas.clientWidth);

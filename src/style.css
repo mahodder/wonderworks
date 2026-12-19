@@ -774,10 +774,6 @@ input[type="checkbox"] {
   .choice {
     font-size: min(2.18em, 6vw);
   }
-  #scenery:not(.fitted) {
-    background-size: auto 100%;
-    background-position: center;
-  }
   #hint {
     top: 9%;
   }
@@ -798,11 +794,6 @@ input[type="checkbox"] {
   .help {
     height: 39px;
     width: 39px;
-  }
-}
-@media (max-width: 460px) {
-  #scenery:not(.fitted) {
-    background-size: auto 100%;
   }
 }
 @media (max-width: 460px) {

@@ -1,7 +1,13 @@
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-import { tablet, tabletWide, desktop, chromebook } from "./viewports.mjs";
+import {
+  creativeScale,
+  tablet,
+  tabletWide,
+  desktop,
+  chromebook,
+} from "./viewports.mjs";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const p = await browser.newPage({ viewport: desktop, hasTouch: true });
@@ -53,9 +59,7 @@ try {
   await p.tap("[data-kind=filter]");
   const box = await p.locator("#field canvas").boundingBox();
   await p.touchscreen.tap(
-    box.x +
-      box.width / 2 +
-      10 * Math.min((box.width * 0.86) / 1000, (box.height * 0.89) / 600),
+    box.x + box.width / 2 + 10 * creativeScale(box),
     box.y + box.height / 2,
   );
   await click("play");

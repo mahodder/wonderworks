@@ -1,4 +1,5 @@
 import {
+  creativeScale,
   tablet,
   largeTablet,
   largeTabletWide,
@@ -191,10 +192,7 @@ try {
   await click("connections");
   await click("link:wire");
   const rect = await page.locator("canvas").boundingBox();
-  const scale = Math.min(
-    (rect.width * 0.86) / 1000,
-    (rect.height * 0.89) / 600,
-  );
+  const scale = creativeScale(rect);
   await page.mouse.click(
     rect.x + rect.width / 2 + 220 * scale,
     rect.y + rect.height / 2 - 40 * scale,
