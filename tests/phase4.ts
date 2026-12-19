@@ -74,6 +74,7 @@ test("impact switch and timed musical pulse light lamps", () => {
       wired(p(k, 500, 430), 1),
       p("lamp", 200, 100),
       p("marble", 500, 150),
+      ...(k === "drum" ? [] : [wired(p("battery", 810, 430), 0)]),
     ]);
     let lit = false;
     for (let i = 0; i < 200; i++) {

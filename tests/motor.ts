@@ -1,4 +1,5 @@
 import test from "node:test";
+import { wired } from "../src/levels.ts";
 import assert from "node:assert/strict";
 import { part as p, type Part } from "../src/registry.ts";
 import { Run } from "../src/physics.ts";
@@ -16,7 +17,12 @@ function switched(stopMode: Part["stopMode"]) {
   motor.links = [{ type: "drive", belt: "crossed", to: 1 }];
   const toggle = p("switch", 100, 200);
   toggle.links = [{ type: "wire", to: 0 }];
-  const r = new Run([motor, p("flywheel", 560, 200), toggle]);
+  const r = new Run([
+    motor,
+    p("flywheel", 560, 200),
+    toggle,
+    wired(p("battery", 98, 425), 2),
+  ]);
   r.circuit.toggles.add(2);
   advance(r, 240);
   assert(r.bodies[1].angularVelocity < -0.02);
@@ -79,7 +85,10 @@ test("A passive motor can freewheel or lock a powered partner", () => {
     a.links = [{ type: "drive", to: 1 }];
     b.stopMode = mode;
     toggle.links = [{ type: "wire", to: 1 }];
-    const r = advance(new Run([a, b, toggle]), 80);
+    const r = advance(
+      new Run([a, b, toggle, wired(p("battery", 98, 425), 2)]),
+      80,
+    );
     assert.equal(r.motors.states.get(0)?.warning, mode === "lock");
     assert.equal(r.bodies[0].angularVelocity > 0, mode === "coast");
     assert.equal(r.motors.states.get(1)?.warning, false);
@@ -92,7 +101,12 @@ test("A jam and a reverse ratchet warn immediately, with a low hum only while po
     toggle.links = [{ type: "wire", to: 0 }];
     m.links = [{ type: "drive", to: 1, belt: "open" }];
     m.reverse = true;
-    const r = new Run([m, p(kind, kind === "gear" ? 389 : 600, 200), toggle]);
+    const r = new Run([
+      m,
+      p(kind, kind === "gear" ? 389 : 600, 200),
+      toggle,
+      wired(p("battery", 98, 425), 2),
+    ]);
     r.circuit.toggles.add(2);
     advance(r, 3);
     assert.equal(

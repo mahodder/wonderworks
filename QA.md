@@ -8,6 +8,10 @@ See [contributing](docs/contributing.md) for commands and [release history](docs
 4. For rendering changes run Safari, performance and relevant feature scripts. Check chapter jumps, the goal banner, star targets and a new challenge best. Replay a completed puzzle with fewer stars and confirm the higher score survives. Check all ten environments in both builds. Measure dense scenes separately from other browser tests. See the [dense benchmark comparison](docs/history/dense-performance.md) for timings and test conditions.
 5. Run unzip -t on both ZIPs. Verify index.html at web root, standalone assets and credits, and source inclusion of navigate.mjs and both TypeScript configurations. Exclude node_modules. Test an installation after the first online load where supported.
 
+## Electrical controls and charge
+
+Run `node tests/electric.mjs`. Try Battery → Toggle → Button → Light bulb. Check that both controls must be closed. Remove the supply wire and check that the controls move but the bulb stays dark. Reset and try a battery, toggle and button each wired directly to one bulb. Use Connect parts on the toggle to route the battery through both controls. Test Undo. Compare one bulb with two. In Solar recharge check the empty hint, recharge while holding the button and try a replay. Verify that Reset starts full and the lab cell still starts empty.
+
 ## Cinematic replay and Sound Design 2.0
 
 Run `node tests/cinema.mjs` and `node tests/showcase.mjs` after building. Watch Crate cascade through the clapperboard. Toggle the camera and slow motion independently, hide and restore the controls, then exit. Check the original tick and the puzzle result. Save a short clip and check the background, game mix and absence of controls. Verify that the timeline clip remains silent.

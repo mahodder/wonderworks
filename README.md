@@ -14,7 +14,7 @@ In **One-tap band**, press **Play** and tap the red button once. Two beats flash
 
 To build your own machine, wire **Power → Program board** to a Wind-up bot on a platform. The starter walks both ways. Select the board and tap **Program** to choose up to eight steps. Go and Back send power. Back reverses a directly wired bot, car or train. Wait switches power off and the bot may coast. Turn off **Repeat** to finish after one pass. Open **Advanced** to change the order or set times in tenths of a second.
 
-For **Until signal**, wire a button or sensor into the board. If the board keeps waiting, release the button and tap again, or move the sensor so the bot can leave its view and come back. The steps travel with saved and shared machines.
+For **Until signal**, wire a sensor into the board or use Battery → Button → Program board. If the board keeps waiting, release the button and tap again, or move the sensor so the bot can leave its view and come back. The steps travel with saved and shared machines.
 
 ## Play and discovery
 
@@ -46,7 +46,7 @@ Open **Example Machines → Construction crane → Play**. The crate rises until
 
 To build your own, connect a **Drive belt** from a Motor to a Winch. Start a **Rope** at the Winch and tap a movable load below. In Winch Properties set **Spool diameter**, **Shortest rope** and **Longest rope**. A wider spool lifts faster. If you see **Overload**, shrink the spool, increase motor torque or use a reduction gear. Reverse the motor or cross the belt to lower the load.
 
-Wire a toggle to the motor to compare Brake, Coast and Lock. Coast allows a suspended load to pull rope back out. A separate toggle wired to the winch can hold the entire drive. Without a belt, the winch uses its built-in drive.
+Wire a battery through a toggle to the motor to compare Brake, Coast and Lock. Coast allows a suspended load to pull rope back out. A second toggle fed by the same battery and wired to the winch can hold the entire drive. Without a belt, the winch uses its built-in drive.
 
 ## Try the motor
 
@@ -56,7 +56,7 @@ Wire a toggle to the motor to compare Brake, Coast and Lock. Coast allows a susp
 
 ### Stop a motor
 
-Wire a Toggle to a Motor and connect a Drive belt to a Flywheel. Open the Motor’s **Properties → Power off**. Press Play and tap the toggle twice, allowing time for the wheel to spin up between taps.
+Wire Battery → Toggle → Motor and connect a Drive belt to a Flywheel. Open the Motor’s **Properties → Power off**. Press Play and tap the toggle twice, allowing time for the wheel to spin up between taps.
 
 - **Coast** lets the flywheel keep spinning or another motor turn the shaft.
 - **Brake** slows the drive using motor torque. Try a low torque with a large flywheel for a longer stop. This is the default.
@@ -75,6 +75,18 @@ Wire a **Plunger** to a light bulb. Drop a crate or ball on the red handle to pu
 Try slack rope on a winch, a heavy weight on a lift, a car on ice or a bucket dipped into water. A stalled spinner needs clearance. Older saves still open, but check timing-sensitive machines after the change. Paused copies restart the water fill and moving controls.
 
 [How parts interact](docs/interactions.md) covers every part family, shared rules and how to test new items. The [interaction audit](docs/interaction-audit.md) records a question and an experiment for each part.
+
+## Switch a bulb and recharge a battery
+
+Choose **Example Machines → Solar recharge → Play**. The bulb uses up the battery in five seconds. Hold the red button to connect the solar panel. Watch the percentage rise and the bulb come back on. Flip the green toggle off while charging. Does the battery fill faster?
+
+In Creative, place a Battery, a Toggle and a Light bulb. Use **Connect parts → Wire** twice. Start the first wire at the battery and end it at the toggle. Start the second at the toggle and end it at the bulb. Press Play and tap the toggle. Try a Button in place of the Toggle for power only while you press it.
+
+A direct battery wire to the bulb keeps it on even when the switch is open. If the switch and battery both go to the bulb, select the switch and use **Connect parts → Route Battery → Toggle → Light bulb**. If a loose toggle and button both lead to the bulb, you can also choose **Route Battery → Toggle → Button → Light bulb**. Turn the toggle on and hold the button to light it. Undo restores the old wires.
+
+A Battery starts full. One bulb lasts 20 seconds by default. Two use the charge twice as fast. Open **Properties → Advanced** to change the time for one device. A spinning Generator, spinning Turbine or lit Solar panel can feed the battery. The smaller reserve in the Rechargeable battery starts empty. Both keep unused charge during a run. Reset restores the starting charge.
+
+Older projects keep their parts and wires. A toggle or button that used to work by itself now needs a supply. Add a wire from a battery to the control. Saved designs store the battery setting and replay rebuilds the charge from the beginning.
 
 ## Try the light and power labs
 
@@ -122,11 +134,11 @@ Find all 21 Science parts together, including Black hole. Laser is under Action.
 
 Open **Example Machines → Cosmic cleanup** and press Play. The train rings a bell to start a conveyor, a pump and the black hole. Tap the cannon to send a foam ball after the cargo. Reset restores the original machine.
 
-In Creative Workshop choose **Science → Black hole**. Select the hole and open **Properties → Strength ×** to change the pull from 0.1× to 4×. Drag the size handle or change Diameter to adjust the dotted circle showing its reach. Press Apply after editing Properties. The hole starts on Play unless you wire a control to it. Try a Toggle for manual control. Loose parts vanish when their centers reach the core. Fixed scenery, mounted wheels and effect zones stay in place.
+In Creative Workshop choose **Science → Black hole**. Select the hole and open **Properties → Strength ×** to change the pull from 0.1× to 4×. Drag the size handle or change Diameter to adjust the dotted circle showing its reach. Press Apply after editing Properties. The hole starts on Play unless you wire a control to it. Try a battery feeding a Toggle for manual control. Loose parts vanish when their centers reach the core. Fixed scenery, mounted wheels and effect zones stay in place.
 
 Uncheck **Fixed in place** to let the black hole drift. It ignores ordinary gravity and stops at the board edges. Try blowing it sideways with a wind tunnel.
 
-For a light trap, line up a laser, an unpaired black hole and a laser eye. Wire a Toggle to the black hole. When you switch it on, the core absorbs the beam and the eye goes dark. Switch it off and the beam passes through again.
+For a light trap, line up a laser, an unpaired black hole and a laser eye. Wire Battery → Toggle → Black hole. When you switch it on, the core absorbs the beam and the eye goes dark. Switch it off and the beam passes through again.
 
 ### Bend a laser
 
@@ -196,7 +208,7 @@ Open Example Machines → Clockwork carnival to see a timer drive a motor, relea
 
 - Select a part and tap its cable icon. Choose Wire, Rope, Chain, Spring, Hinge, Rigid rod or Drive belt. Tap a green endpoint. Reopen the source menu to remove a link. Powered wires turn yellow.
 - To make a swinging weight, pin a plank above a steel ball. Select the plank and add a rope to the ball. To make a pulley, start two ropes on the pulley and connect each to a different movable load.
-- To make a circuit, wire a toggle to a motor. Press Play and tap the toggle. Put gears against the motor rim to turn them. Buttons send power only while held.
+- To make a circuit, wire Battery → Toggle → Motor. Press Play and tap the toggle. Put gears against the motor rim to turn them. Buttons pass incoming power while held or briefly when struck.
 - Select Layers or Shift-click to select multiple parts. Tap more parts to change the selection. Group to move, rotate or duplicate them together. To reuse an assembly, press the disk in multi-select mode, name it, then open the tray's library button. Internal links come along.
 - Select a part and open Properties for numeric angles, dimensions, weight, friction, bounce, paint, lock and additional machine settings. The square bracket keys cycle through editable parts. Hold Shift with a bracket to add the next or previous part to the selection. Activating a tray button from the keyboard places the part in the center.
 - During a run, Replay starts over and reproduces recorded button and toggle events. In Creative Workshop, pause and press the pencil to edit a copy of the current arrangement. Save this copy if you want to keep it. Reset restores the pre-run original. Play from the copy preserves the captured linear and angular velocities. Select Start at rest in Properties to remove motion for a part. Circuit state, elapsed timers and emitted droplets restart.
@@ -224,7 +236,7 @@ WonderWorks works locally. You choose how to pass on the file or code. A remix i
 
 Open **Example Machines → Balloon breakout** and press Play. One timer cuts the rope, the other opens the cage and the balloon rings the bell. Tap the star plunger during Play to launch the rocket and scatter confetti. Reset restores the whole machine.
 
-In Creative Workshop, open the magnifier and choose **Action**. Connect a balloon by rope to a fixed part below it. Move the scissors until the ring turns green, then tap them during Play or connect a wire from a switch. Flip a cage to release a load through its floor.
+In Creative Workshop, open the magnifier and choose **Action**. Connect a balloon by rope to a fixed part below it. Move the scissors until the ring turns green, then tap them during Play or wire Battery → Toggle → Scissors. Flip a cage to release a load through its floor.
 
 Tap the boxing glove, toy cannon or popgun during Play, or send them wire pulses. The glove retracts automatically. The cannon and popgun make temporary bouncing toys. Search for “revolver” to find the popgun. Dynamite has a countdown in Properties. Remote TNT waits for a wire signal from a plunger or another source. Both produce a confetti burst.
 

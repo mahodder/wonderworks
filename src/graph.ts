@@ -1,5 +1,8 @@
 import {
   drives,
+  generates,
+  electrical,
+  manualControl,
   sendsPower,
   takesPower,
   type Part,
@@ -11,6 +14,14 @@ export function possible(p: Part, q: Part, type: LinkType) {
   if (p.kind === "pulley" && type === "rope")
     return !q.fixed || q.kind === "pulley";
   if (type === "chain" || type === "rope") return true;
+  if (type === "wire" && q.kind === "battery")
+    return (
+      generates(p.kind) ||
+      manualControl(p.kind) ||
+      (electrical.includes(p.kind) &&
+        p.kind !== "cell" &&
+        p.kind !== "capacitor")
+    );
   if (type === "wire")
     return sendsPower.includes(p.kind) && takesPower.includes(q.kind);
   if (type === "drive")
@@ -56,6 +67,74 @@ export function pairOptions(ps: Part[], ids: number[]) {
     }
   }
   return links;
+}
+// A direct feed in parallel will keep the device on. Offer an explicit,
+// undoable change instead of silently moving the player's existing wires.
+export function routesThrough(ps: Part[], control: number) {
+  const q = ps[control];
+  if (!q || !manualControl(q.kind) || q.locked || q.frozen) return [];
+  const targets = new Set(
+    q.links?.filter((l) => l.type === "wire").map((l) => l.to),
+  );
+  const options: { supply: number; target: number; second?: number }[] = [];
+  // Offer a two-control route only for an unambiguous pair of loose controls.
+  // Leave any existing input paths and branched outputs alone.
+  const incoming = new Set(
+    ps.flatMap((p) =>
+      (p.links ?? []).filter((l) => l.type === "wire").map((l) => l.to),
+    ),
+  );
+  const loose = (p: Part, i: number) =>
+    manualControl(p.kind) &&
+    !incoming.has(i) &&
+    !p.locked &&
+    !p.frozen &&
+    p.links?.filter((l) => l.type === "wire").length === 1;
+  const others = loose(q, control)
+    ? ps.flatMap((p, i) =>
+        i !== control &&
+        loose(p, i) &&
+        p.links?.some((l) => l.type === "wire" && targets.has(l.to))
+          ? [i]
+          : [],
+      )
+    : [];
+  for (const [supply, p] of ps.entries()) {
+    if (
+      p.locked ||
+      p.frozen ||
+      (p.kind !== "battery" && p.kind !== "cell" && !generates(p.kind))
+    )
+      continue;
+    for (const l of p.links ?? []) {
+      if (
+        l.type !== "wire" ||
+        !targets.has(l.to) ||
+        !ps[l.to] ||
+        manualControl(ps[l.to].kind)
+      )
+        continue;
+      options.push({ supply, target: l.to });
+      if (others.length === 1)
+        options.push({ supply, target: l.to, second: others[0] });
+    }
+  }
+  return options;
+}
+export function routeThrough(ps: Part[], control: number, option: number) {
+  const route = routesThrough(ps, control)[option];
+  if (!route) return false;
+  const p = ps[route.supply];
+  p.links = p.links!.filter((l) => l.type !== "wire" || l.to !== route.target);
+  if (!p.links.some((l) => l.type === "wire" && l.to === control))
+    p.links.push({ type: "wire", to: control });
+  if (route.second !== undefined) {
+    const wire = ps[control].links!.find(
+      (l) => l.type === "wire" && l.to === route.target,
+    )!;
+    wire.to = route.second;
+  }
+  return true;
 }
 // Preserve only internal endpoints when copying a subset or removing parts.
 export function subset(ps: Part[], ids: number[], offset = 0) {

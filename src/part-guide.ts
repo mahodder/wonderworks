@@ -1,4 +1,10 @@
-import { defs, sendsPower, takesPower, drives } from "./registry.ts";
+import {
+  manualControl,
+  defs,
+  sendsPower,
+  takesPower,
+  drives,
+} from "./registry.ts";
 import { interactions } from "./examples.ts";
 import { tips } from "./guidance.ts";
 import { icon } from "./icons.ts";
@@ -33,6 +39,7 @@ export function partGuide(
  <div class="guideHero"><img src="${images[current]}" alt="">
  <div><strong>${d.group}</strong>${links.map((s) => "<span>" + s + "</span>").join("")}</div></div>
  <h3>How to use it</h3><p>${tips[current]}</p>
+ ${!manualControl(current) && interactions[current].some(([k]) => manualControl(k)) ? "<p>Using a toggle or button? Wire a battery to it first.</p>" : ""}
  <h3>Try it with</h3>
  ${interactions[current]
    .map(

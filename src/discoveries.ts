@@ -29,12 +29,13 @@ export const discoveries: Discovery[] = [
     title: "Distant chime",
     goal: "Ring the bell with a wire.",
     hint: "Select the toggle, choose Connect parts, pick Wire and tap the bell. Or wire the pressure plate and let the crate do it.",
-    why: "A wire carries a signal from one part to another. A switch or a weight can start it.",
+    why: "A wire carries a signal from one part to another. The toggle passes battery power. A falling weight can also trigger a plate.",
     start: () => [
       part("switch", 180, 230),
       part("bell", 794, 285),
       part("plate", 420, 479),
       part("crate", 420, 146),
+      wired(part("battery", 180, 406), 0),
     ],
     solved: (r) => r.circuit.wiredBells.size > 0,
   },
@@ -59,7 +60,8 @@ export const discoveries: Discovery[] = [
       const ps = copy(rainbowExperiment.index);
       ps[6].reverse = true;
       // Power the laser and the barrier on the same circuit tick.
-      ps.push(wired(part("battery", 84, 408), 0));
+      ps[10].links!.push({ type: "wire", to: ps.length });
+      ps.push(wired(part("voltmeter", 84, 408), 0));
       return ps;
     },
     solved: (r) =>

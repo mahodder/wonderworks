@@ -78,6 +78,7 @@ test("timed confetti waits for power then remembers a pulse", () => {
   const r = new Run([
     wired(p("button", 100, 100), 1),
     { ...p("dynamite", 300, 300), delay: 0.2 },
+    wired(p("battery", 100, 240), 0),
   ]);
   tick(r, 100);
   tap(r);
@@ -126,6 +127,7 @@ test("switching on a jet after launch steers both shots and replays exactly", as
     p("popgun", 110, 145),
     p("fan", 340, 350),
     wired(p("switch", 65, 510), 2),
+    wired(p("battery", 171, 510), 3),
   ];
   const r = new Run(ps);
   const rec = new Recording();

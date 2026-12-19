@@ -5,6 +5,7 @@ import { levels, examples, wired } from "../src/levels.ts";
 import {
   patrolExperiment,
   quackRemix,
+  solarRecharge,
   signalExperiment,
 } from "../src/machines-examples.ts";
 import { part as p, defs, type Part } from "../src/registry.ts";
@@ -110,6 +111,13 @@ examples.forEach((e, index) =>
     else if (index === signalExperiment.index)
       assert.deepEqual(beats, ["drum", "drum"]);
     else if (e === quackRemix) assert(beats.length >= 4);
+    else if (e === solarRecharge) {
+      assert.equal(r.power.charge[3], 0);
+      assert(!r.circuit.active[5]);
+      r.circuit.held.add(2);
+      for (let t = 0; t < 120; t++) r.step();
+      assert(r.power.charge[3] > 0 && r.circuit.active[5]);
+    }
     else assert(r.rings.size);
     assert.deepEqual(e.parts, original);
     if (e.title.startsWith("Domino"))

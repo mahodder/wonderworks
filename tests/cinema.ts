@@ -1,4 +1,5 @@
 import test from "node:test";
+import { wired } from "../src/levels.ts";
 import assert from "node:assert/strict";
 import { Director, Screening } from "../src/cinema.ts";
 import { Run } from "../src/physics.ts";
@@ -11,6 +12,7 @@ test("Cinematic replay follows the recorded inputs without changing the paused m
     p("lamp", 850, 100),
     p("marble", 178, 133),
     p("plank", 200, 300, 12),
+    wired(p("battery", 94, 460), 0),
   ];
   const original = structuredClone(parts),
     live = new Run(parts, 0.5),

@@ -66,6 +66,7 @@ test("A jam points at the gear and vanishes with power. Opposed motors get a dif
     motor,
     p("gear", 389, 200),
     wired(p("switch", 100, 200), 0),
+    wired(p("battery", 100, 320), 2),
   ]);
   r.circuit.toggles.add(2);
   advance(r, 60);
@@ -97,6 +98,7 @@ test("Pinned parts, locked motors and fixed rope ends need different fixes", () 
   const locked = first([
     { ...p("motor", 370, 110), stopMode: "lock" },
     wired(p("switch", 680, 120), 1),
+    wired(p("battery", 680, 320), 2),
   ]);
   assert.equal(locked.target, 1);
   assert.match(locked.advice, /coast/);
@@ -161,7 +163,14 @@ test("Bulb hints distinguish missing wires and off toggles, leaving delayed ligh
     bulb,
   ]);
   assert.match(machineHint(advance(blown, 130))!.advice, /resistor/);
-  const r = advance(new Run([wired(p("switch", 200, 300), 1), bulb]), 119);
+  const r = advance(
+    new Run([
+      wired(p("switch", 200, 300), 1),
+      bulb,
+      wired(p("battery", 200, 130), 0),
+    ]),
+    119,
+  );
   assert.equal(machineHint(r), undefined);
   r.step();
   assert.equal(machineHint(r)?.target, 0);

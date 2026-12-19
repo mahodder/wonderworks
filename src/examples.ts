@@ -350,19 +350,16 @@ export const interactions: Record<string, [Example, Example]> = {
     ["switch", "Wire the toggle to the piston to pause its stroke."],
   ],
   battery: [
-    ["lamp", "Wire the battery straight to the bulb for a steady glow."],
-    [
-      "relay",
-      "Feed a relay from the battery to delay the start of another machine.",
-    ],
+    ["switch", "Wire Battery → Toggle → Bulb. Switch off to save charge."],
+    ["solar", "Aim a laser at the panel. Wire the panel to the battery to recharge it."],
   ],
   switch: [
-    ["lamp", "Wire the toggle to the bulb, then tap the toggle during Play."],
-    ["motor", "Add another wire to the motor so both start together."],
+    ["battery", "Start at the battery and connect it to the toggle."],
+    ["lamp", "Wire the powered toggle to the bulb. Tap it during Play to let power through."],
   ],
   button: [
+    ["battery", "Wire a battery into the button to supply power."],
     ["fan", "Wire the button to the jet for a blast while you hold it."],
-    ["toggle", "Send taps to the flip-flop to alternate between on and off."],
   ],
   plate: [
     ["crate", "Set the box above the plate to hold it down."],
@@ -387,7 +384,7 @@ export const interactions: Record<string, [Example, Example]> = {
     ["speaker", "Wire the sensor to the speaker for a passing chime."],
   ],
   lamp: [
-    ["battery", "Connect a battery for a light that stays on."],
+    ["battery", "Wire a battery to the bulb. How long before it runs out?"],
     ["timer", "Use a timer instead to make a flashing beacon."],
   ],
   speaker: [

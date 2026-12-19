@@ -84,9 +84,9 @@ We prioritised reactions that children can predict from the objects themselves a
 
 | Part | Workshop tip | What might a child ask? | Experiment or proposed change |
 | --- | --- | --- | --- |
-| Battery (`battery`) | Start a wire here. Connected parts receive a steady signal. | Can one battery light two bulbs? | Show both outgoing wires together. |
-| Toggle (`switch`) | Wire this to a lamp or machine. Tap the toggle during Play to change its state. | Will a tap keep the light on? | Compare it with a button. |
-| Button (`button`) | Hold this button down during Play to power its wires. | Can I make a short blast of air? | Show the pulse leaving the button. |
+| Battery (`battery`) | Starts full. Feed a toggle and bulb. Wire a generator, turbine or solar panel into the battery to refill it. | Can one battery light two bulbs? | Show both outgoing wires together. |
+| Toggle (`switch`) | Wire Battery → Toggle → Bulb. Tap the toggle during Play to open or close the path. | Will a tap keep the light on? | Compare it with a button. |
+| Button (`button`) | Wire a battery to the button. Hold it down during Play to pass power to a device. | Can I make a short blast of air? | Show the pulse leaving the button. |
 | Pressure plate (`plate`) | Place it face up on a route. A loose part resting on top keeps the signal on until it moves away. | Will a tiny marble press it? | Compare a passing ball and a parked crate. |
 | Program board (`controller`) | Wire this board to a Wind-up bot or bulb. Tap Program to change the steps. For Until signal, wire a button or sensor into the board. | How does the bot know when to turn? | Move one sensor closer and compare the two trips. |
 | Timer (`timer`) | Alternates between off and on. Delay sets the length of each half-cycle. | How can I make a beat? | Flash the next beat on the face. |
@@ -109,7 +109,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | North magnet (`north`) | A north pole attracts a south pole and repels another north pole. Both poles pull steel. Unpin one part so it can move. | Which end pushes another magnet away? | **New** Compare another pole with the metal bot. |
 | South magnet (`south`) | A south pole attracts a north pole and repels another south pole. Increase Strength to change the force. | Does changing the pole push the bot away? | **New** Both poles attract the bot. |
 | Electromagnet (`electro`) | Supply power by wire to pull steel. Stronger voltage means stronger pull. Reverse polarity to change the interaction with magnets. | Can I release a bot by cutting power? | **New** Switch magnetic pull on and off. |
-| Rechargeable battery (`cell`) | An empty rechargeable cell charges while powered and then keeps supplying its output. Capacity controls the reserve in seconds. | How long can the lamp stay lit? | Mark the remaining charge. |
+| Rechargeable battery (`cell`) | Starts empty and charges from an input. After disconnecting the supply, a load uses the reserve. | How long can the lamp stay lit? | Mark the remaining charge. |
 | Capacitor (`capacitor`) | Charge builds gradually. The capacitor sends power once it reaches 5 V. It keeps working briefly after disconnection. Adjust Charge time. | Why is the light late? | Compare charge time with the relay. |
 | Resistor (`resistor`) | Reduces the signal reaching a ten-ohm load. A setting of 1 adds ten ohms and halves the voltage. | How do I keep the fuse intact? | Compare before and after meter readings. |
 | Fuse (`fuse`) | If the current exceeds the amp limit, this safety link opens until Reset. A broken link shows a red cross. | Why did the circuit suddenly stop? | Show how to reset the blown fuse. |

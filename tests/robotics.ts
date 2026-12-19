@@ -119,6 +119,7 @@ test("Until signal listens for a fresh edge on each wire, at most once per tick"
     wired(p("button", 100, 100), 0),
     wired(p("button", 100, 400), 0),
     p("robot", 800, 400),
+    wired(p("battery", 300, 510), 1, 2),
   ]);
   r.circuit.held.add(1);
   advance(r, 1);

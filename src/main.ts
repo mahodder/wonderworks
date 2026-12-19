@@ -36,6 +36,7 @@ import {
   translate,
   possible,
   pairOptions,
+  routeThrough,
   rotateGroup,
 } from "./graph.ts";
 import { tappable, type LinkType } from "./registry.ts";
@@ -1342,6 +1343,13 @@ function act(key: string) {
           !!level() && design.level >= 0 && design.level < 13,
         ),
       );
+    case "series":
+      if (editor.run || !p || p.frozen || p.locked) return;
+      return change(() => {
+        if (!routeThrough(parts(),editor.sel,i)) return;
+        feedback("wire");
+        toast("Power now runs through the control");
+      });
     case "link":
       pick.link = arg as LinkType;
       break;
@@ -1623,7 +1631,7 @@ function act(key: string) {
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
           "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
-          `<p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step forward. Reset brings every part back.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Wire and tap the bulb. Press Play to see it glow.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
+          `<p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step forward. Reset brings every part back.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Wire and tap the bulb. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
           (game.hidden
             ? b(
                 "level:5",

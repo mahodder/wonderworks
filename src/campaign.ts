@@ -244,7 +244,7 @@ puzzle(
 puzzle(
   "Patience",
   "Keep the relay powered for two seconds.",
-  "A battery provides continuous power.",
+  "A charged battery supplies steady power while it lasts.",
   [lamp(), wire({ ...p("relay", 460, 240), delay: 2 }, 0)],
   { battery: 1, timer: 1 },
   lit,

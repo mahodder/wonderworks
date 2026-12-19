@@ -25,7 +25,7 @@ export function toy(
     p.kind === "wormhole" ||
     p.kind === "forcefield",
   count = 0,
-  visual = 0,
+  visual = p.kind === "battery" ? 1 : 0,
   distance = 0,
   note = -1,
   pose?: Pose,
@@ -102,7 +102,7 @@ function paint(
   if (d.group === "Balls") ballArt(c, p);
   else if (d.group === "Build") buildArt(c, p, frame);
   else if (d.group === "Machines") machineArt(c, p, t, active, frame);
-  else special(c, p, t, active, count, frame);
+  else special(c, p, t, active, count, frame, visual);
   c.restore();
 }
 export function drawBeams(c: C, r: import("./physics.ts").Run) {

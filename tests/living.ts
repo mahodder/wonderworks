@@ -43,6 +43,7 @@ test("A switch controls the hole, swallowed ropes detach and reset preserves the
       ...p("plank", 500, 90),
       links: [{ type: "rope" as const, to: 2, length: 300 }],
     },
+    wired(p("battery", 100, 285), 0),
   ];
   const backup = structuredClone(parts);
   const r = advance(new Run(parts, 0), 8);
@@ -144,6 +145,7 @@ test("An active core absorbs a laser before the eye and releases it when disable
     { ...p("blackhole", 500, 300), fixed: false },
     p("receiver", 820, 300),
     wired(p("switch", 90, 80), 1),
+    wired(p("battery", 215, 80), 3),
   ]);
   advance(r, 3);
   assert(r.circuit.active[2]);

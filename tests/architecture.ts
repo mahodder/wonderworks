@@ -84,7 +84,8 @@ test("Failed gallery changes cannot leak into the next preference save", () => {
 });
 test("Power direction and artwork family are explicit", () => {
   assert(inputs.includes("plunger") && outputs.includes("plunger"));
-  assert(!outputs.includes("button"));
+  for (const key of ["button", "switch", "battery"])
+    assert(inputs.includes(key) && outputs.includes(key));
   assert(labParts.has("flashlight") && !labParts.has("laser"));
 });
 

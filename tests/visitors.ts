@@ -1,4 +1,5 @@
 import test from "node:test";
+import { wired } from "../src/levels.ts";
 import assert from "node:assert/strict";
 import { Run } from "../src/physics.ts";
 import { part } from "../src/registry.ts";
@@ -21,6 +22,7 @@ for (const kind of ["lamp", "party", "drum"] as const) {
           links: [{ type: "wire" as const, to: 1 }],
         },
         part(kind, 540, 270),
+        wired(part("battery", 100, 270), 0),
       ];
       const before = JSON.stringify(parts);
       const r = new Run(parts);

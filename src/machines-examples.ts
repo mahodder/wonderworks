@@ -214,6 +214,7 @@ examples.push({
     p("bell", 867, 235),
     p("lamp", 705, 480),
     wired({ ...p("switch", 266, 433), reverse: true }, 1),
+    wired(p("battery", 100, 433), 6),
   ],
 });
 examples.push(
@@ -333,6 +334,7 @@ examples.push(
       ...[0, 1, 2].map((i) =>
         wired({ ...p("switch", 95 + i * 155, 95), reverse: true }, i),
       ),
+      wired(p("battery", 547, 95), 11, 12, 13),
     ],
   },
   {
@@ -362,6 +364,7 @@ examples.push(
       wired(p("capacitor", 327, 402), 8),
       p("bell", 520, 402),
       p("lamp", 870, 475),
+      wired(p("battery", 115, 270), 0),
     ],
   },
   {
@@ -375,6 +378,7 @@ examples.push(
       { ...p("electro", 827, 215), strength: 4 },
       p("steel", 827, 411),
       p("platform", 827, 452),
+      wired(p("battery", 103, 178), 0),
     ],
   },
   {
@@ -412,6 +416,7 @@ examples.push(
         p("beam", 468, 139 + i * 88, i % 2 ? 53 : -53, 108, 16),
       ),
       p("beam", 495, 50, 0, 605, 26),
+      wired(p("battery", 249, 458), 0, 6),
       p("beam", 602, 194, -55, 335, 22),
       p("platform", 745, 556, 0, 181, 28),
     ],
@@ -532,6 +537,7 @@ examples.push({
     p("forcefield", 470, 234, 90, 32, 18),
     wired(p("switch", 436, 477), 9),
     p("forcefield", 475, 294, 90, 32, 18),
+    wired(p("battery", 223, 462), 6, 8),
   ],
 });
 // The first Remote TNT fires from the plunger. The others wait for a nearby
@@ -552,6 +558,7 @@ examples.push(
       wired(p("bell", 842, 160), 10),
       p("lamp", 927, 280),
       wired(p("switch", 716, 497), 6, 7, 8),
+      wired(p("battery", 900, 497), 11),
     ],
   },
   {
@@ -566,6 +573,7 @@ examples.push(
       p("platform", 475, 453, 0, 126, 28),
       { ...p("bucket", 636, 509, 0, 160, 115), fixed: true },
       p("platform", 345, 423, 0, 144, 18),
+      wired(p("battery", 100, 96), 5),
     ],
   },
 );
@@ -640,6 +648,7 @@ examples.push({
     wired(p("button", 180, 300, 0, 118, 82), 0),
     p("lamp", 780, 155, 0, 90, 117),
     p("drum", 780, 425, 0, 168, 120),
+    wired(p("battery", 180, 133), 1),
   ],
 });
 export const quackRemix = {
@@ -653,9 +662,22 @@ export const quackRemix = {
     p("keys", 500, 310, 0, 420, 61),
     p("fan", 330, 536, 0, 120, 56),
     { ...wired(p("switch", 520, 536, 0, 102, 60), 6), reverse: true },
+    wired(p("battery", 710, 79), 7),
   ],
 };
 examples.push(quackRemix);
+export const solarRecharge = {
+  title: "Solar recharge",
+  parts: [
+    p("laser", 155, 160, 0, 125, 68),
+    wired(p("solar", 460, 160, 0, 160, 106), 2),
+    wired(p("button", 790, 160, 0, 115, 80), 3),
+    wired({ ...p("battery", 790, 410, 0, 88, 127), delay: 5 }, 4),
+    wired({ ...p("switch", 460, 410, 0, 140, 82), reverse: true }, 5),
+    p("lamp", 155, 410, 0, 106, 137),
+  ],
+};
+examples.push(solarRecharge);
 
 export const experiments = [
   patrolExperiment,

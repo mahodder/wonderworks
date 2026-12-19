@@ -438,6 +438,7 @@ test("Nearby beats wake a cat temporarily even when silent and held high", () =>
         p(kind, 430, 200),
         wired({ ...p("switch", 650, 200), reverse: true }, 1),
         { ...p("cat", 820, 200), fixed: true },
+        wired(p("battery", 650, 340), 2),
       ]),
       5,
     );

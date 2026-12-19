@@ -1,3 +1,4 @@
+import { manualControl, defs } from "./registry.ts";
 import { local } from "./builder.ts";
 import { balloonLift } from "./interactions.ts";
 import type { Run } from "./physics.ts";
@@ -156,6 +157,69 @@ function cargoHint(r: Run): MachineHint | undefined {
   }
 }
 
+function powerHint(r: Run): MachineHint | undefined {
+  for (const [i, p] of r.parts.entries()) {
+    if (r.gone.has(i)) continue;
+    const k = p.kind;
+    if (k === "battery" && !r.power.charge[i]) {
+      const button = r.circuit.sources[i].find(
+        (j) =>
+          r.parts[j].kind === "button" &&
+          r.circuit.sources[j].some((s) => r.circuit.active[s]),
+      );
+      if (button !== undefined)
+        return {
+          target: button,
+          title: "Battery empty",
+          advice:
+            "Hold this button to recharge. Switch off devices to fill the battery faster.",
+        };
+      return {
+        target: i,
+        title: "Battery empty",
+        advice:
+          "Reset for a full battery. To recharge during Play, wire a spinning generator or a lit solar panel to it.",
+      };
+    }
+    if (!manualControl(k) || p.locked || p.frozen) continue;
+    const outputs = p.links?.filter(
+      (l) => l.type === "wire" && !r.gone.has(l.to),
+    );
+    if (!outputs?.length) continue;
+    const name = k === "switch" ? "toggle" : "button";
+    const output = outputs.find(
+      (l) =>
+        !manualControl(r.parts[l.to].kind) &&
+        r.circuit.sources[l.to].some(
+          (j) =>
+            r.parts[j].kind === "battery" &&
+            !r.gone.has(j) &&
+            !r.parts[j].locked &&
+            !r.parts[j].frozen,
+        ),
+    );
+    if (output)
+      return {
+        target: i,
+        title: "Power goes around the " + name,
+        advice:
+          "Reset and select this " +
+          name +
+          ". In Connect parts, route the battery through it. A direct wire keeps the " +
+          defs[r.parts[output.to].kind].name.toLowerCase() +
+          " on.",
+      };
+    if (!r.circuit.sources[i].some((j) => !r.gone.has(j)))
+      return {
+        target: i,
+        title: "This " + name + " needs power",
+        advice:
+          "Reset and wire a battery to this " +
+          name +
+          ". Keep the wire from it to the device.",
+      };
+  }
+}
 function lampHint(r: Run): MachineHint | undefined {
   for (let i = 0; i < r.parts.length; i++) {
     if (r.parts[i].kind !== "lamp" || r.circuit.active[i] || r.gone.has(i))
@@ -178,7 +242,19 @@ function lampHint(r: Run): MachineHint | undefined {
         advice:
           "Too much current stopped power reaching the bulb. Try adding a resistor before the fuse.",
       };
-    if (r.parts[target].kind === "switch")
+    if (
+      r.parts[target].kind === "button" &&
+      r.circuit.sources[target].some((j) => r.circuit.active[j])
+    )
+      return {
+        target,
+        title: "Want this bulb to glow?",
+        advice: "Hold this button to let power reach the bulb.",
+      };
+    if (
+      r.parts[target].kind === "switch" &&
+      r.circuit.sources[target].some((j) => r.circuit.active[j])
+    )
       return {
         target,
         title: "Want this bulb to glow?",
@@ -194,6 +270,10 @@ export function machineHint(
   keepCandleLit = false,
 ): MachineHint | undefined {
   if (r.ticks < 30) return;
+  if (r.ticks >= 120) {
+    const power = powerHint(r);
+    if (power) return power;
+  }
   for (const [i, board] of r.circuit.programs) {
     if (r.gone.has(i)) continue;
     if (!r.parts[i].links?.some((l) => l.type === "wire" && !r.gone.has(l.to)))
@@ -210,7 +290,7 @@ export function machineHint(
           target: i,
           title: "The board needs a signal",
           advice:
-            "Wire a button or sensor into the board. Or open Program and choose seconds instead.",
+            "Wire a button or sensor into the board. Connect a battery to the button first. You can also choose seconds in Program.",
         };
       if (board.elapsed > 240) {
         const button = incoming.find((j) => r.parts[j].kind === "button");

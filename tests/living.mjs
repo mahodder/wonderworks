@@ -97,6 +97,7 @@ try {
         { ...part("blackhole", 500, 300), fixed: false },
         part("receiver", 870, 300),
         { ...part("switch", 500, 490), links: [{ type: "wire", to: 1 }] },
+        { ...part("battery", 220, 490), links: [{ type: "wire", to: 3 }] },
       ],
     }),
   );

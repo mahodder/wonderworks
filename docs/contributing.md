@@ -55,6 +55,10 @@ Run tests/prism.ts through npm test. Verify successive monochromatic bends, full
 
 Run npm test for tests/lab.ts and the campaign solutions in tests/lab-answers.ts. Keep the stock, hint, par and time checks aligned with lab-levels.ts. After npm run build, run node tests/lab.mjs to exercise the new examples, preview toggle, puzzle placement and wiring, hints and tablet layouts. Include tests/science.mjs, tests/guides.mjs and the standard browser and Safari checks.
 
+## Electrical checks
+
+Run `node tests/electric.mjs` after building. An optional argument prefixes screenshot paths. Check the Solar recharge example, a direct wire around a switch, Undo and Redo, capacity and offline reload. tests/electric.ts covers charging sources, series and parallel branches, custom goals, portable copies, seeking and replay. Run construction.mjs and lab.mjs too.
+
 ## Motor checks
 
 Run `node tests/drives.mjs` after building to check gear snap, crank editing, live belt ratios, tablet Properties and Reset. The Node suite includes tests/drives.ts for rotation previews, loads, speed ratios and sharing. tests/motor.ts covers stopping, restart, stall detection, hum and saved settings. tests/drives.mjs also checks the stop selector and a live jam warning.

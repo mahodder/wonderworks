@@ -1,4 +1,4 @@
-import { part, defs, type Part } from "./registry.ts";
+import { manualControl, part, defs, type Part } from "./registry.ts";
 import { controls, update } from "./inspector.ts";
 import { clamp } from "./builder.ts";
 import { Run } from "./physics.ts";
@@ -60,11 +60,17 @@ export function sampleScene(source: Part) {
   if (ground) p.y = height - p.h / 2 - 1;
   if (p.kind === "laser" || p.kind === "flashlight") p.x = width * 0.24;
   if (p.kind === "motor") {
-    parts.push({
-      ...part("switch", width - 44, 35),
-      reverse: true,
-      links: [{ type: "wire", to: 0 }],
-    });
+    parts.push(
+      {
+        ...part("switch", width - 44, 35),
+        reverse: true,
+        links: [{ type: "wire", to: 0 }],
+      },
+      {
+        ...part("battery", width - 44, height - 46),
+        links: [{ type: "wire", to: 1 }],
+      },
+    );
   }
   if (p.kind === "spring" || p.kind === "belt") {
     p.y = height - p.h / 2 - 5;
@@ -118,12 +124,14 @@ export function propertyPreview(modal: HTMLDialogElement, source: Part) {
       c.restore();
       drawBeams(c, run);
       run.parts.forEach((q, i) => {
-        if (run.gone.has(i) || (i === 1 && source.kind === "motor")) return;
+        if (run.gone.has(i) || (i > 0 && source.kind === "motor")) return;
         toy(
           c,
           q,
           run.ticks * 0.65,
-          run.circuit.active[i],
+          manualControl(q.kind)
+            ? run.circuit.closed.has(i)
+            : run.circuit.active[i],
           run.circuit.count[i],
           run.actions.visual.get(i),
           run.distance[i],

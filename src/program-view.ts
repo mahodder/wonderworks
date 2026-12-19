@@ -84,7 +84,7 @@ export function programEditor(
       : draft.steps.some((s) => s.until === "signal")
         ? inputs.length
           ? "Until signal waits for a new pulse from any input."
-          : "Wire a button or sensor into the board, or pick seconds instead."
+          : "Wire a battery through a button to the board. You can also use a sensor or pick seconds."
         : "The board starts on Play. Use Until signal to listen for an input.";
   }
   function draw() {

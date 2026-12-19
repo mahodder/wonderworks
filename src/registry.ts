@@ -411,7 +411,13 @@ export const sendsPower: string[] = [
   "beam",
   "copper",
 ] satisfies PartKey[];
+export const manualControl = (k: string) => k === "switch" || k === "button";
+export const generates = (k: string) => k === "generator" || k === "solar" || k === "turbine";
+export const batterySeconds = 20;
 export const takesPower: string[] = [
+  "switch",
+  "button",
+  "battery",
   "controller",
   "timer",
   "lamp",

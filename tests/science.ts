@@ -50,6 +50,7 @@ test("Switchable force field stops light and rebounds a falling ball", () => {
     p("laser", 550, 95, 90),
     p("solar", 550, 467),
     wired(p("switch", 120, 100), 0),
+    wired(p("battery", 250, 100), 4),
   ];
   const off = simulate(ps, 90);
   assert(off.parts[1].y > 300 && off.circuit.active[3]);

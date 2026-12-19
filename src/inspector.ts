@@ -1,6 +1,13 @@
 import { icon } from "./icons.ts";
 import { surfaces } from "./materials.ts";
-import { opticalBounds, channels, bands, defs, type Part } from "./registry.ts";
+import {
+  batterySeconds,
+  opticalBounds,
+  channels,
+  bands,
+  defs,
+  type Part,
+} from "./registry.ts";
 import { clamp } from "./builder.ts";
 const labControls: Record<string, [string, number]> = {
   claw: ["Grip strength ×", 1],
@@ -222,6 +229,16 @@ export function controls(p: Part) {
     (p.kind === "cage" ? check("open", "Start open", p.open) : "") +
     check("fixed", "Fixed in place", p.fixed) +
     '<details id="advanced"><summary>Advanced</summary>' +
+    (p.kind === "battery"
+      ? slider(
+          "delay",
+          "Seconds for one device",
+          p.delay ?? batterySeconds,
+          0.1,
+          30,
+          0.1,
+        )
+      : "") +
     `<label>Rotation °<input id="angle" type="number" value="${p.a}"></label>` +
     (["motor", "rotor", "mixer"].includes(p.kind)
       ? slider("torque", "Torque ×", p.torque ?? 1, 0.05, 4) +

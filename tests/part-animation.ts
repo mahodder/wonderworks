@@ -1,4 +1,5 @@
 import test from "node:test";
+import { wired } from "../src/levels.ts";
 import assert from "node:assert/strict";
 import { Run } from "../src/physics.ts";
 import { part, rad } from "../src/registry.ts";
@@ -33,6 +34,7 @@ test("Power transitions preserve belt and fan phase, the shaft tracks the body a
       part("fan", 500, 100),
       part("lamp", 150, 250),
       part("motor", 350, 250, 28),
+      wired(part("battery", 94, 440), 0),
     ].map((p, i) =>
       i
         ? { ...p, reverse: true }
@@ -75,6 +77,7 @@ test("Bell resonance and cannon recoil begin at their events and do not repeat w
       },
       part("bell", 200, 100),
       part("cannon", 300, 300),
+      wired(part("battery", 94, 440), 0),
     ],
     0,
   );
@@ -112,6 +115,7 @@ test("Optical highlights match traced endpoints and clear when the laser goes da
       { ...part("switch", 80, 60), links: [{ type: "wire", to: 1 }] },
       part("laser", 100, 220),
       part("concave", 600, 250),
+      wired(part("battery", 94, 440), 0),
     ],
     0,
   );
@@ -140,6 +144,7 @@ test("A held signal strikes chimes once and the meter needle smoothly follows it
       },
       part("chimes", 280, 150),
       part("voltmeter", 460, 150),
+      wired(part("battery", 94, 440), 0),
     ],
     0,
   );
@@ -161,6 +166,7 @@ test("Visual timer progress follows the circuit clock including a disconnected i
     [
       { ...part("switch", 100, 90), links: [{ type: "wire", to: 1 }] },
       { ...part("timer", 300, 80), delay: 0.5 },
+      wired(part("battery", 94, 440), 0),
     ],
     0,
   );

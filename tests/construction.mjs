@@ -66,7 +66,10 @@ try {
   await select(0, 1);
   await click("pair");
   assert.equal(
-    await page.locator(".pairLink").filter({ hasText: "Wire" }).count(),
+    await page
+      .locator(".pairLink")
+      .filter({ hasText: "Wire · Toggle → Bell" })
+      .count(),
     0,
   );
   await click("close");
@@ -130,8 +133,9 @@ try {
   await shot("repeat");
   await click("pattern");
   const repeated = await parts();
-  assert.equal(repeated.length, 6);
-  assert.equal(repeated[5].links[0].to, 4);
+  assert.equal(repeated.length, wired.length + 2);
+  assert.equal(repeated.at(-1).links[0].to, wired.length);
+  assert.deepEqual(repeated[4].links, [{ type: "wire", to: 0 }]);
   assert.equal(repeated[0].links[0].to, 1);
   await click("undo");
   assert.deepEqual(await parts(), wired);

@@ -2,11 +2,12 @@ import { local } from "./builder.ts";
 import {
   defs,
   sendsPower,
+  manualControl,
   drives,
   type Part,
   type LinkType,
 } from "./registry.ts";
-import { pairOptions, possible } from "./graph.ts";
+import { pairOptions, possible, routesThrough } from "./graph.ts";
 import { btn } from "./icons.ts";
 export const names: Record<LinkType, string> = {
   wire: "Wire",
@@ -58,6 +59,38 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
   if (!body.includes("button"))
     body =
       "<p>Add a second part first. Start wires at a power source or sensor. Mechanical links need at least one movable part.</p>";
+  if (manualControl(p.kind)) {
+    const options = routesThrough(ps, ps.indexOf(p));
+    const note = options.length
+      ? "A direct wire goes around this control. Move that wire to the control so it can stop the power."
+      : "Wire a battery to this control, then wire the control to the device.";
+    body =
+      "<p>" +
+      note +
+      "</p>" +
+      options
+        .map(({ supply, target, second }, i) =>
+          btn(
+            "series:" + i,
+            "Cable",
+            "Route " +
+              defs[ps[supply].kind].name +
+              " → " +
+              defs[p.kind].name +
+              " → " +
+              (second === undefined ? "" : defs[ps[second].kind].name + " → ") +
+              defs[ps[target].kind].name,
+            "wide mint",
+            true,
+          ),
+        )
+        .join("") +
+      body;
+  } else if (p.kind === "battery") {
+    body =
+      "<p>For on and off, wire Battery → Toggle → Bulb. To recharge, wire a spinning generator, turbine or lit solar panel to the battery.</p>" +
+      body;
+  }
   return (
     body +
     (p.links ?? [])

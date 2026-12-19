@@ -11,6 +11,8 @@ export class Circuit {
   spin = new Set<number>();
   pulses = new Set<number>();
   held = new Set<number>();
+  // A control can be physically closed while the wire has no supply.
+  closed = new Set<number>();
   toggles = new Set<number>();
   hits = new Set<number>();
   high = new Set<number>();
@@ -25,7 +27,11 @@ export class Circuit {
         if (l.type === "wire") this.sources[l.to]?.push(i);
       });
     });
-    this.active = parts.map(() => false);
+    // A full battery already has a potential when the first button tap arrives.
+    this.active = parts.map((p) => p.kind === "battery");
+    parts.forEach((p, i) => {
+      if (p.kind === "switch" && p.reverse) this.closed.add(i);
+    });
     this.count = parts.map(() => 0);
     this.elapsed = parts.map(() => 0);
   }
@@ -84,16 +90,25 @@ export class Circuit {
         case "latch":
           return any || prev[i];
         case "battery":
-          return true;
+        case "cell":
+          // Power updates the reservoir after sampling all previous inputs.
+          return prev[i];
         case "switch":
-          return this.toggles.has(i) !== !!p.reverse;
+        case "button": {
+          const down =
+            p.kind === "switch"
+              ? this.toggles.has(i) !== !!p.reverse
+              : this.held.has(i) || this.pulses.has(i);
+          if (down) this.closed.add(i);
+          else this.closed.delete(i);
+          return down && any;
+        }
         case "scissors":
         case "cage":
         case "glove":
         case "popgun":
         case "cannon":
         case "plunger":
-        case "button":
           return any || this.held.has(i) || this.pulses.has(i);
         case "timer":
           this.elapsed[i] = free || any ? this.elapsed[i] + 1 : 0;

@@ -44,6 +44,12 @@ machine-hints.ts reads one suggestion from the live Run. Motor states reference 
 
 pointer.ts captures an undo snapshot on the first editing movement beyond the drag threshold. Cancellation restores that snapshot. builder.ts checks fitsBoard without moving parts. graph.ts has no Matter dependency.
 
+## Switched power
+
+logic.ts keeps the mechanical state of a Toggle or Button in Circuit.closed. Power in electric.ts tracks the source and voltage at each stage, applies the load and publishes live charge and flow for drawing. Only the Run owns charge. Seeking and cinematic replay reproduce it from the design and input ticks. Starting a new run, including a paused copy, restores the starting charge.
+
+The standard battery reuses the existing optional delay field for seconds at one load, defaulting to 20. The lab cell keeps its strength field. The v1 profile, WW1 format, part identifiers, import limits and subset mapping are unchanged. Existing machines retain their wiring. Older unpowered controls need an input. The Connect parts repair in graph.ts reroutes the chosen direct feed. If exactly two loose controls have one output each to the same device, a second option connects both in series. Other links stay intact. Avoid rewiring saved or locked parts automatically.
+
 ## Program board
 
 The controller part stores only a program with a boolean loop flag and one to eight steps. Each step has an action (go, back or wait) and an until value (signal or 0.1–30 seconds in tenths). share.ts uses readProgram in program.ts to validate these fields and discard extras. A missing program gets a fresh starter. Existing version 1 projects and profiles need no migration. Opening a project with this new part requires a build that knows the controller key.

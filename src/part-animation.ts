@@ -1,6 +1,12 @@
 import { Impacts } from "./impact-art.ts";
 import { WaterArt, type Wave } from "./water-art.ts";
-import { defs, instruments, rad, type Part } from "./registry.ts";
+import {
+  manualControl,
+  defs,
+  instruments,
+  rad,
+  type Part,
+} from "./registry.ts";
 import type { Run } from "./physics.ts";
 
 // Each Run owns these transients. They never alter bodies or project data.
@@ -138,8 +144,9 @@ export class PartAnimation {
 
         const period = Math.max(1, Math.round((p.delay ?? 1) * 120));
         s.progress = (r.circuit.elapsed[i] ?? 0) / period;
-        const target =
-          k === "cage"
+        const target = manualControl(k)
+          ? r.circuit.closed.has(i)
+          : k === "cage"
             ? p.open
             : k === "scissors"
               ? r.actions.visual.get(i)

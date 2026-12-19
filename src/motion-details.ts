@@ -505,7 +505,7 @@ export function details(
     c.fillRect(-x * 0.6, y * 0.34, x * 1.2 * v, 2.1);
     if (v < 1) oval(c, x * (v * 1.2 - 0.6), y * 0.38, 3, 2, cream);
   } else if (k === "battery" || k === "cell" || k === "capacitor") {
-    const charge = k === "battery" ? level : Math.min(1, Math.max(0, value));
+    const charge = Math.min(1, Math.max(0, value));
     for (let i = 0; i < 5; i++) {
       const v = clock(t / 100 + i / 5);
       c.globalAlpha = charge * Math.sin(Math.PI * v);

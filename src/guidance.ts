@@ -21,14 +21,14 @@ export const tips: Record<string, string> = {
   polarizer:
     "The first polarising filter halves the light. A second one passes most at matching angles and blocks at 90° apart. Set Polarisation or rotate the housing.",
   flashlight:
-    "Shines a fan of rays. Adjust the cone, light colour, intensity and beam width. Wire a switch for on and off.",
+    "Shines a fan of rays. Adjust the cone, light colour, intensity and beam width. Wire a battery through a toggle to switch the light on and off.",
   north:
     "A north pole attracts a south pole and repels another north pole. Both poles pull steel. Unpin one part so it can move.",
   south:
     "A south pole attracts a north pole and repels another south pole. Increase Strength to change the force.",
   electro:
     "Supply power by wire to pull steel. Stronger voltage means stronger pull. Reverse polarity to change the interaction with magnets.",
-  cell: "An empty rechargeable cell charges while powered and then keeps supplying its output. Capacity controls the reserve in seconds.",
+  cell: "Starts empty. Wire a battery or generator into the cell to charge it. A bulb uses its reserve when the input stops. Disconnect the bulb to save charge.",
   capacitor:
     "Charge builds gradually. The capacitor sends power once it reaches 5 V. It keeps working briefly after disconnection. Adjust Charge time.",
   resistor:
@@ -62,7 +62,7 @@ export const tips: Record<string, string> = {
   planet:
     "Place a loose ball inside the dotted circle. Start in orbit gives still toys a sideways push at Play. Turn it off for a gravity well. Strength controls the pull.",
   forcefield:
-    "This bouncy barrier blocks toys and light. Wire a switch to turn it off so they pass through.",
+    "This bouncy barrier blocks toys and light. Wire a battery through a toggle. Turn it off so they pass through.",
   blackhole:
     "Pulls loose parts into its center and swallows them until Reset. Add a white hole on the same channel to send toys back out. Adjust Strength in Properties. Resize to change the dotted reach. Unpin it to drift with wind. Stronger holes bend nearby lasers more. A beam hitting the core exits a matching white hole or is absorbed if none matches.",
   marble:
@@ -202,7 +202,8 @@ export const tips: Record<string, string> = {
   dynamite:
     "Starts a countdown on Play or when powered. Land a water drop on top to stop the confetti until Reset.",
   tnt: "Wire a plunger here for a burst of confetti. A nearby burst can set it off too. Try a wall between them.",
-  rocket: "Flies nose first on Play. Wire to a switch to wait for launch.",
+  rocket:
+    "Flies nose first on Play. Wire a battery through a toggle to wait for launch.",
   candle:
     "The flame pops balloons and bubbles. Water or an air jet puts it out until Reset.",
   cannon:
@@ -217,12 +218,14 @@ export const tips: Record<string, string> = {
     "New lasers shine white. Adjust Intensity and Beam width in Properties. Aim through a prism to split the beam or pick a colour in Properties. A single colour bends without splitting. Pops bubbles and balloons. Aim past a black hole to bend the beam. Pair two wormholes or a black and white hole to send beams across the board. Wire to control it.",
   teapot: "Steam lifts objects above the spout. Wire to switch it on and off.",
   motor:
-    "Wire a switch and choose Brake, Coast or Lock in Properties. Snap a gear to the rim, drive a belt or turn a rigid rod on a crank. A red label explains why a powered motor stopped.",
+    "Wire a battery through a switch and choose Brake, Coast or Lock in Properties. Snap a gear to the rim, drive a belt or turn a rigid rod on a crank. A red label explains why a powered motor stopped.",
   gear: "Turn on Snap and bring the rim near a motor or gear. Arrows show direction. Smaller gears spin faster. A red cross warns of a conflict.",
   switch:
-    "Wire this to a lamp or machine. Tap the toggle during Play to change its state.",
-  button: "Hold this button down during Play to power its wires.",
-  battery: "Start a wire here. Connected parts receive a steady signal.",
+    "Wire a battery to the toggle, then the toggle to a bulb. Tap during Play to open or close the path. Remove any direct wire from battery to bulb.",
+  button:
+    "Wire a battery to the button, then the button to a device. Hold it during Play to let power through. Release to stop.",
+  battery:
+    "Starts full. Wire Battery → Toggle → Bulb. Each powered device uses charge. A spinning generator, turbine or lit solar panel can refill it. Change its life in Advanced.",
   sensor:
     "Detects movable parts in front of the lens. Rotate the lens to change its view.",
   plate:
@@ -230,7 +233,7 @@ export const tips: Record<string, string> = {
   counter:
     "Counts each change from off to on. Its output stays on after reaching the chosen count.",
   controller:
-    "Wire this board to a Wind-up bot or bulb. Tap Program to change the steps. For Until signal, wire a button or sensor into the board.",
+    "Wire this board to a Wind-up bot or bulb. Tap Program to change the steps. For Until signal, wire a battery through a button to the board, or use a sensor.",
   timer:
     "Alternates between off and on. Delay sets the length of each half-cycle.",
   and: "Connect at least two sources. All inputs must be on.",
@@ -238,7 +241,7 @@ export const tips: Record<string, string> = {
   not: "Use this gate to reverse a signal. Turn the input off to turn the output on.",
   lamp: "Run a wire from a power source to light the bulb.",
   gate: "Opens after a delay. If wired, opens only while powered.",
-  party: "Wire a switch, battery or timer here to fire confetti.",
+  party: "Wire a battery through a toggle or connect a timer to fire confetti.",
   pulley:
     "Start two ropes here, one to each movable load. Or connect two pulleys by rope and hang a load from each. The heavier load pulls the lighter one up.",
   magnet:
@@ -252,7 +255,7 @@ export const tips: Record<string, string> = {
   pool: "Light parts float and dense parts sink. A tilted raft can right itself. Dip a bucket rim to fill it.",
   keys: "Hit any of the seven bars to play a note. Mirror the instrument to reverse the order of the notes.",
   paint: "Colors parts on contact. Choose its color in Properties.",
-  lift: "The elevator slows under load. Keep the path clear. Wire a switch to pause it.",
+  lift: "The elevator slows under load. Keep the path clear. Wire a battery through a toggle to pause it.",
   rotor:
     "Spins around its center. Adjust torque for heavy loads. A fixed obstruction stalls it.",
   sticky:
@@ -260,8 +263,28 @@ export const tips: Record<string, string> = {
   fish: "Place the fish inside water to make it swim. Outside the water it falls like a loose toy.",
 } satisfies Record<PartKey, string>;
 export function lesson(ps: Part[], p: Part | undefined, link: boolean) {
-  if (ps.some((q) => q.links?.some((l) => l.to === 0)))
-    return "3 of 3 · Press Play. Tap a switch if you used one.";
+  const feeds = ps.filter((q) =>
+    q.links?.some((l) => l.type === "wire" && l.to === 0),
+  );
+  const control = feeds.find((q) => q.kind === "switch" || q.kind === "button");
+  if (control && feeds.some((q) => q.kind === "battery"))
+    return "Select the control and use Connect parts to route the battery through it.";
+  if (
+    control &&
+    !ps.some((q) =>
+      q.links?.some((l) => l.type === "wire" && l.to === ps.indexOf(control)),
+    )
+  )
+    return "Wire the battery to your control first.";
+  if (feeds.length)
+    return (
+      "3 of 3 · Press Play." +
+      (control
+        ? control.kind === "button"
+          ? " Hold the button."
+          : " Tap the toggle."
+        : "")
+    );
   if (link) return "2 of 3 · Tap the bulb’s green dot.";
   if (p) return "2 of 3 · Tap the cable button and choose Wire.";
   return ps.length === 1

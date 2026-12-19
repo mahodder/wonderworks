@@ -6,7 +6,6 @@ import { shadePart } from "./depth.ts";
 import { dropArt } from "./water-art.ts";
 import { labWires } from "./lab-art.ts";
 import { previewLight } from "./beam-preview.ts";
-import { labParts } from "./registry.ts";
 import { boardLayout } from "./board.ts";
 import { planetReach } from "./science.ts";
 import { idleParts } from "./living.ts";
@@ -24,7 +23,7 @@ import { animate, environments } from "./animation.ts";
 import { cables } from "./advanced-art.ts";
 import { hints, selection } from "./assembly.ts";
 import { drawBeams, drawCaptures, toy } from "./art.ts";
-import { defs, rad, type Part } from "./registry.ts";
+import { defs, labParts, manualControl, rad, type Part } from "./registry.ts";
 import { clamp, handles } from "./builder.ts";
 import type { Run } from "./physics.ts";
 export const canvas = document.querySelector("canvas")!;
@@ -225,10 +224,14 @@ export function draw(
               0.65 *
               (p.kind === "belt" && run && !run.circuit.active[i] ? 0 : 1) *
               (p.reverse ? -1 : 1),
-        run?.circuit.active[i] ??
-          (["blackhole", "planet", "forcefield", "wormhole"].includes(p.kind) ||
-            p.kind === "candle" ||
-            (p.kind === "switch" && p.reverse)),
+        run && manualControl(p.kind)
+          ? run.circuit.closed.has(i)
+          : (run?.circuit.active[i] ??
+              (["blackhole", "planet", "forcefield", "wormhole"].includes(
+                p.kind,
+              ) ||
+                p.kind === "candle" ||
+                (p.kind === "switch" && p.reverse))),
         run?.circuit.count[i],
         p.kind === "blackhole" && run
           ? Math.max(
@@ -237,7 +240,9 @@ export function draw(
                 ? 0
                 : 1 - (run.ticks - (run.holes.swallowed.get(i) ?? -100)) / 36,
             )
-          : run && labParts.has(p.kind) && defs[p.kind].group === "Power"
+          : run &&
+              (p.kind === "battery" ||
+                (labParts.has(p.kind) && defs[p.kind].group === "Power"))
             ? run.power.reading(i, p.kind)
             : run && p.kind === "spring" && !reduce
               ? run.materials.compression(i, run.ticks)
@@ -252,6 +257,42 @@ export function draw(
           : motion,
       );
     if (size !== 1) c.restore();
+    if (run && (p.kind === "battery" || p.kind === "cell")) {
+      const charge = run.power.charge[i],
+        flow = run.power.flow[i];
+      const text =
+        (flow > 0 ? "↑ " : flow < 0 ? "↓ " : "") +
+        (charge === 0 ? "Empty" : Math.min(100, Math.ceil(charge * 100)) + "%");
+      const colour =
+        charge <= 0.2 && flow <= 0
+          ? "#ffac81"
+          : flow > 0
+            ? "#7affca"
+            : "#ffdf92";
+      c.save();
+      c.translate(p.x, p.y);
+      const scale = Math.min(1.5, Math.max(1, 1 / z));
+      c.scale(scale, scale);
+      c.font = "600 14px Nunito, sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      const half = c.measureText(text).width / 2 + 8;
+      const edge =
+        (Math.abs(Math.sin(rad(p.a))) * p.w +
+          Math.abs(Math.cos(rad(p.a))) * p.h) /
+        2;
+      const y = (p.y + edge + 26 * scale > H ? -1 : 1) * (edge / scale + 13);
+      c.beginPath();
+      c.roundRect(-half, y - 10, half * 2, 20, 9);
+      c.fillStyle = "#0b262bf5";
+      c.fill();
+      c.strokeStyle = colour;
+      c.lineWidth = 1.4;
+      c.stroke();
+      c.fillStyle = colour;
+      c.fillText(text, 0, y + 0.5);
+      c.restore();
+    }
     reflections(c, p, lights, clock);
     if (
       run &&

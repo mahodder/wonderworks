@@ -84,6 +84,10 @@ Keep the normal Replay button and manual camera available. Offer the clapperboar
 
 Use sound to make causes audible. A faster winch clicks faster and a strained rope creaks. Vary repeated impacts without changing musical notes. Keep the four-note chain response on the optional music slider and room replies on ambience. Preserve visible cues when muted.
 
+## Power feedback
+
+Show a control’s physical position separately from whether it has power. Gold wires trace live outputs. A battery has charge bars and a percentage with a direction arrow while filling or draining. Keep the reading upright and visible with reduced motion. Explain missing supplies, a direct wire around a switch and an empty battery in the live hint. Offer a reversible route through an editable control when both wires lead to the same device.
+
 ## Motion and feedback
 
 The bouncy ball compresses along the contact normal. Trampoline feet stay fixed while the bed dips near the hit. The brass conveyor link and fan blades coast briefly after power is removed. The motor housing stays fixed while its shaft follows the axle. Bell waves and cannon smoke mark individual strikes and shots. Wet paddles carry highlights away from water impacts. Milo breathes, twitches and stretches. The bulb warms and fades. These visual effects do not delay circuit events or change contact timing. Reduced motion keeps the functional shaft position and uses immediate power states without decorative transients.

@@ -9,6 +9,8 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 - Open **Quack & Roll Remix** and follow the first shot at 0.25× speed. Move the air jet a little to the right after Reset. Which bar plays first? Try a fixed platform just above the nozzle. Can the ball still reach the gong?
 
 - Open **Robot patrol**. Move the right sensor towards the middle of the platform and watch where the bot turns. Change the second step to 3 seconds. Which change affects how far the bot walks?
+- In **Solar recharge**, watch the daylight panel feed a button. Let the bulb empty the battery. Hold the button, then switch the bulb off. Compare how quickly the percentage rises.
+
 - In **One-tap band**, hold the button through both beats. Release and tap again. Add Wait and Go to the end of the program and listen for a third beat.
 
 - Open **Crate cascade**. Follow the bowling ball, plunger and four bursts at 0.25×. Try a tennis ball, a lower drop, moving one toy away or putting a wall between two bursts.
@@ -40,7 +42,7 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 | Ground transport | car robot train skate | Car, robot and train require support to drive. Magnets pull the bot. Skateboard rolls passively. Wheels are illustrated on the chassis. |
 | Living toys | cat mouse cheese fish duck toy | Cat wakes to nearby bells and instruments, chases loose yarn and prefers a mouse. The mouse seeks cheese, fish swims in pools, duck floats and the wind-up toy supplies its own hops. |
 | Light bodies | balloon bubble | Rise and pop on contact or heat. Balloon lift scales with size and the cage protects balloons. |
-| Contact controls | plunger button switch plate sensor | Cap contact holds the plunger. Button pulses and switch toggles on impact. Plate and sensor sample local bounds. |
+| Contact controls | plunger button switch plate sensor | Cap contact holds the plunger. Impacts close a button briefly or flip a toggle. Both need an incoming supply. Plate and sensor sample local bounds. |
 | Sound sources | bell keys drum chimes gong snare cymbal | Bell latches. Xylophone chooses a bar by position. Other instruments send impact pulses. |
 | Driven surfaces | belt lift piston bumper claw | Conveyor needs top contact. Lift and piston respond to loads and fixed stops. Active bumper adds speed. A claw grips an eligible loose load within capacity. |
 | Mechanical drives | motor gear rotor mixer ratchet pivot wheel flywheel swing | Axles stay centred. Motors, spinners and mixers apply limited torque. Gear pairs reverse direction. Ratchet resists reverse motion. With power off, a motor can coast, brake under torque limits or lock the entire drive. Powered motors warn when stalled. Pivot and wheels are passive. Rocker has an assisted swing. |

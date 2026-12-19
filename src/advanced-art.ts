@@ -167,6 +167,7 @@ export function special(
   on: boolean,
   count: number,
   frame?: import("./part-animation.ts").PartFrame,
+  charge = 1,
 ) {
   const k = p.kind,
     d = defs[k],
@@ -391,7 +392,15 @@ export function special(
     label("+", 0, -20, 19, ink);
     label("−", 0, 33, 17, cream);
     shape("M5 -7L-12 11H-3L-6 24L12 6H3Z", brass(-7, 31), 1.4);
-    line(-19, -4, -19, 21, "#a1bfdc77", 2);
+    for (let j = 0; j < 5; j++)
+      box(
+        -21,
+        18 - 5.5 * j,
+        5,
+        4,
+        1,
+        charge * 5 > j ? (charge <= 0.2 ? "#ff8d64" : "#68ffbf") : "#435566",
+      );
   } else {
     shadow();
     box(1 - x, 1 - y, d.w - 2, d.h - 2, 8, body, 2);
