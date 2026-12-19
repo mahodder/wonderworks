@@ -2,7 +2,7 @@ import { editGallery, type GalleryAction } from "./gallery.ts";
 import { galleryView, manageView, filterGallery } from "./gallery-view.ts";
 import { idleParts } from "./living.ts";
 import { partGuide } from "./part-guide.ts";
-import { adjustable } from "./sockets.ts";
+import { anchor, adjustable } from "./sockets.ts";
 import { overlaps, previewRun } from "./preview.ts";
 import { clip, supported } from "./clips.ts";
 import { objectives, custom, rules, type Rules } from "./custom.ts";
@@ -55,6 +55,7 @@ import {
 import { environments } from "./animation.ts";
 import { Recording } from "./replay.ts";
 import "./style.css";
+import "./workshop.css";
 import { btn as b, icon, home, esc } from "./icons.ts";
 import {
   data,
@@ -76,7 +77,7 @@ import {
 import { exampleList, experimentHelp } from "./example-view.ts";
 import { fitsBoard, History, bound, clamp } from "./builder.ts";
 import { Run, dt } from "./physics.ts";
-import { canvas, view, draw } from "./render.ts";
+import { canvas, view, draw, acquireFocus, focusing } from "./render.ts";
 import {
   sound,
   unlock,
@@ -371,6 +372,9 @@ function start(
 }
 function reset() {
   editorFx.clear();
+  if (editor.run && !branch && !reduceMotion.matches) {
+    editorFx.rewind(editor.run.parts, parts(), editor.run.gone);
+  }
   analysisView.follow = -1;
   editor.record = new Recording();
   finishScore();
@@ -578,6 +582,7 @@ function renderControls() {
     $("#score").textContent = editor.run ? "" : lesson(parts(), p, !!pick.link);
   if (!editor.run && branch)
     $("#score").textContent = "Paused copy · Reset restores original";
+  if (tray.hidden && !editor.run) revealTray();
   tray.hidden = !!editor.run;
   if (editor.run) {
     tray.innerHTML = "";
@@ -794,6 +799,22 @@ function properties() {
   width.addEventListener("input", updateRatios);
   updateRatios();
 }
+function transition(el: HTMLElement, frames: Keyframe[], duration = 185) {
+  if (reduceMotion.matches) return;
+  for (const anim of el.getAnimations())
+    if (anim.id === "workshop") anim.cancel();
+  el.animate(frames, {
+    duration,
+    easing: "cubic-bezier(.2,.8,.3,1)",
+    id: "workshop",
+  });
+}
+function revealTray() {
+  transition(tray, [
+    { translate: "0 14px", opacity: 0.45 },
+    { translate: "0 0", opacity: 1 },
+  ]);
+}
 function simulate() {
   feedback(editor.run && !paused ? "reset" : "start");
   if (!editor.run) {
@@ -825,6 +846,17 @@ function simulate() {
     paused = false;
   } else paused = !paused;
   refresh();
+  transition($("header [data-act=play]"), [
+    { scale: ".9" },
+    { scale: "1.045", offset: 0.7 },
+    { scale: "1" },
+  ]);
+  if (paused && $("#seek"))
+    transition($("#tools"), [
+      { opacity: 0.25, translate: "0 -6px" },
+      { opacity: 1, translate: "0 0" },
+    ]);
+  else transition(canvas, [{ opacity: 0.76 }, { opacity: 1 }], 145);
 }
 function step() {
   if (!editor.run) return;
@@ -921,6 +953,10 @@ function connect(
             }
           : {}),
     });
+    const link = p.links[p.links.length - 1],
+      q = parts()[id];
+    editorFx.signal("connect", { ...p, ...anchor(p, link.from) });
+    editorFx.signal("connect", { ...q, ...anchor(q, link.end) });
     clearSelection();
     editor.sel = -1;
     feedback(
@@ -1732,18 +1768,20 @@ function act(key: string) {
       break;
     case "collapse":
       collapsed = !collapsed;
+      revealTray();
       break;
     case "prev":
     case "next":
       $("#tray").scrollBy({
         left: (op === "prev" ? -1 : 1) * $("#tray").clientWidth * 0.8,
-        behavior: "smooth",
+        behavior: reduceMotion.matches ? "auto" : "smooth",
       });
       return;
     case "undo":
-    case "redo":
-      editorFx.clear();
-      design.parts = history.move(parts(), op === "redo");
+    case "redo": {
+      const before = parts();
+      design.parts = history.move(before, op === "redo");
+      editorFx.history(before, design.parts);
       if (
         !branch &&
         ((design.scale ?? 1) !== history.size || design.frame !== history.frame)
@@ -1758,6 +1796,7 @@ function act(key: string) {
       editor.sel = -1;
       draft();
       break;
+    }
     case "deselect":
       clearSelection();
       editor.sel = -1;
@@ -1903,6 +1942,7 @@ document.addEventListener("change", (e) => {
       return void seek(+el.value);
     case "follow":
       analysisView.follow = +el.value;
+      if (analysisView.follow >= 0) acquireFocus();
       editor.dirty = true;
       return;
     case "boardSize": {
@@ -2156,7 +2196,7 @@ function frame(now: number) {
       if (parts().length < 100 && parts().some((p) => idleParts.has(p.kind)))
         editor.dirty = true;
     }
-    if (editor.dirty || editorFx.pending) {
+    if (editor.dirty || editorFx.pending || focusing()) {
       if (editor.run)
         monitor.update(
           editor.run,

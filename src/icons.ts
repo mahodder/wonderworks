@@ -1,3 +1,4 @@
+import { workshopIcon } from "./workshop-icons.ts";
 import {
   Hammer,
   Search,
@@ -119,20 +120,23 @@ const icons = {
   BookOpen,
 };
 export function icon(key: keyof typeof icons) {
-  return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">${icons[
-    key
-  ]
-    .map(
-      ([tag, attrs]) =>
-        "<" +
-        tag +
-        " " +
-        Object.entries(attrs)
-          .map(([k, v]) => k + '="' + v + '"')
-          .join(" ") +
-        "/>",
-    )
-    .join("")}</svg>`;
+  return (
+    workshopIcon(key) ??
+    `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">${icons[
+      key
+    ]
+      .map(
+        ([tag, attrs]) =>
+          "<" +
+          tag +
+          " " +
+          Object.entries(attrs)
+            .map(([k, v]) => k + '="' + v + '"')
+            .join(" ") +
+          "/>",
+      )
+      .join("")}</svg>`
+  );
 }
 export function btn(
   action: string,

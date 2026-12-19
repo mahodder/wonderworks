@@ -16,6 +16,8 @@ See [How parts interact](interactions.md) for the part families, collision and p
 
 Drop a ball on different surfaces to see sparks, chips, dust or ice flakes. Follow a belt marking, gear arrow or power signal. A tight straight rope shows outward marks. Water splashes on entry and exit, moving rafts leave foam, and broken crates and explosions scatter different debris.
 
+The illustrated library keeps the category tabs and matching count visible while the cards scroll. Hover over a machine or focus it with Tab for a short preview. The editor shows the target socket during a drag and confirms a connection at both ends. Reset briefly shows moved parts returning to the design.
+
 ## Part guides
 
 All 160 parts have illustrated instructions and two linked examples each. Follow the 320 examples in either the building library or the reference library in Help. Properties opens the same guide over the selected part. Only the building library offers placement. The guide needs no network access.

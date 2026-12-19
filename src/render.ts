@@ -29,6 +29,14 @@ export const canvas = document.querySelector("canvas")!;
 const scenery = document.querySelector<HTMLElement>("#scenery")!;
 const c = canvas.getContext("2d")!;
 export const view = { z: 1, x: 0, y: 0, zoom: 1, dx: 0, dy: 0 };
+// Ease only the initial focus change. Tracking remains exact once acquired.
+let focus: { x: number; y: number; start: number } | undefined;
+export function acquireFocus() {
+  focus = { x: view.dx, y: view.dy, start: performance.now() };
+}
+export function focusing() {
+  return !!focus;
+}
 export function point(e: PointerEvent) {
   const rect = canvas.getBoundingClientRect();
   return [
@@ -46,6 +54,8 @@ export function draw(
   fitted = false,
   hintTarget?: number,
 ) {
+  const now = performance.now();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const w = canvas.clientWidth,
     h = canvas.clientHeight,
     d = Math.min(devicePixelRatio, 2);
@@ -68,9 +78,17 @@ export function draw(
     v = Math.max(0, (H * z - layout.height * usableHeight) / 2);
   if (run && analysisView.follow >= 0 && run.parts[analysisView.follow]) {
     const target = run.parts[analysisView.follow];
-    view.dx = (W / 2 - target.x) * z;
-    view.dy = (H / 2 - target.y) * z;
-  }
+    view.dx = clamp((W / 2 - target.x) * z, -u, u);
+    view.dy = clamp((H / 2 - target.y) * z, -v, v);
+    if (focus) {
+      const remaining = reduce
+        ? 0
+        : Math.max(0, 1 - (now - focus.start) / 240) ** 3;
+      view.dx += (focus.x - view.dx) * remaining;
+      view.dy += (focus.y - view.dy) * remaining;
+      if (!remaining) focus = undefined;
+    }
+  } else focus = undefined;
   view.dx = clamp(view.dx, -u, u);
   view.dy = clamp(view.dy, -v, v);
   view.x = (w - W * z) / 2 + view.dx;
@@ -97,7 +115,6 @@ export function draw(
     for (const q of analysisView.ghost) toy(c, q);
     c.restore();
   }
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (run) animate(c, run, W, H);
   const clock = reduce ? 0 : (run?.ticks ?? performance.now() * 0.12);
   const lights = blue
@@ -138,6 +155,18 @@ export function draw(
   (run?.parts || ps).forEach((p, i) => {
     if (run?.gone.has(i)) return;
     if (blue) return sketch(c, p, z, i === sel);
+    const lifted = !run && sel === i && selection.readout.includes(",");
+    const pop = run || reduce || !editorFx.pending ? 1 : editorFx.scale(p, now);
+    const size =
+      lifted && !reduce
+        ? 1 + Math.min(0.06, 5 / (Math.max(p.w, p.h) * z))
+        : pop;
+    if (size !== 1) {
+      c.save();
+      c.translate(p.x, p.y);
+      c.scale(size, size);
+      c.translate(-p.x, -p.y);
+    }
     const still = reduce && !!run;
     const motion = run?.animation.get(i);
     if (!(
@@ -188,6 +217,7 @@ export function draw(
             : undefined
           : motion,
       );
+    if (size !== 1) c.restore();
     reflections(c, p, lights, clock);
     if (
       run &&
@@ -432,7 +462,15 @@ export function draw(
     c.rotate(rad(p.a));
     c.lineWidth = 2 / z;
     c.strokeStyle = "#ffe26c";
-    c.strokeRect(-p.w / 2 - 3 / z, -p.h / 2 - 3 / z, p.w + 6 / z, p.h + 6 / z);
+    c.beginPath();
+    c.roundRect(
+      -p.w / 2 - 3 / z,
+      -p.h / 2 - 3 / z,
+      p.w + 6 / z,
+      p.h + 6 / z,
+      5 / z,
+    );
+    c.stroke();
     c.beginPath();
     c.moveTo(0, -p.h / 2);
     c.lineTo(0, -p.h / 2 - 32 / z);
@@ -443,7 +481,11 @@ export function draw(
     handles(p, z).forEach(([x, y], i) => {
       c.beginPath();
       c.arc(x, y, 12 / z, 0, 7);
-      c.fillStyle = "#ffce54";
+      const brass = c.createLinearGradient(x, y - 12 / z, x, y + 12 / z);
+      brass.addColorStop(0, "#fff8c2");
+      brass.addColorStop(0.45, "#ffdc69");
+      brass.addColorStop(1, "#d37b23");
+      c.fillStyle = brass;
       c.fill();
       c.strokeStyle = "#522810";
       c.lineWidth = 1.6 / z;

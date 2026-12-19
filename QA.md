@@ -40,6 +40,8 @@ For listening checks, compare the rolling toys in Boardwalk rally with the impac
 
 Run a ball into an angled rail and watch for a local contact accent. Pause during a chime strike, then step and reset. Check a switch feeding a meter and a laser illuminating a curved mirror. The digits should update before the needle settles and the light contact should disappear when power drops. Repeat with reduced motion and with at least 40 parts to exercise the sprite cache. Verify the design and its saved copy are unchanged.
 
+Run `node tests/interface.mjs`. Check the library with Recent and Favorites on both tablet orientations and desktop. Hover over a motor, type a different search, then place a part. Drag a connection between sockets and check the highlighted endpoint. Duplicate, delete, undo, play, pause and reset. Repeat with reduced motion and confirm the board and touch targets stay aligned.
+
 ### Board presentation
 
 Compare hard and gentle landings on metal, wood and ice. Check a pair of meshed gears, crossed belts, a hanging chain and a tight rope. Follow a timer to two bulbs. Look for entry spray, an exit splash and a raft wake, then step through Crate cascade. Verify that the overlays freeze on Pause, clear on Reset and stay quiet with reduced motion.

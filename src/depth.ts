@@ -63,7 +63,7 @@ export function shadePart(
 ) {
   if (flat.has(p.kind) || (p.kind === "gate" && active)) return;
   const round = defs[p.kind].round;
-  const rise = lift ? 9 : p.fixed ? 3 : 5;
+  const rise = lift ? 13 : p.fixed ? 3 : 5;
   const x = p.x + rise * 0.46,
     y = p.y + rise;
   if (round && dense) {
@@ -106,7 +106,7 @@ export function shadePart(
         p.h + 32 + pad * 2,
       );
     };
-    if (!dense) draw(lift ? 4 : 2, 0.15);
+    if (!dense) draw(lift ? 6 : 2, 0.15);
     draw(0, lift ? 0.26 : 0.35);
   }
   c.restore();

@@ -160,7 +160,7 @@ Try **Discovery Book → Distant chime**. Tap the bell, tap **Select multiple** 
 
 Select three different sizes of part and open **Arrange or repeat** (grid). Try **Line up bottoms**, then **Apply**. Open the grid again and try **Equal gaps across**. Compare it with spacing the centres evenly. The mint outlines show the parts that will move. **Turn & size** turns the set as one piece. **Repeat** copies the connections inside each set. Close the preview to cancel, or use Undo once after applying a change.
 
-- Press / or tap the magnifying glass for the illustrated parts library. Search by part name or category. Star a part to put it first in the All tray for your player.
+- Press / or tap the magnifying glass for the illustrated parts library. Choose an illustrated category or type a name. Try hovering over the motor or using Tab to focus it for a silent preview. Tap **Info** to see what a part does. Star a part to put it first in the All tray for your player.
 - Choose a part, tap Repeat and place a row of dominoes. R rotates the preview. Use Done or Escape to stop placing. The tray also supports one-off dragging.
 - With Snap enabled, nearby edges and centers take priority over the grid. Hold Alt or Option while moving to bypass snapping. Dragging, rotating and resizing show coordinates, angle or width and height.
 - For small or overlapping connections, use Targets after choosing the type. You can select by name and coordinates with the keyboard.

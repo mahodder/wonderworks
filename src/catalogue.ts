@@ -1,8 +1,19 @@
+import { shelfPreview } from "./shelf-preview.ts";
 import { defs } from "./registry.ts";
 import { icon } from "./icons.ts";
-import { data } from "./storage.ts";
 import { tips } from "./guidance.ts";
+import { data } from "./storage.ts";
 
+const specimens: Record<string, string> = {
+  Balls: "marble",
+  Build: "crate",
+  Machines: "gear",
+  Power: "lamp",
+  Effects: "cat",
+  Toys: "train",
+  Action: "rocket",
+  Science: "planet",
+};
 export function catalogue(
   modal: HTMLDialogElement,
   images: Record<string, string>,
@@ -11,12 +22,22 @@ export function catalogue(
 ) {
   modal.insertAdjacentHTML(
     "beforeend",
-    `<div class="find">${icon("Search")}<input type="search" placeholder="Search ${Object.keys(defs).length} parts" aria-label="Search parts"></div><div class="filters"></div><div class="shelf"></div>`,
+    `<div class="find">${icon("Search")}<input type="search" placeholder="Find a part…" aria-label="Search parts"></div><div class="filters"></div><div class="shelf"></div>`,
   );
-  const input = modal.querySelector("input")!;
+  const find = modal.querySelector<HTMLElement>(".find")!;
+  const input = find.querySelector("input")!;
+  find.insertAdjacentHTML(
+    "beforeend",
+    '<span role="status" class="resultCount"></span>',
+  );
+  const count = find.querySelector(".resultCount")!;
+  const heading = modal.querySelector("h2")!;
+  heading.insertAdjacentHTML("afterbegin", icon("Library"));
+  heading.after(find);
   const filters = modal.querySelector<HTMLElement>(".filters")!;
   const shelf = modal.querySelector<HTMLElement>(".shelf")!;
   shelf.classList.toggle("canChoose", !readOnly);
+  shelfPreview(shelf);
   let group = "All";
   const groups = [
     "All",
@@ -25,12 +46,18 @@ export function catalogue(
     ...new Set(Object.values(defs).map((d) => d.group)),
   ];
   const draw = () => {
-    filters.innerHTML = groups
-      .map(
-        (g) =>
-          `<button data-filter="${g}" aria-pressed="${group === g}" class="${group === g ? "on" : ""}">${g}</button>`,
-      )
-      .join("");
+    if (!filters.childElementCount)
+      filters.innerHTML = groups
+        .map(
+          (g) =>
+            `<button data-filter="${g}" aria-pressed="${group === g}" class="${group === g ? "on" : ""}">${specimens[g] ? `<img src="${images[specimens[g]]}" alt="">` : icon(g === "Favorites" ? "Star" : g === "Recent" ? "Clock" : "Grid2x2")}<span>${g}</span></button>`,
+        )
+        .join("");
+    for (const button of filters.querySelectorAll("button")) {
+      const selected = button.dataset.filter === group;
+      button.classList.toggle("on", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    }
     const terms = input.value.toLowerCase().trim().split(/\s+/);
     const keys = (group === "Recent" ? data.recent : Object.keys(defs)).filter(
       (k) => {
@@ -86,12 +113,13 @@ export function catalogue(
         return terms.every((word) => haystack.includes(word));
       },
     );
+    count.textContent = keys.length + (keys.length === 1 ? " part" : " parts");
     shelf.innerHTML =
       keys
         .map((k) => {
           const d = defs[k],
             star = data.favorites.includes(k);
-          return `<div class="tile"><button class="paper" title="${tips[k] || d.name}" data-act="${readOnly ? "info" : "choose"}:${k}"><img src="${images[k]}" alt="">${d.name}</button><button class="tileInfo" data-act="info:${k}" aria-label="Info about ${d.name}">${icon("Info")} Info</button><button data-fav="${k}" aria-pressed="${star}" aria-label="Favorite ${d.name}">${icon("Star")}</button></div>`;
+          return `<div class="tile"><button class="paper" data-sample="${k}" title="${tips[k] || d.name}" aria-label="${d.name}" data-act="${readOnly ? "info" : "choose"}:${k}"><span class="exhibit"><img draggable="false" src="${images[k]}" alt=""></span><span>${d.name}</span></button><button class="tileInfo" data-act="info:${k}" aria-label="Info about ${d.name}">${icon("Info")} Info</button><button data-fav="${k}" aria-pressed="${star}" aria-label="Favorite ${d.name}">${icon("Star")}</button></div>`;
         })
         .join("") ||
       "<p>" +
@@ -101,7 +129,8 @@ export function catalogue(
         "</p>";
   };
   filters.onclick = (e) => {
-    const g = (e.target as HTMLElement).dataset.filter;
+    const g = (e.target as HTMLElement).closest<HTMLElement>("[data-filter]")
+      ?.dataset.filter;
     if (g) {
       group = g;
       draw();

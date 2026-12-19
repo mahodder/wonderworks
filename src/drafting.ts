@@ -1,7 +1,7 @@
 import { rotationPreview } from "./drives.ts";
 import { defs, rad, type Part } from "./registry.ts";
-import { anchor, slots, handle } from "./sockets.ts";
-import { selection } from "./assembly.ts";
+import { anchor, slots, handle, snapSocket } from "./sockets.ts";
+import { selection, hit } from "./assembly.ts";
 import { possible } from "./graph.ts";
 type C = CanvasRenderingContext2D;
 export function paper(c: C, w: number, h: number, z: number) {
@@ -82,18 +82,42 @@ export function sockets(
     c.stroke();
     c.setLineDash([]);
   }
+  // Use the release hit test so the preview always names the socket that wins.
+  const over =
+    link && cord && p
+      ? hit(ps, cord.x, cord.y, z, (q, i) => i !== id && possible(p, q, link))
+      : -1;
+  const fraction =
+    over >= 0 && cord && link
+      ? snapSocket(ps[over], link, cord.x, cord.y)
+      : undefined;
   if ((link && p) || blue)
     ps.forEach((q, i) => {
       if (link && p && i !== id && !possible(p, q, link)) return;
       for (const f of slots(q, link ?? "rope")) {
         if (!link && f !== -1 && f !== 1) continue;
         const a = anchor(q, f);
+        const ready = over === i && fraction === f;
+        if (ready) {
+          c.beginPath();
+          c.arc(a.x, a.y, 14 / z, 0, 7);
+          c.fillStyle = "#45ffbe55";
+          c.fill();
+          c.strokeStyle = "#fff8c0";
+          c.stroke();
+        }
         c.beginPath();
-        c.arc(a.x, a.y, (link ? 6 : 3) / z, 0, 7);
+        c.arc(a.x, a.y, (ready ? 9 : link ? 6 : 3) / z, 0, 7);
         c.fillStyle = i === id ? "#ffbe3f" : "#45ffbe";
         c.fill();
         c.strokeStyle = "#102938";
         c.stroke();
+        if (link) {
+          c.beginPath();
+          c.arc(a.x, a.y, (ready ? 4 : 2.5) / z, 0, 7);
+          c.fillStyle = ready ? "#fffcd9" : "#143532";
+          c.fill();
+        }
       }
     });
   if (p && !link && !selection.multi && !p.frozen)

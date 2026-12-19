@@ -152,9 +152,13 @@ export function hints(
     if (link && ps[sel] && i !== sel && possible(ps[sel], p, link)) {
       c.beginPath();
       c.arc(p.x, p.y, 8 / z, 0, 7);
-      c.fillStyle = "#0cb276";
+      c.fillStyle = "#067663";
       c.fill();
       c.stroke();
+      c.fillStyle = "#fff7ab";
+      c.beginPath();
+      c.arc(p.x, p.y, 3.5 / z, 0, 7);
+      c.fill();
     }
     if (highlighted.has(i) && (i !== sel || multi || link)) {
       c.save();

@@ -38,7 +38,7 @@ Wire selection begins at a source. Highlight compatible endpoints with green dot
 
 The original cover, board, tree, clock and space art are stored in src as WebP. scenes.webp contains the other six environments in a two-column, three-row atlas. Keep the environment array and CSS background positions synchronized. Verify text wrapping, tray access and the top and bottom toolbars in narrow layouts.
 
-Use the magnifying glass for illustrated search. Small portrait screens use three rows of category controls and omit the narrow tray selector. The All tray prioritizes favorites, then a starter selection. Repeat is opt-in for the current part. Display manipulation measurements away from the pointer, and show the Targets list as an alternative to hitting small or overlapping endpoints. Motion trails default off.
+Use the magnifying glass for illustrated search. Keep the search count and illustrated categories visible above the scrolling cards. Narrow tablets use two rows of categories. Keep touch placement immediate and use one silent preview at a time. The All tray prioritizes favorites, then a starter selection. Repeat is opt-in for the current part. Display manipulation measurements away from the pointer, and show the Targets list as an alternative to hitting small or overlapping endpoints. Motion trails default off.
 
 The Action shelf also lists the existing balloon. A dashed ring marks the scissors' reach. It turns solid green when a rope crosses it. Keep the preview and the simulation on the same segment test. Directional Action parts follow mirror and flip settings. The cage hatch uses Flip to switch between top and bottom.
 
@@ -49,6 +49,8 @@ The blueprint uses a 25-unit blue grid with stronger 100-unit divisions. Selecte
 Keep the plunger cap aligned with its moving contact surface, including during replay and reduced motion. Mark powered trampolines with a lightning bolt. Hide decorative rebound compression in reduced motion. A translucent water level shows a flooded vessel’s extra load.
 
 Keep wheel centres and contact points legible at tray size. Use a shared steel, brass and enamel palette with dark edges and cream highlights. Keep circular rims round when the deck is resized. Use the same artwork on Settings sound buttons. Preserve visual feedback for muted players and separate machine, interface, music and ambience preferences. Keep previews on the machine channel. Reveal earned stars at 0.60, 0.83 and 1.06 seconds with their notes. Show them immediately when reduced motion is enabled.
+
+Use enamel controls, brass details and warm paper consistently. Keep a dragged part centred on the pointer and use shadow and scale for lift. Light the socket that will receive the connection. Confirm both ends when it succeeds. Placement, history and reset effects must leave hit areas and saved geometry unchanged. Skip decorative motion for reduced motion users.
 
 Give each library tile separate placement, Info and favorite controls. Keep the player’s search, category, scroll and inspector edits intact while they follow examples. Put the selected part’s picture and instructions before the example buttons. Keep text wrapping on narrow displays. A guide opened through Help or Properties must never arm a new part.
 

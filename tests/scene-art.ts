@@ -67,3 +67,27 @@ test("Editor feedback expires without editing a part or its links", () => {
   assert(!fx.pending);
   assert.deepEqual(p, original);
 });
+
+test("Placement settles, history ignores reordering and rewind clears cleanly", () => {
+  const fx = new EditorEffects();
+  const a = part("gear", 250, 180),
+    b = part("plank", 355, 210);
+  const design = [a, b],
+    original = structuredClone(design);
+  fx.signal("place", a, 0);
+  assert(fx.scale(a, 50) > 1);
+  assert.equal(fx.scale(b, 50), 1);
+  assert.equal(fx.scale(a, 280), 1);
+  fx.history(design, [b, a]);
+  assert(!fx.pending);
+  fx.history([a, b, a], design);
+  assert(fx.pending);
+  fx.clear();
+  fx.rewind(design, design, new Set());
+  assert(!fx.pending);
+  fx.rewind([{ ...a, x: 450 }, b], design, new Set([1]));
+  assert(fx.pending);
+  fx.draw({} as CanvasRenderingContext2D, 1, performance.now() + 301);
+  assert(!fx.pending);
+  assert.deepEqual(design, original);
+});

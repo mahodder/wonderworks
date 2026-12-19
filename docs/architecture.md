@@ -101,6 +101,8 @@ Profiles keep the wonderworks.v1 keys. On read, missing interfaceVolume inherits
 
 ## Part reference
 
+workshop.css and workshop-icons.ts style the main controls. catalogue.ts keeps filter buttons in place during search. shelf-preview.ts uses the isolated Properties sample scene for the focused or hovered card and stops on scroll, removal, timeout or reduced motion. editor-fx.ts compares geometry for Undo and Redo and keeps up to twelve paint-only copies for the short return animation. Camera easing ends after acquiring the Follow target. The profile, project and replay formats are unchanged.
+
 guidance.ts provides the short instruction for each registry key. examples.ts maps each key to two partner keys and their instructions. part-guide.ts uses the registry, connection lists and existing thumbnail cache. Its temporary native dialog keeps the underlying library or inspector mounted. The navigation history belongs to that dialog. main.ts supplies a placement callback only for the building library. The reference library in Help opens guides from both the artwork and Info. No save schema or migration changes.
 
 ## Phase 7B
