@@ -58,7 +58,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Trampoline (`spring`) | Tilt the top toward the landing spot. Bounces fade as energy is lost. Enable Powered trampoline in Properties for a repeating boost marked by a lightning bolt. | How can I jump higher? | Compare powered and unpowered launches. |
 | Conveyor (`belt`) | Rest cargo on the top face. Slippery loads get less grip. Adjust Power for speed or use Reverse to change direction. | Which side carries a crate? | Show travel arrows on the top edge. |
 | Seesaw (`pivot`) | This board balances on its center. Put a load farther from the middle for more leverage. | Where should I put the heavy end? | Mark the balance point. |
-| Flywheel (`wheel`) | This smaller wheel turns around a fixed center. Use a drive belt to pass rotation to another axle. | Can it keep spinning without power? | Compare it with the larger flywheel. |
+| Small flywheel (`wheel`) | This smaller wheel turns around a fixed center. Use a drive belt to pass rotation to another axle. | Can it keep spinning without power? | Compare it with the larger flywheel. |
 | Air jet (`fan`) | Bend a flying toy or a stream of drops, or put out a candle. A wall blocks the air. | Can I change the tune with air? | Slide the jet in Quack & Roll Remix and listen to the first note. |
 | Magnet (`magnet`) | Pulls steel more strongly up close. Reverse to push instead. Unpin the magnet to see both move. | Is the wind-up bot magnetic? | **New** Pull or push the bot. |
 | Bell (`bell`) | Hit the bell or wire a signal into it. Once rung, its output stays on until Reset. | Can the bell wake Milo? | **New** Sound wakes a nearby cat. |
@@ -74,7 +74,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Turbine (`turbine`) | Place above a steaming spout. Use a drive belt to spin a load, or wire it to a lamp. | Will steam light a bulb? | Connect the lamp before adding the kettle. |
 | Ratchet (`ratchet`) | Transmits clockwise rotation only. Connect the output with a drive belt. | Why can it only turn one way? | Keep the allowed direction arrow visible. |
 | Water wheel (`waterwheel`) | Aim a pump at either side of the rim to turn it. Add a drive belt to a generator. | Where should water hit the wheel? | Compare the centre and edge. |
-| Flywheel (`flywheel`) | This larger, heavier wheel turns on a central axle and coasts with very little drag when free. | Can a heavy wheel store motion? | Try Coast after spinning up. |
+| Heavy flywheel (`flywheel`) | This larger, heavier wheel turns on a central axle and coasts with very little drag when free. | Can a heavy wheel store motion? | Try Coast after spinning up. |
 | Wind turbine (`windturbine`) | Put the round hub inside a Wind tunnel. Wire the turbine straight to a bulb or a battery. The generator is built in. Watch the blades coast when the breeze stops. | Why does the light dim when I charge the battery? | Hold the button in Catch the breeze and watch the blade speed and light change together. |
 | Windmill (`windmill`) | Point an air jet at it or place in a wind tunnel. Connect a drive belt. | Can a breeze make electricity? | Compare wind direction and shaft direction. |
 | Winch (`winch`) | Start a rope here and attach a load. Connect a drive belt from a motor, or use the built-in drive. Reverse pays out rope. Set spool size and rope limits in Properties. | Why is the crate too heavy? | Suggest a smaller spool on overload. |

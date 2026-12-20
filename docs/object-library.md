@@ -81,7 +81,7 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Machines | Trampoline | spring | 128 × 32 | Yes | 0.001 | 0.98 | 0.2 |
 | Machines | Conveyor | belt | 178 × 38 | Yes | 0.003 | 0 | 0.6 |
 | Machines | Seesaw | pivot | 210 × 20 | No | 0.00095 | 0.14 | 0.31 |
-| Machines | Flywheel | wheel | 92 × 92 | No | 0.003 | 0.21 | 0.7 |
+| Machines | Small flywheel | wheel | 92 × 92 | No | 0.003 | 0.21 | 0.7 |
 | Machines | Air jet | fan | 80 × 44 | Yes | 0.002 | 0.1 | 0.25 |
 | Machines | Magnet | magnet | 76 × 40 | Yes | 0.005 | 0.06 | 0.35 |
 | Machines | Bell | bell | 64 × 64 | Yes | 0.004 | 0.42 | 0.16 |
@@ -161,7 +161,7 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Science | Black hole | blackhole | 104 × 104 | Yes | 0.001 | 0 | 0 |
 | Effects | Gravity well | orbit | 182 × 182 | Yes | 0.001 | 0 | 0 |
 | Effects | Zero gravity | float | 182 × 182 | Yes | 0.001 | 0 | 0 |
-| Machines | Flywheel | flywheel | 114 × 114 | No | 0.006 | 0.18 | 0.62 |
+| Machines | Heavy flywheel | flywheel | 114 × 114 | No | 0.006 | 0.18 | 0.62 |
 | Machines | Wind turbine | windturbine | 144 × 200 | Yes | 0.0011 | 0.1 | 0.45 |
 | Machines | Windmill | windmill | 120 × 120 | No | 0.0006 | 0.05 | 0.29 |
 | Machines | Winch | winch | 74 × 74 | Yes | 0.002 | 0.15 | 0.4 |
@@ -203,7 +203,7 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 
 Water tube, flexible hose, overflow tube, wire, rope, chain, spring, hinge, rod and drive belt are connections between parts. Select the first part and press the cable icon. To remove a connection, open the same menu at its source.
 
-The magnifier searches the display name, internal key and group. Favorites affect tray order only. Captured motion is optional on movable parts. For parts saved from a paused copy, Properties offers Start at rest to clear that motion.
+Find ranks exact display names first and also searches everyday phrases, groups and internal keys. Connection searches offer instructions. Favorites appear in their own group and near the front of All. Captured motion is optional on movable parts. For parts saved from a paused copy, Properties offers Start at rest to clear that motion.
 
 A load on the moving plunger cap holds its output high. Plunger also accepts and sends power. The other Action parts accept wires. Unwired scissors, cage, boxing glove, popgun and cannon accept taps. Remote TNT fires by default. Wire a switch to make it wait for power or a nearby confetti burst. Water on the top of a countdown toy stops it until Reset. The mixer accepts Power and Reverse, the teapot accepts Power, Dynamite accepts Delay, and Cage has Start open. Use Flip for a bottom hatch. Balloon appears under both Balls and Action with the original key.
 
@@ -213,7 +213,7 @@ The existing skate, cart, car and train keys use individual vehicle artwork. The
 
 ## How to use the guides
 
-In the library, choose Info under the part. The illustration and category identify it. Connection labels show whether it can send or receive a signal or start a drive belt. Try it with lists two illustrated examples. Each one opens its partner’s guide. Expand How do I connect parts for instructions. The smaller Flywheel uses the wheel key and the larger one uses flywheel. They have separate guides and artwork.
+In the library, choose Info under the part. The illustration and category identify it. Connection labels show whether it can send or receive a signal or start a drive belt. Try it with lists two illustrated examples. Each one opens its partner’s guide. Expand How do I connect parts for instructions. Small flywheel keeps the wheel key and Heavy flywheel keeps flywheel. Existing projects need no migration. They have separate guides and artwork.
 
 Black hole is a Science part. Its power input follows the same rule as Wind tunnel. An unwired hole starts immediately. A wired one needs an active signal. Strength scales the pull and Diameter determines the radius shown during placement and selection. Gravity well remains available for attraction without removal. Try Cosmic cleanup to see the difference.
 

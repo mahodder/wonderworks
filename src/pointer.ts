@@ -1,3 +1,4 @@
+import { partsHere } from "./part-selection.ts";
 import { vesselMinimum, fluidLink } from "./water-links.ts";
 import { editorFx } from "./editor-fx.ts";
 import { snapSocket, handle } from "./sockets.ts";
@@ -22,6 +23,7 @@ export type PointerState = {
   ghost: Part | undefined;
   dirty: boolean;
   scroll: number;
+  hitPoint?: { x: number; y: number; part: Part };
 };
 export function stopPlacement(state: PointerState) {
   state.kind = "";
@@ -163,6 +165,7 @@ export function bindPointer(
     }
     if (!cancel && mode === "scroll") state.scroll = $("#tray").scrollLeft;
     if (!cancel && mode === "tray" && !moved) {
+      clearSelection();
       state.repeat = false;
       state.angleOffset = 0;
       state.kind = chosen === state.kind ? "" : chosen;
@@ -170,8 +173,12 @@ export function bindPointer(
       state.sel = -1;
     }
     if (!cancel && mode === "place" && state.ghost) return place(state.ghost);
-    if (!cancel && mode === "tray" && state.ghost && moved)
-      return place(state.ghost);
+    if (!cancel && mode === "tray" && state.ghost && moved) {
+      const dropped = state.ghost;
+      clearSelection();
+      if (state.kind !== chosen) stopPlacement(state);
+      return place(dropped);
+    }
     refresh();
   }
   window.addEventListener("blur", () => {
@@ -206,7 +213,6 @@ export function bindPointer(
     before = "";
     if (item) {
       state.ghost = undefined;
-      clearSelection();
       drag = "tray";
       chosen = item.dataset.kind!;
       state.scroll = $("#tray").scrollLeft;
@@ -324,22 +330,18 @@ export function bindPointer(
         return;
       }
     }
-    state.sel = -1;
-    if (!state.run)
-      for (let i = parts().length - 1; i >= 0; i--) {
-        const p = parts()[i],
-          [a, b] = local(p, x, y);
-        if (
-          !p.locked &&
-          Math.abs(a) < p.w / 2 + 4 / view.z &&
-          Math.abs(b) < p.h / 2 + 4 / view.z
-        ) {
-          state.sel = i;
-          ox = p.x - x;
-          oy = p.y - y;
-          break;
-        }
-      }
+    state.sel = state.run ? -1 : (partsHere(parts(), x, y, view.z)[0] ?? -1);
+    const picked = selected();
+    state.hitPoint = picked ? { x, y, part: picked } : undefined;
+    if (picked) {
+      ox = picked.x - x;
+      oy = picked.y - y;
+    } else if (
+      !state.run &&
+      hit(parts(), x, y, view.z, (q) => !!q.locked) >= 0
+    ) {
+      toast("This starting part is locked. Try a part from the tray.");
+    }
     drag = state.sel < 0 || selected()?.frozen ? "pan" : "move";
     if (drag === "move") {
       feedback("pickup");

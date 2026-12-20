@@ -104,3 +104,7 @@ Run node tests/air.mjs after building for air hoses, touch, saved settings and p
 Run node tests/factory.mjs after building. tests/factory.ts checks simultaneous arrivals, blocked outlets, live labels, replay, graph edits and custom orders.
 
 Run `node tests/interaction-improvements.mjs` after building. Check the two early fill puzzles, the seven interaction machines, Play, Pause, Reset and the balloon setting. Run `node --experimental-strip-types tests/pairs.mjs` for the separate smoke sweep of all part pairs.
+
+## Tray checks
+
+Run npm run check, then node tests/quick-tray.mjs against the packaged game. tests/part-search.ts checks exact names, aliases, connection guidance and themes. Run the interface, guides, gestures and board-controls browser scripts when changing selection or placement.

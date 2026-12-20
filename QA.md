@@ -101,3 +101,7 @@ Run node tests/interaction-improvements.mjs on the packaged file. In Sips and gu
 Run node tests/board-controls.mjs. Compare Reset and Pause on both tablets in both orientations, Chromebook and PC. Hide the timeline, step from More, then restore the slider. Check that a second keyboard step reaches the same control. Try More and Goal with Escape before resetting a run. Watch the header for tips, then rotate the tablet and check that the tools use the free margins.
 
 In a campaign and imported puzzle, add one part. Reset must preserve it. Cancel Start over and check stock. Confirm Start over to recover the original inventory. Try Discovery Book, an example, a saved machine and a challenge. Check that the score stays readable and puzzles and challenges cannot branch. Save a paused copy, run it and reset it before restoring the original.
+
+## Quick tray and selection
+
+Check portrait and landscape tablets, Chromebook and desktop. Search Machines for pump, recover to All and choose Water tank by keyboard. Toggle Details and reopen Find. Swipe while selecting two pieces and while starting a wire. Pick a marble under a crate without moving it. Try Water pump with Water tank, connect a tube and undo. Filter puzzle supplies by category, add stock and review Selected. Open a large imported kit and verify that Find respects stock, including after the last copy is placed.

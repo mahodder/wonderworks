@@ -44,6 +44,10 @@ try {
   await search.press("Enter");
   await page.locator("#field canvas").tap();
   await click("browse");
+  assert.equal(await search.inputValue(), "motor");
+  assert.equal(await page.locator(".filters .on").innerText(), "Machines");
+  await search.fill("");
+  await page.click("[data-filter=All]");
   for (const size of [
     tablet,
     largeTablet,
@@ -63,7 +67,7 @@ try {
       )
         failures.push("shelf scroll");
       for (const b of document.querySelectorAll(
-        ".filters button,.tile .paper span:last-child",
+        ".filters button,.tile .tileLabel",
       )) {
         if (
           b.scrollWidth > b.clientWidth + 1 ||

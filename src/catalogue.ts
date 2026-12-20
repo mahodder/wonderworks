@@ -1,9 +1,22 @@
+import { allParts, searchParts, connectionTip } from "./part-search.ts";
+
 import { shelfPreview } from "./shelf-preview.ts";
 import { defs } from "./registry.ts";
 import { icon } from "./icons.ts";
 import { tips } from "./guidance.ts";
 import { data } from "./storage.ts";
 
+export const newSearch = () => ({
+  query: "",
+  group: "All",
+  scroll: 0,
+  details: false,
+});
+export function toggleFavorite(k: string) {
+  if (data.favorites.includes(k))
+    data.favorites = data.favorites.filter((id) => id !== k);
+  else data.favorites.push(k);
+}
 const specimens: Record<string, string> = {
   Balls: "marble",
   Build: "crate",
@@ -19,6 +32,9 @@ export function catalogue(
   images: Record<string, string>,
   save: () => void,
   readOnly = false,
+  state = newSearch(),
+  allowed?: string[],
+  left: (k: string) => number = () => Infinity,
 ) {
   modal.insertAdjacentHTML(
     "beforeend",
@@ -34,16 +50,44 @@ export function catalogue(
   const heading = modal.querySelector("h2")!;
   heading.insertAdjacentHTML("afterbegin", icon("Library"));
   heading.after(find);
+  const detail = document.createElement("button");
+  detail.textContent = "Details";
+  detail.className = "detailsToggle";
+  detail.setAttribute("aria-pressed", String(state.details));
+  find.after(detail);
   const filters = modal.querySelector<HTMLElement>(".filters")!;
   const shelf = modal.querySelector<HTMLElement>(".shelf")!;
   shelf.classList.toggle("canChoose", !readOnly);
+  shelf.classList.toggle("described", state.details);
   shelfPreview(shelf);
-  let group = "All";
+  detail.onclick = () => {
+    const open = shelf.classList.toggle("described");
+    state.details = open;
+    detail.setAttribute("aria-pressed", String(open));
+  };
+  input.value = state.query;
+  let group = state.group;
+  let active = 0;
+
+  shelf.addEventListener("scroll", () => {
+    if (modal.open && shelf.isConnected) state.scroll = shelf.scrollTop;
+  });
+  const help = document.createElement("div");
+  help.className = "findHelp";
+  help.setAttribute("role", "status");
+  shelf.before(help);
+  function highlight() {
+    const tiles = shelf.querySelectorAll<HTMLElement>("[data-sample]:enabled");
+    shelf.querySelector(".firstMatch")?.classList.remove("firstMatch");
+    const tile = tiles[active];
+    if (tile && (input.value.trim() || active))
+      tile.classList.add("firstMatch");
+  }
   const groups = [
     "All",
-    "Favorites",
-    ...(data.recent.length ? ["Recent"] : []),
-    ...new Set(Object.values(defs).map((d) => d.group)),
+    ...(allowed ? [] : ["Favorites"]),
+    ...(!allowed && data.recent.length ? ["Recent"] : []),
+    ...new Set((allowed ?? allParts).map((k) => defs[k].group)),
   ];
   const draw = () => {
     if (!filters.childElementCount)
@@ -58,115 +102,55 @@ export function catalogue(
       button.classList.toggle("on", selected);
       button.setAttribute("aria-pressed", String(selected));
     }
-    const terms = input.value.toLowerCase().trim().split(/\s+/);
-    const keys = (group === "Recent" ? data.recent : Object.keys(defs)).filter(
-      (k) => {
-        const d = defs[k];
-        if (
-          group === "Favorites"
-            ? !data.favorites.includes(k)
-            : group !== "Recent" &&
-              group !== "All" &&
-              group !== d.group &&
-              !(group === "Action" && k === "balloon")
-        )
-          return false;
-        const haystack = [
-          k,
-          d.name,
-          d.group,
-          (
-            {
-              windturbine: "modern wind power renewable electricity generator windmill blades",
-              controller:
-                "robot robotics automation program sequence code computer",
-              robot: "robotics automation programmable",
-              watercontact:
-                "rain splash water switch wet circuit bridge electricity",
-              levelsensor: "float water high low automatic tank pool detector",
-              tank: "water storage reservoir fill overflow drain weight tube hose",
-              basin:
-                "water storage reservoir tank fill overflow drain tube hose",
-              drain: "water grate plumbing sink tube hose",
-              tipper: "water tip pour spill weight tube hose",
-              bucket: "water fill weight",
-              ram: "water hydraulic piston ram push cylinder tube hose pressure",
-              hydrolift:
-                "water hydraulic lift jack elevator platform tube hose pressure",
-              compressor: "air pneumatic pressure hose compressor",
-              airtank: "air pneumatic pressure hose airtank",
-              airvalve: "air pneumatic pressure hose airvalve",
-              airsplit: "air pneumatic pressure hose airsplit",
-              airnozzle: "air pneumatic pressure hose airnozzle",
-              airpiston: "air pneumatic pressure hose airpiston",
-              airmotor: "air pneumatic pressure hose airmotor",
-              inflatable: "air pneumatic pressure hose inflatable",
-              airlauncher: "air pneumatic pressure hose airlauncher",
-              airwhistle: "air pneumatic pressure hose airwhistle",
-              pressureswitch: "air pneumatic pressure hose pressureswitch",
-              parcel: "factory sorting parcel delivery conveyor parcel",
-              reader: "factory sorting parcel delivery conveyor reader",
-              diverter: "factory sorting parcel delivery conveyor diverter",
-              dispatch: "factory sorting parcel delivery conveyor dispatch",
-              feeder: "factory sorting parcel delivery conveyor feeder",
-              stamper: "factory sorting parcel delivery conveyor stamper",
-              batch: "factory sorting parcel delivery conveyor batch",
-              watermotor:
-                "water turbine wheel hydraulic motor drive generator tube pressure",
-              gauge: "water pressure meter hydraulic tube dial",
-              pump: "water pressure hydraulic tube hose plumbing auto-fill automatic tank",
-              nozzle: "water tube hose plumbing jet",
-              elbow: "water tube hose plumbing bend",
-              junction: "water tube hose plumbing split",
-              tap: "water tube hose plumbing valve",
-              funnel: "water tube hose plumbing collect",
-              popgun: "revolver gun pistol",
-              laser: "lazer optics",
-              filter: "color optical",
-              polarizer: "polariser polarizing optics",
-              grating: "rainbow spectrum",
-              combiner: "mix light colors colours",
-              fibre: "fiber cable",
-              flashlight: "torch",
-              electro: "electric coil",
-              tesla: "coil lightning",
-              north: "positive pole",
-              south: "negative pole",
-              copper: "conductor metal",
-              photocell: "light sensitive sensor",
-              ammeter: "current meter",
-              voltmeter: "voltage meter",
-              colorsensor: "color sensor detector",
-              planet: "orbit gravity",
-              forcefield: "shield barrier",
-              splitter: "laser splitter",
-              wormhole: "worm hole portal",
-              tnt: "plunger dynamite",
-              glove: "punch",
-              scissors: "cut rope",
-              teapot: "steam",
-            } as Record<string, string>
-          )[k],
-        ]
-          .join(" ")
-          .toLowerCase();
-        return terms.every((word) => haystack.includes(word));
-      },
+    if (state.query !== input.value || state.group !== group) state.scroll = 0;
+    state.group = group;
+    state.query = input.value;
+    const pool = allowed ?? allParts;
+    const keys = searchParts(
+      input.value,
+      group === "Recent"
+        ? data.recent
+        : pool.filter((k) =>
+            group === "Favorites"
+              ? data.favorites.includes(k)
+              : group === "All" ||
+                group === defs[k].group ||
+                (group === "Action" && k === "balloon"),
+          ),
     );
+    const tip = allowed ? undefined : connectionTip(input.value);
+    help.textContent = tip ? "Connection · " + tip : "";
+    const matches =
+      keys.length || !input.value.trim() ? [] : searchParts(input.value, pool);
+    if (matches.length && group !== "All") {
+      const recover = document.createElement("button");
+      recover.textContent = "Search all · " + defs[matches[0]].name;
+      recover.onclick = () => {
+        group = "All";
+        draw();
+        shelf.scrollTop = 0;
+        input.focus();
+      };
+      help.append(recover);
+    }
+    active = tip ? -1 : 0;
     count.textContent = keys.length + (keys.length === 1 ? " part" : " parts");
     shelf.innerHTML =
       keys
         .map((k) => {
           const d = defs[k],
             star = data.favorites.includes(k);
-          return `<div class="tile"><button class="paper" data-sample="${k}" title="${tips[k] || d.name}" aria-label="${d.name}" data-act="${readOnly ? "info" : "choose"}:${k}"><span class="exhibit"><img draggable="false" src="${images[k]}" alt=""></span><span>${d.name}</span></button><button class="tileInfo" data-act="info:${k}" aria-label="Info about ${d.name}">${icon("Info")} Info</button><button data-fav="${k}" aria-pressed="${star}" aria-label="Favorite ${d.name}">${icon("Star")}</button></div>`;
+          return `<div class="tile"><button class="paper" data-sample="${k}" ${left(k) <= 0 ? "disabled" : ""} title="${tips[k] || d.name}" aria-label="${d.name}" data-act="${readOnly ? "info" : "choose"}:${k}"><span class="exhibit"><img draggable="false" src="${images[k]}" alt=""></span><span class="tileLabel">${d.name}${allowed ? " ×" + left(k) : ""}</span><small>${tips[k].split(/[.!?] /)[0]}</small></button><button class="tileInfo" data-act="info:${k}" aria-label="Info about ${d.name}">${icon("Info")} Info</button>${allowed ? "" : `<button data-fav="${k}" aria-pressed="${star}" aria-label="Favorite ${d.name}">${icon("Star")}</button>`}</div>`;
         })
         .join("") ||
-      "<p>" +
-        (group === "Favorites" && !data.favorites.length
-          ? "Tap the star beside a part to keep it here."
-          : "No parts found. Try another name or category.") +
-        "</p>";
+      (help.childNodes.length
+        ? ""
+        : "<p>" +
+          (group === "Favorites" && !data.favorites.length
+            ? "Tap the star beside a part to keep it here."
+            : "No parts found. Try another name or category.") +
+          "</p>");
+    highlight();
   };
   filters.onclick = (e) => {
     const g = (e.target as HTMLElement).closest<HTMLElement>("[data-filter]")
@@ -182,9 +166,7 @@ export function catalogue(
     const k = (e.target as HTMLElement).closest<HTMLElement>("[data-fav]")
       ?.dataset.fav;
     if (!k) return;
-    if (data.favorites.includes(k))
-      data.favorites = data.favorites.filter((id) => id !== k);
-    else data.favorites.push(k);
+    toggleFavorite(k);
     save();
     draw();
     shelf
@@ -196,11 +178,30 @@ export function catalogue(
     shelf.scrollTop = 0;
   };
   input.onkeydown = (e) => {
-    if (e.key === "Enter") {
+    const results = shelf.querySelectorAll<HTMLButtonElement>(
+      "[data-sample]:enabled",
+    );
+    if (results.length && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
       e.preventDefault();
-      shelf.querySelector<HTMLButtonElement>("[data-act]")?.click();
+      active =
+        (active +
+          (e.key === "ArrowDown" ? 1 : active === -1 ? 0 : -1) +
+          results.length) %
+        results.length;
+      highlight();
+      results[active].scrollIntoView({ block: "nearest" });
+    }
+    if (e.key === "Enter" && !e.isComposing) {
+      e.preventDefault();
+      if (active < 0) {
+        help.scrollIntoView({ block: "nearest" });
+        return;
+      }
+      results[active]?.click();
     }
   };
   draw();
   input.focus();
+  input.select();
+  shelf.scrollTop = state.scroll;
 }

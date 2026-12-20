@@ -22,7 +22,11 @@ import { captureMotion } from "./motion.ts";
 import { editorFx } from "./editor-fx.ts";
 import { copySelection, deleteSelection, stampBlock } from "./editor.ts";
 import { stopPlacement, bindPointer, type PointerState } from "./pointer.ts";
-import { catalogue } from "./catalogue.ts";
+import { partsHere, selectionName, suggestions } from "./part-selection.ts";
+import { bindSupplies, supplies } from "./supplies.ts";
+import { collections } from "./part-search.ts";
+import { groups, trayItems, bindPaging, pageParts } from "./quick-tray.ts";
+import { catalogue, newSearch, toggleFavorite } from "./catalogue.ts";
 import { tips, lesson } from "./guidance.ts";
 import {
   selection as pick,
@@ -67,6 +71,7 @@ import "./style.css";
 import "./workshop.css";
 import "./awards.css";
 import "./board-controls.css";
+import "./quick-tray.css";
 import {
   boardHeader,
   closeBoardPanel,
@@ -372,6 +377,11 @@ function start(
   editor.sel = -1;
   stopPlacement(editor);
   category = "All";
+  library = newSearch();
+  pairing = undefined;
+  editor.hitPoint = undefined;
+  positions.clear();
+  tray.replaceChildren();
   editor.repeat = false;
   editor.angleOffset = 0;
   editor.scroll = 0;
@@ -472,6 +482,24 @@ function refresh() {
     game.querySelector<HTMLElement>(`[data-act="${action}"]`)?.focus({ preventScroll: true });
 }
 let traySignature = "";
+let library = newSearch();
+let pairing: { source: Part; kind: string; placed?: Part } | undefined;
+function overlapping() {
+  const point = editor.hitPoint;
+  return point && selected() === point.part
+    ? partsHere(parts(), point.x, point.y, view.z)
+    : [];
+}
+const positions = new Map<string, number>();
+function switchTray(next: string) {
+  positions.set(category, $("#tray")?.scrollLeft ?? editor.scroll);
+  category = next;
+  editor.scroll = positions.get(next) ?? 0;
+  traySignature = "";
+  tray.replaceChildren();
+}
+new ResizeObserver(() => bindPaging(tray)).observe(tray);
+
 function renderControls() {
   if (!menu.hidden) {
     menu.innerHTML = home(
@@ -506,6 +534,26 @@ function renderControls() {
     snap: !!data.snap,
     speedOptions: options([0.1, 0.25, 0.5, 1, 1.5, 2, 3, 4], speed, "×"),
   });
+  if (p && !editor.run && !editor.kind) {
+    if (pick.multi)
+      $(".boardName strong").textContent = pick.ids.size + " selected";
+    else {
+      $(".boardName").innerHTML = selectionName(p, images);
+      if (!l) {
+        const starred = data.favorites.includes(p.kind);
+        $(".boardName").insertAdjacentHTML(
+          "beforeend",
+          b(
+            "starPart",
+            "Star",
+            starred ? "Remove from Favorites" : "Add to Favorites",
+            starred ? "yellow" : "",
+          ),
+        );
+        $("[data-act=starPart]").setAttribute("aria-pressed", String(starred));
+      }
+    }
+  }
   $(".boardName").append(notice);
   if (!editor.run) {
     ($("[data-act=undo]") as HTMLButtonElement).disabled = !history.back.length;
@@ -521,23 +569,23 @@ function renderControls() {
         ? ""
         : timeControls(editor.run.ticks, furthest)
       : editor.kind && !editor.run
-        ? '<span class="armed">' +
+        ? '<span class="armed">Place ' +
           defs[editor.kind].name +
           "</span>" +
           b("turnPreview", "RotateCw", "Rotate preview") +
           b("repeat", "Repeat", "Repeat", editor.repeat ? "on" : "", true) +
-          b("deselect", "X", "Done")
+          b("deselect", "X", "Done", "", true)
         : pick.link
           ? b("ends", "Link", "Targets", "mint", true) +
             b("cancel", "X", "Cancel " + names[pick.link], "paper", true)
           : pick.multi
             ? b("group", "Group", "Group", "mint", true) +
               b("copy", "Copy", "Duplicate", "", true) +
-              b("layout", "Grid2x2", "Arrange or repeat") +
+              b("layout", "Grid2x2", "Arrange", "", true) +
               (pick.ids.size === 2
-                ? b("pair", "Cable", "Connect pair", "mint")
+                ? b("pair", "Cable", "Connect pair", "mint", true)
                 : "") +
-              b("kit", "Save", "Save component") +
+              b("kit", "Save", "Save component", "", true) +
               b("delete", "Trash2", "Delete") +
               b("deselect", "X", "Done")
             : p?.frozen
@@ -578,6 +626,33 @@ function renderControls() {
       b("program:" + editor.sel, "Layers", "Program", "yellow", true),
     );
     $("#tools").scrollLeft = 0;
+  }
+  if (p && !editor.run && !pick.multi && !pick.link && !editor.kind) {
+    const hits = overlapping();
+    const tools = $("#tools");
+    if (hits.length > 1)
+      tools.insertAdjacentHTML(
+        "afterbegin",
+        b("overlap", "Layers", hits.length + " here", "yellow", true),
+      );
+    if (!p.frozen)
+      tools
+        .querySelector('[data-act="delete"]')!
+        .insertAdjacentHTML(
+          "beforebegin",
+          b("partners", "Plus", "Try with", "paper", true),
+        );
+    if (pairing?.placed === p && !l && parts().includes(pairing.source)) {
+      const pair = pairOptions(parts(), [
+        parts().indexOf(pairing.source),
+        editor.sel,
+      ]).find((o) => ["wire", "air", "tube", "drive"].includes(o.type));
+      if (pair)
+        tools.insertAdjacentHTML(
+          "afterbegin",
+          b("suggestPair", "Cable", "Connect pair", "mint", true),
+        );
+    }
   }
   const prompt = $("#hint");
   prompt.classList.toggle(
@@ -637,11 +712,12 @@ function renderControls() {
                 ...Object.keys(defs),
               ]),
             ]
-          : Object.keys(defs).filter(
+          : (collections[category] ??
+            Object.keys(defs).filter(
               (k) =>
                 defs[k].group === category ||
                 (category === "Action" && k === "balloon"),
-            );
+            ));
   // Selection and pointer changes often leave the entire illustrated tray intact.
   const stock = l ? keys.map(left) : undefined;
   const signature = JSON.stringify([
@@ -659,25 +735,25 @@ function renderControls() {
       collapsed ? "ChevronUp" : "ChevronDown",
       collapsed ? "Show parts" : "Hide parts",
     ) +
-    (!l ? b("browse", "Search", "Find parts", "yellow") : "") +
+    (!l || !collapsed
+      ? b("browse", "Search", "Find", l ? "yellow stockFind" : "yellow", true)
+      : "") +
     (collapsed
       ? ""
       : (!l
-          ? `<select id="group" aria-label="Parts category">${options(["All", "Balls", "Build", "Machines", "Power", "Effects", "Toys", "Action", "Science", "Recent", "Favorites"], category)}</select>`
+          ? `<select id="group" aria-label="Parts category">${options(groups, category)}</select>`
           : "") +
         b("prev", "ChevronLeft", "Previous parts", "scroll") +
         '<div id="tray">' +
-        keys
-          .map(
-            (k, i) =>
-              `<button class="part paper ${editor.kind === k ? "on" : ""}" data-kind="${k}" ${stock && stock[i] <= 0 ? "disabled" : ""}><img draggable="false" src="${images[k]}" alt="">${defs[k].name}${stock ? " ×" + stock[i] : ""}</button>`,
-          )
-          .join("") +
+        trayItems(keys, stock, editor.kind, images) +
         "</div>" +
         b("next", "ChevronRight", "More parts", "scroll")) +
     (!l ? b("kits", "Library", "Saved components") : "") +
     b("help", "CircleHelp", "How to play");
-  if (!collapsed) $("#tray").scrollLeft = editor.scroll;
+  if (!collapsed) {
+    bindPaging(tray);
+    $("#tray").scrollLeft = editor.scroll;
+  }
 }
 function show(title: string, body: string) {
   modal.innerHTML =
@@ -1013,8 +1089,13 @@ function place(p: Part) {
           p.kind,
           ...data.recent.filter((k) => k !== p.kind),
         ].slice(0, 18);
+      if (pairing && !pairing.placed && pairing.kind === p.kind)
+        pairing.placed = p;
+      else pairing = undefined;
       editor.sel = parts().push(p) - 1;
       editorFx.signal("place", p);
+      if (level() && left(p.kind) === 0)
+        toast("Last " + defs[p.kind].name + " placed. Move it or use Undo.");
       if (editor.repeat && left(p.kind) > 0) {
         editor.sel = -1;
         editor.kind = p.kind;
@@ -1028,6 +1109,7 @@ function act(key: string) {
     p = selected();
   if (op === "more" || op === "goal") return toggleBoardPanel(op);
   closeBoardPanel();
+  if (op === "guide") return partGuide(arg, images);
   if (op === "info") {
     partGuide(
       arg,
@@ -1276,16 +1358,75 @@ function act(key: string) {
       return;
     case "browse":
       show("Parts library", "");
-      catalogue(modal, images, save);
+      catalogue(
+        modal,
+        images,
+        () => {
+          save();
+          refresh();
+        },
+        false,
+        library,
+        level() ? Object.keys(level().stock) : undefined,
+        left,
+      );
       return;
+    case "starPart":
+      if (!p || level() || editor.run) return;
+      toggleFavorite(p.kind);
+      save();
+      break;
+    case "overlap":
+      return show(
+        "Choose a part",
+        overlapping()
+          .map((j) => {
+            const q = parts()[j];
+            return `<button class="pairing" data-act="pickHere:${j}"><img src="${images[q.kind]}" alt=""><span>${defs[q.kind].name} · ${j + 1}${q.frozen ? " · Locked" : ""}</span></button>`;
+          })
+          .join(""),
+      );
+    case "pickHere":
+      if (!overlapping().includes(i)) return;
+      notice.textContent = "";
+      editor.sel = i;
+      editor.hitPoint!.part = parts()[i];
+      editorFx.signal("select", selected());
+      break;
+    case "partners":
+      return show(
+        "Try with " + defs[p.kind].name,
+        suggestions(p.kind, images, left),
+      );
+    case "suggestPair":
+      if (
+        level() ||
+        !pairing ||
+        pairing.placed !== p ||
+        !parts().includes(pairing.source)
+      )
+        return;
+      pick.multi = true;
+      pick.ids = new Set([parts().indexOf(pairing.source), editor.sel]);
+      refresh();
+      return act("pair");
+    case "partner":
     case "choose":
+      if (!Object.hasOwn(defs, arg) || !(left(arg) > 0)) return;
+      pairing = op === "partner" ? { source: p, kind: arg } : undefined;
       feedback("pickup");
       clearSelection();
       editor.sel = -1;
       editor.kind = arg;
       editor.angleOffset = 0;
       editor.repeat = false;
-      category = defs[arg].group;
+      if (
+        !level() &&
+        category !== "All" &&
+        !tray.querySelector('[data-kind="' + arg + '"]') &&
+        !collections[category]?.includes(arg)
+      )
+        switchTray(defs[arg].group);
       collapsed = false;
       refresh();
       $('[data-kind="' + editor.kind + '"]').scrollIntoView({
@@ -1535,17 +1676,11 @@ function act(key: string) {
       const { title, cover } = named(modal, design);
       show(
         "Create a puzzle",
-        `<input type="text" aria-label="Puzzle title" maxlength="50" id="puzzleTitle" value="${esc(title)}"><label>Goal<select id="objective">${goals.map((k) => '<option value="' + k + '">' + objectives[k] + "</option>").join("")}</select></label><label>Parts bonus<input type="number" id="par" value="3" min="1" max="100"></label><label>Seconds bonus<input type="number" id="bonus" value="10" min="1" max="120"></label><p>The board stays locked. Choose a supply for the player, then test your puzzle. Set quantities to zero to remove parts.</p><div class="stock">${Object.keys(
-          defs,
-        )
-          .sort((a, b) => defs[a].name.localeCompare(defs[b].name))
-          .map(
-            (k) =>
-              `<label><img src="${images[k]}" alt="">${defs[k].name}<input type="number" data-stock="${k}" min="0" max="100" value="${k === "plank" ? 3 : 0}"></label>`,
-          )
-          .join("")}</div>` +
+        `<input type="text" aria-label="Puzzle title" maxlength="50" id="puzzleTitle" value="${esc(title)}"><label>Goal<select id="objective">${goals.map((k) => '<option value="' + k + '">' + objectives[k] + "</option>").join("")}</select></label><label>Parts bonus<input type="number" id="par" value="3" min="1" max="100"></label><label>Seconds bonus<input type="number" id="bonus" value="10" min="1" max="120"></label><p>The board stays locked. Choose a supply for the player, then test your puzzle. Set quantities to zero to remove parts.</p>` +
+          supplies(images) +
           b("savePuzzle", "Puzzle", "Save and test", "wide mint", true),
       );
+      bindSupplies(modal);
       $("#puzzleTitle").dataset.cover = JSON.stringify(cover);
       return;
     }
@@ -1650,7 +1785,7 @@ function act(key: string) {
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
           "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
-          `<p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connections → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step back or forward on the timeline. Resume keeps going. Reset returns to your build. Start over clears your puzzle attempt. Use Goal to check your task during Play. Open More for replays, motion trails and paused tools.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Power wire and tap the bulb. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
+          `<p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connections → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step back or forward on the timeline. Resume keeps going. Reset returns to your build. Start over clears your puzzle attempt. Use Goal to check your task during Play. Open More for replays, motion trails and paused tools.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Power wire and tap the bulb. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Choose Find or press / to look up parts and connections. Turn on Details for short descriptions. Tap a selected part’s name for its guide or choose Try with for a partner. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
           (game.hidden
             ? b(
                 "level:5",
@@ -1857,10 +1992,7 @@ function act(key: string) {
       break;
     case "prev":
     case "next":
-      $("#tray").scrollBy({
-        left: (op === "prev" ? -1 : 1) * $("#tray").clientWidth * 0.8,
-        behavior: reduceMotion.matches ? "auto" : "smooth",
-      });
+      pageParts($("#tray"), op === "prev" ? -1 : 1, !reduceMotion.matches);
       return;
     case "undo":
     case "redo": {
@@ -1883,6 +2015,7 @@ function act(key: string) {
       break;
     }
     case "deselect":
+      pairing = undefined;
       clearSelection();
       editor.sel = -1;
       stopPlacement(editor);
@@ -1983,6 +2116,7 @@ document.addEventListener("click", (e) => {
   const item = (e.target as HTMLElement).closest<HTMLElement>("[data-kind]");
   if (item && e.detail === 0) {
     editor.sel = -1;
+    if (editor.kind !== item.dataset.kind) stopPlacement(editor);
     editor.kind = item.dataset.kind!;
     clearSelection();
     if (left(editor.kind) > 0)
@@ -2077,12 +2211,11 @@ document.addEventListener("change", (e) => {
       speed = Number(el.value);
       return;
     case "group":
-      category = el.value;
+      switchTray(el.value);
       if (category === "Recent" && !data.recent.length)
         toast("Place a part to add it to Recent");
       if (category === "Favorites" && !data.favorites.length)
         toast("Star parts in the search library");
-      $("#tray").scrollLeft = 0;
       stopPlacement(editor);
       break;
     case "interfaceVolume":
@@ -2137,6 +2270,7 @@ const pointerInput = bindPointer(editor, {
 });
 window.addEventListener("keydown", (e) => {
   if (theatre) return theatre.key(e);
+  if (document.querySelector(".partGuide[open]")) return;
   if (modal.open) {
     if (
       e.key === "Enter" &&
@@ -2176,7 +2310,7 @@ window.addEventListener("keydown", (e) => {
     return;
   }
   if (editor.run) return;
-  if (k === "/" && !level()) {
+  if (k === "/" && (!level() || Object.keys(level().stock).length > 4)) {
     e.preventDefault();
     act("browse");
     return;

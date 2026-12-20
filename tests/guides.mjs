@@ -47,6 +47,9 @@ try {
   await page.click("[data-dismiss]");
   await act("close");
   await act("browse");
+  assert.equal(await page.inputValue("input[type=search]"), "skate");
+  await page.fill("input[type=search]", "");
+  await page.click("[data-filter=All]");
   await page.setViewportSize(tablet);
   await shot("small");
   await page.tap('[data-act="info:marble"]');

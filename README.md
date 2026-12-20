@@ -235,7 +235,13 @@ Each player keeps all four levels. The main menu speaker mutes and restores the 
 
 ## Learn a part
 
-Open the magnifier or press / in Creative Workshop. Choose **Info** under any part to see how it works and two ideas to try. Tap an illustrated example to read about the other part. The back arrow retraces your steps. Close the guide to keep your search, or choose **Use** and tap the board to place the part.
+Use the Quick tray to switch between Favorites, Recent, themes such as Water Works and the regular categories. Swipe to browse without dropping your selection. Tap **Find** or press **/** in Creative Workshop. Try “slope” or “make a sound”. Use ↑ and ↓ to change the highlighted part and Enter to pick it. Search for “water tube” to learn how to connect parts. **Details** opens a drawer with short descriptions. Find remembers your search while you work on the board.
+
+Try placing a Water pump. Select it, choose **Try with** and place a Water tank. Choose **Connect pair** and select **Water tube**. If two parts overlap, tap the overlap and choose **2 here** to pick one by name without moving the other.
+
+When making a puzzle, filter supplies by name or category, adjust quantities with − and +, then choose **Selected** to review the kit. Players can only place the parts you supply.
+
+Open **Find** again. Choose **Info** under any part to see how it works and two ideas to try. Tap an illustrated example to read about the other part. The back arrow retraces your steps. Close the guide to keep your search, or choose **Use** and tap the board to place the part.
 
 For a part already on the board, select it and open **Properties → How to use & examples**. In a puzzle, open **How to play → Part guides** to look up any part without changing the puzzle inventory.
 
@@ -307,7 +313,7 @@ WonderWorks works locally. You choose how to pass on the file or code. A remix i
 
 Open **Example Machines → Balloon breakout** and press Play. One timer cuts the rope, the other opens the cage and the balloon rings the bell. Tap the star plunger during Play to launch the rocket and scatter confetti. Reset restores the whole machine.
 
-In Creative Workshop, open the magnifier and choose **Action**. Connect a balloon by rope to a fixed part below it. Move the scissors until the ring turns green, then tap them during Play or wire Battery → Toggle → Scissors. Flip a cage to release a load through its floor.
+In Creative Workshop, open **Find** and choose **Action**. Connect a balloon by rope to a fixed part below it. Move the scissors until the ring turns green, then tap them during Play or wire Battery → Toggle → Scissors. Flip a cage to release a load through its floor.
 
 Tap the boxing glove, toy cannon or popgun during Play, or send them wire pulses. The glove retracts automatically. The cannon and popgun make temporary bouncing toys. Search for “revolver” to find the popgun. Dynamite has a countdown in Properties. Remote TNT pops at Play unless you wire it. Connect a plunger to make it wait for a signal. A nearby burst can also set it off. Both produce a confetti burst.
 

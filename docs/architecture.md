@@ -236,3 +236,7 @@ A Run records the input sources that first rang each bell, independent bin signa
 Sky high measures the span of stacked, movable blocks. A lower block must support the next one for three seconds. A shelf provides support without adding height. Independent stacks have independent hold times.
 
 The optional `heatVent` property is saved only for an inflatable balloon with the option on. Missing or invalid values leave it off. The heat timer, open portal order, steam limits and each travelling drop’s reserved turns belong to the running simulation. The same controls and events reproduce them during replay. Existing machines keep their part keys, example indices and storage format.
+
+## Part selection
+
+part-search.ts ranks candidates within the supplied keys and defines theme membership. catalogue.ts owns Find and quick-tray.ts handles paging. Keep search state, hit points and pending partner choices local to the editor. part-selection.ts supplies overlap and partner choices. Confirm links through the existing pair menu. supplies.ts filters the author’s stock rows without discarding hidden quantities.

@@ -1,0 +1,298 @@
+#game footer {
+  gap: 5px;
+}
+#game footer > button,
+#game footer select {
+  min-width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0 7px;
+  font-size: 14px;
+}
+#game footer #group {
+  width: 146px;
+  max-width: 146px;
+}
+#game footer [data-act="browse"] span {
+  display: inline;
+}
+#tray {
+  min-width: 0;
+  min-height: 86px;
+  align-items: center;
+}
+#tray .part {
+  position: relative;
+  flex: none;
+
+  padding: 1px 4px 3px;
+  white-space: normal;
+  line-height: 1.05;
+}
+#tray .part span {
+  display: block;
+  align-content: center;
+  height: 26px;
+  max-width: 100%;
+}
+#tray .part img {
+  height: 42px;
+}
+#tray .part small {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  font: 14px Fredoka;
+  background: #15433e;
+  color: #fff9d5;
+  padding: 1px 5px;
+  border-radius: 12px;
+}
+#tray .part:disabled {
+  opacity: 0.66;
+}
+#tray .part:disabled small {
+  background: #4b281d;
+}
+#tray .part:focus-visible {
+  outline: 3px solid #fff99f;
+  outline-offset: -3px;
+}
+#tray:has(> button:only-child:not(.part)) {
+  justify-content: center;
+}
+@media (max-width: 1000px) {
+  #game footer {
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  #game footer > button {
+    padding: 0 4px;
+    gap: 3px;
+  }
+  #game footer #group {
+    width: 130px;
+    font-size: 13px;
+    padding: 0 2px;
+  }
+  #tray .part {
+    width: 86px;
+    height: 62px;
+    font-size: 11px;
+    padding: 1px 1px 2px;
+  }
+  #tray .part img {
+    height: 28px;
+  }
+  #tray .part span {
+    height: 26px;
+    letter-spacing: -0.16px;
+  }
+  #tray {
+    min-height: 70px;
+  }
+}
+.findHelp:not(:empty) {
+  font-size: 15px;
+  background: #103435;
+  color: #fff2bb;
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.findHelp button {
+  margin-left: 8px;
+}
+.tile .paper.firstMatch {
+  box-shadow: inset 0 0 0 4px #158e81;
+}
+.tile .paper small {
+  display: none;
+}
+.shelf.described {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.shelf.described .tile .paper {
+  height: auto;
+  white-space: normal;
+  padding: 9px;
+  gap: 4px;
+}
+.shelf.described .exhibit {
+  height: 84px;
+}
+.shelf.described .paper small {
+  display: block;
+  font: 600 14px/1.22 Nunito;
+}
+.tile:has(.tileInfo:last-child) .tileInfo {
+  grid-column: 1/-1;
+}
+.detailsToggle[aria-pressed="true"],
+.supplySearch [aria-pressed="true"] {
+  background: #91f0cf;
+  color: #113335;
+}
+dialog:has(.shelf) .find {
+  min-width: 0;
+  flex: 1;
+}
+dialog:has(.shelf) .find input {
+  min-width: 0;
+}
+.supplySearch,
+.supplyRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.supplySearch input {
+  flex: 1;
+  min-width: 0;
+}
+.supplySummary {
+  margin-top: 8px;
+  color: #ffe8a6;
+  font-size: 15px;
+}
+.supplyRow label {
+  flex: 1;
+  min-width: 0;
+}
+.supplyRow button,
+.supplySearch button {
+  min-width: 44px;
+  height: 44px;
+}
+.supplyRow {
+  padding: 3px 0;
+}
+.supplyRow[hidden] {
+  display: none;
+}
+.stock .supplyRow input[type="number"] {
+  width: 62px;
+  height: 40px;
+}
+#game header .partName {
+  display: flex;
+  max-width: 100%;
+  gap: 5px;
+  font: 15px/1.05 Fredoka;
+  padding: 1px 6px;
+  text-align: left;
+}
+.partName img {
+  width: 43px;
+  height: 35px;
+  object-fit: contain;
+}
+.partName small {
+  display: block;
+  color: #91f3cf;
+  font: 700 12px/1.1 Nunito;
+}
+.partName span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.partName svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.boardName:has(#toast:not(:empty)) .partName {
+  display: none !important;
+}
+#tools:not(.timeBar) {
+  gap: 5px;
+}
+#tools:not(.timeBar) button {
+  padding-inline: 7px;
+}
+#tray {
+  gap: 4px;
+}
+#tray .part {
+  min-width: 0;
+  width: var(--tile-width, 92px);
+}
+@media (max-width: 1000px) {
+  #game footer > [data-act="browse"] {
+    flex-direction: column;
+    gap: 0;
+    font-size: 12px;
+  }
+  #game footer #group {
+    width: 119px;
+  }
+  #game header .partName {
+    font-size: 13px;
+  }
+  .partName img {
+    width: 32px;
+  }
+  #game #tools:not(.timeBar) button {
+    padding-inline: 4px;
+    font-size: 13px;
+    gap: 3px;
+  }
+  #tools:has([data-act="partners"])
+    button:has(span):not([data-act="connections"])
+    svg,
+  #tools:has([data-act="pair"]) button:has(span) svg {
+    display: none;
+  }
+}
+
+#game header [data-act="starPart"] {
+  margin-left: 4px;
+  padding-inline: 4px;
+}
+.boardName:has(#toast:not(:empty)) [data-act="starPart"] {
+  display: none;
+}
+.tile .tileLabel {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.1;
+}
+#tray .part img {
+  max-width: 100%;
+}
+@media (max-width: 850px) {
+  #game header .partName {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1;
+    gap: 3px;
+    padding: 0 3px;
+  }
+  #game header .partName small {
+    font-size: 11px;
+  }
+  #game header .partName svg {
+    display: none;
+  }
+  #game header .partName span {
+    max-height: 39px;
+  }
+  #game header .partName img {
+    width: 27px;
+  }
+}
+.supplySearch select {
+  width: 115px;
+  min-height: 44px;
+}
+dialog[open]:has(.shelf.described) {
+  margin: auto auto 0;
+  width: min(98vw, 1120px);
+  height: min(68dvh, 680px);
+  padding: 16px;
+  border-radius: 22px 22px 0 0;
+}
+dialog:has(.shelf.described)::backdrop {
+  backdrop-filter: none;
+  background: #05171766;
+}
