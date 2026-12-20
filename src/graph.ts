@@ -9,6 +9,7 @@ import {
   lines,
 } from "./water-links.ts";
 import {
+  defs,
   drives,
   generates,
   electrical,
@@ -16,6 +17,7 @@ import {
   sendsPower,
   carriesPower,
   takesPower,
+  type Link,
   type Part,
   type LinkType,
 } from "./registry.ts";
@@ -58,23 +60,104 @@ export function unsupportedLink(ps: Part[]) {
         return { from, to };
     }
 }
+export const editable = (p: Part) => !p.locked && !p.frozen;
+export const drum = (p: Part) => p.kind === "winch" || p.kind === "pulley";
+export const directed = (k: LinkType) =>
+  fluidLink(k) || k === "wire" || k === "drive";
+export function partLabel(ps: Part[], i: number) {
+  const p = ps[i],
+    name = defs[p.kind].name;
+  if (!ps.some((q, j) => j !== i && q.kind === p.kind)) return name;
+  return (
+    name + " " + (1 + ps.slice(0, i).filter((q) => q.kind === p.kind).length)
+  );
+}
+export function linksAt(ps: Part[], id: number) {
+  return ps.flatMap((p, source) =>
+    (p.links ?? []).flatMap((link, index) =>
+      source === id || link.to === id ? [{ source, index, link }] : [],
+    ),
+  );
+}
+export function reverseRope(ps: Part[], source: number, l: Link) {
+  const q = ps[l.to],
+    p = ps[source];
+  return (
+    l.type === "rope" &&
+    !drum(p) &&
+    drum(q) &&
+    editable(q) &&
+    editable(p) &&
+    possible(q, p, "rope") &&
+    !q.links?.some((other) => other.type === "rope" && other.to === source)
+  );
+}
+export function flipRope(ps: Part[], source: number, index: number) {
+  const p = ps[source],
+    l = p.links?.[index];
+  if (!l || !reverseRope(ps, source, l)) return;
+  p.links!.splice(index, 1);
+  (ps[l.to].links ??= []).push({ ...l, to: source, from: l.end, end: l.from });
+}
+export function blocked(ps: Part[], p: Part, q: Part, k: LinkType) {
+  if (p === q) return "Choose a different part.";
+  if (
+    p.links?.some((l) => l.type === k && ps[l.to] === q) ||
+    (!directed(k) && q.links?.some((l) => l.type === k && ps[l.to] === p))
+  )
+    return "Already connected. Select either part to inspect the link.";
+  if (fluidLink(k)) {
+    const air = k === "air";
+    if (!(air ? airInlet(q.kind) : inlet(q.kind)))
+      return air
+        ? "Choose a part with an air inlet."
+        : "Choose a part with a water inlet.";
+    if (!(air ? lines(p).length < airOutlets(p.kind) : freeOutlet(p, k)))
+      return air
+        ? "Outlet in use. Try an air splitter."
+        : "Outlet in use. Try a T-junction to split the stream.";
+    const owner = ps.findIndex((a) => lines(a).some((l) => ps[l.to] === q));
+    if (owner >= 0)
+      return (
+        "Inlet in use by " + partLabel(ps, owner) + ". Move that line first."
+      );
+    if (occupied(ps, p).has(q))
+      return air
+        ? "Air cannot loop back upstream."
+        : "Catch a free stream in a funnel to return water.";
+  }
+  return k === "wire"
+    ? "Choose a highlighted receiver or open Targets."
+    : k === "drive"
+      ? "Try a movable wheel or a winch."
+      : "Choose a highlighted part or open Targets.";
+}
 export function targets(ps: Part[], p: Part, type: LinkType) {
   const used = fluidLink(type) ? occupied(ps, p) : undefined;
-  return (q: Part) => p !== q && !used?.has(q) && possible(p, q, type);
+  const existing = new Set(
+    (p.links ?? []).filter((l) => l.type === type).map((l) => ps[l.to]),
+  );
+  return (q: Part) =>
+    (p.links?.length ?? 0) < ps.length * 6 &&
+    editable(p) &&
+    p !== q &&
+    !existing.has(q) &&
+    (directed(type) ||
+      !q.links?.some((l) => l.type === type && ps[l.to] === p)) &&
+    !used?.has(q) &&
+    possible(p, q, type);
 }
 // A rope has to start at the drum or pulley to wind or share its length.
 // Wires and belts may have two meaningful directions. A rod needs only one.
-export function pairOptions(ps: Part[], ids: number[]) {
+export function pairOptions(ps: Part[], ids: number[], allowReceiver = false) {
   const links: { type: LinkType; source: number; target: number }[] = [];
   const [a, b] = ids;
   if (
     ids.length !== 2 ||
     a === b ||
-    ids.some((i) => !ps[i] || ps[i].locked || ps[i].frozen)
+    ids.some((i) => !ps[i] || (!allowReceiver && !editable(ps[i])))
   )
     return links;
-  const exists = (i: number, j: number, k: LinkType) =>
-    ps[i].links?.some((l) => l.to === j && l.type === k);
   for (const type of [
     "tube",
     "hose",
@@ -88,20 +171,18 @@ export function pairOptions(ps: Part[], ids: number[]) {
     "rod",
     "hinge",
   ] as const) {
-    const directed = fluidLink(type) || type === "wire" || type === "drive";
-    if (!directed && (exists(a, b, type) || exists(b, a, type))) continue;
-    const winding = (i: number) => ["winch", "pulley"].includes(ps[i].kind);
+    const winding = (i: number) => drum(ps[i]);
     const sources =
       type === "rope" && winding(b) && !winding(a) ? [b, a] : [a, b];
     for (const source of sources) {
       const target = source === a ? b : a;
       if (
-        !targets(ps, ps[source], type)(ps[target]) ||
-        exists(source, target, type)
+        !possible(ps[source], ps[target], type) ||
+        !targets(ps, ps[source], type)(ps[target])
       )
         continue;
       links.push({ type, source, target });
-      if (!directed) break;
+      if (!directed(type)) break;
     }
   }
   return links;
@@ -226,4 +307,49 @@ export function rotateGroup(
   });
   translate(proposed, 0, 0, board);
   proposed.forEach((q, i) => Object.assign(group[i], q));
+}
+
+// Test the proposed graph without freeing an actual port until the edit commits.
+export function replacements(
+  ps: Part[],
+  source: number,
+  index: number,
+  start: boolean,
+) {
+  const owner = ps[source],
+    link = owner?.links?.[index];
+  if (!link || !editable(owner)) return [];
+  const copy = ps.slice();
+  copy[source] = {
+    ...owner,
+    links: owner.links!.filter((_, j) => j !== index),
+  };
+  const valid = targets(copy, copy[source], link.type);
+  return copy.flatMap((p, i) => {
+    if (i === source || i === link.to) return [];
+    if (start && (!editable(p) || (p.links?.length ?? 0) >= ps.length * 6))
+      return [];
+    const fits = start ? targets(copy, p, link.type)(copy[link.to]) : valid(p);
+    return fits ? [i] : [];
+  });
+}
+export function moveLink(
+  ps: Part[],
+  source: number,
+  index: number,
+  start: boolean,
+  id: number,
+) {
+  if (!replacements(ps, source, index, start).includes(id)) return false;
+  const list = ps[source].links!,
+    l = list[index];
+  let s = source,
+    j = index;
+  if (start) {
+    list.splice(index, 1);
+    s = id;
+    j = (ps[s].links ??= []).push(l) - 1;
+  } else l.to = id;
+  if (reverseRope(ps, s, l)) flipRope(ps, s, j);
+  return true;
 }

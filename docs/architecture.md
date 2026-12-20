@@ -240,3 +240,9 @@ The optional `heatVent` property is saved only for an inflatable balloon with th
 ## Part selection
 
 part-search.ts ranks candidates within the supplied keys and defines theme membership. catalogue.ts owns Find and quick-tray.ts handles paging. Keep search state, hit points and pending partner choices local to the editor. part-selection.ts supplies overlap and partner choices. Confirm links through the existing pair menu. supplies.ts filters the author’s stock rows without discarding hidden quantities.
+
+## Connection editing
+
+graph.ts checks directed and undirected duplicates, existing inlets, permitted sources and endpoint moves. A locked puzzle starter may still receive a legal link. Moving an endpoint tests a temporary graph with the original edge removed and commits once through the editor history. New ropes prefer the winding end. Saved tethers are never converted on load. The v1 format and stable part keys are unchanged.
+
+assembly.ts owns the transient picker. connect-ui.ts ranks pair choices and supplies inspector controls. link-path.ts follows the visible paths for selection and highlighting. trace.ts walks incoming and outgoing paths separately with cycle protection. The live panel reads the current Run and rebuilds its references after seeking. Close Trace to return taps to the simulation.

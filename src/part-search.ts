@@ -153,6 +153,10 @@ const connections = new Map([
     "Place a winch and a crate. Select the winch, choose Connect parts → Rope, then tap the crate.",
   ],
   [
+    "spring",
+    "Select a plank, choose Connect parts → Spring, then tap a movable crate.",
+  ],
+  [
     "hinge",
     "Select a motor, choose Connect parts → Hinge, then tap a movable crate.",
   ],

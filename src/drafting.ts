@@ -2,8 +2,8 @@ import { fluidLink, port, lines } from "./water-links.ts";
 import { rotationPreview } from "./drives.ts";
 import { defs, rad, type Part } from "./registry.ts";
 import { anchor, slots, handle, snapSocket } from "./sockets.ts";
-import { selection, hit } from "./assembly.ts";
-import { targets } from "./graph.ts";
+import { selection, hitList } from "./assembly.ts";
+import { partLabel, targets } from "./graph.ts";
 type C = CanvasRenderingContext2D;
 export function paper(c: C, w: number, h: number, z: number) {
   const g = c.createLinearGradient(0, 0, 0, h);
@@ -75,6 +75,38 @@ export function sockets(
   c.lineWidth = 2 / z;
   const water = link && fluidLink(link);
   const accepts = p && link ? targets(ps, p, link) : undefined;
+  const proposal = selection.suggestion;
+  if (proposal && ps[proposal.source] && ps[proposal.target]) {
+    const { source, target, type } = proposal;
+    const from = ps[source],
+      to = ps[target];
+    const a = fluidLink(type)
+      ? port(from, true, lines(from).length, type)
+      : from;
+    const b = fluidLink(type) ? port(to, false) : to;
+    c.save();
+    c.translate(a.x, a.y);
+    c.rotate(Math.atan2(b.y - a.y, b.x - a.x));
+    c.scale(1 / z, 1 / z);
+    const distance = z * Math.hypot(b.x - a.x, b.y - a.y);
+    c.strokeStyle = "#ffed90";
+    c.lineWidth = 3;
+    c.setLineDash([8, 6]);
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(distance, 0);
+    c.stroke();
+    c.setLineDash([]);
+    c.translate(distance / 2, 0);
+    c.lineWidth = 5;
+    c.lineJoin = "round";
+    c.beginPath();
+    c.moveTo(-7, -9);
+    c.lineTo(5, 0);
+    c.lineTo(-7, 9);
+    c.stroke();
+    c.restore();
+  }
   if (p && cord) {
     const a = water
       ? port(p, true, lines(p).length, link)
@@ -88,7 +120,48 @@ export function sockets(
     c.setLineDash([]);
   }
   // Use the release hit test so the preview always names the socket that wins.
-  const over = link && cord && p ? hit(ps, cord.x, cord.y, z, accepts) : -1;
+  const over =
+    link && cord && p && accepts
+      ? (hitList(ps, cord.x, cord.y, z, accepts)[0] ?? -1)
+      : -1;
+  if (selection.smart || selection.preview >= 0 || over >= 0 || accepts) {
+    ps.forEach((q, i) => {
+      const hot = i === selection.preview || i === over;
+      if (!hot && !selection.smart?.has(i) && !accepts?.(q)) return;
+      c.save();
+      c.translate(q.x, q.y);
+      c.rotate(rad(q.a));
+      c.strokeStyle = hot ? "#ffeb85" : "#72ffdf";
+      c.lineWidth = (hot ? 4 : 2) / z;
+      c.beginPath();
+      c.roundRect(
+        -q.w / 2 - 5 / z,
+        -q.h / 2 - 5 / z,
+        q.w + 10 / z,
+        q.h + 10 / z,
+        7 / z,
+      );
+      c.stroke();
+      c.restore();
+      if (hot) {
+        c.save();
+        c.translate(q.x, q.y);
+        c.scale(1 / z, 1 / z);
+        const label = partLabel(ps, i);
+        c.font = "bold 16px Nunito";
+        c.textAlign = "center";
+        const w = c.measureText(label).width + 20,
+          dy = q.y * z < 75 ? (q.h * z) / 2 + 26 : (-q.h * z) / 2 - 26;
+        c.fillStyle = "#123639";
+        c.beginPath();
+        c.roundRect(-w / 2, dy - 15, w, 30, 10);
+        c.fill();
+        c.fillStyle = "#fff1af";
+        c.fillText(label, 0, dy + 5);
+        c.restore();
+      }
+    });
+  }
   const fraction =
     over >= 0 && cord && link
       ? snapSocket(ps[over], link, cord.x, cord.y)
@@ -111,7 +184,7 @@ export function sockets(
           c.stroke();
         }
         c.beginPath();
-        c.arc(a.x, a.y, (ready ? 9 : link ? 6 : 3) / z, 0, 7);
+        c.arc(a.x, a.y, (ready ? 12 : link ? 8 : 3) / z, 0, 7);
         c.fillStyle =
           i === id
             ? link === "air"

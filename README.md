@@ -253,6 +253,18 @@ Click or tap a part in the tray, then the board, as an alternative to dragging. 
 
 Space toggles play and pause. Escape closes an open board panel first, then resets a run or deselects a part. Arrow keys nudge a selection and Shift increases the distance. R turns by 15°. Delete removes. Use Command or Control with C, V, D, Z and Shift-Z for copy, paste, duplicate, undo and redo.
 
+## Connecting parts
+
+Place a battery and a light bulb. Select either one, choose **Connect parts**, then tap its partner on the board or in the list. Check the arrow and confirm **Power Wire**. Press Play. To blink the bulb, add a Timer and connect its Signal Wire too. The signal tells the bulb when to shine and the battery provides the power.
+
+For a precise attachment, select the source, choose a link type, then drag to a highlighted socket. You can also tap a part or open **Targets**. Use ↑ and ↓ to preview a target and Enter to choose. If two parts overlap, choose by name. Use the circular arrows to move a panel to the other side.
+
+Tap an exposed line or open **Already connected** on either editable part. **Trace** follows the path. **Move start** or **Move end** keeps the original until you choose a valid replacement. **Disconnect** removes one link. Undo restores it. Under **Advanced** you can set attachment points, length, tension, damping or belt type where applicable.
+
+Try a winch and a crate. Starting from either end now gives a winding rope. For a deliberate tie, choose **Other connections → Plain tether** on the pair. Older ropes remain unchanged. If a rope runs from a load to the winch, select its line and choose **Use winding end**.
+
+During Play or Pause, choose **More → Trace connections** and tap a part or line to follow power, signals, water, air or mechanical links. Try a bulb that stays dark. Follow its power wire and check the toggle. Close Trace to operate switches again. Reset to change the build.
+
 ## Faster building
 
 Try **Discovery Book → Distant chime**. Tap the bell, tap **Select multiple** (layers), then tap the toggle. Choose **Connect pair → Wire**. The arrow shows which way the signal goes. Press Play and tap the toggle. Can you make the falling crate ring the bell instead?

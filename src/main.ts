@@ -5,7 +5,7 @@ import { editGallery, type GalleryAction } from "./gallery.ts";
 import { galleryView, manageView, filterGallery } from "./gallery-view.ts";
 import { idleParts } from "./living.ts";
 import { partGuide } from "./part-guide.ts";
-import { anchor, adjustable } from "./sockets.ts";
+import { anchor, adjustable, snapSocket } from "./sockets.ts";
 import { overlaps, previewRun } from "./preview.ts";
 import { clip, supported } from "./clips.ts";
 import { objectives, custom, rules, type Rules } from "./custom.ts";
@@ -32,13 +32,20 @@ import {
   selection as pick,
   clearSelection,
   members,
+  linkName,
   linkMenu,
-  pairMenu,
   names,
 } from "./assembly.ts";
 import {
   subset,
   translate,
+  moveLink,
+  replacements,
+  blocked,
+  editable,
+  reverseRope,
+  flipRope,
+  partLabel,
   targets,
   pairOptions,
   routeThrough,
@@ -72,6 +79,18 @@ import "./workshop.css";
 import "./awards.css";
 import "./board-controls.css";
 import "./quick-tray.css";
+import "./connect.css";
+import { traceLinks, traceAdvice, status as linkStatus } from "./trace.ts";
+import type { Edge } from "./link-path.ts";
+import {
+  adjustments,
+  adjusted,
+  pairSheet,
+  choices,
+  partnerList,
+  targetButton,
+  positionTip,
+} from "./connect-ui.ts";
 import {
   boardHeader,
   closeBoardPanel,
@@ -463,6 +482,7 @@ function options(
     .join("");
 }
 function refresh() {
+  traceBox.hidden = !editor.run || !pick.tracing;
   editor.dirty = true;
   if (!editor.run || !won) $("#stamp").replaceChildren();
   if (!editor.run) {
@@ -511,7 +531,7 @@ function renderControls() {
   const p = selected(),
     l = level(),
     challenge = challenges[design.challenge ?? -1];
-  if (!p) clearSelection();
+  if (!p && !editor.run && !pick.smart) clearSelection();
 
   const experiment = activeExperiment();
   const goal =
@@ -576,7 +596,10 @@ function renderControls() {
           b("repeat", "Repeat", "Repeat", editor.repeat ? "on" : "", true) +
           b("deselect", "X", "Done", "", true)
         : pick.link
-          ? b("ends", "Link", "Targets", "mint", true) +
+          ? '<span class="armed connectPrompt">' +
+            linkName(p, pick.link) +
+            " · Tap a highlighted part</span>" +
+            b("ends", "Link", "Targets", "mint", true) +
             b("cancel", "X", "Cancel " + names[pick.link], "paper", true)
           : pick.multi
             ? b("group", "Group", "Group", "mint", true) +
@@ -642,16 +665,24 @@ function renderControls() {
           "beforebegin",
           b("partners", "Plus", "Try with", "paper", true),
         );
-    if (pairing?.placed === p && !l && parts().includes(pairing.source)) {
-      const pair = pairOptions(parts(), [
-        parts().indexOf(pairing.source),
-        editor.sel,
-      ]).find((o) => ["wire", "air", "tube", "drive"].includes(o.type));
-      if (pair)
+    if (pairing?.placed === p && parts().includes(pairing.source)) {
+      const tip = positionTip(p, pairing.source);
+      if (tip)
         tools.insertAdjacentHTML(
           "afterbegin",
           b("suggestPair", "Cable", "Connect pair", "mint", true),
         );
+      if (!l) {
+        const pair = pairOptions(parts(), [
+          parts().indexOf(pairing.source),
+          editor.sel,
+        ]).find((o) => ["wire", "air", "tube", "drive"].includes(o.type));
+        if (pair)
+          tools.insertAdjacentHTML(
+            "afterbegin",
+            b("suggestPair", "Cable", "Connect pair", "mint", true),
+          );
+      }
     }
   }
   const prompt = $("#hint");
@@ -755,6 +786,172 @@ function renderControls() {
     $("#tray").scrollLeft = editor.scroll;
   }
 }
+let pairIds: number[] = [];
+const traceBox = document.createElement("aside");
+traceBox.id = "traceBox";
+traceBox.hidden = true;
+game.append(traceBox);
+let traceTick = -1,
+  traceRun: Run | undefined;
+function traceAt(id: number) {
+  const r = editor.run;
+  if (!r) return;
+  pick.tracing = true;
+  pick.traceId = id;
+  traceRun = r;
+  traceTick = -1;
+  pick.highlight = traceLinks(r.parts, id);
+  traceBox.hidden = false;
+  traceBox.classList.toggle("right", r.parts[id]?.x < editor.board.width / 2);
+  traceBox.innerHTML =
+    '<div class="row"><strong>Trace · ' +
+    (r.parts[id] ? partLabel(r.parts, id) : "Tap a part") +
+    "</strong>" +
+    b("swapTrace", "RefreshCw", "Move Trace to other side") +
+    b("traceOff", "X", "Close Trace") +
+    "</div><p></p><section></section>";
+  editor.dirty = true;
+}
+function updateTrace(r: Run) {
+  if (traceRun !== r) traceAt(pick.traceId);
+  if (traceTick >= 0 && Math.abs(r.ticks - traceTick) < 20 && !paused) return;
+  traceTick = r.ticks;
+  const id = pick.traceId;
+  traceBox.querySelector("p")!.textContent =
+    id < 0
+      ? "Tap a part or line to follow it. Close Trace to use the machine."
+      : traceAdvice(r, id, pick.highlight);
+  const list = traceBox.querySelector("section")!;
+  const rows = pick.highlight
+    .map(
+      (e) =>
+        "<div>" +
+        partLabel(r.parts, e.source) +
+        " → " +
+        partLabel(r.parts, e.link.to) +
+        "<small>" +
+        linkName(r.parts[e.source], e.link.type) +
+        " · " +
+        linkStatus(r, e) +
+        "</small></div>",
+    )
+    .join("");
+  if (list.innerHTML !== rows) list.innerHTML = rows;
+}
+function inspectLines(edges: Edge[]) {
+  const [edge] = edges;
+  if (edges.length === 1)
+    return act("inspect:" + edge.source + ":" + edge.index);
+  panel(
+    "Choose a line",
+    edges
+      .map(({ source, index, link }) =>
+        b(
+          "inspect:" + source + ":" + index,
+          "Route",
+          linkName(parts()[source], link.type) +
+            " · " +
+            partLabel(parts(), source) +
+            " → " +
+            partLabel(parts(), link.to),
+          "wide",
+          true,
+        ),
+      )
+      .join(""),
+  );
+}
+let hitDrop: { x: number; y: number; from?: number } | undefined;
+function chooseHits(ids: number[], x: number, y: number, from?: number) {
+  hitDrop = { x, y, from };
+  pick.smart = undefined;
+  panel(
+    "Choose a part",
+    ids
+      .map((i) =>
+        targetButton(
+          parts(),
+          i,
+          (pick.replacing || (pick.link ? "drop:" : "smart:")) + i,
+        ),
+      )
+      .join(""),
+  );
+}
+function panel(
+  title: string,
+  body: string,
+  ref = selected(),
+  interactive = false,
+) {
+  modal.close();
+  const side = ref && ref.x < editor.board.width / 2 ? "" : "right";
+  const low = ref && ref.y < editor.board.height * 0.52 ? " below" : "";
+  modal.innerHTML =
+    '<div class="row"><h2>' +
+    title +
+    "</h2>" +
+    b("swapPanel", "RefreshCw", "Move panel to other side") +
+    b("close", "X", "Close") +
+    '</div><div class="connectPanel ' +
+    side +
+    low +
+    '">' +
+    body +
+    "</div>";
+  if (interactive) modal.show();
+  else modal.showModal();
+  modal.scrollTop = 0;
+  editor.dirty = true;
+}
+function previewTarget(e: Event) {
+  const item = (e.target as HTMLElement).closest<HTMLElement>("[data-preview]");
+  const button = (e.target as HTMLElement).closest<HTMLElement>("[data-act]");
+  const op = button?.dataset.act ?? "";
+  if (item) {
+    pick.preview = Number(item.dataset.preview);
+    if (op.startsWith("smart:"))
+      pick.suggestion = choices(
+        parts(),
+        editor.sel,
+        pick.preview,
+        allowedLink,
+      )[0];
+    editor.dirty = true;
+  }
+  if (op.startsWith("join:")) {
+    pick.suggestion = choices(parts(), pairIds[0], pairIds[1], allowedLink)[
+      Number(op.split(":")[1])
+    ];
+    editor.dirty = true;
+  }
+}
+modal.addEventListener("focusin", previewTarget);
+modal.addEventListener("pointerover", previewTarget);
+modal.addEventListener("keydown", (e) => {
+  const list = Array.from(
+    modal.querySelectorAll<HTMLButtonElement>(
+      ".connectPanel [data-preview] button",
+    ),
+  );
+  if (list.length && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+    e.preventDefault();
+    const current = list.indexOf(document.activeElement as HTMLButtonElement);
+    list[
+      current < 0
+        ? 0
+        : (current + (e.key === "ArrowDown" ? 1 : -1) + list.length) %
+          list.length
+    ].focus();
+  }
+});
+modal.addEventListener("cancel", () => {
+  if (!pick.tracing) pick.highlight = [];
+  pick.suggestion = undefined;
+  pick.replacing = "";
+  pick.preview = -1;
+  editor.dirty = true;
+});
 function show(title: string, body: string) {
   modal.innerHTML =
     '<div class="row"><h2>' +
@@ -941,6 +1138,7 @@ function simulate() {
       editor.board,
     );
     clearSelection();
+    notice.textContent = "";
     if (editor.record.playing) toast("Replaying your machine");
     else if (parts().some((p) => p.kind === "tank" || p.kind === "basin"))
       toast("Tap a tank or fillable pool to open or close its drain");
@@ -1037,18 +1235,38 @@ function step() {
     show(chapter ? "Chapter complete!" : "It works!", body);
   }
 }
+function allowedLink(k: LinkType) {
+  return (
+    !level() ||
+    design.level === -2 ||
+    design.level >= 13 ||
+    (design.level >= 5 && k === "wire")
+  );
+}
 function connect(
   id: number,
   from?: number,
   end?: number,
   source = editor.sel,
   k = pick.link,
+  tether = false,
 ) {
-  const p = parts()[source];
-  if (!k || !p || id === source || !parts()[id] || !targets(parts(), p, k)(parts()[id]))
+  const ps = parts();
+  if (
+    !k ||
+    editor.run ||
+    !ps[source] ||
+    !ps[id] ||
+    !editable(ps[source]) ||
+    !allowedLink(k)
+  )
     return;
-  if (p.links?.some((l) => l.type === k && l.to === id))
-    return toast("Already connected");
+  if (!tether && k === "rope" && reverseRope(ps, source, { type: k, to: id })) {
+    [source, id] = [id, source];
+    [from, end] = [end, from];
+  }
+  const p = ps[source];
+  if (!targets(ps, p, k)(ps[id])) return toast(blocked(ps, p, ps[id], k));
   change(() => {
     p.links ??= [];
     p.links.push({
@@ -1075,7 +1293,13 @@ function connect(
     feedback(
       k === "wire" ? "wire" : k === "rope" || k === "coil" ? "rope" : "snap",
     );
-    toast(names[k] + " connected");
+    toast(
+      linkName(p, k) +
+        " · " +
+        partLabel(ps, source) +
+        " → " +
+        partLabel(ps, id),
+    );
   });
 }
 function place(p: Part) {
@@ -1107,6 +1331,16 @@ function act(key: string) {
   const [op, arg] = key.split(":"),
     i = Number(arg),
     p = selected();
+  if (op === "swapTrace") {
+    traceBox.classList.toggle("right");
+    return;
+  }
+  if (op === "swapPanel") {
+    modal.querySelector(".connectPanel")?.classList.toggle("right");
+    return;
+  }
+  if (pick.smart && modal.open && (op === "more" || op === "goal"))
+    act("close");
   if (op === "more" || op === "goal") return toggleBoardPanel(op);
   closeBoardPanel();
   if (op === "guide") return partGuide(arg, images);
@@ -1139,7 +1373,21 @@ function act(key: string) {
     }
     return;
   }
+  if (
+    op === "adjustLine" &&
+    !modal.querySelector<HTMLInputElement>("#lineLength")?.checkValidity() &&
+    modal.querySelector("#lineLength")
+  ) {
+    modal.querySelector<HTMLInputElement>("#lineLength")!.reportValidity();
+    return;
+  }
   if (op === "watch" && recording) return toast("Finish recording first.");
+  if (!pick.tracing) pick.highlight = [];
+  pick.smart = undefined;
+  pick.replacing = "";
+  pick.suggestion = undefined;
+  pick.preview = -1;
+  editor.dirty = true;
   const fromWin = modal.open && !!modal.querySelector(".award");
   modal.close();
   switch (op) {
@@ -1186,6 +1434,7 @@ function act(key: string) {
       incoming = undefined;
       return;
     case "home":
+      traceBox.hidden = true;
       analysisView.ghost = [];
       notice.textContent = "";
       finishScore();
@@ -1398,6 +1647,13 @@ function act(key: string) {
         "Try with " + defs[p.kind].name,
         suggestions(p.kind, images, left),
       );
+    case "positionHelp":
+      if (p && pairing)
+        return panel(
+          "Try this",
+          "<p>" + positionTip(p, pairing.source) + "</p>",
+        );
+      return;
     case "suggestPair":
       if (
         level() ||
@@ -1442,25 +1698,175 @@ function act(key: string) {
     case "repeat":
       editor.repeat = !editor.repeat;
       break;
+    case "traceLive":
+      return traceAt(-1);
+    case "traceOff":
+      pick.tracing = false;
+      pick.traceId = -1;
+      pick.highlight = [];
+      traceBox.hidden = true;
+      traceRun = undefined;
+      editor.dirty = true;
+      return;
+    case "tracePath":
+    case "moveStart":
+    case "moveEnd":
+    case "replaceStart":
+    case "replaceEnd":
+    case "adjustLine":
+    case "inspect":
+    case "wind":
+    case "detach": {
+      const index = Number(key.split(":")[2]),
+        ps = parts(),
+        l = ps[i]?.links?.[index];
+      if (!l || editor.run) return;
+      const title = linkName(ps[i], l.type);
+      const can = editable(ps[i]) && allowedLink(l.type);
+      const code = i + ":" + index;
+      if (op === "adjustLine" && can) {
+        const result = adjusted(modal, l);
+        if (!result)
+          return panel(title, adjustments(ps, i, l, "adjustLine:" + code));
+        return change(() => {
+          ps[i].links![index] = result;
+          toast("Connection updated");
+        });
+      }
+      if (op === "tracePath") {
+        pick.highlight = traceLinks(ps, l.to);
+        return panel(
+          "Trace",
+          pick.highlight
+            .map((e) =>
+              b(
+                "inspect:" + e.source + ":" + e.index,
+                "Route",
+                linkName(ps[e.source], e.link.type) +
+                  " · " +
+                  partLabel(ps, e.source) +
+                  " → " +
+                  partLabel(ps, e.link.to),
+                "wide",
+                true,
+              ),
+            )
+            .join("") +
+            b("inspect:" + code, "ChevronLeft", "Back", "wide paper", true),
+          ps[l.to],
+        );
+      }
+      const start = op === "moveStart" || op === "replaceStart";
+      if (can && (op === "replaceStart" || op === "replaceEnd")) {
+        const id = Number(key.split(":")[3]);
+        if (!replacements(ps, i, index, start).includes(id)) return;
+        return change(() => {
+          moveLink(ps, i, index, start, id);
+          toast("Connection moved · Undo to restore");
+        });
+      }
+      if (can && (op === "moveStart" || op === "moveEnd")) {
+        const options = replacements(ps, i, index, start);
+        pick.smart = new Map(options.map((id) => [id, "Move here"]));
+        pick.replacing = (start ? "replaceStart:" : "replaceEnd:") + code + ":";
+        pick.highlight = [{ source: i, index, link: l }];
+        return panel(
+          start ? "Move start" : "Move end",
+          "<p>Tap a highlighted part or pick one below. The old line stays until you choose.</p>" +
+            (options
+              .map((id) =>
+                targetButton(
+                  ps,
+                  id,
+                  (start ? "replaceStart:" : "replaceEnd:") + code + ":" + id,
+                ),
+              )
+              .join("") ||
+              "<p>No other compatible part. Add one and try again.</p>") +
+            b("inspect:" + code, "ChevronLeft", "Cancel", "wide paper", true),
+          ps[start ? i : l.to],
+          true,
+        );
+      }
+      if (op === "wind" && can && reverseRope(ps, i, l))
+        return change(() => {
+          flipRope(ps, i, index);
+          toast("Rope starts at " + partLabel(ps, l.to));
+        });
+      if (op === "detach" && can)
+        return change(() => {
+          ps[i].links!.splice(index, 1);
+          toast(title + " removed · Undo to restore");
+        });
+      pick.highlight = [{ source: i, index, link: l }];
+      return panel(
+        title,
+        "<p>" +
+          partLabel(ps, i) +
+          " → " +
+          partLabel(ps, l.to) +
+          "</p>" +
+          b("tracePath:" + code, "Route", "Trace", "wide mint", true) +
+          (can
+            ? (reverseRope(ps, i, l)
+                ? b(
+                    "wind:" + code,
+                    "RefreshCw",
+                    "Use winding end",
+                    "wide mint",
+                    true,
+                  )
+                : "") +
+              b(
+                "moveStart:" + code,
+                "ChevronLeft",
+                "Move start",
+                "wide",
+                true,
+              ) +
+              b("moveEnd:" + code, "ChevronRight", "Move end", "wide", true) +
+              adjustments(ps, i, l, "adjustLine:" + code) +
+              b("detach:" + code, "X", "Disconnect", "wide paper", true)
+            : "<p>This connection is locked.</p>"),
+        ps[i],
+      );
+    }
+    case "drop": {
+      if (!hitDrop || !pick.link) return;
+      const { from, x, y } = hitDrop;
+      return connect(
+        i,
+        from,
+        from === undefined
+          ? undefined
+          : snapSocket(parts()[i], pick.link, x, y),
+      );
+    }
+    case "smart": {
+      if (!p || editor.run || !parts()[i] || i === editor.sel) return;
+      pairIds = [editor.sel, i];
+      pick.preview = i;
+      pick.suggestion = choices(parts(), editor.sel, i, allowedLink)[0];
+      return panel(
+        "Connect pair",
+        b("connections", "ChevronLeft", "Choose another", "wide", true) +
+          pairSheet(parts(), editor.sel, i, allowedLink),
+        parts()[i],
+      );
+    }
+    case "tether": {
+      const target = Number(key.split(":")[2]);
+      if (pairIds.includes(i) && pairIds.includes(target))
+        return connect(target, undefined, undefined, i, "rope", true);
+      return;
+    }
     case "ends": {
       const accepts = targets(parts(), p, pick.link!);
-      return show(
+      return panel(
         "Connect to",
         parts()
           .map((q, j) =>
-            accepts(q)
-              ? b(
-                  "end:" + j,
-                  "Link",
-                  defs[q.kind].name +
-                    " · " +
-                    Math.round(q.x) +
-                    ", " +
-                    Math.round(q.y),
-                  "wide",
-                  true,
-                )
-              : "",
+            accepts(q) ? targetButton(parts(), j, "end:" + j) : "",
           )
           .join(""),
       );
@@ -1469,10 +1875,20 @@ function act(key: string) {
       return connect(i);
     case "pair":
       if (level() || editor.run || ids().length !== 2) return;
-      return show("Connect pair", pairMenu(parts(), ids()));
+      pairIds = ids();
+      pick.suggestion = choices(
+        parts(),
+        pairIds[0],
+        pairIds[1],
+        allowedLink,
+      )[0];
+      return panel(
+        "Connect pair",
+        pairSheet(parts(), pairIds[0], pairIds[1], allowedLink),
+      );
     case "join": {
-      if (level() || editor.run) return;
-      const option = pairOptions(parts(), ids())[i];
+      if (editor.run || !pairIds.includes(editor.sel)) return;
+      const option = choices(parts(), pairIds[0], pairIds[1], allowedLink)[i];
       if (option)
         return connect(
           option.target,
@@ -1483,15 +1899,31 @@ function act(key: string) {
         );
       return;
     }
-    case "connections":
-      return show(
-        "Connect parts",
-        linkMenu(
-          p,
-          parts(),
-          !!level() && design.level >= 0 && design.level < 13,
-        ),
+    case "connections": {
+      if (!p || editor.run || !editable(p)) return;
+      const rows = (pick.smart = partnerList(parts(), editor.sel, allowedLink));
+      const targets = Array.from(rows, ([id, caption]) =>
+        targetButton(parts(), id, "smart:" + id, caption),
       );
+      const head =
+        "<p>Tap a partner on the board or choose a link below.</p>" +
+        targets.slice(0, 3).join("") +
+        (targets.length > 3
+          ? "<details><summary>More partners (" +
+            (targets.length - 3) +
+            ")</summary>" +
+            targets.slice(3).join("") +
+            "</details>"
+          : "");
+      return panel(
+        partLabel(parts(), editor.sel),
+        head +
+          linkMenu(p, parts(), !allowedLink("rope")) +
+          b("partners", "Plus", "Try with", "wide", true),
+        p,
+        true,
+      );
+    }
     case "series":
       if (editor.run || !p || p.frozen || p.locked) return;
       return change(() => {
@@ -1502,8 +1934,7 @@ function act(key: string) {
     case "link":
       pick.link = arg as LinkType;
       break;
-    case "cut":
-      return change(() => p.links!.splice(i, 1));
+
     case "cancel":
       clearSelection();
       break;
@@ -1785,7 +2216,7 @@ function act(key: string) {
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
           "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
-          `<p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connections → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step back or forward on the timeline. Resume keeps going. Reset returns to your build. Start over clears your puzzle attempt. Use Goal to check your task during Play. Open More for replays, motion trails and paused tools.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Power wire and tap the bulb. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Choose Find or press / to look up parts and connections. Turn on Details for short descriptions. Tap a selected part’s name for its guide or choose Try with for a partner. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
+          `<p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connect parts → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step back or forward on the timeline. Resume keeps going. Reset returns to your build. Start over clears your puzzle attempt. Use Goal to check your task during Play. Open More for replays, motion trails and paused tools.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select either part, choose Connect parts, tap the other part and confirm Power wire. Tap a line to trace, move or disconnect it. During Play or Pause choose More → Trace connections, then tap a part. Close Trace before using switches. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Choose Find or press / to look up parts and connections. Turn on Details for short descriptions. Tap a selected part’s name for its guide or choose Try with for a partner. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
           (game.hidden
             ? b(
                 "level:5",
@@ -2115,6 +2546,7 @@ document.addEventListener("click", (e) => {
   const el = (e.target as HTMLElement).closest<HTMLElement>("[data-act]");
   const item = (e.target as HTMLElement).closest<HTMLElement>("[data-kind]");
   if (item && e.detail === 0) {
+    if (modal.open) return;
     editor.sel = -1;
     if (editor.kind !== item.dataset.kind) stopPlacement(editor);
     editor.kind = item.dataset.kind!;
@@ -2262,6 +2694,10 @@ const pointerInput = bindPointer(editor, {
   ids,
   isPuzzle: () => !!level(),
   connect,
+  inspectLines,
+  traceAt,
+  chooseHits,
+  smart: (id) => act((pick.replacing || "smart:") + id),
   place,
   commit: commitEdit,
   restore: (ps) => (design.parts = ps),
@@ -2272,6 +2708,7 @@ window.addEventListener("keydown", (e) => {
   if (theatre) return theatre.key(e);
   if (document.querySelector(".partGuide[open]")) return;
   if (modal.open) {
+    if (e.key === "Escape" && pick.smart) return act("close");
     if (
       e.key === "Enter" &&
       e.target instanceof HTMLInputElement &&
@@ -2305,6 +2742,7 @@ window.addEventListener("keydown", (e) => {
     return;
   }
   if (k === "escape") {
+    if (pick.tracing) return act("traceOff");
     if (guide.target !== undefined) return act("machineHint");
     act(editor.run ? "reset" : "deselect");
     return;
@@ -2479,6 +2917,7 @@ function frame(now: number) {
             activeExperiment() === miloExperiment,
           canEdit: !branch && !level() && design.challenge === undefined,
         });
+      if (pick.tracing && editor.run) updateTrace(editor.run);
       draw(
         parts(),
         editor.run,

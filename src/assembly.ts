@@ -17,7 +17,14 @@ import {
   type Part,
   type LinkType,
 } from "./registry.ts";
-import { pairOptions, targets, routesThrough } from "./graph.ts";
+import {
+  editable,
+  linksAt,
+  partLabel,
+  reverseRope,
+  targets,
+  routesThrough,
+} from "./graph.ts";
 import { btn } from "./icons.ts";
 export const names: Record<LinkType, string> = {
   tube: "Water tube",
@@ -32,6 +39,26 @@ export const names: Record<LinkType, string> = {
   rod: "Rigid rod",
   drive: "Drive belt",
 };
+export function hitList(
+  ps: Part[],
+  x: number,
+  y: number,
+  z: number,
+  accept: (p: Part, i: number) => boolean,
+) {
+  const ids: number[] = [];
+  for (let i = ps.length - 1; i >= 0; i--) {
+    const p = ps[i],
+      [u, v] = local(p, x, y);
+    if (
+      Math.abs(u) < p.w / 2 + 10 / z &&
+      Math.abs(v) < p.h / 2 + 10 / z &&
+      accept(p, i)
+    )
+      ids.push(i);
+  }
+  return ids;
+}
 export function hit(
   ps: Part[],
   x: number,
@@ -51,9 +78,67 @@ export function hit(
   }
   return -1;
 }
+export const linkName = (p: Part, type: LinkType) =>
+  type === "wire"
+    ? carriesPower(p.kind)
+      ? "Power wire"
+      : "Signal wire"
+    : names[type];
+export function existingLinks(ps: Part[], id: number, other?: number) {
+  const rows = linksAt(ps, id).filter(
+    ({ source, link }) =>
+      other === undefined || (source === id ? link.to : source) === other,
+  );
+  return rows.length
+    ? '<section class="existing"><strong>Already connected</strong>' +
+        rows
+          .map(({ source, index, link: l }) => {
+            const label =
+              linkName(ps[source], l.type) +
+              " · " +
+              partLabel(ps, source) +
+              " → " +
+              partLabel(ps, l.to);
+            return (
+              "<div>" +
+              btn(
+                "inspect:" + source + ":" + index,
+                "Route",
+                label,
+                "wide paper",
+                true,
+              ) +
+              (reverseRope(ps, source, l)
+                ? btn(
+                    "wind:" + source + ":" + index,
+                    "RefreshCw",
+                    ps[l.to].kind === "winch"
+                      ? "Make this rope wind"
+                      : "Run rope over pulley",
+                    "wide mint",
+                    true,
+                  )
+                : "") +
+              "</div>"
+            );
+          })
+          .join("") +
+        "</section>"
+    : "";
+}
+const families: [string, LinkType[]][] = [
+  ["Electrical", ["wire"]],
+  ["Water", ["tube", "hose", "overflow"]],
+  ["Air", ["air"]],
+  ["Motion", ["drive", "rod"]],
+  ["Attachment", ["rope", "chain", "coil", "hinge"]],
+];
+export function family(k: LinkType) {
+  return families.find(([, ks]) => ks.includes(k))![0];
+}
 export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
-  let body =
-    "<p>Choose a connection, then tap the other part. Green dots show available ends.</p>";
+  let body = "";
+  const groups = new Map<string, string>();
   for (const k of Object.keys(names) as LinkType[]) {
     if (
       (puzzle && k !== "wire") ||
@@ -62,21 +147,28 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
     )
       continue;
     if (!ps.some(targets(ps, p, k))) continue;
-    body += btn(
-      "link:" + k,
-      k === "wire" ? "Cable" : "Link",
-      k === "wire"
-        ? carriesPower(p.kind)
-          ? "Power wire"
-          : "Signal wire"
-        : names[k],
-      k === "wire" || fluidLink(k) ? "wide mint" : "wide",
-      true,
+    const group = family(k);
+    groups.set(
+      group,
+      (groups.get(group) ?? "") +
+        btn(
+          "link:" + k,
+          k === "wire" ? "Cable" : "Link",
+          k === "wire"
+            ? carriesPower(p.kind)
+              ? "Power wire"
+              : "Signal wire"
+            : names[k],
+          k === "wire" || fluidLink(k) ? "wide mint" : "wide",
+          true,
+        ),
     );
   }
-  if (!body.includes("button"))
+  if (!groups.size && !linksAt(ps, ps.indexOf(p)).length)
     body =
-      "<p>Add a second part first. Start wires at a power source or sensor. Mechanical links need at least one movable part.</p>";
+      ps.length === 1
+        ? "<p>Add a second part first. Try a partner from Try with.</p>"
+        : "<p>No available ends. Choose a compatible part or check its connections.</p>";
   if (!puzzle && airPart(p.kind))
     body +=
       "<p>Start an Air hose at a compressor or air tank. Choose a green inlet. Use a splitter for two paths.</p>";
@@ -95,11 +187,11 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
                 : p.kind === "nozzle"
                   ? "Start a tube or hose at a pump, funnel or fitting and choose this nozzle. Rotate it to aim."
                   : pipes(p).length >= outlets(p.kind)
-                    ? "This outlet is connected. Remove a line below to change its destination."
-                    : body.includes("Water tube")
+                    ? "This outlet is in use. Choose the line above, then Move end."
+                    : groups.has("Water")
                       ? "Choose a clear tube or a curvy hose. Drag from blue to green, or tap the next part."
                       : "Add a water nozzle or a fitting with a free inlet. To split a stream, connect a T-junction first.";
-    body = "<p>" + tip + "</p>" + (body.includes("button") ? body : "");
+    body = "<p>" + tip + "</p>";
   }
   if (sendsPower.includes(p.kind) && !carriesPower(p.kind))
     body +=
@@ -115,12 +207,13 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
     body =
       "<p>Place the centre mark inside a tank or pool. Move it up to wait for more water. A pump also needs a gold power wire.</p>" +
       body;
+  let routes = "";
   if (manualControl(p.kind)) {
     const options = routesThrough(ps, ps.indexOf(p));
     const note = options.length
       ? "A direct wire goes around this control. Move that wire to the control so it can stop the power."
       : "Wire a battery to this control, then wire the control to the device.";
-    body =
+    routes =
       "<p>" +
       note +
       "</p>" +
@@ -140,8 +233,7 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
             true,
           ),
         )
-        .join("") +
-      body;
+        .join("");
   } else if (p.kind === "windturbine") {
     body =
       "<p>Put the hub in a Wind tunnel or aim an Air jet at it. Choose Power wire and tap a bulb or battery.</p>" +
@@ -151,53 +243,25 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
       "<p>For on and off, wire Battery → Toggle → Bulb. To recharge, wire a spinning generator, turbine or lit solar panel to the battery.</p>" +
       body;
   }
+  const cards = Array.from(
+    groups,
+    ([g, content]) =>
+      "<strong>" +
+      g +
+      "</strong>" +
+      '<div class="family">' +
+      content +
+      "</div>",
+  ).join("");
   return (
-    body +
-    (p.links ?? [])
-      .map((l, i) =>
-        btn(
-          "cut:" + i,
-          "X",
-          "Remove " + names[l.type] + " · " + defs[ps[l.to].kind].name,
-          "wide paper",
-          true,
-        ),
-      )
-      .join("")
-  );
-}
-export function pairMenu(ps: Part[], ids: number[]) {
-  const choices = pairOptions(ps, ids);
-  if (!choices.length)
-    return "<p>No new connections fit. Try another pair or unlock the parts in Properties.</p>";
-  const [a, b] = ids;
-  const label = (i: number) =>
-    defs[ps[i].kind].name +
-    (ps[a].kind === ps[b].kind ? (i === a ? " (first)" : " (second)") : "");
-  return (
-    "<p>Choose a connection. The arrow shows where it starts and ends.</p>" +
-    choices
-      .map(({ type, source, target }, index) =>
-        btn(
-          "join:" + index,
-          type === "wire" ? "Cable" : "Link",
-          (type === "wire"
-            ? carriesPower(ps[source].kind)
-              ? "Power Wire"
-              : "Signal Wire"
-            : names[type]) +
-            " · " +
-            label(source) +
-            " → " +
-            label(target),
-          "wide pairLink" +
-            (type === "wire" || type === "drive" || fluidLink(type)
-              ? " mint"
-              : ""),
-          true,
-        ),
-      )
-      .join("")
+    existingLinks(ps, ps.indexOf(p)) +
+    routes +
+    cards +
+    (body
+      ? cards
+        ? "<details><summary>How it works</summary>" + body + "</details>"
+        : body
+      : "")
   );
 }
 export function members(ps: Part[], id: number) {
@@ -209,6 +273,14 @@ export function members(ps: Part[], id: number) {
       : [];
 }
 export const selection = {
+  smart: undefined as Map<number, string> | undefined,
+  preview: -1,
+  replacing: "",
+  suggestion: undefined as
+    { source: number; target: number; type: LinkType } | undefined,
+  highlight: [] as import("./link-path.ts").Edge[],
+  tracing: false,
+  traceId: -1,
   ids: new Set<number>(),
   readout: "",
   multi: false,
@@ -219,6 +291,13 @@ export const selection = {
   guideY: NaN,
 };
 export function clearSelection() {
+  selection.replacing = "";
+  selection.suggestion = undefined;
+  selection.highlight = [];
+  selection.tracing = false;
+  selection.traceId = -1;
+  selection.smart = undefined;
+  selection.preview = -1;
   selection.readout = "";
   selection.ids.clear();
   selection.multi = false;

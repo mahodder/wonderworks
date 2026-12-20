@@ -110,3 +110,7 @@ Four editable examples accompany these chapters. Endless encore asks for eight p
 Follow the red marble on the menu or tap the robot’s face for a greeting. Settings → Workshop selects one of ten individual 4K backgrounds. The shelves and animated details change with your choice. Try the pendulum in Clockwork Tower, the gift conveyor in Toy Factory or the fish in Underwater Laboratory. These decorations follow playback and leave the machine alone. Reduced motion keeps the scenes still.
 
 Each workshop has a visitor. Put a marble above a bell and press Play. Watch the bottom edge when it rings. Try a drum or piano keys for more music, switch on a light for sparkles or fire confetti for a dance. Visitors take a short break between appearances. For a surprise, wire a switch to a light and turn it on three times in one run, waiting for the visitor to leave and counting another second before each try. Visitors follow the play clock, stay behind parts and take no space in saved projects. Reduced motion hides them.
+
+## Smart Connect
+
+Choose either part first or start with a specific link. Preview the direction, choose between overlapping targets, and inspect a connection from either end. Trace follows the path in the editor or shows live conditions from More during Play and Pause. Endpoint moves, winding repairs and disconnections support Undo.

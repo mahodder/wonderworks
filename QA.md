@@ -105,3 +105,7 @@ In a campaign and imported puzzle, add one part. Reset must preserve it. Cancel 
 ## Quick tray and selection
 
 Check portrait and landscape tablets, Chromebook and desktop. Search Machines for pump, recover to All and choose Water tank by keyboard. Toggle Details and reopen Find. Swipe while selecting two pieces and while starting a wire. Pick a marble under a crate without moving it. Try Water pump with Water tank, connect a tube and undo. Filter puzzle supplies by category, add stock and review Selected. Open a large imported kit and verify that Find respects stock, including after the last copy is placed.
+
+## Smart Connect and Trace
+
+Run node tests/connections.mjs. Connect a bulb starting from either end. Check duplicate names, keyboard preview, overlapping targets and an occupied inlet. Tap a line, cancel a move, reroute it and undo. Try a loaded winch with a reverse tether and check its winding repair. Verify locked sources cannot be edited through their receivers. Open More → Trace connections during Play, select a bulb, pause and inspect its feed. Close Trace before tapping controls. Repeat in tablet portrait and landscape, Chromebook and desktop layouts.

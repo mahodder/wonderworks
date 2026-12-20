@@ -1,4 +1,5 @@
 import type { Shot } from "./cinema.ts";
+import { drawTrace } from "./link-path.ts";
 import { activation } from "./link-art.ts";
 import { collectLights, spill, reflections } from "./lighting.ts";
 import { editorGuide, editorFx } from "./editor-fx.ts";
@@ -196,6 +197,16 @@ export function draw(
   (run?.parts || ps).forEach((p, i) => {
     if (run?.gone.has(i)) return;
     if (blue) return sketch(c, p, z, i === sel);
+    const dim =
+      !run &&
+      selection.smart?.size &&
+      i !== sel &&
+      !selection.smart.has(i) &&
+      i !== selection.preview;
+    if (dim) {
+      c.save();
+      c.globalAlpha *= 0.55;
+    }
     const lifted = !run && sel === i && selection.readout.includes(",");
     const pop = run || reduce || !editorFx.pending ? 1 : editorFx.scale(p, now);
     const size =
@@ -273,6 +284,7 @@ export function draw(
           : motion,
       );
     if (size !== 1) c.restore();
+    if (dim) c.restore();
     if (run && (p.kind === "battery" || p.kind === "cell")) {
       const charge = run.power.charge[i],
         flow = run.power.flow[i];
@@ -444,6 +456,8 @@ export function draw(
     toy(c, ghost);
     c.globalAlpha = 1;
   }
+  if (selection.highlight.length || selection.traceId >= 0)
+    drawTrace(c, shown, z, selection.highlight, selection.traceId, run);
   const p = ps[sel];
   const cutter = ghost ?? p;
   if (run || blue || reduce) editorFx.clear();

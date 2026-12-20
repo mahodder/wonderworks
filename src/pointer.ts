@@ -1,10 +1,17 @@
+import { lineHits, type Edge } from "./link-path.ts";
 import { partsHere } from "./part-selection.ts";
 import { vesselMinimum, fluidLink } from "./water-links.ts";
 import { editorFx } from "./editor-fx.ts";
 import { snapSocket, handle } from "./sockets.ts";
 import { align } from "./placement.ts";
-import { selection as pick, clearSelection, members, hit } from "./assembly.ts";
-import { translate, targets, rotateGroup } from "./graph.ts";
+import {
+  selection as pick,
+  clearSelection,
+  members,
+  hitList,
+  hit,
+} from "./assembly.ts";
+import { blocked, translate, targets, rotateGroup } from "./graph.ts";
 import { tappable, defs, part, type Part } from "./registry.ts";
 import { bound, clamp, handles, local } from "./builder.ts";
 import { canvas, view, point } from "./render.ts";
@@ -44,6 +51,10 @@ export function bindPointer(
     ids,
     isPuzzle,
     connect,
+    smart,
+    chooseHits,
+    inspectLines,
+    traceAt,
     place,
     commit,
     restore,
@@ -59,6 +70,10 @@ export function bindPointer(
     selected: () => Part;
     ids: () => number[];
     isPuzzle: () => boolean;
+    inspectLines: (edges: Edge[]) => void;
+    traceAt: (i: number) => void;
+    smart: (id: number) => void;
+    chooseHits: (ids: number[], x: number, y: number, from?: number) => void;
     connect: (id: number, from?: number, end?: number) => void;
     place: (p: Part) => void;
     commit: (before: string) => void;
@@ -67,6 +82,20 @@ export function bindPointer(
     toast: (s: string) => void;
   },
 ) {
+  function miss(x: number, y: number) {
+    const k = pick.link!,
+      ps = parts(),
+      id = hit(ps, x, y, view.z);
+    toast(
+      id >= 0
+        ? blocked(ps, selected(), ps[id], k)
+        : k === "air"
+          ? "Tap an air inlet or drag from violet to green."
+          : fluidLink(k)
+            ? "Tap a water inlet or drag from blue to green."
+            : "Tap a highlighted part or open Targets.",
+    );
+  }
   let lastRim = -1,
     drag = "",
     before = "",
@@ -133,15 +162,18 @@ export function bindPointer(
       pick.cord = undefined;
       state.dirty = true;
       if (!cancel && moved && pick.link) {
-        const id = hit(
+        const hits = hitList(
           parts(),
           x,
           y,
           view.z,
           targets(parts(), selected(), pick.link),
         );
+        if (hits.length > 1) return chooseHits(hits, x, y, from);
+        const id = hits[0] ?? -1;
         if (id >= 0)
           return connect(id, from, snapSocket(parts()[id], pick.link, x, y));
+        miss(x, y);
       }
       return;
     }
@@ -193,12 +225,29 @@ export function bindPointer(
     const item = target.closest<HTMLButtonElement>(".part");
     if (
       e.button !== 0 ||
-      modal.open ||
+      (modal.open && !pick.smart) ||
       game.hidden ||
       (!item && target !== canvas) ||
       item?.disabled
     )
       return;
+    if (pick.smart) {
+      if (target === canvas) {
+        const [x, y] = point(e);
+        const ids = hitList(parts(), x, y, view.z, (_, i) =>
+          pick.replacing ? pick.smart!.has(i) : i !== state.sel,
+        );
+        if (ids.length > 1) chooseHits(ids, x, y);
+        else if (ids.length) smart(ids[0]);
+        else
+          toast(
+            pick.replacing
+              ? "Choose a highlighted replacement."
+              : "Tap another part or choose a link.",
+          );
+      }
+      return;
+    }
     unlock();
     if (target === canvas) fingers.set(e.pointerId, [e.clientX, e.clientY]);
     if (fingers.size > 1) {
@@ -219,6 +268,14 @@ export function bindPointer(
       return;
     }
     const [x, y] = point(e);
+    if (state.run && pick.tracing) {
+      const r = state.run,
+        id = hit(r.parts, x, y, view.z, (_, i) => !r.gone.has(i));
+      const next =
+        id >= 0 ? id : lineHits(r.parts, x, y, view.z, r)[0]?.link.to;
+      if (next !== undefined) traceAt(next);
+      return;
+    }
     if (state.run) {
       const id = hit(
         state.run.parts.map((p, i) => {
@@ -240,7 +297,15 @@ export function bindPointer(
     }
     if (!state.run && pick.link) {
       const k = pick.link;
-      const id = hit(parts(), x, y, view.z, targets(parts(), selected(), k));
+      const hits = hitList(
+        parts(),
+        x,
+        y,
+        view.z,
+        targets(parts(), selected(), k),
+      );
+      if (hits.length > 1) return chooseHits(hits, x, y);
+      const id = hits[0] ?? -1;
       if (
         id < 0 ||
         Math.hypot(x - selected().x, y - selected().y) < 12 / view.z
@@ -256,12 +321,7 @@ export function bindPointer(
           return;
         }
       }
-      if (id < 0)
-        return toast(
-          fluidLink(k)
-            ? "Drag from the blue outlet to a green inlet"
-            : "Drag from a gold socket to a green one",
-        );
+      if (id < 0) return miss(x, y);
       return connect(id);
     }
     if (
@@ -329,6 +389,10 @@ export function bindPointer(
         drag = index ? "size" : "rotate";
         return;
       }
+    }
+    if (!state.run && hit(parts(), x, y, view.z) < 0) {
+      const lines = lineHits(parts(), x, y, view.z);
+      if (lines.length) return inspectLines(lines);
     }
     state.sel = state.run ? -1 : (partsHere(parts(), x, y, view.z)[0] ?? -1);
     const picked = selected();

@@ -41,6 +41,7 @@ function more(s: BoardControls) {
         btn("backstep", "StepBack", "Back one step", "", true) +
         btn("step", "StepForward", "Forward one step", "", true)
       : "") +
+      btn("traceLive", "Route", "Trace connections", "", true) +
       btn("replay", "RefreshCw", "Replay", "", true) +
       btn("watch", "Clapperboard", "Cinematic replay", "", true) +
       btn(

@@ -74,7 +74,7 @@ export function partGuide(
  <img src="${images[k]}" alt=""><span><strong>${defs[k].name}</strong><span id="idea-${k}">${text}</span></span>${icon("ChevronRight")}</button>`,
    )
    .join("")}
- <details><summary>How do I connect parts?</summary><p>In Creative Workshop, place both parts. Select the starting part and tap the cable button. Choose a connection, then tap a green target. For a wire, start at the part that sends power. For a drive belt, start at the turning wheel. For an Air hose, start at a compressor or a free air outlet and choose a green inlet. A splitter can feed two hoses. For a Water tube or Flexible hose, start at a pump, funnel or fitting with a free outlet.</p></details>
+ <details><summary>How do I connect parts?</summary><p>Place both parts. Select either part, choose Connect parts and tap its partner. Check the arrow and choose what to do. You can also start at the source, choose a link and tap a green target. Tap an existing line to trace or move it. For a drive belt, start at the turning wheel. For an Air hose, start at a compressor or a free air outlet and choose a green inlet. A splitter can feed two hoses. For a Water tube or Flexible hose, start at a pump, funnel or fitting with a free outlet.</p></details>
  ${choose ? '<button class="wide mint" data-place>' + icon("Plus") + "<span>Use " + d.name + "</span></button>" : ""}`;
     dialog.scrollTop = 0;
     if (dialog.open) dialog.querySelector("h2")!.focus({ preventScroll: true });

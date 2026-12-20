@@ -108,3 +108,7 @@ Run `node tests/interaction-improvements.mjs` after building. Check the two earl
 ## Tray checks
 
 Run npm run check, then node tests/quick-tray.mjs against the packaged game. tests/part-search.ts checks exact names, aliases, connection guidance and themes. Run the interface, guides, gestures and board-controls browser scripts when changing selection or placement.
+
+## Connection checks
+
+After npm run check, run node tests/connections.mjs, node tests/construction.mjs and node tests/studio.mjs. Exercise the matching electrical, drive, air and water browser scripts after editing compatibility rules. tests/smart-connect.ts covers direction, repair, occupied ports, curved hit areas, endpoint moves and trace traversal.
