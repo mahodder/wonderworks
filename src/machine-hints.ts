@@ -508,6 +508,12 @@ export function machineHint(
   }
   const drive = driveHint(r);
   if (drive) return drive;
+  for (const target of r.actions.steamBlocks.values())
+    return {
+      target,
+      title: "Steam stops here",
+      advice: "Move this part to one side or swap it for a Mesh deck so the steam can reach higher.",
+    };
   if (!keepCandleLit) {
     for (const [i, target] of r.actions.sheltered)
       if (!r.gone.has(i) && !r.gone.has(target))

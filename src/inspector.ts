@@ -298,6 +298,9 @@ export function controls(p: Part) {
         slider("area", "Piston area ×", p.area ?? 1, 0.5, 3, 0.1) +
         "<p>A larger piston pushes harder but needs more air or water to move the same distance.</p>"
       : "") +
+    (p.kind === "inflatable"
+      ? check("heatVent", "Vent near a flame or light beam", p.heatVent)
+      : "") +
     (p.kind === "airtank"
       ? slider("initialAir", "Starting air (%)", p.initialAir ?? 0, 0, 100, 1)
       : "") +
@@ -464,6 +467,10 @@ export function update(p: Part) {
   if (input("band")) p.band = +input("band").value;
   if (input("powered")) p.powered = input("powered").checked;
   if (input("assist")) p.assist = input("assist").checked;
+  if (p.kind === "inflatable") {
+    if (input("heatVent").checked) p.heatVent = true;
+    else delete p.heatVent;
+  }
   if (p.kind === "cage" || reservoir(p.kind)) p.open = input("open").checked;
   p.color = input("paint").value;
 }

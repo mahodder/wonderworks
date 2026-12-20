@@ -3,7 +3,17 @@ import assert from "node:assert/strict";
 import { part as p, type Part, type LinkType } from "../src/registry.ts";
 import { Run } from "../src/physics.ts";
 import { decode, encode } from "../src/share.ts";
-import { subset } from "../src/graph.ts";
+import { subset, unsupportedLink } from "../src/graph.ts";
+import { Recording } from "../src/replay.ts";
+import { reconstruct } from "../src/timeline.ts";
+import { interactionMachines } from "../src/interaction-examples.ts";
+import { previewLight } from "../src/beam-preview.ts";
+import { Score } from "../src/challenges.ts";
+import { discoveries } from "../src/discoveries.ts";
+import { levels } from "../src/levels.ts";
+import { custom, type Rules } from "../src/custom.ts";
+import { machineHint } from "../src/machine-hints.ts";
+
 function link(q: Part, type: LinkType, ...ids: number[]): Part {
   return { ...q, links: ids.map((to) => ({ type, to })) };
 }
@@ -144,13 +154,6 @@ test("Loose cargo takes paint, sticks, travels, floats and can be captured", () 
   assert.equal(belt.machines.grips.size, 1);
 });
 
-import { previewLight } from "../src/beam-preview.ts";
-import { Score } from "../src/challenges.ts";
-import { discoveries } from "../src/discoveries.ts";
-import { levels } from "../src/levels.ts";
-import { custom, type Rules } from "../src/custom.ts";
-import { unsupportedLink } from "../src/graph.ts";
-import { machineHint } from "../src/machine-hints.ts";
 const page = (id: string) => discoveries.find((d) => d.id === id)!;
 const stamped = (id: string, ps: Part[], n = 400) => {
   const d = page(id),
@@ -406,5 +409,215 @@ test("Both early fill puzzles require water at the rim and remain solvable withi
     }
     assert(partial && l.win(r));
     assert.equal(r.reservoirs.level(0), 1);
+  }
+});
+
+for (const kind of ["tank", "basin"]) {
+  test(kind + " keeps every drop when two taps slow a drain", () => {
+    const ps = portable([
+      link(
+        { ...p(kind, 200, 120), initialWater: 100, open: true, drainRate: 20 },
+        "tube",
+        1,
+      ),
+      link({ ...p("tap", 410, 255), strength: 0.5 }, "hose", 2),
+      link({ ...p("tap", 605, 360), strength: 0.5 }, "tube", 3),
+      p("drain", 805, 500),
+    ]);
+    const r = start(ps, 120),
+      store = r.reservoirs.stores.get(0)!;
+    assert.equal(store.released, 5);
+    assert.equal(store.amount, store.size - 5);
+    advance(r, 1200);
+    assert.equal(r.reservoirs.drains.get(3), store.size);
+    assert.equal(store.amount, 0);
+    assert.equal(r.plumbing.streams.size, 0);
+  });
+}
+test("Stored water waits at a newly closed tap, then follows its reserved T branch", () => {
+  const ps = portable([
+    link({ ...p("tank", 175, 100), initialWater: 100, open: true }, "tube", 1),
+    link(p("junction", 485, 210), "hose", 2, 3),
+    link({ ...p("tap", 340, 345), strength: 0.5 }, "hose", 4),
+    link(p("tap", 700, 345), "hose", 5),
+    p("drain", 220, 525),
+    p("drain", 780, 525),
+  ]);
+  const r = start(ps, 48),
+    store = r.reservoirs.stores.get(0)!;
+  assert.equal(store.released, 4);
+  r.circuit.toggles.add(2);
+  r.circuit.toggles.add(3);
+  advance(r, 300);
+  assert.equal(store.released, 4);
+  assert.equal(r.reservoirs.drains.get(4), 0);
+  assert.equal(r.reservoirs.drains.get(5), 0);
+  assert.equal([...r.plumbing.streams.values()].flat().length, 4);
+  r.circuit.toggles.clear();
+  advance(r, 840);
+  const a = r.reservoirs.drains.get(4)!,
+    b = r.reservoirs.drains.get(5)!;
+  assert.equal(a + b, store.size);
+  assert(a > 0 && Math.abs(2 * a - b) <= 1);
+});
+
+test("Steam stops at solid scenery, passes mesh and points the same way as the spout", () => {
+  for (const mirror of [true, false]) {
+    const x = mirror ? 460 : 540;
+    const ps = [
+      { ...p("teapot", 500, 465), mirror },
+      wire(p("turbine", x, 259), 2),
+      p("lamp", 810, 190),
+    ];
+    const blocked = start([...ps, p("platform", x, 350)], 150);
+    assert(!blocked.circuit.active[2]);
+    assert.equal(blocked.actions.steamBlocks.get(0), 3);
+    assert.equal(machineHint(blocked)?.target, 3);
+    const reach = blocked.actions.visual.get(0)!;
+    assert(
+      Math.abs(465 - 0.36 * 76 - reach - blocked.bodies[3].bounds.max.y) < 0.1,
+    );
+    for (const extra of [
+      [],
+      [p("mesh", x, 350)],
+      [p("platform", x + 220, 350)],
+    ]) {
+      const r = start([...ps, ...extra], 150);
+      assert(r.circuit.active[2]);
+      assert(!r.actions.steamBlocks.size);
+    }
+  }
+});
+test("Portals skip unpowered exits and need a second open portal", () => {
+  const ps = [
+    p("marble", 350, 150),
+    p("portal", 350, 270),
+    p("portal", 610, 350),
+    p("portal", 835, 340),
+    wire(p("switch", 680, 100), 2),
+    wire(p("battery", 780, 100), 4),
+  ];
+  assert.equal(start(portable(ps), 75).parts[0].x, 835);
+  const enabled = new Run(ps);
+  enabled.circuit.toggles.add(4);
+  assert.equal(advance(enabled, 75).parts[0].x, 610);
+  ps[4] = wire(ps[4], 2, 3);
+  assert.equal(start(ps, 75).parts[0].x, 350);
+});
+for (const kind of ["speaker", "airwhistle"]) {
+  test(kind + " wakes a nearby cat without scoring a physical hit", () => {
+    const signal =
+      kind === "speaker"
+        ? wire(p("battery", 170, 190), 1)
+        : link(p("compressor", 170, 190), "air", 1);
+    for (const x of [570, 815]) {
+      const ps = portable([p("cat", 430, 530), p(kind, x, 495), signal]);
+      const r = start(ps, 25);
+      assert.equal(r.living.awakened.has(0), x === 570);
+      assert(!r.circuit.hits.has(0));
+      assert.equal(
+        custom({
+          title: "Listen",
+          level: -1,
+          parts: ps,
+          puzzle: { goal: "cat", stock: { crate: 1 }, par: 1, bonus: 3 },
+        }).win(r),
+        x === 570,
+      );
+    }
+  });
+}
+for (const kind of ["laser", "flashlight"]) {
+  test(
+    "Reusable balloon can vent in a " +
+      kind +
+      " beam, then refill when switched off",
+    () => {
+      const ps = portable([
+        link(p("compressor", 220, 435), "air", 1),
+        { ...p("inflatable", 635, 290), heatVent: true },
+        p(kind, 180, 290),
+        wire(p("switch", 235, 110), 2),
+        wire(p("battery", 460, 110), 3),
+      ]);
+      assert(ps[1].heatVent);
+      const r = start(ps, 240);
+      assert(r.air.pressure(1) > 0.95);
+      r.circuit.toggles.add(3);
+      advance(r, 150);
+      assert.equal(r.air.pressure(1), 0);
+      assert(!r.air.ventedAboveTarget.size && !r.gone.has(1));
+      r.circuit.toggles.delete(3);
+      advance(r, 260);
+      assert(r.air.pressure(1) > 0.95);
+      const blocked = start(
+        [...ps.slice(0, 3), p("wall", 410, 290, 0, 35, 290)],
+        240,
+      );
+      assert(blocked.air.pressure(1) > 0.95);
+      delete ps[1].heatVent;
+      const original = start(ps.slice(0, 3), 240);
+      assert(original.air.pressure(1) > 0.95);
+    },
+  );
+}
+test("A growing balloon can reach a candle and cool down again", () => {
+  const ps = portable([
+    link(p("compressor", 250, 390), "air", 1),
+    { ...p("inflatable", 535, 290), heatVent: true },
+    p("candle", 535, 401),
+  ]);
+  const r = new Run(ps);
+  let high = 0,
+    low = 1,
+    hot = false;
+  for (let i = 0; i < 300; i++) {
+    r.step();
+    high = Math.max(high, r.air.pressure(1));
+    if (!r.circuit.active[1]) hot = true;
+    if (hot) low = Math.min(low, r.air.pressure(1));
+  }
+  assert(hot && high > 0.5 && low < high - 0.25);
+  assert(!r.air.ventedAboveTarget.size);
+  assert(
+    !portable([{ ...p("balloon", 500, 200), heatVent: true }])[0].heatVent,
+  );
+});
+
+test("Portable interaction examples reproduce the same state after seeking", async () => {
+  for (const e of interactionMachines) {
+    const ps = portable(e.parts);
+    assert.deepEqual(ps, e.parts, e.title);
+    assert(!unsupportedLink(ps), e.title);
+    const rec = new Recording(),
+      r = start(ps, 40);
+    const control = ps.findIndex((p) =>
+      ["switch", "tap", "airvalve"].includes(p.kind),
+    );
+    for (const delay of [78, 125]) {
+      if (control >= 0) {
+        rec.input(r, control, true);
+        rec.input(r, control, false);
+      }
+      advance(r, delay);
+    }
+    const replay = await reconstruct(
+      ps,
+      1,
+      { width: 1000, height: 600 },
+      rec.events,
+      r.ticks,
+    );
+    assert(replay);
+    const state = (run: Run) => [
+      run.circuit.active,
+      run.circuit.count,
+      run.reservoirs.stores,
+      run.living.awakened,
+      run.actions.steamBlocks,
+      run.parts.map((q, i) => [q.x, q.y, run.air.pressure(i)]),
+    ];
+    assert.deepEqual(state(replay.r), state(r), e.title);
+    assert.deepEqual(ps, e.parts, e.title);
   }
 });

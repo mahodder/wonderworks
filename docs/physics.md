@@ -121,13 +121,13 @@ The first rope to reach a configured limit stops all linked drums in that direct
 
 ## Water Works
 
-An active pump sends one drop every 12 ticks. Lines carry up to 2048 drops in total without pulling parts or colliding with scenery. Each trip uses the curve length at departure and pump strength. The hose hangs lower and follows moving ends. A T sends alternating drops down two connected branches or all drops through a single connection. A closed tap blocks arrivals while water beyond it keeps travelling. Flow × passes a fraction of incoming drops. Blocked drops are discarded, with no pressure buildup.
+An active pump sends one drop every 12 ticks. Lines carry up to 2048 drops in total without pulling parts or colliding with scenery. Each trip uses the curve length at departure and pump strength. The hose hangs lower and follows moving ends. A T sends alternating drops down two connected branches or all drops through a single connection. A closed tap blocks arrivals while water beyond it keeps travelling. Flow × passes a fraction of incoming drops. A pump or funnel discards blocked drops, with no pressure buildup.
 
 The wide half of a funnel collects inward-moving drops. A funnel outlet must discharge below the catch height. A pump can drive an uphill route. Free ends spray physical drops within the original 64-body limit. Nozzles give a faster jet, adjustable under Advanced.
 
 A tank, fillable pool, tipping bucket or ordinary bucket stores about one drop per 800 square units inside the walls. Starting water rounds to the nearest drop. Each stored drop adds 0.8 mass units to a movable container. The original Water region remains inexhaustible and can flood a dipped bucket. Tanks and fillable pools clip buoyancy against the walls and the horizontal waterline. They do not simulate waves or raise the level for displaced toys.
 
-A tank or pool releases 15 drops per second by default while open. A closed tap or an exit above the surface holds back a direct drain line. Beyond a junction each branch follows normal tube rules. Extra drops leave an upright full vessel by Overflow tube or spill over a lip. A tilt lowers the retaining lip. A full tipping bucket swings through 104 degrees and returns in 100 ticks. Large spills respect the free-drop limit.
+A tank or pool releases 15 drops per second by default while open. Before a stored drop leaves, it reserves a route through alternating junctions. A closed tap, a partial flow setting or an exit above the waterline can keep the drop in the vessel. Each tap saves its fractional allowance for the next attempt. A drop already travelling when a tap closes waits there. On an overflow line, excess water that cannot enter spills over the lip. Extra drops leave an upright full vessel by Overflow tube or spill over a lip. A tilt lowers the retaining lip. A full tipping bucket swings through 104 degrees and returns in 100 ticks. Large spills respect the free-drop limit.
 
 ## Water and wires
 
@@ -145,7 +145,7 @@ A water motor accelerates toward 0.06 times the square root of pressure in radia
 
 ## Air Works
 
-Air pressure is a relative game value from 0 to 100%. Each step reserves air from the previous state. Flow goes down a pressure difference in the direction of the arrow. One inlet accepts one hose. Two splitter branches share the transfer budget. Closing a valve keeps the upstream charge. A larger tank stores more at a given pressure. A motor, whistle, nozzle or piston continually exhausts air. Pistons share the plate load and travel model. The nozzle shares the jet’s line of sight. A balloon changes collision radius and vents on tap. A launch empties its chamber and shares the 64-ball limit. The switch resets five percentage points below its trigger to avoid rapid flicker. Signal wires gate a powered compressor. These are play units for comparing machines.
+Air pressure is a relative game value from 0 to 100%. Each step reserves air from the previous state. Flow goes down a pressure difference in the direction of the arrow. One inlet accepts one hose. Two splitter branches share the transfer budget. Closing a valve keeps the upstream charge. A larger tank stores more at a given pressure. A motor, whistle, nozzle or piston continually exhausts air. Pistons share the plate load and travel model. The nozzle shares the jet’s line of sight. A balloon changes collision radius and vents on tap. With the optional heat vent, contact with a flame or a light ray also opens the vent for 30 ticks after the last contact. The automatic vent never earns the manual vent stamp. A launch empties its chamber and shares the 64-ball limit. The switch resets five percentage points below its trigger to avoid rapid flicker. Signal wires gate a powered compressor. These are play units for comparing machines.
 
 ## Factory Works
 
@@ -157,3 +157,7 @@ The centre of a moving parcel must enter a station. A scanner holds a matching s
 - Plates and motion sensors measure the projected size of a rotated box or the current radius of a round body in detector space. A Batch counter counts each incoming wire source’s rising edge separately. The ordinary Counter still watches one combined signal.
 - Each powered motor contributes its own work to a shared shaft. Up to 65% of the combined input is available to the generators, divided between them. Coast adds no drive and leaves other inputs available. Brake and Lock still resist the shaft.
 - At 10 V the standard compressor and water pump each use 10 W. Filling speed and Pressure multiply demand. One unit of air costs at least 10 watt-ticks. Exhausted air can drive a motor or nozzle. A pump drop carries the work paid over its 12-tick beat through fittings and storage. A full starting tank has 120 watt-ticks per drop. Each drop can power a water motor or wheel only once. Windmills and Wind turbines share a jet’s budget. Unwired toys and wind tunnels still work as independent sources.
+
+- A teapot checks the line above the spout against fixed solid edges, sharing the intersection test with light. The steam picture and its push end at the same edge. Mesh lets steam through. Loose cargo can ride the jet.
+- A portal needs another active portal. The next open one in placement order receives the toy. Switching an exit off removes it from the route. After a trip, the same toy waits 60 ticks before travelling again.
+- A new speaker or air whistle signal within 240 units wakes Milo even in a muted game. Physical delivery puzzles still check for a bump.

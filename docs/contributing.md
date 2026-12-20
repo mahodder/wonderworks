@@ -100,3 +100,5 @@ Run node tests/hydraulics.mjs after packaging for tablet controls, the locked li
 Run node tests/air.mjs after building for air hoses, touch, saved settings and pressure controls. tests/air.ts covers portable networks, power cycling and replay.
 
 Run node tests/factory.mjs after building. tests/factory.ts checks simultaneous arrivals, blocked outlets, live labels, replay, graph edits and custom orders.
+
+Run `node tests/interaction-improvements.mjs` after building. Check the two early fill puzzles, the seven interaction machines, Play, Pause, Reset and the balloon setting. Run `node --experimental-strip-types tests/pairs.mjs` for the separate smoke sweep of all part pairs.

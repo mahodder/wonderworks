@@ -137,3 +137,7 @@ Start with Freight elevator. Follow the blue stream, gauge needle and striped pl
 Violet hoses carry air from the arrow tail to a green inlet. Moving marks indicate flow. Reduced motion keeps fixed marks. Read the percentage on tanks and pressure switches. Leave starting air, trigger, compressor rate and piston size in Advanced.
 
 Factory labels pair red with a circle and blue with a diamond. The arrow shows the diverter direction. Leave label choice, order size and drop count visible. Keep drop timing and Stop on signal under Advanced. A rejected box falls through the bin so the builder can trace the mistake.
+
+## Reading a running machine
+
+A stopped portal shows a bar. Follow the next swirling portal in placement order. Steam stops where the shelf blocks the spout, and Hint points at the obstruction. The inflatable balloon shows its pressure and a downward mark as it vents. Try the optional flame and beam control in Advanced after learning to tap the balloon.

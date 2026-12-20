@@ -1,3 +1,4 @@
+import { interactionMachines } from "./interaction-examples.ts";
 import { part as p, type Part } from "./registry.ts";
 export function wired(p: Part, ...targets: number[]): Part {
   return { ...p, links: targets.map((to) => ({ to, type: "wire" })) };
@@ -707,7 +708,7 @@ export const windPower = {
     {...p("battery",802,415,0,99,143),initialCharge:15, delay:8},
   ],
 };
-examples.push(windPower, ...factoryMachines);
+examples.push(windPower, ...factoryMachines, ...interactionMachines);
 
 export const experiments = [
   patrolExperiment,

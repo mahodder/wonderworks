@@ -43,6 +43,7 @@ export type Part = {
   flip?: boolean;
   frozen?: boolean;
   open?: boolean;
+  heatVent?: boolean;
   kind: string;
   x: number;
   y: number;

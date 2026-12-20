@@ -171,6 +171,7 @@ export function decode(raw: string): Design {
       q.powered = p.powered;
     if (q.kind === "planet" && typeof p.assist === "boolean")
       q.assist = p.assist;
+    if (q.kind === "inflatable" && p.heatVent === true) q.heatVent = true;
     if (q.kind === "cage" && p.open) q.open = true;
     if (vessel(q.kind) && Number.isFinite(p.initialWater))
       q.initialWater = clamp(p.initialWater!, 0, 100);

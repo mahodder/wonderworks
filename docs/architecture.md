@@ -228,3 +228,5 @@ All built-in, saved and imported puzzles use the current goal checks. No compati
 A Run records the input sources that first rang each bell, independent bin signals counted by a Batch counter, parcels scanned on their own route and deliveries of boxes actually changed by a press. The Air lift uses contact with the plate and displacement from a crate’s own start. Venting compares the balloon’s pressure just before the tap. Preview and Play sample controls, levels, pressure, doors and fields on separate runs. The preview does not move the construction.
 
 Sky high measures the span of stacked, movable blocks. A lower block must support the next one for three seconds. A shelf provides support without adding height. Independent stacks have independent hold times.
+
+The optional `heatVent` property is saved only for an inflatable balloon with the option on. Missing or invalid values leave it off. The heat timer, open portal order, steam limits and each travelling drop’s reserved turns belong to the running simulation. The same controls and events reproduce them during replay. Existing machines keep their part keys, example indices and storage format.

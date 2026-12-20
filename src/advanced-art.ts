@@ -13,6 +13,7 @@ function field(
   p: Part,
   t: number,
   color: string,
+  on: boolean,
   frame?: import("./part-animation.ts").PartFrame,
 ) {
   const k = p.kind;
@@ -43,6 +44,9 @@ function field(
       stroke("M-30 24Q-18 40 5 38", "#ffc8eb", 4);
       dot(-21, -22, 7, "white");
       dot(-30, -8, 3, cream);
+    } else if (t && !on) {
+      dot(0, 0, 27, "#433d58");
+      line(-14, 0, 14, 0, cream, 7);
     } else {
       c.rotate(t * 0.035);
       for (let i = 0; i < 4; i++) {
@@ -227,7 +231,8 @@ export function special(
     return vesselArt(c, p, on, charge);
   if (k === "bucket") liquid(c, p, charge);
   if (inlet(k) || k === "funnel") return fitting(c, p, on);
-  if (zones.includes(k) || k === "bubble") return field(c, p, t, color, frame);
+  if (zones.includes(k) || k === "bubble")
+    return field(c, p, t, color, on, frame);
   const {
     dot,
     box,

@@ -24,6 +24,14 @@ export class Air {
   flow = new Set<Link>();
   ventedAboveTarget = new Set<number>();
   shots = new Map<number, number>();
+  private hotUntil = new Map<number, number>();
+  heat(i: number, ticks: number) {
+    // Stay open briefly after the shrinking skin moves away from the beam.
+    this.hotUntil.set(i, ticks + 30);
+  }
+  private venting(r: Run, i: number) {
+    return r.circuit.toggles.has(i) || (this.hotUntil.get(i) ?? -1) >= r.ticks;
+  }
   private sounding = new Set<number>();
   private high = new Set<number>();
   constructor(ps: Part[]) {
@@ -71,7 +79,7 @@ export class Air {
         if (
           !dest ||
           gone.has(j) ||
-          (parts[j].kind === "inflatable" && c.toggles.has(j))
+          (parts[j].kind === "inflatable" && this.venting(r, j))
         )
           continue;
         const amount =
@@ -102,8 +110,8 @@ export class Air {
         if (pressure < threshold - 0.05) this.high.delete(i);
         c.active[i] = this.high.has(i) !== !!p.reverse;
       } else if (k === "inflatable") {
-        c.active[i] = !c.toggles.has(i);
-        if (!c.active[i] && before > 0.4) this.ventedAboveTarget.add(i);
+        c.active[i] = !this.venting(r, i);
+        if (c.toggles.has(i) && before > 0.4) this.ventedAboveTarget.add(i);
         if (!c.active[i]) n.amount = Math.max(0, n.amount - 1.6);
         const scale = (1 + 1.1 * this.pressure(i)) / (1 + 1.1 * before);
         if (Math.abs(scale - 1) > 1e-9) M.Body.scale(b, scale, scale);

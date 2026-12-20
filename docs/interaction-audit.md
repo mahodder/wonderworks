@@ -95,7 +95,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Water level sensor (`levelsensor`) | Move the centre mark inside a tank to choose the signal height. | Can a low level start a pump? | Choose the low-water option and add battery power to the pump. |
 | Motion sensor (`sensor`) | Detects movable parts in front of the lens. Rotate the lens to change its view. | Which side can see the car? | Show the sensing area while placing. |
 | Light bulb (`lamp`) | Wire a battery to the bulb. Add a blue wire from a timer to make it blink. Less voltage makes the bulb dimmer. | Why is the bulb dark? | Trace the first unpowered wire. |
-| Speaker (`speaker`) | Wire a battery and a timer to this speaker. Each new pulse plays a sound. Lower the voltage for a quieter sound. | What makes it play again? | Compare a timer and steady power. |
+| Speaker (`speaker`) | Wire a battery and a timer to this speaker. Each new pulse plays a sound. Try it near Milo. Lower the voltage for a quieter sound. | What makes it play again? | Compare a timer and steady power. |
 | Counter (`counter`) | Counts each change from off to on. Its output stays on after reaching the chosen count. | Can I celebrate every third hit? | Explain when a latched count resets. |
 | AND gate (`and`) | Connect at least two sources. All inputs must be on. | Must both switches be on? | Show two input lights. |
 | OR gate (`or`) | Turns on when any input is on. | Will either button work? | Compare with AND on a second bulb. |
@@ -129,12 +129,12 @@ We prioritised reactions that children can predict from the objects themselves a
 | Water (`pool`) | Light parts float and dense parts sink. A tilted raft can right itself. Dip a bucket rim to fill it. | Which objects float together? | Compare a duck and a steel ball. |
 | Gravity zone (`gravity`) | Inside this area, loose parts get an extra upward push. Rotate the zone to aim the force. | Can I make a marble fall sideways? | Show the local down direction. |
 | Slow zone (`drag`) | Place this area across a fast route. Moving parts lose speed while they are inside. | Can I slow a rocket without a wall? | Mark speed on either side of the zone. |
-| Portal (`portal`) | Use at least two. Loose parts exit through the next portal in placement order. | Which opening will a ball come out of? | Number the exits in order. |
+| Portal (`portal`) | Use at least two. Toys exit through the next open portal in placement order. A bar marks a switched-off portal. | Which opening will a ball come out of? | Number the exits in order. |
 | Wind tunnel (`wind`) | Place this area over a route to blow parts sideways. Rotate it to aim or use Reverse. | Can a balloon sail across the room? | Try two opposing breezes. |
 | Confetti (`party`) | Wire a switch, battery or timer here to fire confetti. | Can I celebrate the finish of a race? | Connect the finish bell. |
 | Rubber duck (`duck`) | Float this light toy in water. Leave room above the surface for it to bob. | Can a duck surf on a raft? | Compare a loose duck with a passenger. |
 | Wind-up bot (`robot`) | Give the bot a road to walk on. Can a magnet pull it backwards? | Will a magnet stop the bot walking? | **New** Test the pull against its drive. |
-| Sleepy cat (`cat`) | Wake Milo with a bump or nearby music. Try a mouse or loose yarn for a chase. | Will Milo wake for a sound or a toy? | **New** Wake to music and chase yarn. |
+| Sleepy cat (`cat`) | Wake Milo with a bump, music, a speaker or an air whistle nearby. Try a mouse or yarn for a chase. | Will Milo wake for a sound or a toy? | **New** Wake to music and chase yarn. |
 | Toy car (`car`) | Give the car a road with grip. It coasts in the air. Wire a control to start it. | Can a car drive uphill? | Compare traction on ice and a grip mat. |
 | Bubble (`bubble`) | This fragile bubble drifts upward and pops on a bump. Leave a clear path above it. | Can a bubble float past a laser? | Use the existing burst and a timed switch. |
 | Pressure gauge (`gauge`) | Show the pressure of arriving drops. | Does height change pressure? | Lift the tank higher. |
@@ -147,12 +147,12 @@ We prioritised reactions that children can predict from the objects themselves a
 | Air nozzle (`airnozzle`) | Use an Air hose to make a jet. Rotate it to aim at a light object. | Rest the marble just above the nozzle. | Aim the nozzle up at the blades. |
 | Air piston (`airpiston`) | Pin the base and supply air to move its plate. Rotate to push sideways. | Set a crate on the plate before you press Play. | Cut the air to let the plate slide back down. |
 | Air motor (`airmotor`) | Connect an Air hose to spin this axle. Leave the motor unpinned. | Add a drive belt to make electricity. | Fill the tank first and time the spin. |
-| Inflatable balloon (`inflatable`) | Supply air to grow this balloon. Tap to vent it and tap again to fill. | Put a crate on top and watch it rise. | Compare two balloons on the same supply. |
+| Inflatable balloon (`inflatable`) | Pump air in. Tap to vent and tap again to fill. In Advanced, try venting near a flame or light beam. | Put a crate on top and watch it rise. | Compare two balloons on the same supply. |
 | Foam launcher (`airlauncher`) | Build pressure and fire a foam ball. Raise Trigger pressure in Advanced for higher shots. | Aim up at a bell to hear a hit. | Start with a full tank and count the shots. |
-| Air whistle (`airwhistle`) | Supply air for a whistle. Watch for sound waves even when muted. | Tap the valve to play a short note. | Run a motor and whistle together. |
+| Air whistle (`airwhistle`) | Supply air for a whistle. Place it near Milo to wake him, even when muted. | Tap the valve to play a short note. | Run a motor and whistle together. |
 | Pressure switch (`pressureswitch`) | Connect an Air hose and send a signal when pressure reaches the trigger. | Wire the switch to ring the bell as a tank fills. | Select Signal below trigger and wire to a battery-powered compressor. |
 | Parcel (`parcel`) | Drop a parcel into a bin with the same label. Change the label in Properties. | Carry the parcel to the edge of a belt. | Pass the label through the scanner to send a signal. |
-| Parcel scanner (`reader`) | Place the glowing window across the parcel path. Only a matching label sends a signal. | Wire the scanner to turn the arrow for matching parcels. | Wire a bell to hear each matching box pass. |
+| Parcel scanner (`reader`) | Put the window just above the arrow. A matching box turns the scanner green briefly. Move it closer if the signal ends too soon. | Wire the scanner to turn the arrow for matching parcels. | Wire a bell to hear each matching box pass. |
 | Parcel diverter (`diverter`) | Drop a parcel through the arrow. Tap during Play to swap directions or wire a scanner. | Place the scanner just above the arrow and connect a Signal wire. | Set a bin below and to the side of the arrow. |
 | Delivery bin (`dispatch`) | Match the parcel label to the bin. Each delivery sends one short signal. | Wire the bin to count each arrival. | Start with a feeder straight above the bin. |
 | Parcel feeder (`feeder`) | Drop three parcels automatically. Change the number or alternate labels in Properties. | Match the labels and keep the drop clear. | Wire the counter back and choose Stop on signal under Advanced. |
@@ -166,7 +166,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Funnel (`funnel`) | Catch falling drops and connect a lower nozzle. | Can water climb back up? | Raise the outlet above the mouth. |
 | Elbow joint (`elbow`) | Route a tube into the top and out one side. | Where does it go when I turn it? | Rotate a free end. |
 | T-junction (`junction`) | Connect two outlets to share the drops. | Does the pump make twice as much water? | Count both streams at quarter speed. |
-| Water tap (`tap`) | Tap the handle in Play to stop water. | Why are drops still coming out? | Compare long and short hoses after closing the tap. |
+| Water tap (`tap`) | Connect a pump to the tap, then the tap to a nozzle. Tap the red handle during Play. In line with the pipe means open. Try half flow in Advanced to drain a tank more slowly. | Why are drops still coming out? | Compare long and short hoses after closing the tap. |
 | Water nozzle (`nozzle`) | Aim the narrow end. | Can I turn the wheel backwards? | Move the jet across the axle. |
 | Water pump (`pump`) | Spray drops or use Auto-fill with a tube or hose straight to a tank. | Will the pump restart? | Open the tank drain and watch the gauge. |
 | Bucket (`bucket`) | Catch drops to add weight, or dip the rim in Water. Tilt to pour. | Can I catch drops while swinging? | Try a rope on a loose bucket. |
@@ -202,7 +202,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Cage (`cage`) | Place a balloon inside. Tap or send power to open the hatch. Flip to release from below. | What changes if I turn the cage upside down? | Compare a balloon and a marble. |
 | Plunger (`plunger`) | Drop a ball or crate on the handle to press it. A resting load keeps the signal on. You can also tap it or wire a signal into it. | Can a falling crate press a switch? | Keep the cap travel easy to see. |
 | Dynamite (`dynamite`) | Aim water at the top to stop a confetti countdown. | Will a wall protect the dominoes? | Compare two rows at the same distance. |
-| Remote TNT (`tnt`) | A signal or a nearby burst can start this confetti toy. | Can I trigger a burst from across the board? | Use the plunger as a remote. |
+| Remote TNT (`tnt`) | It pops at Play without a wire. Wire a plunger to make it wait. A nearby burst can set it off too. | Can I trigger a burst from across the board? | Use the plunger as a remote. |
 | Candle (`candle`) | The flame pops balloons and bubbles. Water or an air jet puts it out until Reset. | Can I put it out without water? | **New** Blow across the wick and watch for a puff. |
 | Star rocket (`rocket`) | Flies nose first on Play. Wire to a switch to wait for launch. | Can I launch on a countdown? | Wire a delayed pulse. |
 | Toy cannon (`cannon`) | Tap or send a pulse to launch a bouncing foam ball. | Can one cannon hit two targets? | Flip a toggle wired to a jet under the ball’s path. |
@@ -210,7 +210,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Boxing glove (`glove`) | Tap or send a pulse to punch nearby toys. Leave space for the glove to extend. | Can the glove play baseball? | Place a basket downrange. |
 | Mixer (`mixer`) | A spinning paddle with limited torque. Give it enough room to turn or a wall will stop it. | Will paddles fling a ball out of a bowl? | Compare paddle direction and speed. |
 | Laser (`laser`) | New lasers shine white. Adjust Intensity and Beam width in Properties. Aim through a prism to split the beam or pick a colour in Properties. A single colour bends without splitting. Pops bubbles and balloons. Aim past a black hole to bend the beam. Pair two wormholes or a black and white hole to send beams across the board. Wire to control it. | Can a mirror help pop a balloon? | Trace the existing preview around a wall. |
-| Teapot (`teapot`) | Steam lifts objects above the spout. Wire to switch it on and off. | Can steam lift a cork ball? | Compare with a turbine over the spout. |
+| Teapot (`teapot`) | Steam lifts toys above the spout. Use a Mesh deck to let steam through. Solid shelves block it. | Can steam lift a cork ball? | Compare with a turbine over the spout. |
 
 ## Science
 

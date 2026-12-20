@@ -347,3 +347,15 @@ Turn on Snap to see mint diamonds where parts line up. Drag the rotation handle 
 Older and newer puzzles follow the same rules. For **Fill the bucket** and **Through the grate**, keep the stream aimed at the centre until the water reaches the rim. For **Wake every cat**, ring a bell nearby or give each cat a gentle bump. To pop balloons or break glass, make an actual pop or crack. A black hole simply removes the toy.
 
 For **Run the factory**, put a Blue diamond scanner just above the arrow and wire it to the diverter. Let the scanner do the work. If the light goes out too soon, slide it closer. Use Chimes for a sound each time. For **Pressure alarm**, connect the air supply and wait for the pressure to rise. In **Sky high**, place one loose block on another and keep the tower still for three seconds. The height starts at the bottom of the stack.
+
+## Seven machines to try
+
+Find these in **Example Machines** and press Play.
+
+- **Sips and gulps** has two full tanks. Guess which lower tank fills first. Set both taps to half flow in Advanced and try again.
+- **Steam shield** has two turbines. Move the solid shelf to one side to light the second bulb.
+- **Milo’s whistle** wakes the cat even with the sound off. Close the valve, wait for Milo to settle, then open it.
+- **Portal detour** sends the marble to the far basket. Tap the toggle before the marble reaches the first portal. A bar marks a closed exit.
+- **Beam breather** plays a chime as the balloon grows into the beam, shrinks and lets light through again. Turn the laser off to let the balloon fill. For a new balloon, enable **Vent near a flame or light beam** under **Properties → Advanced**.
+- **Parcel pickup** paints one box and catches another with a claw. Tap the toggle to drop the second box into the bin.
+- **Raft riders** lets a duck ride above a fish. Predict where the cork and steel balls will settle.

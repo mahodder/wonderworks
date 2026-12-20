@@ -1,3 +1,4 @@
+import { surfaceHit } from "./interactions.ts";
 import { refract, opposed, white } from "./prism.ts";
 import { boundary, curveHit, indices, masks, right } from "./light.ts";
 import { throat } from "./science.ts";
@@ -160,31 +161,12 @@ export function traceLaser(
           }
           continue;
         }
-        // Use the individual convex pieces so open hatches remain transparent.
-        for (
-          let j = body.parts.length > 1 ? 1 : 0;
-          j < body.parts.length;
-          j++
-        ) {
-          const vs = body.parts[j].vertices;
-          for (let i = 0; i < vs.length; i++) {
-            const a = vs[i],
-              b = vs[(i + 1) % vs.length];
-            const x = a.x - origin.x,
-              y = a.y - origin.y,
-              dx = b.x - a.x,
-              dy = b.y - a.y;
-            const cross = dir.x * dy - dir.y * dx;
-            if (!cross) continue;
-            const t = (x * dy - y * dx) / cross,
-              u = (x * dir.y - y * dir.x) / cross;
-            if (t > 1e-5 && t <= distance && u >= 0 && u <= 1) {
-              normal = M.Vector.normalise({ x: dy, y: -dx });
-              distance = t;
-              target = body.plugin.index;
-              hit = true;
-            }
-          }
+        const edge = surfaceHit(body, origin, dir, distance);
+        if (edge) {
+          normal = edge.normal;
+          distance = edge.distance;
+          target = id;
+          hit = true;
         }
       }
       points.push({

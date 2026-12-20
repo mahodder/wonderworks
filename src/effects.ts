@@ -53,6 +53,7 @@ export class Fields {
     sound: (k: string, p: number, x?: number, mass?: number) => void,
   ) {
     this.weightless.clear();
+    const exits = this.portals.filter((i) => on[i] && !gone.has(i));
     ps.forEach((p, i) => {
       if (gone.has(i)) return;
       const k = p.kind,
@@ -151,12 +152,8 @@ export class Fields {
           Body.setAngularVelocity(o, 0.07 * factor);
         }
         if (k === "portal") {
-          if ((this.cooldown.get(o) ?? 0) > tick || this.portals.length < 2)
-            return;
-          const dst =
-            ps[
-              this.portals[(this.portals.indexOf(i) + 1) % this.portals.length]
-            ];
+          if ((this.cooldown.get(o) ?? 0) > tick || exits.length < 2) return;
+          const dst = ps[exits[(exits.indexOf(i) + 1) % exits.length]];
           Body.setPosition(o, { x: dst.x, y: dst.y });
           this.cooldown.set(o, tick + 60);
           sound("portal", 0.6, dst.x);

@@ -26,9 +26,14 @@ try {
       part("sensor", 920, y),
     );
   }
+  const toggle = parts.length;
   parts.push({
     ...part("switch", 500, 390),
     links: [{ type: "wire", to: 12 }],
+  });
+  parts.push({
+    ...part("battery", 500, 495),
+    links: [{ type: "wire", to: toggle }],
   });
   await click("saves");
   await click("import");

@@ -4,6 +4,37 @@ import type { Run } from "./physics.ts";
 import { defs, type Part } from "./registry.ts";
 const { Body, Vector: V } = M;
 
+// Ray distance and surface normal are shared by light and the steam jet.
+export function surfaceHit(
+  body: M.Body,
+  origin: M.Vector,
+  dir: M.Vector,
+  distance: number,
+) {
+  let normal: M.Vector | undefined;
+  // Use the individual convex pieces so open hatches remain transparent.
+  for (let j = body.parts.length > 1 ? 1 : 0; j < body.parts.length; j++) {
+    const vs = body.parts[j].vertices;
+    for (let i = 0; i < vs.length; i++) {
+      const a = vs[i],
+        b = vs[(i + 1) % vs.length];
+      const x = a.x - origin.x,
+        y = a.y - origin.y,
+        dx = b.x - a.x,
+        dy = b.y - a.y;
+      const cross = dir.x * dy - dir.y * dx;
+      if (!cross) continue;
+      const t = (x * dy - y * dx) / cross,
+        u = (x * dir.y - y * dir.x) / cross;
+      if (t > 1e-5 && t <= distance && u >= 0 && u <= 1) {
+        normal = M.Vector.normalise({ x: dy, y: -dx });
+        distance = t;
+      }
+    }
+  }
+  if (normal) return { distance, normal };
+}
+
 // Only solid, active scenery between the source and target can shield a ray.
 export function shield(
   bs: M.Body[],

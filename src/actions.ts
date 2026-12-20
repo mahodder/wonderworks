@@ -1,5 +1,5 @@
 import { inWater } from "./water.ts";
-import { inJetPath, shield, shielded } from "./interactions.ts";
+import { inJetPath, shield, shielded, surfaceHit } from "./interactions.ts";
 import { fibreLinks, mix, right as heading } from "./light.ts";
 import { type Ray, traceLaser } from "./optics.ts";
 import M from "matter-js";
@@ -59,6 +59,7 @@ export function plungerBody(p: Part) {
   return body;
 }
 export class Actions {
+  steamBlocks = new Map<number, number>();
   sheltered = new Map<number, number>();
   // Hold through the short gap while the cap descends beneath a falling load.
   pressedUntil = new Map<number, number>();
@@ -122,6 +123,7 @@ export class Actions {
   }
   step(r: Run) {
     this.sheltered.clear();
+    this.steamBlocks.clear();
     r.holes.lit.clear();
     this.beams.clear();
     this.rays.length = 0;
@@ -344,12 +346,17 @@ export class Actions {
             (on &&
               parts.some((q, j) => {
                 if (
-                  (q.kind !== "fan"&&q.kind!=="airnozzle") ||
+                  (q.kind !== "fan" && q.kind !== "airnozzle") ||
                   !active[j] ||
                   r.gone.has(j) ||
                   q.reverse ||
                   (q.strength ?? 1) <= 0 ||
-                  !inJetPath(bodies[j], q.w, wick,q.kind==="airnozzle"&&q.flip)
+                  !inJetPath(
+                    bodies[j],
+                    q.w,
+                    wick,
+                    q.kind === "airnozzle" && q.flip,
+                  )
                 )
                   return false;
                 const block = shield(bodies, bodies[j], b, wick);
@@ -367,36 +374,66 @@ export class Actions {
           continue;
         }
       }
-      if (k === "teapot" && on && (rise || ticks % 192 === 0))
-        r.sound("boil", 0.39, b.position.x);
-      if ((k === "teapot" || k === "candle") && on) {
+      if (k === "candle" && on) {
+        const flame = at(0, p.h / 2 + 10);
         bodies.forEach((o, j) => {
-          if (i === j || r.gone.has(j)) return;
-          const delta = V.sub(o.position, p),
-            x = V.dot(delta, right),
-            y = V.dot(delta, up) - p.h / 2;
-          if (k === "candle") {
-            if (
-              ["balloon", "bubble"].includes(parts[j].kind) &&
-              Math.hypot(x, y - 10) < parts[j].w / 2 + 10
-            )
-              pop(r, j);
-          } else if (
-            !o.isStatic &&
-            Math.abs(x - p.w * 0.4) < 30 &&
-            y >= -10 &&
-            y < 180
+          if (r.gone.has(j)) return;
+          const q = parts[j];
+          if (
+            q.kind !== "balloon" &&
+            q.kind !== "bubble" &&
+            !(q.kind === "inflatable" && q.heatVent)
           )
-            if (parts[j].kind === "turbine") {
-              Body.setAngularVelocity(o, 0.09 * (p.strength ?? 1));
-              active[j] = true;
-            } else
-              Body.applyForce(
-                o,
-                o.position,
-                V.mult(up, 0.002 * o.mass * (p.strength ?? 1)),
-              );
+            return;
+          if (
+            V.magnitude(V.sub(o.position, flame)) >=
+            (o.circleRadius || q.w / 2) + 10
+          )
+            return;
+          if (q.kind === "inflatable") r.air.heat(j, ticks);
+          else pop(r, j);
         });
+      }
+      if (k === "teapot" && on) {
+        if (rise || ticks % 192 === 0) r.sound("boil", 0.39, b.position.x);
+        const spout = at(p.w * 0.4, p.h * 0.36);
+        let reach = 180 + p.h * 0.14;
+        bodies.forEach((o, j) => {
+          if (
+            i === j ||
+            !o.isStatic ||
+            o.isSensor ||
+            !o.collisionFilter.mask ||
+            r.gone.has(j) ||
+            parts[j].kind === "mesh"
+          )
+            return;
+          const hit = surfaceHit(o, spout, up, reach);
+          if (hit) {
+            reach = hit.distance;
+            this.steamBlocks.set(i, j);
+          }
+        });
+        this.visual.set(i, reach);
+        const push = (o: M.Body, j?: number) => {
+          if (o.isStatic || (j !== undefined && (j === i || r.gone.has(j))))
+            return;
+          const delta = V.sub(o.position, spout),
+            y = V.dot(delta, up);
+          if (Math.abs(V.dot(delta, right)) >= 30 || y < 0 || y >= reach)
+            return;
+          if (j !== undefined && parts[j].kind === "turbine") {
+            Body.setAngularVelocity(o, 0.09 * (p.strength ?? 1));
+            active[j] = true;
+          } else
+            Body.applyForce(
+              o,
+              o.position,
+              V.mult(up, 0.002 * o.mass * (p.strength ?? 1)),
+            );
+        };
+        bodies.forEach(push);
+        for (const box of r.factory.loose.keys()) push(box);
       }
     }
     this.light(r);
@@ -432,6 +469,7 @@ export class Actions {
           this.visual.set(target, 1);
         }
         if (["balloon", "bubble"].includes(q.kind)) pop(r, target);
+        if (q.kind === "inflatable" && q.heatVent) r.air.heat(target, r.ticks);
       }
     };
     for (const i of this.emitters) {

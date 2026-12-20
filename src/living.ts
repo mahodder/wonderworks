@@ -28,8 +28,7 @@ export class Living {
   constructor(ps: Part[]) {
     ps.forEach((p, i) => {
       if (
-        p.kind === "bell" ||
-        p.kind === "keys" ||
+        ["bell", "keys", "speaker", "airwhistle"].includes(p.kind) ||
         Object.hasOwn(instruments, p.kind)
       )
         this.music.push(i);

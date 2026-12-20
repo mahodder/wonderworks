@@ -14,7 +14,13 @@ import {
 
 // Electrical work paid for one drop in watt-ticks. A physical drop
 // carries its remaining budget through funnels, storage and spills.
-type Drop = { work: number; power: number; head?: number; rim?: number };
+type Drop = {
+  work: number;
+  power: number;
+  head?: number;
+  rim?: number;
+  turns?: number[];
+};
 type Transit = Drop & {
   from: number;
   link: Link;
@@ -58,6 +64,22 @@ export class Plumbing {
       for (const l of links) this.dry.delete(l.to);
   }
 
+  private branch(i: number) {
+    if (this.next.delete(i)) return 1;
+    this.next.add(i);
+    return 0;
+  }
+  private passes(r: Run, i: number) {
+    if (!r.circuit.active[i]) {
+      this.blocked.add(i);
+      return false;
+    }
+    const credit = (this.credit.get(i) ?? 0) + (r.parts[i].strength ?? 1);
+    const pass = credit >= 1 - 1e-8;
+    this.credit.set(i, pass ? credit - 1 : credit);
+    return pass;
+  }
+
   // Check the drain path before withdrawing a stored drop. A closed tap
   // or high exit holds water in the tank instead of consuming it.
   release(r: Run, i: number, overflow: boolean, rim: number, work: number) {
@@ -65,6 +87,10 @@ export class Plumbing {
       .get(i)
       ?.find((l) => (l.type === "overflow") === overflow);
     if (!link && overflow) return false;
+    if (link && this.travelling.length >= 2048) return false;
+    // Reserve each T's choice now. Only withdraw when every tap on that
+    // route has room for a whole drop, even if the pipe runs through a T.
+    const turns: number[] = [];
     let edge = link;
     let remaining = r.parts.length;
     while (edge) {
@@ -79,10 +105,7 @@ export class Plumbing {
         }
         this.uphill.delete(j);
       }
-      if (q.kind === "tap" && !r.circuit.active[j]) {
-        this.blocked.add(j);
-        return false;
-      }
+      if (q.kind === "tap" && !this.passes(r, j)) return false;
       const stop =
         (hydraulic(q.kind) && q.kind !== "gauge") ||
         reservoir(q.kind) ||
@@ -97,10 +120,12 @@ export class Plumbing {
         this.uphill.delete(j);
         break;
       }
-      if (next.length > 1) break;
-      edge = next[0];
+      const branch = next.length > 1 ? this.branch(j) : 0;
+      if (next.length > 1) turns.push(branch);
+      edge = next[branch];
     }
-    if (link) this.launch(r, i, link, { power: 1, rim, work });
+    if (link)
+      this.launch(r, i, link, { power: 1, rim, work, turns: turns.reverse() });
     else {
       const p = port(r.parts[i], true);
       this.emit(r, p.x + 8 * p.dx, p.y + 8 * p.dy, p.dx * 3, p.dy * 3, work);
@@ -128,6 +153,7 @@ export class Plumbing {
       rim: water.rim,
       head: water.head,
       work: water.work,
+      turns: water.turns,
     });
   }
   private send(r: Run, i: number, water: Drop) {
@@ -160,23 +186,11 @@ export class Plumbing {
       r.reservoirs.accept(r, i, water.work);
       return;
     }
-    if (p.kind === "tap") {
-      if (!r.circuit.active[i]) {
-        this.blocked.add(i);
-        return;
-      }
-      const credit = (this.credit.get(i) ?? 0) + (p.strength ?? 1);
-      const pass = credit >= 1 - 1e-8;
-      this.credit.set(i, pass ? credit - 1 : credit);
-      if (!pass) return;
-    }
+    if (p.kind === "tap" && !water.turns && !this.passes(r, i)) return;
     if (links) {
       // Alternate, never copy, an incoming drop at a T.
-      const branch = this.next.has(i) ? 1 : 0;
-      if (links.length === 2) {
-        if (branch) this.next.delete(i);
-        else this.next.add(i);
-      }
+      const branch =
+        links.length === 2 ? (water.turns?.pop() ?? this.branch(i)) : 0;
       const link = links[branch];
       this.launch(r, i, link, water);
       return;
@@ -241,7 +255,18 @@ export class Plumbing {
     for (const d of previous) {
       const target = d.link.to;
       if (r.gone.has(d.from) || r.gone.has(target)) continue;
-      d.progress += d.step;
+      d.progress = Math.min(1, d.progress + d.step);
+      // A stored drop already in flight waits at a tap closed during the trip.
+      if (
+        d.turns &&
+        d.progress >= 1 - 1e-8 &&
+        r.parts[target].kind === "tap" &&
+        !r.circuit.active[target]
+      ) {
+        this.blocked.add(target);
+        this.travelling.push(d);
+        continue;
+      }
       if (d.progress < 1 - 1e-8) this.travelling.push(d);
       else {
         this.delivered.set(d.link, (this.delivered.get(d.link) ?? 0) + 1);

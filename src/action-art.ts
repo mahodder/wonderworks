@@ -546,7 +546,12 @@ export function actionArt(
   } else if (k === "laser") {
     laserBody(c, p, col, on);
   } else if (k === "teapot") {
-    if (on)
+    if (on) {
+      const reach = ((v || 180 + 0.14 * p.h) * 100) / p.h;
+      c.save();
+      c.beginPath();
+      c.rect(-50, 14 - reach, 250, reach + 10);
+      c.clip();
       for (let i = 0; i < 8; i++) {
         const a = (Math.abs(t) * 0.014 + i / 8) % 1;
         c.globalAlpha = 0.7 * (1 - a);
@@ -556,14 +561,15 @@ export function actionArt(
           90 +
             8 * Math.sin(a * 15) +
             (frame ? Math.sin(t * 0.061 + a * 7) * a * 30 : 0),
-          14 - (a * 17000) / p.h,
+          14 - a * reach,
           5 + 14 * a,
           0,
           7,
         );
         c.fill();
       }
-    c.globalAlpha = 1;
+      c.restore();
+    }
     line("M28 32 C-5 13 -4 84 35 75", ink, 12);
     line("M28 32 C-5 13 -4 84 35 75", gold, 7);
     path("M65 52 Q79 53 82 16 L99 16 Q87 78 64 78Z", col, 13, 75);

@@ -230,6 +230,28 @@ examples.forEach((e, index) =>
     else if (index === 55) assert(r.air.shots.get(1)! > 10 && r.rings.has(2));
     else if (index === 57)
       assert(r.air.pressure(1) > 0.4 && r.air.pressure(1) < 0.8);
+    else if (e.title === "Sips and gulps")
+      assert(r.reservoirs.level(2) === 1 && r.reservoirs.level(5) === 1);
+    else if (e.title === "Steam shield")
+      assert(!r.circuit.active[2] && r.circuit.active[6]);
+    else if (e.title === "Milo’s whistle")
+      assert(r.living.awakened.has(3) && !r.circuit.hits.has(3));
+    else if (e.title === "Portal detour")
+      assert(r.caught.has(0) && r.parts[0].x > 800);
+    else if (e.title === "Beam breather")
+      assert(beats.length >= 5 && !r.gone.has(1));
+    else if (e.title === "Parcel pickup") {
+      assert(r.machines.grips.has(1) && r.bonds.size === 1);
+      r.circuit.toggles.add(3);
+      for (let i = 0; i < 240; i++) r.step();
+      assert.equal(r.circuit.count[5], 1);
+    } else if (e.title === "Raft riders")
+      assert(
+        r.parts[2].y < r.parts[1].y &&
+          r.living.poses.get(3)?.wet &&
+          r.parts[4].y < 400 &&
+          r.parts[5].y > 540,
+      );
     else if (e === windPower) {
       assert(r.circuit.active[2] && r.power.charge[4] === 0.15);
       r.circuit.held.add(3);

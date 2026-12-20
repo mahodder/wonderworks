@@ -106,7 +106,7 @@ export const tips: Record<string, string> = {
   piston:
     "Rotate to aim the stroke. Heavy loads slow it down and solid stops can block it.",
   speaker:
-    "Wire a battery and a timer to this speaker. Each new pulse plays a sound. Lower the voltage for a quieter sound.",
+    "Wire a battery and a timer to this speaker. Each new pulse plays a sound. Try it near Milo. Lower the voltage for a quieter sound.",
   gravity:
     "Inside this area, loose parts get an extra upward push. Rotate the zone to aim the force.",
   drag: "Place this area across a fast route. Moving parts lose speed while they are inside.",
@@ -218,7 +218,7 @@ export const tips: Record<string, string> = {
     "A spinning paddle with limited torque. Give it enough room to turn or a wall will stop it.",
   laser:
     "New lasers shine white. Adjust Intensity and Beam width in Properties. Aim through a prism to split the beam or pick a colour in Properties. A single colour bends without splitting. Pops bubbles and balloons. Aim past a black hole to bend the beam. Pair two wormholes or a black and white hole to send beams across the board. Wire to control it.",
-  teapot: "Steam lifts objects above the spout. Wire to switch it on and off.",
+  teapot: "Steam lifts toys above the spout. Use a Mesh deck to let steam through. Solid shelves block it.",
   motor:
     "Wire a battery through a switch and choose Brake, Coast or Lock in Properties. Snap a gear to the rim, drive a belt or turn a rigid rod on a crank. A red label explains why a powered motor stopped.",
   gear: "Turn on Snap and bring the rim near a motor or gear. Arrows show direction. Smaller gears spin faster. A red cross warns of a conflict.",
@@ -269,9 +269,9 @@ export const tips: Record<string, string> = {
   airnozzle: "Use an Air hose to make a jet. Rotate it to aim at a light object.",
   airpiston: "Pin the base and supply air to move its plate. Rotate to push sideways.",
   airmotor: "Connect an Air hose to spin this axle. Leave the motor unpinned.",
-  inflatable: "Supply air to grow this balloon. Tap to vent it and tap again to fill.",
+  inflatable: "Pump air in. Tap to vent and tap again to fill. In Advanced, try venting near a flame or light beam.",
   airlauncher: "Build pressure and fire a foam ball. Raise Trigger pressure in Advanced for higher shots.",
-  airwhistle: "Supply air for a whistle. Watch for sound waves even when muted.",
+  airwhistle: "Supply air for a whistle. Place it near Milo to wake him, even when muted.",
   pressureswitch: "Connect an Air hose and send a signal when pressure reaches the trigger.",
   parcel: "Drop a parcel into a bin with the same label. Change the label in Properties.",
   reader: "Put the window just above the arrow. A matching box turns the scanner green briefly. Move it closer if the signal ends too soon.",
@@ -289,16 +289,16 @@ export const tips: Record<string, string> = {
     "Start a tube or hose at the pump and tap this nozzle. Rotate the narrow end to aim the jet. Try Jet speed under Advanced.",
   funnel:
     "Catch falling drops in the wide end. Connect the funnel to a nozzle lower down. To go uphill, use a pump.",
-  tap: "Connect a pump to the tap, then the tap to a nozzle. Tap the red handle during Play. In line with the pipe means open. Try half flow in Advanced.",
+  tap: "Connect a pump to the tap, then the tap to a nozzle. Tap the red handle during Play. In line with the pipe means open. Try half flow in Advanced to drain a tank more slowly.",
   junction:
     "Connect one tube in and two out. Drops take turns going left and right. Connect the left branch first.",
   elbow:
     "Connect a tube to the top. Water turns and comes out of the side. Add another tube there to steer the route.",
   claw: "Grabs a loose load below it. Raise Grip strength for heavier cargo. Switch off to release.",
-  cat: "Wake Milo with a bump or nearby music. Try a mouse or loose yarn for a chase.",
+  cat: "Wake Milo with a bump, music, a speaker or an air whistle nearby. Try a mouse or yarn for a chase.",
   mouse: "Moves toward the first piece of cheese on the board.",
   portal:
-    "Use at least two. Loose parts exit through the next portal in placement order.",
+    "Use at least two. Toys exit through the next open portal in placement order. A bar marks a switched-off portal.",
   pool: "Light parts float and dense parts sink. A tilted raft can right itself. Dip a bucket rim to fill it.",
   keys: "Hit any of the seven bars to play a note. Mirror the instrument to reverse the order of the notes.",
   paint: "Colors parts on contact. Choose its color in Properties.",
