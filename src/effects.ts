@@ -7,14 +7,13 @@ import { local } from "./builder.ts";
 const { Body } = M;
 export class Fields {
   origins: { x: number; y: number }[];
-  cooldown: number[];
+  private cooldown = new WeakMap<M.Body, number>();
   phases: number[];
   portals: number[];
   gravity: number;
   constructor(ps: Part[], gravity = 1) {
     this.gravity = gravity;
     this.origins = ps.map(({ x, y }) => ({ x, y }));
-    this.cooldown = ps.map(() => 0);
     this.phases = ps.map(() => 0);
     this.portals = ps.flatMap((p, i) => (p.kind === "portal" ? [i] : []));
   }
@@ -26,6 +25,13 @@ export class Fields {
     );
     pools.push(...r.reservoirs.pools);
     if (!pools.length && !this.water.fill.size) return;
+    for (const [b, parcel] of r.factory.loose)
+      this.water.apply(
+        parcel,
+        b,
+        pools,
+        this.weightless.has(b) ? 0 : this.gravity,
+      );
     r.bodies.forEach((b, i) => {
       if (b.isStatic || b.isSensor || r.gone.has(i)) return;
       if (["tank", "basin"].includes(r.parts[i].kind)) return;
@@ -145,16 +151,19 @@ export class Fields {
             );
           return;
         }
-        if (k === "wind" && q.kind === "windmill")
+        if (k === "wind" && q.kind === "windmill") {
+          run.wind.catchMill(i, j);
           Body.setAngularVelocity(o, 0.07 * factor);
+        }
         if (k === "portal") {
-          if (this.cooldown[j] > tick || this.portals.length < 2) return;
+          if ((this.cooldown.get(o) ?? 0) > tick || this.portals.length < 2)
+            return;
           const dst =
             ps[
               this.portals[(this.portals.indexOf(i) + 1) % this.portals.length]
             ];
           Body.setPosition(o, { x: dst.x, y: dst.y });
-          this.cooldown[j] = tick + 60;
+          this.cooldown.set(o, tick + 60);
           sound("portal", 0.6, dst.x);
         } else if (k === "wind") {
           const air = exposure(q, o, { x: c, y: s });

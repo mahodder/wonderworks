@@ -200,10 +200,13 @@ export function machinery(r: Run) {
           : airResponse(2 * (o.circleRadius ?? 0), o.mass);
         const height = V.dot(V.sub(o.position, b.position), up);
         const air = factor * (1.3 - (0.7 * height) / jetReach) * response;
-        if (part?.kind === "windmill")
+        if (part?.kind === "windmill") {
+          r.wind.catchMill(i, o.plugin.index);
           Body.setAngularVelocity(o, clamp(0.07 * air, -0.26, 0.26));
+        }
         Body.applyForce(o, o.position, V.mult(up, 0.002 * o.mass * air));
       };
+      for (const [body, parcel] of r.factory.loose) push(body, parcel);
       for (const { body } of r.actions.balls) push(body);
       bodies.forEach((o, j) => {
         if (i !== j && !r.gone.has(j) && !o.isStatic) push(o, parts[j]);

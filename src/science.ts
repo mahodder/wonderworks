@@ -107,6 +107,7 @@ export class Science {
       )
         affect(b);
     });
+    for (const b of r.factory.loose.keys()) affect(b);
     for (const b of r.machines.drops) affect(b);
     for (const q of r.actions.balls) affect(q.body);
     for (const q of r.materials.shards) affect(q.b);

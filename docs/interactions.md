@@ -91,3 +91,9 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 3. Put transient state on Run or a run-owned object. Clone the construction, preserve indices, skip removed bodies and clean up constraints. Use subset() for graph copies. Keep user settings optional and validate them in share.ts. Document missing-field behaviour.
 4. Add artwork, a guide, two partner examples and any Properties controls. Ensure moving surfaces and artwork agree when rotated, flipped, paused or replayed.
 5. Test the positive case and a near miss, weak and strong impacts, reversed placement, blocked motion, power loss, reset, replay and a portable round trip where relevant. Run npm test, then node --experimental-strip-types tests/pairs.mjs for the one-second default-pair sweep. The sweep checks finite motion, bounds and extreme speeds. It cannot establish that every possible construction behaves correctly.
+
+## Try the same job two ways
+
+Drop a parcel on a pressure plate. Wire the plate and a battery to a bulb. Swap the parcel for a feeder. Both should light the bulb. Now try a loose plank, first flat and then upright. For two simultaneous deliveries, connect both bins to a single Batch counter and set Order size to 2.
+
+Connect an Air motor to a Generator with a belt. Add a bulb and feed the motor from a compressor. Wire a battery to the compressor and return the generator output to the battery. Watch the charge fall. Try a second motor on the belt and set its stop mode to Coast.

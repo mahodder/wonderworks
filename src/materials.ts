@@ -226,6 +226,8 @@ export class Materials {
       this.splashes.push({ ...drop.position, t: r.ticks });
     const i = other.plugin.index;
     if (r.parts[i]?.kind !== "waterwheel" || other.isStatic) return;
+    r.power.supplyShaft(i, (drop.plugin.work ?? 120) / 12, 12);
+    drop.plugin.work = 0;
     const arm = V.sub(drop.position, other.position);
     const impulse = (V.cross(arm, drop.velocity) * drop.mass) / other.inertia;
     Body.setAngularVelocity(

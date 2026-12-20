@@ -60,6 +60,8 @@ export class Air {
         n.delta = Math.min(
           n.size - n.amount,
           (p.strength ?? 1) * r.power.level(i),
+          // One unit of stored air costs at least ten watt-ticks.
+          (r.power.volts[i] * r.power.amps[i]) / 10,
         );
       if (p.kind === "airvalve" && !c.active[i]) continue;
       for (const link of n.out) {
@@ -135,7 +137,10 @@ export class Air {
             this.sounding.add(i);
           } else this.sounding.delete(i);
         }
-        n.amount -= pressure * 0.55;
+        const exhaust = pressure * 0.55;
+        if (k === "airmotor" && c.active[i])
+          r.power.supplyShaft(i, 10 * exhaust);
+        n.amount -= exhaust;
       } else if (k !== "compressor" && k !== "airvalve")
         c.active[i] = pressure > 0.01;
       c.count[i] = Math.round(this.pressure(i) * 100);

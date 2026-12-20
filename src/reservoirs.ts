@@ -46,6 +46,7 @@ type Store = {
   spilled: number;
   released: number;
   received: number;
+  work: number;
 };
 
 export class Reservoirs {
@@ -71,6 +72,7 @@ export class Reservoirs {
         spilled: 0,
         released: 0,
         received: 0,
+        work: 120 * Math.round((size * (p.initialWater ?? 0)) / 100),
       };
       this.stores.set(i, s);
       this.load(r, i, s);
@@ -86,7 +88,7 @@ export class Reservoirs {
       mass = s.dry + 0.8 * s.amount;
     if (!b.isStatic && mass !== b.mass) M.Body.setMass(b, mass);
   }
-  accept(r: Run, i: number) {
+  accept(r: Run, i: number, work = 120) {
     if (this.drains.has(i)) {
       this.drains.set(i, this.drains.get(i)! + 1);
       return;
@@ -94,6 +96,7 @@ export class Reservoirs {
     const s = this.stores.get(i)!;
     if (!s.received) r.sound("splash", 0.8, r.parts[i].x);
     s.received++;
+    s.work += work;
     s.amount++;
     if (r.parts[i].kind === "bucket") r.machines.buckets.add(i);
   }
@@ -112,7 +115,7 @@ export class Reservoirs {
       drops.splice(j, 1);
       d.collisionFilter.mask = 0;
       M.Composite.remove(r.engine.world, d);
-      this.accept(r, i);
+      this.accept(r, i, d.plugin.work ?? 120);
     }
   }
 
@@ -144,6 +147,8 @@ export class Reservoirs {
     const x = side * (p.w / 2 + 8),
       y = (p.flip ? 1 : -1) * (p.h / 2 + 7);
     const lip = { x: p.x + cs * x - sn * y, y: p.y + sn * x + cs * y };
+    const work = s.work / s.amount;
+    s.work = Math.max(0, s.work - work * count);
     s.amount -= count;
     s.spilled += count;
     // Bound the work even when a very large imported container overturns.
@@ -151,10 +156,17 @@ export class Reservoirs {
       if (
         reservoir(p.kind) &&
         Math.abs(sn) < 0.01 &&
-        r.plumbing.release(r, i, true, p.y - p.h / 2)
+        r.plumbing.release(r, i, true, p.y - p.h / 2, work)
       )
         continue;
-      r.plumbing.emit(r, lip.x, lip.y, side * (1.25 + (n % 4) * 0.3), 1.25);
+      r.plumbing.emit(
+        r,
+        lip.x,
+        lip.y,
+        side * (1.25 + (n % 4) * 0.3),
+        1.25,
+        work,
+      );
     }
   }
 
@@ -198,7 +210,9 @@ export class Reservoirs {
         if (s.credit >= 120) {
           s.credit -= 120;
           const waterline = filledPool(p, s.amount / s.size).surfaceY;
-          if (r.plumbing.release(r, i, false, waterline)) {
+          const work = s.work / s.amount;
+          if (r.plumbing.release(r, i, false, waterline, work)) {
+            s.work = Math.max(0, s.work - work);
             s.amount--;
             s.released++;
           }

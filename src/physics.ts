@@ -206,7 +206,7 @@ export class Run {
           }
           if (
             k === "sticky" &&
-            o.plugin.index !== undefined &&
+            (o.plugin.index !== undefined || this.factory.loose.has(o)) &&
             !o.isStatic &&
             !this.bonds.has(o) &&
             !o.plugin.axle &&
@@ -225,10 +225,13 @@ export class Run {
             this.bonds.set(o, bond);
             Composite.add(world, bond);
           }
-          if (k === "paint" && this.parts[o.plugin.index]) {
-            this.parts[o.plugin.index].color =
-              this.parts[i].color ?? defs.paint.color;
-            this.bursts.set(i, this.ticks);
+          if (k === "paint") {
+            const target =
+              this.parts[o.plugin.index] ?? this.factory.loose.get(o);
+            if (target) {
+              target.color = this.parts[i].color ?? defs.paint.color;
+              this.bursts.set(i, this.ticks);
+            }
           }
           if (k === "bumper" && !o.isStatic && this.circuit.active[i]) {
             const d = M.Vector.normalise(M.Vector.sub(o.position, b.position));
@@ -344,7 +347,7 @@ export class Run {
     });
     const prev = this.circuit.active;
     this.actions.sample(this);
-    this.circuit.tick(parts, this.gone, this.rings, this.sound);
+    this.circuit.tick(parts, this.gone, this.rings, this.sound, this);
     this.waterControls.sample(this);
     this.power.tick(this, prev);
     this.air.step(this);
@@ -354,10 +357,11 @@ export class Run {
     this.actions.step(this);
     this.plumbing.step(this);
     this.hydraulics.step(this);
+    const moving = this.factory.moving(this);
     this.machines.step(
       this.engine.world,
-      parts,
-      bodies,
+      moving.parts,
+      moving.bodies,
       this.circuit.active,
       this.ticks,
       this.gone,
@@ -373,8 +377,8 @@ export class Run {
     );
     this.fields.step(
       this,
-      parts,
-      bodies,
+      moving.parts,
+      moving.bodies,
       this.circuit.active,
       this.gone,
       this.ticks,

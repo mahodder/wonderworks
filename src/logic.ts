@@ -1,5 +1,6 @@
+import type { Run } from "./physics.ts";
 import { ProgramRun, starter } from "./program.ts";
-import { instruments, rad, type Part } from "./registry.ts";
+import { defs, instruments, rad, type Part } from "./registry.ts";
 
 export class Circuit {
   programs = new Map<number, ProgramRun>();
@@ -15,6 +16,7 @@ export class Circuit {
   closed = new Set<number>();
   toggles = new Set<number>();
   hits = new Set<number>();
+  private previousInputs: boolean[] = [];
   high = new Set<number>();
   wiredBells = new Set<number>();
   elapsed: number[];
@@ -42,8 +44,11 @@ export class Circuit {
     gone: Set<number>,
     rings: Set<number>,
     sound: (k: string, p: number, x?: number, mass?: number) => void,
+    run?: Run,
   ) {
-    let targets: number[] | undefined;
+    let targets:
+      | { part: Part; x: number; y: number; a: number; radius: number }[]
+      | undefined;
     const prev = this.active;
     // Sample direction before stepping any boards, just like wire power.
     if (this.programs.size) {
@@ -100,13 +105,17 @@ export class Circuit {
         case "basin":
           return this.toggles.has(i) !== !!p.open;
         case "reader":
-        case "dispatch": return false;
-        case "diverter":return (this.toggles.has(i)!==!!p.reverse)!==any;
-        case "feeder":return p.reverse?!any:free||any;
-        case "batch":{
-          if(any&&!this.high.has(i))this.count[i]++;
-          if(any)this.high.add(i);else this.high.delete(i);
-          return this.count[i]>=(p.batchSize??3);
+        case "dispatch":
+          return false;
+        case "diverter":
+          return (this.toggles.has(i) !== !!p.reverse) !== any;
+        case "feeder":
+          return p.reverse ? !any : free || any;
+        case "batch": {
+          // A held bin pulse must not hide another bin's arrival.
+          for (const j of new Set(ins))
+            if (prev[j] && !this.previousInputs[j]) this.count[i]++;
+          return this.count[i] >= (p.batchSize ?? 3);
         }
         case "airvalve":
         case "tap":
@@ -136,21 +145,44 @@ export class Circuit {
           // All detectors sample the same live candidates, in design order.
           if (!targets) {
             targets = [];
-            for (let j = 0; j < parts.length; j++)
-              if (!parts[j].fixed && !gone.has(j)) targets.push(j);
+            for (let j = 0; j < parts.length; j++) {
+              const q = parts[j];
+              if (q.fixed || gone.has(j)) continue;
+              const b = run?.bodies[j];
+              targets.push({
+                part: q,
+                x: q.x,
+                y: q.y,
+                a: rad(q.a),
+                radius: b?.circleRadius ?? (defs[q.kind].round ? q.w / 2 : 0),
+              });
+            }
+            if (run)
+              for (const [body, part] of run.factory.loose)
+                targets.push({
+                  part,
+                  ...body.position,
+                  a: body.angle,
+                  radius: 0,
+                });
           }
           const angle = rad(p.a),
             cos = Math.cos(angle),
             sin = Math.sin(angle);
           const reach = p.kind === "plate" ? 5 : 180 * (p.strength ?? 1);
-          for (const j of targets) {
-            if (i === j) continue;
-            const q = parts[j];
+          for (const q of targets) {
+            if (p === q.part) continue;
             const dx = q.x - p.x,
-              dy = q.y - p.y;
-            if (Math.abs(dx * cos + dy * sin) >= (p.w + q.w) / 2) continue;
-            const y = dy * cos - dx * sin;
-            if (y < 0 && -y < p.h / 2 + q.h / 2 + reach) return true;
+              dy = q.y - p.y,
+              y = dy * cos - dx * sin;
+            if (y >= 0) continue;
+            const delta = q.a - angle,
+              c = Math.abs(Math.cos(delta)),
+              s = Math.abs(Math.sin(delta));
+            const halfWidth = q.radius || (q.part.w * c + q.part.h * s) / 2;
+            if (Math.abs(dx * cos + dy * sin) >= p.w / 2 + halfWidth) continue;
+            const halfHeight = q.radius || (q.part.h * c + q.part.w * s) / 2;
+            if (-y < p.h / 2 + halfHeight + reach) return true;
           }
           return false;
         }
@@ -204,6 +236,7 @@ export class Circuit {
     for (const [i, n] of this.echoes)
       if (n <= 1) this.echoes.delete(i);
       else this.echoes.set(i, n - 1);
+    this.previousInputs = prev;
     this.pulses.clear();
   }
 }

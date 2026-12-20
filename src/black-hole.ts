@@ -81,6 +81,7 @@ export class BlackHoles {
         )
           attract(b);
       });
+      for (const b of r.factory.loose.keys()) attract(b);
       for (const b of r.machines.drops) attract(b);
       for (const shot of r.actions.balls) attract(shot.body);
       for (const shard of r.materials.shards) attract(shard.b);
@@ -134,6 +135,8 @@ export class BlackHoles {
           M.Composite.remove(r.engine.world, fist);
           r.actions.strokes.delete(i);
         }
+      } else if (r.factory.loose.has(body)) {
+        r.factory.remove(r, body);
       } else {
         body.collisionFilter.mask = 0;
         M.Composite.remove(r.engine.world, body);

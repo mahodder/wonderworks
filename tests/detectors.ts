@@ -38,10 +38,31 @@ test("Dense detectors match individual local bounds across rotations, removals a
         ps.some((q, j) => {
           if (i === j || q.fixed || gone.has(j)) return false;
           const [x, y] = local(p, q.x, q.y);
+          // Project all four corners independently into detector space.
+          const extent = (axis: number) => {
+            if (q.kind === "marble") return q.w / 2;
+            const a = (q.a * Math.PI) / 180;
+            return Math.max(
+              ...[-1, 1].flatMap((dx) =>
+                [-1, 1].map((dy) =>
+                  Math.abs(
+                    local(
+                      p,
+                      p.x +
+                        (dx * q.w * Math.cos(a) - dy * q.h * Math.sin(a)) / 2,
+                      p.y +
+                        (dx * q.w * Math.sin(a) + dy * q.h * Math.cos(a)) / 2,
+                    )[axis],
+                  ),
+                ),
+              ),
+            );
+          };
           return (
-            Math.abs(x) < (p.w + q.w) / 2 &&
+            Math.abs(x) < p.w / 2 + extent(0) &&
             y < 0 &&
-            -y < p.h / 2 + q.h / 2 + (p.kind === "plate" ? 5 : 180 * p.strength)
+            -y <
+              p.h / 2 + extent(1) + (p.kind === "plate" ? 5 : 180 * p.strength)
           );
         });
       assert.equal(c.active[i], expected, "tick " + tick + " detector " + i);

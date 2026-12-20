@@ -83,6 +83,14 @@ export class Power {
   }
   private input: number[];
   private coupled = new Map<number, number[]>();
+  // Mechanical sources supply the next electrical tick, independently of
+  // any electric motor sharing their shaft. A drop can work for 12 ticks.
+  private shaftInput = new Map<number, { watts: number; ticks: number }>();
+  supplyShaft(i: number, watts: number, ticks = 1) {
+    const old = this.shaftInput.get(i);
+    if (old && old.ticks === ticks) old.watts += watts;
+    else this.shaftInput.set(i, { watts, ticks });
+  }
   private ready = false;
   constructor(ps: Part[]) {
     this.volts = ps.map(() => 0);
@@ -164,9 +172,15 @@ export class Power {
     // Share the available mechanical work across *all* generators on a drive.
     const watts = new Map<number, number>();
     for (const [i, ids] of this.coupled) {
-      const work = (0.65 * this.volts[i] * this.amps[i]) / ids.length;
+      const input = this.shaftInput.get(i);
+      const wattsIn = electricLoad(r.parts[i].kind)
+        ? this.volts[i] * this.amps[i]
+        : (input?.watts ?? 0);
+      const work = (0.65 * wattsIn) / ids.length;
       for (const j of ids) watts.set(j, (watts.get(j) ?? 0) + work);
     }
+    for (const [i, q] of this.shaftInput)
+      if (--q.ticks <= 0) this.shaftInput.delete(i);
     return watts;
   }
   private demand(r: Run, i: number) {
@@ -204,7 +218,8 @@ export class Power {
     if (p.kind === "speaker") return 0.04;
     if (p.kind === "laser" || p.kind === "flashlight")
       return 0.1 * (p.intensity ?? 1);
-    if (p.kind === "fan" || p.kind === "belt") return 0.1 * (p.strength ?? 1);
+    if (["fan", "belt", "pump", "compressor"].includes(p.kind))
+      return 0.1 * (p.strength ?? 1);
     return 0.1;
   }
   private routes(r: Run, prev: boolean[]) {

@@ -24,6 +24,11 @@ type Rotor = { angle: number; speed: number; wind: number; watts: number };
 const storedAtFullSpeed = 5;
 export class WindTurbines {
   rotors = new Map<number, Rotor>();
+  private mills = new Map<number, number[]>();
+  catchMill(source: number, i: number) {
+    if (!this.mills.has(source)) this.mills.set(source, []);
+    this.mills.get(source)!.push(i);
+  }
   private sources: number[] = [];
   constructor(parts: Part[]) {
     parts.forEach(({ kind }, i) => {
@@ -40,7 +45,7 @@ export class WindTurbines {
   // Resolve the current electrical load first. The wind then accelerates
   // the rotor for the next tick, even when the tower itself is pinned.
   step(r: Run) {
-    if (!this.rotors.size) return;
+    if (!this.rotors.size && !this.mills.size) return;
     const { parts, bodies, circuit, power, gone } = r;
     for (const rotor of this.rotors.values()) rotor.wind = rotor.watts = 0;
     for (const j of this.sources) {
@@ -81,8 +86,12 @@ export class WindTurbines {
         : source.kind === "fan" && circuit.sources[j].length
           ? 0.45 * power.volts[j] * power.amps[j]
           : 120;
-      for (const rotor of hits) rotor.watts += budget / hits.length;
+      const mills = this.mills.get(j) ?? [];
+      const share = budget / Math.max(1, hits.length + mills.length);
+      for (const i of mills) power.supplyShaft(i, share);
+      for (const rotor of hits) rotor.watts += share;
     }
+    this.mills.clear();
     for (const [i, rotor] of this.rotors) {
       if (gone.has(i)) continue;
       const used = (power.volts[i] * power.amps[i]) / 120;

@@ -12,7 +12,9 @@ import {
   reservoir,
 } from "./water-links.ts";
 
-type Drop = { power: number; head?: number; rim?: number };
+// Electrical work paid for one drop in watt-ticks. A physical drop
+// carries its remaining budget through funnels, storage and spills.
+type Drop = { work: number; power: number; head?: number; rim?: number };
 type Transit = Drop & {
   from: number;
   link: Link;
@@ -23,6 +25,7 @@ type Transit = Drop & {
 // One pump beat or captured droplet makes one trip. Only free drops are
 // physical bodies. No constraints or travelling water enter the design.
 export class Plumbing {
+  private paid = new Map<number, number>();
   private pumps: number[] = [];
   private routes = new Map<number, Link[]>();
   private next = new Set<number>();
@@ -57,7 +60,7 @@ export class Plumbing {
 
   // Check the drain path before withdrawing a stored drop. A closed tap
   // or high exit holds water in the tank instead of consuming it.
-  release(r: Run, i: number, overflow: boolean, rim: number) {
+  release(r: Run, i: number, overflow: boolean, rim: number, work: number) {
     const link = this.routes
       .get(i)
       ?.find((l) => (l.type === "overflow") === overflow);
@@ -97,10 +100,10 @@ export class Plumbing {
       if (next.length > 1) break;
       edge = next[0];
     }
-    if (link) this.launch(r, i, link, { power: 1, rim });
+    if (link) this.launch(r, i, link, { power: 1, rim, work });
     else {
       const p = port(r.parts[i], true);
-      this.emit(r, p.x + 8 * p.dx, p.y + 8 * p.dy, p.dx * 3, p.dy * 3);
+      this.emit(r, p.x + 8 * p.dx, p.y + 8 * p.dy, p.dx * 3, p.dy * 3, work);
     }
     return true;
   }
@@ -124,6 +127,7 @@ export class Plumbing {
       power: water.power,
       rim: water.rim,
       head: water.head,
+      work: water.work,
     });
   }
   private send(r: Run, i: number, water: Drop) {
@@ -141,7 +145,10 @@ export class Plumbing {
         return;
       }
       this.uphill.delete(i);
-      if (p.kind === "watermotor") this.emit(r, p.x, p.y + p.h / 2 + 9, 0, 2);
+      if (p.kind === "watermotor") {
+        r.power.supplyShaft(i, water.work / 12, 12);
+        this.emit(r, p.x, p.y + p.h / 2 + 9, 0, 2, 0);
+      }
       if (p.kind !== "gauge") return;
     }
     if (reservoir(p.kind) || p.kind === "tipper" || p.kind === "drain") {
@@ -150,7 +157,7 @@ export class Plumbing {
         return;
       }
       this.uphill.delete(i);
-      r.reservoirs.accept(r, i);
+      r.reservoirs.accept(r, i, water.work);
       return;
     }
     if (p.kind === "tap") {
@@ -195,9 +202,9 @@ export class Plumbing {
     }
     if (p.kind === "nozzle") this.sprayed.add(i);
     const { x, y, dx, dy } = outlet;
-    this.emit(r, x + 8 * dx, y + 8 * dy, dx * speed, dy * speed);
+    this.emit(r, x + 8 * dx, y + 8 * dy, dx * speed, dy * speed, water.work);
   }
-  emit(r: Run, x: number, y: number, vx: number, vy: number) {
+  emit(r: Run, x: number, y: number, vx: number, vy: number, work = 120) {
     const drop = M.Bodies.circle(x, y, 6, {
       density: 0.001,
       restitution: 0.08,
@@ -205,6 +212,7 @@ export class Plumbing {
       frictionAir: 0.002,
     });
     M.Body.setVelocity(drop, { x: vx, y: vy });
+    drop.plugin.work = work;
     drop.collisionFilter.category = 2;
     const drops = r.machines.drops;
     drops.push(drop);
@@ -213,6 +221,12 @@ export class Plumbing {
   }
 
   step(r: Run) {
+    for (const i of this.pumps)
+      if (!r.gone.has(i) && r.circuit.active[i])
+        this.paid.set(
+          i,
+          (this.paid.get(i) ?? 0) + r.power.volts[i] * r.power.amps[i],
+        );
     if (!r.reservoirs.stores.size && !r.reservoirs.drains.size) {
       if (!this.pumps.length && !this.funnels.length) return;
       if (!this.routes.size && !this.funnels.length && r.ticks % 12 !== 0)
@@ -257,13 +271,22 @@ export class Plumbing {
         M.Composite.remove(r.engine.world, b);
         if (!this.caught.has(i)) r.sound("splash", 0.65, p.x);
         this.caught.add(i);
-        this.send(r, i, { power: 1, rim: b.position.y });
+        this.send(r, i, {
+          power: 1,
+          rim: b.position.y,
+          work: b.plugin.work ?? 120,
+        });
       }
     }
-    if (r.ticks % 12 === 0)
+    if (r.ticks % 12 === 0) {
       for (const i of this.pumps)
         if (!r.gone.has(i) && r.circuit.active[i])
-          this.send(r, i, { power: r.parts[i].strength ?? 1 });
+          this.send(r, i, {
+            power: r.parts[i].strength ?? 1,
+            work: this.paid.get(i) ?? 0,
+          });
+      this.paid.clear();
+    }
     r.reservoirs.step(r);
     this.streams.clear();
     for (const d of this.travelling) {

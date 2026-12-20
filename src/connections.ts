@@ -123,7 +123,13 @@ export function mechanics(
     for (const [i, f] of group.members) {
       const state = motors.states.get(i);
       if (state) state.train = group.members;
-      if (motorIds.has(i)) motors.drives.set(i, group.members);
+      if (
+        motorIds.has(i) ||
+        ["airmotor", "watermotor", "windmill", "waterwheel"].includes(
+          ps[i].kind,
+        )
+      )
+        motors.drives.set(i, group.members);
       const drum = drums.get(i);
       if (drum) {
         standalone.delete(i);

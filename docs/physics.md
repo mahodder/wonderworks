@@ -150,3 +150,10 @@ Air pressure is a relative game value from 0 to 100%. Each step reserves air fro
 ## Factory Works
 
 The centre of a moving parcel must enter a station. A scanner holds a matching signal for 20 ticks after exit. Put the diverter just below the scanner. It pushes once on entry. A wire flips its current direction. A press changes the label while enabled. Bins let mismatches through and remove accepted boxes. A queue gives each arrival a ten-tick pulse with a low tick in between. Batch counters count rising edges and hold their output at the target. A feeder drops up to 20 boxes, waits at a blocked outlet and shares a limit of 64 loose generated parcels. Delivery feedback cannot stop a box that is already falling.
+
+## Shared interactions
+
+- A feeder makes temporary parcels with the same density and grip as a placed parcel. Plates, sensors, claws, paint, sticky pads, jets, water, fields and transport see these bodies. A delivery or black hole releases their constraints. Generated boxes never enter a saved construction, inventory or score as additional built parts.
+- Plates and motion sensors measure the projected size of a rotated box or the current radius of a round body in detector space. A Batch counter counts each incoming wire source’s rising edge separately. The ordinary Counter still watches one combined signal.
+- Each powered motor contributes its own work to a shared shaft. Up to 65% of the combined input is available to the generators, divided between them. Coast adds no drive and leaves other inputs available. Brake and Lock still resist the shaft.
+- At 10 V the standard compressor and water pump each use 10 W. Filling speed and Pressure multiply demand. One unit of air costs at least 10 watt-ticks. Exhausted air can drive a motor or nozzle. A pump drop carries the work paid over its 12-tick beat through fittings and storage. A full starting tank has 120 watt-ticks per drop. Each drop can power a water motor or wheel only once. Windmills and Wind turbines share a jet’s budget. Unwired toys and wind tunnels still work as independent sources.

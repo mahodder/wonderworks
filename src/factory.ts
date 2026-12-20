@@ -1,5 +1,5 @@
 import M from "matter-js";
-import { part, type Part } from "./registry.ts";
+import { defs, part, type Part } from "./registry.ts";
 import type { Run } from "./physics.ts";
 
 const { Vector: V, Body, Composite } = M;
@@ -25,6 +25,34 @@ export class Factory {
         this.stations.push({ index: i, inside: new Set(), until: 0, queue: 0 });
     });
   }
+  // Moving cargo belongs to the running world only. Preserve all design indices.
+  moving(r: Run) {
+    if (!this.loose.size) return r;
+    const parts = r.parts.slice(),
+      bodies = r.bodies.slice();
+    for (const [body, parcel] of this.loose) {
+      Object.assign(parcel, body.position, { a: (body.angle * 180) / Math.PI });
+      parts.push(parcel);
+      bodies.push(body);
+    }
+    return { parts, bodies };
+  }
+  remove(r: Run, body: M.Body) {
+    if (!this.loose.delete(body)) return;
+    body.collisionFilter.mask = 0;
+    const world = r.engine.world;
+    Composite.remove(world, body);
+    const bond = r.bonds.get(body);
+    if (bond) {
+      Composite.remove(world, bond);
+      r.bonds.delete(body);
+    }
+    for (const [j, grip] of r.machines.grips)
+      if (grip.bodyB === body) {
+        Composite.remove(world, grip);
+        r.machines.grips.delete(j);
+      }
+  }
   private feed(r: Run, i: number) {
     const p = r.parts[i],
       b = r.bodies[i],
@@ -39,8 +67,8 @@ export class Factory {
       at = V.add(b.position, V.mult(axis, p.h / 2 + 26));
     const parcel = part("parcel", at.x, at.y);
     const box = M.Bodies.rectangle(at.x, at.y, parcel.w, parcel.h, {
-      density: 0.001,
-      friction: 0.54,
+      density: defs.parcel.density,
+      friction: defs.parcel.friction,
       frictionAir: 0.002,
       angle: b.angle,
     });
@@ -101,8 +129,7 @@ export class Factory {
           }
           this.rejected.delete(i);
           if (index === undefined) {
-            this.loose.delete(body);
-            Composite.remove(r.engine.world, body);
+            this.remove(r, body);
           } else r.gone.add(index);
           c.count[i]++;
           s.queue++;
