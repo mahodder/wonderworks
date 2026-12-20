@@ -86,6 +86,68 @@ try {
   await click("home");
   await click("challenges");
   assert.match(await p.locator('[data-act="challenge:4"]').innerText(), /Best/);
+  await p.setViewportSize(tablet);
+  await click("challenge:0");
+  await p.selectOption("#group", "Build");
+  const field = await p.locator("#field canvas").boundingBox();
+  const scale = creativeScale(field);
+  await p.tap("[data-kind=plank]");
+  await p.touchscreen.tap(
+    field.x + field.width / 2,
+    field.y + field.height / 2 + 120 * scale,
+  );
+  await p.tap("[data-kind=beam]");
+  await p.touchscreen.tap(
+    field.x + field.width / 2,
+    field.y + field.height / 2 + 70 * scale,
+  );
+  await click("play");
+  await p.waitForFunction(() =>
+    document
+      .querySelector("#score")
+      ?.textContent?.includes("All blocks are pinned · Reset, then unpin 2"),
+  );
+  assert(
+    await p
+      .locator("#score")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+  );
+  await click("reset");
+  await click("home");
+  await click("challenges");
+  await click("challenge:0");
+  await p.selectOption("#group", "Build");
+  await p.tap("[data-kind=stone]");
+  await p.touchscreen.tap(
+    field.x + field.width / 2,
+    field.y + field.height / 2 + 270 * scale,
+  );
+  await p.tap("[data-kind=brick]");
+  await p.touchscreen.tap(
+    field.x + field.width / 2,
+    field.y + field.height / 2 + 220 * scale,
+  );
+  await click("play");
+  await p.waitForFunction(() =>
+    /Holding still… \d\.\d \/ 3\.0 s/.test(
+      document.querySelector("#score")?.textContent ?? "",
+    ),
+  );
+  await p.waitForSelector("#score.record");
+  await click("play");
+  const record = await p.innerText("#score");
+  const height = record.match(/^(\d+) units/)?.[1];
+  assert(height);
+  const seek = p.locator("#seek");
+  await seek.fill("180");
+  await p.waitForFunction(() =>
+    document.querySelector("#score")?.textContent?.includes("Holding still"),
+  );
+  assert((await p.innerText("#score")).endsWith(`Best ${height} units`));
+  await seek.press("End");
+  await p.waitForSelector("#score.record");
+  assert.equal(await p.innerText("#score"), record);
+  await click("reset");
   assert.deepEqual(errors, []);
   console.log(
     "Puzzle cards, navigation, targets, saved stars and challenge record passed",

@@ -50,27 +50,61 @@ export const challenges: {
     setup: [p("motor", 500, 300)],
   },
 ];
+const stackable = new Set([
+  "stone",
+  "brick",
+  "crate",
+  "domino",
+  "plank",
+  "beam",
+]);
 export class Score {
   private tower = new Tower();
   best = 0;
   streak = 0;
+  status = "";
   angles = new Map<number, number>();
   step(id: number, r: Run) {
     const ps = r.parts,
       b = r.bodies;
     let n = 0;
+    this.status = "";
     switch (id) {
       case 0: {
-        const stack = ps.flatMap((p, i) =>
-          ["stone", "brick", "crate", "domino", "plank", "beam"].includes(
-            p.kind,
-          ) && !p.fixed && !r.gone.has(i)
-            ? [i]
-            : [],
-        );
+        let pinned = 0;
+        const stack = ps.flatMap((p, i) => {
+          if (!stackable.has(p.kind) || r.gone.has(i)) return [];
+          if (p.fixed) {
+            pinned++;
+            return [];
+          }
+          return [i];
+        });
         const result = this.tower.measure(r, stack);
         this.streak = result.streak;
         n = result.score;
+        if (stack.length < 2 && !this.best) {
+          if (!pinned)
+            this.status = "Stack at least 2 bricks, blocks or crates";
+          else if (stack.length)
+            this.status = "Reset, then unpin one more block";
+          else if (pinned === 1)
+            this.status = "Reset, unpin the block, then add another";
+          else this.status = "All blocks are pinned · Reset, then unpin 2";
+        } else if (
+          this.streak >= 12 &&
+          result.height > Math.max(n, this.best)
+        ) {
+          // Show only completed tenths, even when stepping one tick at a time.
+          const seconds = Math.floor(this.streak / 12) / 10;
+          this.status = "Holding still… " + seconds.toFixed(1) + " / 3.0 s";
+        } else if (!n && !this.best)
+          this.status =
+            r.ticks >= 120 &&
+            !result.height &&
+            stack.every((i) => b[i].speed < 0.15)
+              ? "Place one loose block on top of another"
+              : "Waiting to settle…";
         break;
       }
       case 1:
@@ -111,5 +145,16 @@ export class Score {
         });
     }
     this.best = Math.max(this.best, id === 4 ? n : Math.floor(n));
+  }
+  text(id: number, savedBest = 0, startingBest = savedBest) {
+    const unit = challenges[id].unit;
+    const tail =
+      this.best > startingBest
+        ? "New best!"
+        : "Best " + Math.max(savedBest, this.best) + unit;
+    if (!this.status) return this.best + unit + " · " + tail;
+    return (
+      (this.best ? this.best + unit + " · " : "") + this.status + " · " + tail
+    );
   }
 }

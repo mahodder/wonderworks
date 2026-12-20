@@ -159,3 +159,56 @@ challenges.forEach((ch, id) =>
     assert(score.best > 0);
   }),
 );
+test("Sky high reports pinned blocks, settling and the live three-second hold countdown", () => {
+  const allPinned = new Run([p("plank", 500, 560), p("beam", 500, 515)]);
+  const s1 = new Score();
+  allPinned.step();
+  s1.step(0, allPinned);
+  assert.equal(
+    s1.text(0),
+    "All blocks are pinned · Reset, then unpin 2 · Best 0 units",
+  );
+
+  const onePinned = new Run([
+    p("brick", 500, 520),
+    { ...p("stone", 500, 565), fixed: true },
+  ]);
+  const s2 = new Score();
+  onePinned.step();
+  s2.step(0, onePinned);
+  assert.equal(
+    s2.text(0, 120),
+    "Reset, then unpin one more block · Best 120 units",
+  );
+
+  const tooFew = new Run([p("brick", 500, 575)]);
+  const s3 = new Score();
+  tooFew.step();
+  s3.step(0, tooFew);
+  assert.equal(
+    s3.text(0),
+    "Stack at least 2 bricks, blocks or crates · Best 0 units",
+  );
+
+  const falling = new Run([p("brick", 500, 200), p("stone", 500, 300)]);
+  const s4 = new Score();
+  for (let t = 0; t < 20; t++) {
+    falling.step();
+    s4.step(0, falling);
+    assert.equal(s4.text(0), "Waiting to settle… · Best 0 units");
+  }
+
+  const stack = new Run([p("stone", 500, 574), p("brick", 500, 529)]);
+  const s5 = new Score();
+  for (let t = 0; t < 420 && s5.streak < 359; t++) {
+    stack.step();
+    s5.step(0, stack);
+  }
+  assert.equal(s5.streak, 359);
+  assert.equal(s5.best, 0);
+  assert.equal(s5.text(0), "Holding still… 2.9 / 3.0 s · Best 0 units");
+  stack.step();
+  s5.step(0, stack);
+  assert(s5.best > 80);
+  assert.equal(s5.text(0, 0, 0), s5.best + " units · New best!");
+});

@@ -287,6 +287,8 @@ Open Example Machines → Clockwork carnival to see a timer drive a motor, relea
 
 Seven challenges track personal bests as you build. Try Going up with an elevator under the crate, or Ferris wheel with a movable crate hinged to the center motor. The goal appears above the board and the score appears during play. Reset to improve a design.
 
+In **Sky high**, stack a brick on a stone block and press Play. Once the tower settles, watch the timer count up to three seconds to earn your height score. If the blocks are pinned, press Reset, select each fixed block and tap its pin to make it movable.
+
 ## Sharing
 
 Try passing a machine back and forth. Open **Example Machines → Heavy lifting**. Tap **Save**, name it and pick a picture colour. **Fit the parts** zooms in on your invention. **Whole board** shows where it sits. Choose **Share file or code**, then **Save file** or **Copy code**. The name and picture you chose travel with the creation, even if you haven't saved it yet.

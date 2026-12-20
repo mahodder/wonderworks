@@ -307,6 +307,7 @@ async function seek(tick: number) {
     cancel,
   );
   if (!restored || cancel()) return;
+  finishScore();
   editor.run = restored.r;
   if (activeDiscovery) {
     $("#stamp").replaceChildren();
@@ -314,6 +315,7 @@ async function seek(tick: number) {
   }
   editor.run.sound = sound;
   score = restored.score;
+  showScore();
   editor.record = restored.rec;
   carry = 0;
   held.clear();
@@ -893,6 +895,19 @@ function simulate() {
     transition($("#tools"), [{ opacity: 0.25 }, { opacity: 1 }]);
   else transition(canvas, [{ opacity: 0.76 }, { opacity: 1 }], 145);
 }
+function showScore() {
+  const id = design.challenge;
+  if (id === undefined) return;
+  const meter = $("#score");
+  const record = score.best > startingBest;
+  const text = score.text(id, data.best[id] || 0, startingBest);
+  if (meter.textContent !== text) {
+    if (!meter.firstElementChild)
+      meter.innerHTML = icon("Trophy") + "<span></span>";
+    meter.lastElementChild!.textContent = text;
+    meter.classList.toggle("record", record);
+  }
+}
 function step() {
   if (!editor.run) return;
   seekID++;
@@ -920,27 +935,10 @@ function step() {
     if (!editor.record.playing) feedback("snap");
   }
   if (design.challenge !== undefined) {
-    const id = design.challenge;
-    score.step(id, editor.run);
-    if (editor.run.ticks % 12 === 0) {
-      const meter = $("#score"),
-        unit = challenges[id].unit;
-      const record = score.best > startingBest;
-      const text =
-        score.best +
-        unit +
-        " · " +
-        (record
-          ? "New best!"
-          : "Best " + Math.max(data.best[id] || 0, score.best) + unit);
-      if (meter.textContent !== text) {
-        if (!meter.firstElementChild)
-          meter.innerHTML = icon("Trophy") + "<span></span>";
-        meter.lastElementChild!.textContent = text;
-        meter.classList.toggle("record", record);
-      }
-      if (editor.run.ticks % 120 === 0) finishScore();
-    }
+    score.step(design.challenge, editor.run);
+    if (paused || editor.run.ticks === 1 || editor.run.ticks % 12 === 0)
+      showScore();
+    if (editor.run.ticks % 120 === 0) finishScore();
   }
   const l = level();
   if (l && !won && l.win(editor.run)) {
