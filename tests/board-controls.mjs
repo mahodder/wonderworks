@@ -68,6 +68,16 @@ try {
     });
     assert.deepEqual(problems, []);
   };
+  const tryMachine = async (puzzle = false) => {
+    const before = await read();
+    await tap("props");
+    assert.equal(await button("layout").count(), puzzle ? 0 : 1);
+    await page.fill("#width", "68");
+    await page.tap("[data-demo=machine]");
+    await page.tap("[data-demo=step]");
+    await page.tap("[data-cancel]");
+    assert.deepEqual(await read(), before);
+  };
   await page.goto(pathToFileURL("WonderWorks.html").href);
   await tap("examples");
   await tap("example:71");
@@ -76,6 +86,7 @@ try {
   for (const k of ["props", "connections", "copy"])
     assert((await button(k).innerText()).length > 0);
   await fits();
+  await tryMachine();
   for (const size of [
     tablet,
     tabletWide,
@@ -184,6 +195,8 @@ try {
     await tile.press("Enter");
     const placed = await tile.innerText();
     assert.notEqual(original, placed);
+    await tryMachine(true);
+    assert.equal(await tile.innerText(), placed);
     await tap("play");
     await tap("goal");
     assert((await page.innerText("#goalPanel")).includes(goal));
@@ -228,6 +241,9 @@ try {
     await tap(menu);
     await tap(item);
     const goal = await page.innerText("#hint");
+    await page.locator("[data-kind=crate]").press("Enter");
+    await tryMachine();
+    await tap("undo");
     await tap("play");
     await tap("play");
     await tap("goal");
@@ -246,6 +262,8 @@ try {
   await tap("home");
   await tap("saves");
   await tap("load:0");
+  await page.keyboard.press("]");
+  await tryMachine();
   await tap("play");
   await tap("play");
   assert(!(await button("goal").count()));

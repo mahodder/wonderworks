@@ -8,7 +8,7 @@ import { ballArt, buildArt } from "./material-art.ts";
 import { machineArt } from "./machine-art.ts";
 import { workshopArt } from "./workshop-art.ts";
 import { labArt } from "./lab-art.ts";
-import { labParts } from "./registry.ts";
+import { labParts, manualControl } from "./registry.ts";
 import { edges } from "./builder.ts";
 import { miniView } from "./board.ts";
 import { scienceArt } from "./science-art.ts";
@@ -21,6 +21,28 @@ import { actionArt } from "./action-art.ts";
 import { special, cables } from "./advanced-art.ts";
 import { spectrum, devices, defs, rad, type Part } from "./registry.ts";
 type C = CanvasRenderingContext2D;
+// A custom enamel stripe keeps functional colours (filter bands, labels and gauges) intact.
+const accentParts = new Set([
+  "bin",
+  "rail",
+  "platform",
+  "gauge",
+  "diverter",
+  "airvalve",
+  "drain",
+  "tnt",
+  "concave",
+  "convex",
+  "filter",
+  "combiner",
+  "grating",
+  "fibre",
+  "glassblock",
+  "polarizer",
+  "electro",
+  "fuse",
+  "transformer",
+]);
 export function toy(
   c: C,
   p: Part,
@@ -48,6 +70,17 @@ export function toy(
   if (k === "waterwheel" && frame) wheelSpray(c, p, frame);
   paint(c, p, t, active, count, visual, distance, note, pose, frame);
   if (frame?.clock !== undefined) details(c, p, frame, active, visual);
+  if (p.color && p.color !== defs[k].color && accentParts.has(k)) {
+    const w = Math.min(36, p.w * 0.5),
+      h = Math.min(8, p.h * 0.2);
+    c.beginPath();
+    c.roundRect(-w / 2, p.h * 0.43 - h, w, h, h / 2);
+    c.strokeStyle = "#152433";
+    c.lineWidth = 2;
+    c.stroke();
+    c.fillStyle = p.color;
+    c.fill();
+  }
   c.restore();
 }
 function paint(
@@ -160,6 +193,56 @@ export function drawCaptures(c: C, r: import("./physics.ts").Run) {
     c.restore();
   }
 }
+export function paintScene(
+  c: C,
+  parts: Part[],
+  run?: import("./physics.ts").Run,
+) {
+  cables(c, parts, run);
+  if (run) drawBeams(c, run);
+  parts.forEach((p, i) => {
+    if (!run?.gone.has(i))
+      toy(
+        c,
+        p,
+        (run?.ticks ?? 0) * 0.65,
+        run && manualControl(p.kind)
+          ? run.circuit.closed.has(i)
+          : run?.circuit.active[i],
+        run?.circuit.count[i],
+        run && p.kind === "battery"
+          ? run.power.reading(i, p.kind)
+          : (run?.hydraulics.cylinders.get(i)?.travel ??
+              run?.reservoirs.level(i) ??
+              run?.actions.visual.get(i)),
+        run?.distance[i],
+        run?.currentNote(i),
+        run?.living.poses.get(i),
+        run?.animation.get(i),
+      );
+  });
+  if (run)
+    for (const b of [
+      ...run.machines.drops,
+      ...run.actions.balls.map((q) => q.body),
+    ]) {
+      c.fillStyle = b.circleRadius === 6 ? "#7aeaff" : "#ffac4a";
+      c.beginPath();
+      c.arc(b.position.x, b.position.y, b.circleRadius ?? 5, 0, 7);
+      c.fill();
+    }
+  cables(c, parts, run, true);
+  if (run)
+    for (const [body, parcel] of run.factory.loose)
+      toy(c, {
+        ...parcel,
+        x: body.position.x,
+        y: body.position.y,
+        a: (body.angle * 180) / Math.PI,
+      });
+  if (run) drawCaptures(c, run);
+}
+
 export function thumbnail(
   parts: Part[],
   single = false,
@@ -190,37 +273,7 @@ export function thumbnail(
     c.translate(x, y);
     c.scale(z, z);
   }
-  cables(c, parts, run);
-  if (run) drawBeams(c, run);
-  parts.forEach((p, i) => {
-    if (!run?.gone.has(i))
-      toy(
-        c,
-        p,
-        (run?.ticks ?? 0) * 0.65,
-        run?.circuit.active[i],
-        run?.circuit.count[i],
-        run?.hydraulics.cylinders.get(i)?.travel ??
-          run?.reservoirs.level(i) ??
-          run?.actions.visual.get(i),
-        run?.distance[i],
-        run?.currentNote(i),
-        run?.living.poses.get(i),
-        run?.animation.get(i),
-      );
-  });
-  if (run)
-    for (const b of [
-      ...run.machines.drops,
-      ...run.actions.balls.map((q) => q.body),
-    ]) {
-      c.fillStyle = b.circleRadius === 6 ? "#7aeaff" : "#ffac4a";
-      c.beginPath();
-      c.arc(b.position.x, b.position.y, b.circleRadius ?? 5, 0, 7);
-      c.fill();
-    }
-  cables(c, parts, run, true);
-  if (run) drawCaptures(c, run);
+  paintScene(c, parts, run);
   if (selected) {
     const { z } = miniView(portrait, scale, frame);
     c.save();

@@ -1449,22 +1449,6 @@ details {
 .properties p { font-size: .91em; line-height: 1.4; color: #d2ece1; }
 .properties #advanced { border-bottom: 1px solid #fff3; margin: 10px 0; }
 .properties summary { min-height: 44px; }
-.propertyActions {
-  display:flex;
-  position:sticky;
-  bottom: -15px;
-  background: #163a39;
-  padding: 10px 0 14px;
-  justify-content:space-between;
-  gap: 6px;
-  z-index: 1;
-}
-.propertyActions button { flex: 1; }
-@media (max-width: 390px) {
-  .propertyActions button { font-size: 14px; padding: 0 6px; }
-  .propertyActions button svg { display:none; }
-}
-
 /* Discovery Book */
 .corner .bookLink {
   width: auto;

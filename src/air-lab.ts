@@ -124,7 +124,7 @@ export const airPuzzles: Puzzle[] = [
   {
     title: "Stored spin",
     goal: "Spin the motor with stored air alone.",
-    hint: "Set Starting air to 100% in the air tank’s Advanced controls. Connect its hose.",
+    hint: "Set Starting air to 100% in the air tank’s Properties. Connect its hose.",
     setup: [p("airmotor", 694, 300)],
     stock: { airtank: 1 },
     win: (r) => spin(r, 0),
@@ -158,7 +158,7 @@ export const airPuzzles: Puzzle[] = [
   {
     title: "Closing time",
     goal: "Make the whistle sound using a tank.",
-    hint: "Choose an air tank. Set Starting air in Advanced and add an Air hose.",
+    hint: "Choose an air tank. Set Starting air in Properties and add an Air hose.",
     setup: [p("airwhistle", 702, 345)],
     stock: { airtank: 1 },
     win: (r) => r.circuit.active[0],
@@ -213,7 +213,7 @@ export const airDiscoveries: Discovery[] = [
     kind: "airtank",
     title: "Save a breath",
     goal: "Spin the motor without a compressor.",
-    hint: "In the tank’s Advanced controls raise Starting air to 100%.",
+    hint: "In the tank’s Properties raise Starting air to 100%.",
     why: "A tank stores compressed air. The motor slows down as the air escapes.",
     start: () => {
       const ps = reserve();
@@ -289,7 +289,7 @@ export const airDiscoveries: Discovery[] = [
     kind: "airlauncher",
     title: "Rapid fire",
     goal: "Fire three foam balls in the first second.",
-    hint: "Lower Trigger pressure to 25% under Advanced.",
+    hint: "Lower Trigger pressure to 25% in Properties.",
     why: "A lower trigger lets the launcher fire sooner. Each shot has less push.",
     start: pop,
     solved: (r) =>

@@ -6,7 +6,7 @@ import { galleryView, manageView, filterGallery } from "./gallery-view.ts";
 import { idleParts } from "./living.ts";
 import { partGuide } from "./part-guide.ts";
 import { anchor, adjustable, snapSocket } from "./sockets.ts";
-import { overlaps, previewRun } from "./preview.ts";
+import { previewRun } from "./preview.ts";
 import { clip, supported } from "./clips.ts";
 import { objectives, custom, rules, type Rules } from "./custom.ts";
 import type { Level } from "./levels.ts";
@@ -27,7 +27,7 @@ import { bindSupplies, supplies } from "./supplies.ts";
 import { collections } from "./part-search.ts";
 import { groups, trayItems, bindPaging, pageParts } from "./quick-tray.ts";
 import { catalogue, newSearch, toggleFavorite } from "./catalogue.ts";
-import { tips, lesson } from "./guidance.ts";
+import { lesson } from "./guidance.ts";
 import {
   selection as pick,
   clearSelection,
@@ -52,12 +52,7 @@ import {
   rotateGroup,
 } from "./graph.ts";
 import { tappable, type LinkType } from "./registry.ts";
-import {
-  propertyPreview,
-  dimensionsControls,
-  readSize,
-} from "./property-preview.ts";
-import { controls, update } from "./inspector.ts";
+import { editProperties } from "./properties.ts";
 import { challenges, Score } from "./challenges.ts";
 import { player, profiles, current } from "./storage.ts";
 import { download, maxProjectParts } from "./share.ts";
@@ -1010,98 +1005,28 @@ function config() {
   );
 }
 function properties() {
-  const p = selected();
-  show(
-    defs[p.kind].name,
-    '<section class="properties"><canvas class="tryPart" width="800" height="300" aria-label="Part preview"></canvas><div class="partSettings">' +
-      dimensionsControls(p) +
-      controls(p) +
-      "</div>" +
-      (p.links ?? [])
-        .map((l, i) => {
-          const target = parts()[l.to];
-          const title = names[l.type] + " · " + defs[target.kind].name;
-          if (l.type === "drive") {
-            return `<label>${title}<select id="belt${i}">
-            <option value="open" ${l.belt === "open" ? "selected" : ""}>Open</option>
-            <option value="crossed" ${l.belt === "crossed" ? "selected" : ""}>Crossed</option>
-            <option value="direct" ${!l.belt ? "selected" : ""}>Direct · 1×</option></select></label>`;
-          }
-          if (!adjustable(l.type)) return "";
-          const crank =
-            l.type === "rod" && (p.kind === "motor" || target.kind === "motor");
-          return `<details ${crank ? "open" : ""}><summary>${title} · ${crank ? "Crank" : "Sockets"}</summary>${(
-            ["from", "end"] as const
-          )
-            .map((key) => {
-              const start = key === "from",
-                pin = crank && (start ? p : target).kind === "motor";
-              return `<label>${start ? "Start" : "End"}${pin ? " crank" : ""} %<input id="${key}${i}" type="number" min="-100" max="100" placeholder="Auto" value="${l[key] === undefined ? "" : Math.round(l[key]! * 100)}"></label>`;
-            })
-            .join(
-              "",
-            )}<p>${crank ? "100 reaches the rim. Negative values put the pin on the opposite side." : "Use −100 to 100 along the long axis."} Zero is the center.</p></details>`;
-        })
-        .join("") +
-      (p.links ?? [])
-        .map((l, i) =>
-          l.type === "rope" || l.type === "coil"
-            ? `<p>${names[l.type]} → ${defs[parts()[l.to].kind].name}</p><label>Length<input id="len${i}" type="number" placeholder="Auto" min="1" max="3200" value="${l.length ?? ""}"></label><label>Tension<output>${l.tension ?? 1}</output><input id="ten${i}" type="range" min=".05" max="1" step=".05" value="${l.tension ?? 1}"></label>`
-            : "",
-        )
-        .join("") +
-      (p.links ?? [])
-        .map((l, i) =>
-          l.type === "coil"
-            ? `<label>Spring damping<output>${l.damping ?? 0.035}</output><input type="range" id="damp${i}" min="0" max=".5" step=".005" value="${l.damping ?? 0.035}"></label>`
-            : l.type === "rope" && !["winch", "pulley"].includes(p.kind)
-              ? `<label>Flexible rope · ${i + 1}<input id="flex${i}" type="checkbox" ${l.flex ? "checked" : ""}></label>`
-              : "",
-        )
-        .join("") +
-      (overlaps(parts(), editor.sel)
-        ? "<p>This part overlaps another. They may jump apart on Play.</p>"
-        : "") +
-      b(
-        "info:" + p.kind,
-        "BookOpen",
-        "How to use & examples",
-        "wide paper",
-        true,
-      ) +
-      (!p.fixed ? b("path", "Route", "Preview motion", "wide", true) : "") +
-      (tips[p.kind] ? "<p>" + tips[p.kind] + "</p>" : "") +
-      (!level()
-        ? b(
-            "layout",
-            "Grid2x2",
-            p.kind === "domino" ? "Build a domino run" : "Arrange or repeat",
-            "wide",
-            true,
-          )
-        : "") +
-      '<div class="propertyActions"><button id="defaults">Restore defaults</button>' +
-      b("apply", "SlidersHorizontal", "Apply", "mint", true) +
-      "</div></section>",
+  if (editor.run || !selected() || selected().locked || selected().frozen)
+    return;
+  editProperties(
+    modal,
+    design,
+    editor.sel,
+    ids(),
+    editor.board,
+    level() || activeDiscovery || design.challenge !== undefined
+      ? 1
+      : data.gravity,
+    !!level(),
+    allowedLink,
+    (next, repeat) =>
+      change(() => {
+        design.parts = next;
+        if (repeat) {
+          clearSelection();
+          editor.sel = -1;
+        }
+      }),
   );
-  propertyPreview(modal, p);
-  const width = $("#width") as HTMLInputElement;
-  const updateRatios = () => {
-    const size = clamp(
-      +width.value,
-      12,
-      defs[p.kind].round ? 200 : Math.max(500, p.w),
-    );
-    p.links?.forEach((l, i) => {
-      if (l.type !== "drive") return;
-      const options = ($("#belt" + i) as HTMLSelectElement).options;
-      const ratio = +(size / parts()[l.to].w).toFixed(2);
-      options[0].text = "Open · " + ratio + "×";
-      options[1].text = "Crossed · −" + ratio + "×";
-    });
-  };
-  width.addEventListener("input", updateRatios);
-  updateRatios();
 }
 function transition(el: Element, frames: Keyframe[], duration = 185) {
   if (reduceMotion.matches) return;
@@ -1545,34 +1470,18 @@ function act(key: string) {
       start(remix(data.saves[i]));
       toast("Your original is safe. Save this copy to keep both.");
       return;
-    case "path":
     case "previewSave": {
-      const d = op === "path" ? design : data.saves[i];
+      const d = data.saves[i];
       show(
         esc(d.title),
-        '<img class="layoutPreview" alt="Motion preview"><p>' +
-          (op === "path"
-            ? "The gold dots trace up to three seconds of movement."
-            : "Five seconds of automatic motion.") +
-          "</p>" +
-          b(
-            op === "path" ? "props" : "manage:" + i,
-            "ChevronLeft",
-            "Back",
-            "wide",
-            true,
-          ),
+        '<img class="layoutPreview" alt="Motion preview"><p>Five seconds of automatic motion.</p>' +
+          b("manage:" + i, "ChevronLeft", "Back", "wide", true),
       );
       previewRun(
         d,
-        d.puzzle ||
-          d.challenge !== undefined ||
-          (op === "path" && (level() || activeDiscovery))
-          ? 1
-          : data.gravity,
+        d.puzzle || d.challenge !== undefined ? 1 : data.gravity,
         dimensions(d.portrait, d.scale, d.frame),
         modal.querySelector("img")!,
-        op === "path" ? editor.sel : -1,
       );
       return;
     }
@@ -2494,45 +2403,6 @@ function act(key: string) {
     }
     case "props":
       return properties();
-    case "apply":
-      return change(() => {
-        const num = (id: string) =>
-          Number(($("#" + id) as HTMLInputElement).value);
-        rotateGroup(
-          parts(),
-          ids(),
-          p,
-          (num("angle") % 360) - p.a,
-          editor.board,
-        );
-        readSize(p);
-        update(p);
-        p.links?.forEach((l, i) => {
-          if (l.type === "drive") {
-            const mode = ($("#belt" + i) as HTMLSelectElement).value;
-            if (mode === "open" || mode === "crossed") l.belt = mode;
-            else delete l.belt;
-          }
-          if (adjustable(l.type))
-            for (const key of ["from", "end"] as const) {
-              const val = ($("#" + key + i) as HTMLInputElement).value;
-              if (val === "") delete l[key];
-              else l[key] = clamp(+val / 100, -1, 1);
-            }
-          if (l.type === "rope" || l.type === "coil") {
-            if (l.type === "coil") l.damping = num("damp" + i);
-            if (l.type === "rope" && $("#flex" + i))
-              l.flex = ($("#flex" + i) as HTMLInputElement).checked;
-            const length = num("len" + i);
-            if (length > 0) l.length = clamp(length, 1, 3200);
-            else delete l.length;
-            l.tension = num("ten" + i);
-          }
-        });
-        if (p.fixed || ($("#rest") as HTMLInputElement | null)?.checked)
-          delete p.motion;
-        bound(p, editor.board);
-      });
   }
   refresh();
 }

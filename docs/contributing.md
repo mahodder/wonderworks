@@ -87,7 +87,7 @@ Run tests/winch.ts through npm test, then node tests/winch.mjs after packaging. 
 
 ## Play and discovery
 
-Run tests/properties.ts with npm test and node tests/properties.mjs after building. Check a tablet, cancel, undo, reduced motion and retained connections. Check that changing a preview never starts the board.
+Run tests/properties.ts with npm test and run `node tests/properties.mjs` and `node tests/properties-ux.mjs` after building. Check a tablet, cancel, undo, reduced motion and retained connections. Check that changing a preview never starts the board.
 
 Run `node tests/play.mjs` after building to check Milo and Heavy lifting, optional hints, keyboard and touch, original example IDs, seeking, the winch shortcut, Undo and draft isolation. Pass a Milo screenshot path as an optional argument. tests/interactions.ts checks both ways to shelter the candle. tests/machine-hints.ts checks the feedback, including when it should stay quiet, and solves Heavy lifting with one spool edit. Keep the discovery questions in [the interaction audit](interaction-audit.md) in sync with part changes.
 

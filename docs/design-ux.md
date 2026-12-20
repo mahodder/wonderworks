@@ -22,7 +22,7 @@ Keep Hint closed until requested, including in How to play. Repeat the question 
 
 During Play, offer one optional hint when the simulation shows a likely obstacle. Let the player decide what counts as success. A windbreak is a good solution for Milo, and a sensor may be waiting for a crate. Keep the machine running and the board at the same scale when the hint opens. Use a steady gold pointer and outline, plain language and a concrete next try. A shortcut can open Properties, leaving the choice of value to the player.
 
-Properties starts with a small independent preview and controls for the selected toy. The speed, weight and bounce scales show the direction of change in words. Advanced holds precision and material settings. Restore defaults prepares the part’s original size and behaviour, leaving placement, rotation, connections and group intact. Apply commits once. Closing discards the changes.
+Properties keeps Example or My machine beside a scrolling settings column. In portrait, hide the preview above the settings to make room. The header and footer stay in place. Reduced motion starts paused. Choose a named connection to trace it on the draft machine. A curved arrow restores the opening value. Reset part settings prepares defaults and keeps position, rotation, connections and group. Cancel discards the draft. Escape asks before discarding edits. Apply validates the entire draft and records one edit only if settings changed.
 
 Show cause and effect in place. The laser’s arrows point toward the lens, including when mirrored. Keep the chosen beam colour visible with power off and show a white lens core when firing, even with reduced motion. The powered wire arrow moves from source to target, a taut rope brightens, a compressed spring widens and lines mark a motor under strain. Keep directional arrows still with reduced motion. In Rainbow mystery the live hint names the missing colour and points at its toggle.
 
@@ -136,16 +136,16 @@ Start with Duck elevator. A child can tap the pool to reverse the duck’s movem
 
 ## Water and wires
 
-Show a blue centre when wet and a green bar when active. The level marker points up for high water and down for low. A contact has copper pads and a drop symbol. Keep the contact experiment in the game. Let children slide a marker inside a tank to change timing. Use Properties for low-water mode or Auto-fill and Advanced for thresholds. Keep the sliders five percentage points apart. Hint should distinguish dry pads, a misplaced marker, missing power and an unconnected automatic pump.
+Show a blue centre when wet and a green bar when active. The level marker points up for high water and down for low. A contact has copper pads and a drop symbol. Keep the contact experiment in the game. Let children slide a marker inside a tank to change timing. Use Properties for low-water mode or Auto-fill. Show thresholds when Auto-fill is on. Keep the sliders five percentage points apart. Hint should distinguish dry pads, a misplaced marker, missing power and an unconnected automatic pump.
 
 ## Hydraulic workshop
 
-Start with Freight elevator. Follow the blue stream, gauge needle and striped plate. A gauge pairs the needle with a numeric reading. A piston starts facing right and a lift starts facing up. Give a stuck builder a concrete choice between more pressure, a larger piston area and a lighter load. Keep Travel, Piston area and Reverse rotation under Advanced. The default lift should raise a wooden crate with a nearby pump.
+Start with Freight elevator. Follow the blue stream, gauge needle and striped plate. A gauge pairs the needle with a numeric reading. A piston starts facing right and a lift starts facing up. Give a stuck builder a concrete choice between more pressure, a larger piston area and a lighter load. Keep Travel and Reverse rotation in Properties, with Piston area under Advanced. The default lift should raise a wooden crate with a nearby pump.
 
-Violet hoses carry air from the arrow tail to a green inlet. Moving marks indicate flow. Reduced motion keeps fixed marks. Read the percentage on tanks and pressure switches. Leave starting air, trigger, compressor rate and piston size in Advanced.
+Violet hoses carry air from the arrow tail to a green inlet. Moving marks indicate flow. Reduced motion keeps fixed marks. Read the percentage on tanks and pressure switches. Show starting air, trigger and compressor rate first. Keep piston area in Advanced.
 
-Factory labels pair red with a circle and blue with a diamond. The arrow shows the diverter direction. Leave label choice, order size and drop count visible. Keep drop timing and Stop on signal under Advanced. A rejected box falls through the bin so the builder can trace the mistake.
+Factory labels pair red with a circle and blue with a diamond. The arrow shows the diverter direction. Leave label choice, order size and drop count visible. Show drop timing first and keep Stop on signal under Advanced. A rejected box falls through the bin so the builder can trace the mistake.
 
 ## Reading a running machine
 
-A stopped portal shows a bar. Follow the next swirling portal in placement order. Steam stops where the shelf blocks the spout, and Hint points at the obstruction. The inflatable balloon shows its pressure and a downward mark as it vents. Try the optional flame and beam control in Advanced after learning to tap the balloon.
+A stopped portal shows a bar. Follow the next swirling portal in placement order. Steam stops where the shelf blocks the spout, and Hint points at the obstruction. The inflatable balloon shows its pressure and a downward mark as it vents. Try the optional flame and beam control in Properties after learning to tap the balloon.

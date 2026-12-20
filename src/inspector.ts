@@ -1,4 +1,3 @@
-import { pumpLimits } from "./water-controls.ts";
 import { strokeLimit } from "./hydraulics.ts";
 import { cylinder, reservoir, vessel } from "./water-links.ts";
 import { icon } from "./icons.ts";
@@ -11,7 +10,6 @@ import {
   defs,
   type Part,
 } from "./registry.ts";
-import { clamp } from "./builder.ts";
 const labControls: Record<string, [string, number]> = {
   claw: ["Grip strength ×", 1],
   resistor: ["Resistance × 10 Ω", 1],
@@ -411,66 +409,4 @@ export function controls(p: Part) {
     check("frozen", "Lock in editor", p.frozen) +
     "</details>"
   );
-}
-export function update(p: Part) {
-  const input = (key: string) =>
-    document.getElementById(key) as HTMLInputElement;
-  for (const k of [
-    "batchSize",
-    "initialAir",
-    "threshold",
-    "initialWater",
-    "drainRate",
-    "stroke",
-    "area",
-    "initialCharge",
-    "currentLimit",
-    "intensity",
-    "beamWidth",
-    "split",
-    "polar",
-    "torque",
-    "accel",
-    "rolling",
-    "weight",
-    "friction",
-    "bounce",
-    "delay",
-    "strength",
-  ] as const)
-    if (input(k)) p[k] = clamp(+input(k).value, +input(k).min, +input(k).max);
-  for (const k of ["mirror", "flip", "reverse", "frozen"] as const)
-    if (input(k)) p[k] = input(k).checked;
-  if (p.kind === "pump") {
-    p.autoFill = input("autoFill").checked;
-    const { low, high } = pumpLimits({
-      ...p,
-      startAt: +input("startAt").value,
-      stopAt: +input("stopAt").value,
-    });
-    p.startAt = low;
-    p.stopAt = high;
-  }
-  if (p.kind === "winch") {
-    p.spool = clamp(+input("spool").value, 10, 60);
-    const a = clamp(+input("minRope").value, 1, 3200),
-      b = clamp(+input("maxRope").value || 3200, 1, 3200);
-    p.minRope = Math.min(a, b);
-    p.maxRope = Math.max(a, b);
-  }
-  if (p.kind === "motor") {
-    const mode = input("stopMode").value;
-    p.stopMode = mode === "coast" || mode === "lock" ? mode : "brake";
-  }
-  if (input("channel")) p.channel = +input("channel").value;
-  if (input("route")) p.route = +input("route").value;
-  if (input("band")) p.band = +input("band").value;
-  if (input("powered")) p.powered = input("powered").checked;
-  if (input("assist")) p.assist = input("assist").checked;
-  if (p.kind === "inflatable") {
-    if (input("heatVent").checked) p.heatVent = true;
-    else delete p.heatVent;
-  }
-  if (p.kind === "cage" || reservoir(p.kind)) p.open = input("open").checked;
-  p.color = input("paint").value;
 }

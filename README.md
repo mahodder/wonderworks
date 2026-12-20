@@ -22,7 +22,7 @@ Try **Example Machines → Air cargo**. Press Play. Air flows through the violet
 
 In Creative, place an Air compressor and an Inflatable balloon. Select the compressor, choose **Connections → Air hose** and tap the balloon. Press Play. Tap the balloon once to vent it and again to refill it. Try an Air splitter to share the supply with an Air whistle.
 
-In **Last breath**, change Starting air under Advanced. Time the motor at 50% and 100%. In **Automatic air station**, follow the signal wire back to the compressor. What turns the motor when the compressor stops?
+In **Last breath**, change Starting air in Properties. Time the motor at 50% and 100%. In **Automatic air station**, follow the signal wire back to the compressor. What turns the motor when the compressor stops?
 
 Puzzles 91–100 and eight Discovery Book pages explore air storage, jets, lifting, foam balls and pressure signals. Try **Rapid fire** to investigate how the launch pressure affects each shot.
 
@@ -36,7 +36,7 @@ Try **Parcel pusher** for a horizontal Hydraulic piston. In **Water power statio
 
 Find puzzles 86–90 in **Hydraulic workshop**. In the Discovery Book, try **Higher means stronger**, **Big push, small push**, **A push through a pipe** and **Make a power station**.
 
-Open **Example Machines → Refill station** and press Play. Watch the tank fill, ring the bell and drain. Can you predict when the pump will restart? Tap the tank to close the drain. Try a higher stop level under **Pump → Properties → Advanced**.
+Open **Example Machines → Refill station** and press Play. Watch the tank fill, ring the bell and drain. Can you predict when the pump will restart? Tap the tank to close the drain. Try a higher stop level under **Pump → Properties → Auto-fill**.
 
 Build your own with a **Water pump** and **Water tank** from Effects. Connect the pump straight to the tank with a tube or hose. Turn on **Auto-fill** in the pump’s Properties. By default it starts at 35% or below and stops near 75%. Drops already in the hose finish the job. Try a Fillable pool instead.
 
@@ -55,7 +55,7 @@ Watch **The splash staircase** pour from tank to tank. Try a wider tipping bucke
 
 Try puzzles 76–80 in **Fill and spill**. Earn four Discovery Book stamps in **Down the drain**, **Save the spill**, **Splash rhythm** and **Lift with drops**.
 
-Open **Example Machines → Twin waterfalls** and press Play. Tap one red handle. Which drops still reach the bucket? Reset, choose the tap and set **Properties → Advanced → Flow ×** to 0.5. Watch both streams at quarter speed.
+Open **Example Machines → Twin waterfalls** and press Play. Tap one red handle. Which drops still reach the bucket? Reset, choose the tap and set **Properties → Flow ×** to 0.5. Watch both streams at quarter speed.
 
 In Creative, find **Water pump** and **Water nozzle** under Effects. Select the pump and choose **Connect parts → Water tube** or **Flexible hose**. Tap the nozzle, drag from blue to green or use Targets. Rotate the nozzle to aim. To change a line, remove it at its starting part. Try an Elbow joint to turn a corner or a T-junction to share one stream. Connect the left outlet first.
 
@@ -93,7 +93,7 @@ In **Rainbow mystery**, follow the colours between the prisms. Press Play and ta
 
 **Can you wake Milo and keep the candle lit?** Open **Example Machines → Milo’s wake-up call**. Press Play. Watch the lamp on the left and the candle on the right. Try 0.25× speed to catch what happens when the marble hits the bell. Press Reset, change one thing and play again. For a clue, open **How to play → Hint**. Reset keeps your changes. Undo takes back the last edit.
 
-WonderWorks is designed for gifted children aged 8–14. Select a toy and open **Properties**. Try changing a ball’s bounce or a motor’s speed. The little test area uses a separate copy, so nothing on the board moves. Choose **Advanced** for precise settings like friction and torque. **Restore defaults** brings back the original size, colour and behaviour while keeping placement, angle and connections. Choose **Apply** to keep the changes or close to cancel.
+WonderWorks is designed for gifted children aged 8–14. Select a toy and open **Properties**. Try changing a ball’s bounce or a motor’s speed. In **Example**, compare the original marble on the left with your changes on the right. Try **Seesaw** to test weight. Choose **My machine** to try the whole board with your connections. Use **Replay**, **Play** or **Step**. Open **Advanced** for friction or torque. The curved arrow restores one setting. **Reset part settings** keeps placement, angle and connections. Choose **Apply** to keep the changes or **Cancel** to discard them.
 
 ## Operate the construction crane
 
@@ -147,7 +147,7 @@ In Creative, place a Battery, a Toggle and a Light bulb. Use **Connect parts →
 
 A direct battery wire to the bulb keeps it on even when the switch is open. If the switch and battery both go to the bulb, select the switch and use **Connect parts → Route Battery → Toggle → Light bulb**. If a loose toggle and button both lead to the bulb, you can also choose **Route Battery → Toggle → Button → Light bulb**. Turn the toggle on and hold the button to light it. Undo restores the old wires.
 
-A full battery runs one bulb for about 20 seconds. Two bulbs use the charge twice as fast. In **Properties → Advanced**, change the starting charge, time for one bulb or maximum current. Try limiting the battery to 1 A with two bulbs connected. What happens to their brightness? Reset restores the starting charge. A spinning generator, turbine or lit solar panel can recharge a battery. The smaller rechargeable cell starts empty.
+A full battery runs one bulb for about 20 seconds. Two bulbs use the charge twice as fast. In **Properties**, change the starting charge or runtime with one bulb. Open **Advanced** to change maximum current. Try limiting the battery to 1 A with two bulbs connected. What happens to their brightness? Reset restores the starting charge. A spinning generator, turbine or lit solar panel can recharge a battery. The smaller rechargeable cell starts empty.
 
 **Gold wires supply power. Blue wires send signals.** Connect a battery and a timer separately to the same bulb. The battery supplies the energy and the timer makes the bulb blink. Disconnect the battery. The timer keeps ticking, but the bulb stays dark. The same rule applies to sensors, gates and the Program board. To control a motor with a toggle, keep the toggle between the battery and motor.
 
@@ -376,10 +376,10 @@ For **Run the factory**, put a Blue diamond scanner just above the arrow and wir
 
 Find these in **Example Machines** and press Play.
 
-- **Sips and gulps** has two full tanks. Guess which lower tank fills first. Set both taps to half flow in Advanced and try again.
+- **Sips and gulps** has two full tanks. Guess which lower tank fills first. Set both taps to half flow in Properties and try again.
 - **Steam shield** has two turbines. Move the solid shelf to one side to light the second bulb.
 - **Milo’s whistle** wakes the cat even with the sound off. Close the valve, wait for Milo to settle, then open it.
 - **Portal detour** sends the marble to the far basket. Tap the toggle before the marble reaches the first portal. A bar marks a closed exit.
-- **Beam breather** plays a chime as the balloon grows into the beam, shrinks and lets light through again. Turn the laser off to let the balloon fill. For a new balloon, enable **Vent near a flame or light beam** under **Properties → Advanced**.
+- **Beam breather** plays a chime as the balloon grows into the beam, shrinks and lets light through again. Turn the laser off to let the balloon fill. For a new balloon, enable **Vent near a flame or light beam** in **Properties**.
 - **Parcel pickup** paints one box and catches another with a claw. Tap the toggle to drop the second box into the bin.
 - **Raft riders** lets a duck ride above a fish. Predict where the cork and steel balls will settle.

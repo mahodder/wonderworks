@@ -22,6 +22,7 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 | Sharing and remixing | inventions.ts, invention-view.ts, share.ts, gallery-view.ts, main.ts | [Sharing](architecture.md#sharing-and-remixing) | inventions.ts, inventions.mjs, advanced.ts, storage.mjs, workshop.mjs |
 | Gallery | gallery.ts editGallery, gallery-view.ts, main.ts gallery, storage.ts commitLibrary | [Gallery](architecture.md#profiles-and-gallery) | architecture.ts, storage.mjs, workshop.mjs |
 | Local preference | storage.ts defaults and read, main.ts config | [Storage](architecture.md#source-map) | browser.mjs, storage.mjs |
+| Split Properties editor | properties.ts, property-draft.ts, property-groups.ts, property-links.ts, property-preview.ts, properties.css | [Properties](architecture.md#properties) | properties.ts, properties.mjs, properties-ux.mjs, drives.mjs |
 | Portable part field | registry.ts part, inspector.ts controls, share.ts decode | [Import](architecture.md#advanced-systems) | advanced.ts, architecture.ts |
 | Custom rule | custom.ts rules and custom, main.ts savePuzzle | [Puzzles](architecture.md#living-machines) | phase4.ts, workshop.mjs |
 | Campaign or example | levels.ts, campaign.ts, lab-levels.ts, machines-examples.ts, example-view.ts | [Content](architecture.md#content-and-editing) | game.ts, lab.ts, lab.mjs, play.mjs, experiments.ts, discovery.mjs |

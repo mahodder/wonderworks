@@ -102,4 +102,4 @@ Connect an Air motor to a Generator with a belt. Add a bulb and feed the motor f
 
 Try Battery → Button → Rechargeable battery. Hold and release the button to charge in bursts. Wire Battery → Resistor → Voltmeter → Light bulb. Compare the reading with and without the bulb. For a sound on every matching parcel use Chimes and leave a gap between boxes. A Bell remembers the first signal.
 
-**Try a prediction.** In Steam shield, lift the solid shelf above the turbine and press Play again. In Portal detour, tap the switch before the marble falls. In Beam breather, move the laser higher. Can the inflatable balloon still grow past the beam? Turn off its automatic vent in Advanced and compare.
+**Try a prediction.** In Steam shield, lift the solid shelf above the turbine and press Play again. In Portal detour, tap the switch before the marble falls. In Beam breather, move the laser higher. Can the inflatable balloon still grow past the beam? Turn off its automatic vent in Properties and compare.

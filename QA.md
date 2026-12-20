@@ -109,3 +109,10 @@ Check portrait and landscape tablets, Chromebook and desktop. Search Machines fo
 ## Smart Connect and Trace
 
 Run node tests/connections.mjs. Connect a bulb starting from either end. Check duplicate names, keyboard preview, overlapping targets and an occupied inlet. Tap a line, cancel a move, reroute it and undo. Try a loaded winch with a reverse tether and check its winding repair. Verify locked sources cannot be edited through their receivers. Open More → Trace connections during Play, select a bulb, pause and inspect its feed. Close Trace before tapping controls. Repeat in tablet portrait and landscape, Chromebook and desktop layouts.
+
+## Split Properties
+
+- Open a marble in portrait and landscape. Increase Bounce, compare both drops, then try Weight on the seesaw. Hide and show the portrait preview. Check keyboard focus and field visibility with the tablet keyboard open.
+- Clear Diameter, try Apply and restore the field. Open Preview motion, Arrange and the guide. Check that returning keeps the draft. Check Escape, Cancel, unchanged Apply, Undo and Redo.
+- Trace two belts and change only the second from its receiver. Check that a locked source stays read-only. Compare Example and My machine with reduced motion. Step a paused copy with starting motion.
+- Try an editable supply and a protected starter in a puzzle, a custom import, a challenge, Discovery Book, an example and a reopened save. Check goals, stock, gravity and board size before and after preview.

@@ -229,7 +229,7 @@ function powerHint(r: Run): MachineHint | undefined {
         target: i,
         title: "Battery empty",
         advice:
-          "Wire a spinning generator or a lit solar panel to it. You can also raise Starting charge in Advanced.",
+          "Wire a spinning generator or a lit solar panel to it. You can also raise Starting charge in Properties.",
       };
     }
     if (!manualControl(k) || p.locked || p.frozen) continue;
@@ -322,7 +322,7 @@ export function machineHint(
 ): MachineHint | undefined {
   if (r.ticks < 30) return;
   for(const target of r.factory.late)return {target,title:"The signal ended too soon",advice:"Move this scanner closer to the arrow. The box needs to reach it while the scanner is green."};
-  for(const target of r.factory.jams) return {target,title:"No room for a box",advice:"Clear a space under the feeder or slow it down with Drop interval in Advanced."};
+  for(const target of r.factory.jams) return {target,title:"No room for a box",advice:"Clear a space under the feeder or slow it down with Drop interval in Properties."};
   for(const target of r.factory.rejected)return {target,title:"Wrong label",advice:"Match the shape in Parcel label or use a Label press before the bin."};
   if (r.ticks >= 120) {
     const power = powerHint(r);
@@ -336,7 +336,7 @@ export function machineHint(
           title: "Waiting for air",
           advice:
             r.parts[target].kind === "airtank"
-              ? "Connect a compressor or raise Starting air in Advanced."
+              ? "Connect a compressor or raise Starting air in Properties."
               : "Choose Connections on a compressor, then Air hose and tap this part.",
         };
     }
@@ -376,7 +376,7 @@ export function machineHint(
         title: "The plate has stopped",
         advice:
           !Number.isFinite(s.load) || s.load === 0
-            ? "Reset and leave space ahead of the plate. Try a shorter Travel in Advanced."
+            ? "Reset and leave space ahead of the plate. Try a shorter Travel in Properties."
             : p.kind === "airpiston"
               ? "Increase Piston area in Advanced or try a lighter load."
               : "Raise the pump’s Pressure or increase Piston area in Advanced. Try a lighter load.",

@@ -227,7 +227,7 @@ export const tips: Record<string, string> = {
   button:
     "Wire a battery to the button, then the button to a device. Hold it during Play to let power through. Release to stop.",
   battery:
-    "Starts full. Wire Battery → Toggle → Bulb. Each powered device uses charge. A spinning generator, turbine or lit solar panel can refill it. Change starting charge, run time and current limit in Advanced.",
+    "Starts full. Wire Battery → Toggle → Bulb. Each powered device uses charge. A spinning generator, turbine or lit solar panel can refill it. Change starting charge and run time in Properties. Find the current limit in Advanced.",
   sensor:
     "Detects movable parts in front of the lens. Rotate the lens to change its view.",
   plate:
@@ -269,8 +269,8 @@ export const tips: Record<string, string> = {
   airnozzle: "Use an Air hose to make a jet. Rotate it to aim at a light object.",
   airpiston: "Pin the base and supply air to move its plate. Rotate to push sideways.",
   airmotor: "Connect an Air hose to spin this axle. Leave the motor unpinned.",
-  inflatable: "Pump air in. Tap to vent and tap again to fill. In Advanced, try venting near a flame or light beam.",
-  airlauncher: "Build pressure and fire a foam ball. Raise Trigger pressure in Advanced for higher shots.",
+  inflatable: "Pump air in. Tap to vent and tap again to fill. In Properties, try venting near a flame or light beam.",
+  airlauncher: "Build pressure and fire a foam ball. Raise Trigger pressure in Properties for higher shots.",
   airwhistle: "Supply air for a whistle. Place it near Milo to wake him, even when muted.",
   pressureswitch: "Connect an Air hose and send a signal when pressure reaches the trigger.",
   parcel: "Drop a parcel into a bin with the same label. Change the label in Properties.",
@@ -286,10 +286,10 @@ export const tips: Record<string, string> = {
     "Connect the pump to the left and a water machine to the right. A higher source gives more pressure. Try moving the pump up.",
   pump: "Sprays drops on its own. Connect a tube to a nozzle or tank. For a tank, try Auto-fill in Properties. A blue signal wire needs a gold power wire too.",
   nozzle:
-    "Start a tube or hose at the pump and tap this nozzle. Rotate the narrow end to aim the jet. Try Jet speed under Advanced.",
+    "Start a tube or hose at the pump and tap this nozzle. Rotate the narrow end to aim the jet. Try Jet speed in Properties.",
   funnel:
     "Catch falling drops in the wide end. Connect the funnel to a nozzle lower down. To go uphill, use a pump.",
-  tap: "Connect a pump to the tap, then the tap to a nozzle. Tap the red handle during Play. In line with the pipe means open. Try half flow in Advanced to drain a tank more slowly.",
+  tap: "Connect a pump to the tap, then the tap to a nozzle. Tap the red handle during Play. In line with the pipe means open. Try half flow in Properties to drain a tank more slowly.",
   junction:
     "Connect one tube in and two out. Drops take turns going left and right. Connect the left branch first.",
   elbow:

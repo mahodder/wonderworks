@@ -84,6 +84,20 @@ try {
   const still = await picture();
   await page.waitForTimeout(160);
   assert.equal(still, await picture());
+  await click("close");
+  await page.mouse.click(760, 310);
+  await click("props");
+  await page.click(".propRoute");
+  assert.equal(
+    await page.getAttribute("[data-demo=machine]", "aria-pressed"),
+    "true",
+  );
+  await page.selectOption("#beltIn1_0", "crossed");
+  assert.deepEqual(await parts(), changed);
+  await click("apply");
+  assert.equal((await parts())[1].links[0].belt, "crossed");
+  await click("undo");
+  assert.deepEqual(await parts(), changed);
   assert.deepEqual(errors, []);
   console.log(
     "Properties preview, compact layout, cancellation, defaults, undo and reduced motion passed",

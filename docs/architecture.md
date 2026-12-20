@@ -246,3 +246,9 @@ part-search.ts ranks candidates within the supplied keys and defines theme membe
 graph.ts checks directed and undirected duplicates, existing inlets, permitted sources and endpoint moves. A locked puzzle starter may still receive a legal link. Moving an endpoint tests a temporary graph with the original edge removed and commits once through the editor history. New ropes prefer the winding end. Saved tethers are never converted on load. The v1 format and stable part keys are unchanged.
 
 assembly.ts owns the transient picker. connect-ui.ts ranks pair choices and supplies inspector controls. link-path.ts follows the visible paths for selection and highlighting. trace.ts walks incoming and outgoing paths separately with cycle protection. The live panel reads the current Run and rebuilds its references after seeking. Close Trace to return taps to the simulation.
+
+## Properties
+
+properties.ts keeps a draft while the editor is open. property-groups.ts arranges the controls from inspector.ts. property-draft.ts copies the selected group and applies changed fields. property-links.ts copies link owners as needed and checks edit permission at the source. Preview motion and Arrange use the same proposed parts. Applying a layout includes the draft in that edit.
+
+property-preview.ts runs an isolated example or a disposable Run of the proposed board with the current dimensions and gravity. My machine starts paused above 120 parts. Manual steps and playback share the same physics. No scoring, profile writes, history or audio run in the preview. The stored project and wonderworks.v1 profile need no migration.

@@ -85,7 +85,7 @@ We prioritised reactions that children can predict from the objects themselves a
 
 | Part | Workshop tip | What might a child ask? | Experiment or proposed change |
 | --- | --- | --- | --- |
-| Battery (`battery`) | Starts full. Wire Battery → Toggle → Bulb. Each powered device uses charge. A spinning generator, turbine or lit solar panel can refill it. Change starting charge, run time and current limit in Advanced. | Can one battery light two bulbs? | Show both outgoing wires together. |
+| Battery (`battery`) | Starts full. Wire Battery → Toggle → Bulb. Each powered device uses charge. A spinning generator, turbine or lit solar panel can refill it. Change starting charge and run time in Properties. Find the current limit in Advanced. | Can one battery light two bulbs? | Show both outgoing wires together. |
 | Toggle (`switch`) | Wire Battery → Toggle → Bulb. Tap the toggle during Play to open or close the path. | Will a tap keep the light on? | Compare it with a button. |
 | Button (`button`) | Wire a battery to the button. Hold it down during Play to pass power to a device. | Can I make a short blast of air? | Show the pulse leaving the button. |
 | Pressure plate (`plate`) | Place it face up on a route. A loose part resting on top keeps the signal on until it moves away. | Will a tiny marble press it? | Compare a passing ball and a parked crate. |
@@ -141,14 +141,14 @@ We prioritised reactions that children can predict from the objects themselves a
 | Hydraulic piston (`ram`) | Push a load along a track. | Can a tap bring it back? | Stop the flow. |
 | Hydraulic lift (`hydrolift`) | Raise cargo on a moving platform. | Can a wider piston lift more? | Try steel instead of wood. |
 | Air compressor (`compressor`) | Choose Air hose and tap a green inlet to pump air. Add a power wire to control it. | Fill a tank and watch its pressure climb. | Wire a battery through the switch to stop the compressor. |
-| Air tank (`airtank`) | Store air for later. A bigger tank fills slowly and runs a machine for longer. | Close the valve while the tank fills. | Set Starting air to 100% in Advanced and run the motor. |
+| Air tank (`airtank`) | Store air for later. A bigger tank fills slowly and runs a machine for longer. | Close the valve while the tank fills. | Set Starting air to 100% in Properties and run the motor. |
 | Air valve (`airvalve`) | Tap during Play to open or close the air path. | Attach a hose from the compressor to the valve. | Close the valve and watch the plate come down. |
 | Air splitter (`airsplit`) | Attach two Air hoses to share one supply. | Run two motors from one compressor. | Close one branch and watch the other speed up. |
 | Air nozzle (`airnozzle`) | Use an Air hose to make a jet. Rotate it to aim at a light object. | Rest the marble just above the nozzle. | Aim the nozzle up at the blades. |
 | Air piston (`airpiston`) | Pin the base and supply air to move its plate. Rotate to push sideways. | Set a crate on the plate before you press Play. | Cut the air to let the plate slide back down. |
 | Air motor (`airmotor`) | Connect an Air hose to spin this axle. Leave the motor unpinned. | Add a drive belt to make electricity. | Fill the tank first and time the spin. |
-| Inflatable balloon (`inflatable`) | Pump air in. Tap to vent and tap again to fill. In Advanced, try venting near a flame or light beam. | Put a crate on top and watch it rise. | Compare two balloons on the same supply. |
-| Foam launcher (`airlauncher`) | Build pressure and fire a foam ball. Raise Trigger pressure in Advanced for higher shots. | Aim up at a bell to hear a hit. | Start with a full tank and count the shots. |
+| Inflatable balloon (`inflatable`) | Pump air in. Tap to vent and tap again to fill. In Properties, try venting near a flame or light beam. | Put a crate on top and watch it rise. | Compare two balloons on the same supply. |
+| Foam launcher (`airlauncher`) | Build pressure and fire a foam ball. Raise Trigger pressure in Properties for higher shots. | Aim up at a bell to hear a hit. | Start with a full tank and count the shots. |
 | Air whistle (`airwhistle`) | Supply air for a whistle. Place it near Milo to wake him, even when muted. | Tap the valve to play a short note. | Run a motor and whistle together. |
 | Pressure switch (`pressureswitch`) | Connect an Air hose and send a signal when pressure reaches the trigger. | Wire the switch to ring the bell as a tank fills. | Select Signal below trigger and wire to a battery-powered compressor. |
 | Parcel (`parcel`) | Drop a parcel into a bin with the same label. Change the label in Properties. | Carry the parcel to the edge of a belt. | Pass the label through the scanner to send a signal. |
@@ -166,7 +166,7 @@ We prioritised reactions that children can predict from the objects themselves a
 | Funnel (`funnel`) | Catch falling drops and connect a lower nozzle. | Can water climb back up? | Raise the outlet above the mouth. |
 | Elbow joint (`elbow`) | Route a tube into the top and out one side. | Where does it go when I turn it? | Rotate a free end. |
 | T-junction (`junction`) | Connect two outlets to share the drops. | Does the pump make twice as much water? | Count both streams at quarter speed. |
-| Water tap (`tap`) | Connect a pump to the tap, then the tap to a nozzle. Tap the red handle during Play. In line with the pipe means open. Try half flow in Advanced to drain a tank more slowly. | Why are drops still coming out? | Compare long and short hoses after closing the tap. |
+| Water tap (`tap`) | Connect a pump to the tap, then the tap to a nozzle. Tap the red handle during Play. In line with the pipe means open. Try half flow in Properties to drain a tank more slowly. | Why are drops still coming out? | Compare long and short hoses after closing the tap. |
 | Water nozzle (`nozzle`) | Aim the narrow end. | Can I turn the wheel backwards? | Move the jet across the axle. |
 | Water pump (`pump`) | Spray drops or use Auto-fill with a tube or hose straight to a tank. | Will the pump restart? | Open the tank drain and watch the gauge. |
 | Bucket (`bucket`) | Catch drops to add weight, or dip the rim in Water. Tilt to pour. | Can I catch drops while swinging? | Try a rope on a loose bucket. |
