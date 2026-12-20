@@ -1,4 +1,4 @@
-import { inlet, outlets } from "./water-links.ts";
+import { inlet, outlets, airInlet, airOutlets } from "./water-links.ts";
 import {
   manualControl,
   carriesPower,
@@ -26,6 +26,12 @@ export function partGuide(
   const draw = () => {
     const d = defs[current];
     const links = [
+      airInlet(current) ? "Air inlet" : "",
+      airOutlets(current) === 2
+        ? "Two air outlets"
+        : airOutlets(current)
+          ? "Air outlet"
+          : "",
       inlet(current) ? "Water inlet" : "",
       outlets(current)
         ? outlets(current) === 2
@@ -68,7 +74,7 @@ export function partGuide(
  <img src="${images[k]}" alt=""><span><strong>${defs[k].name}</strong><span id="idea-${k}">${text}</span></span>${icon("ChevronRight")}</button>`,
    )
    .join("")}
- <details><summary>How do I connect parts?</summary><p>In Creative Workshop, place both parts. Select the starting part and tap the cable button. Choose a connection, then tap a green target. For a wire, start at the part that sends power. For a drive belt, start at the turning wheel. For a Water tube or Flexible hose, start at a pump, funnel or fitting with a free outlet.</p></details>
+ <details><summary>How do I connect parts?</summary><p>In Creative Workshop, place both parts. Select the starting part and tap the cable button. Choose a connection, then tap a green target. For a wire, start at the part that sends power. For a drive belt, start at the turning wheel. For an Air hose, start at a compressor or a free air outlet and choose a green inlet. A splitter can feed two hoses. For a Water tube or Flexible hose, start at a pump, funnel or fitting with a free outlet.</p></details>
  ${choose ? '<button class="wide mint" data-place>' + icon("Plus") + "<span>Use " + d.name + "</span></button>" : ""}`;
     dialog.scrollTop = 0;
     if (dialog.open) dialog.querySelector("h2")!.focus({ preventScroll: true });

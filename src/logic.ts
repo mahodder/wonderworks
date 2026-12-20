@@ -19,6 +19,15 @@ export class Circuit {
   private previousInputs: boolean[] = [];
   high = new Set<number>();
   wiredBells = new Set<number>();
+  // Remember who actually rang a bell, even after a short signal ends.
+  bellInputs = new Map<number, Set<number>>();
+  deliveries = new Map<number, number>();
+  rangFrom(i: number, to?: number) {
+    if (to !== undefined) return this.bellInputs.get(to)?.has(i) ?? false;
+    for (const inputs of this.bellInputs.values())
+      if (inputs.has(i)) return true;
+    return false;
+  }
   elapsed: number[];
   constructor(parts: Part[]) {
     this.sources = parts.map(() => []);
@@ -114,7 +123,11 @@ export class Circuit {
         case "batch": {
           // A held bin pulse must not hide another bin's arrival.
           for (const j of new Set(ins))
-            if (prev[j] && !this.previousInputs[j]) this.count[i]++;
+            if (prev[j] && !this.previousInputs[j]) {
+              this.count[i]++;
+              if (parts[j].kind === "dispatch")
+                this.deliveries.set(i, 1 + (this.deliveries.get(i) ?? 0));
+            }
           return this.count[i] >= (p.batchSize ?? 3);
         }
         case "airvalve":
@@ -216,7 +229,10 @@ export class Circuit {
           return this.hits.has(i);
         case "bell":
           if (any && !prev[i]) {
-            if (!rings.has(i)) this.wiredBells.add(i);
+            if (!rings.has(i)) {
+              this.wiredBells.add(i);
+              this.bellInputs.set(i, new Set(ins.filter((j) => prev[j])));
+            }
             rings.add(i);
             sound("bell", 1, p.x);
           }

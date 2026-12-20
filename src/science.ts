@@ -15,7 +15,7 @@ export class Science {
   previous = new Map<M.Body, M.Vector>();
   constructor(ps: Part[]) {
     ps.forEach(({ kind }, i) => {
-      if (kind === "forcefield") this.fields.push(i);
+      if (kind === "forcefield" || kind === "gate") this.fields.push(i);
       if (kind === "planet") this.planets.push(i);
       if (kind === "wormhole") this.gates.push(i);
       if (kind === "whitehole") this.exits.push(i);
@@ -43,7 +43,8 @@ export class Science {
     }
     for (const i of this.fields) {
       const b = r.bodies[i];
-      b.isSensor = !r.circuit.active[i];
+      b.isSensor =
+        r.parts[i].kind === "gate" ? r.circuit.active[i] : !r.circuit.active[i];
       b.collisionFilter.mask = b.isSensor ? 0 : 0xffffffff;
     }
   }

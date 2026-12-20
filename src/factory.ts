@@ -15,6 +15,15 @@ export class Factory {
   private feeders = new Map<number, number>();
   private stations: Station[] = [];
   stamped = 0;
+  // Track individual boxes across a press, a scanner and final delivery.
+  private printed = new WeakSet<M.Body>();
+  private scans = new WeakMap<M.Body, Map<number, number>>();
+  private routed = new WeakSet<M.Body>();
+  late = new Set<number>();
+  labels = [0, 0];
+  printedDiamonds = 0;
+  scannedDeliveries = 0;
+  manualRouting = false;
   rejected = new Set<number>();
   jams = new Set<number>();
   constructor(ps: Part[]) {
@@ -112,13 +121,20 @@ export class Factory {
         next.add(body);
         const matches = (p.route ?? 0) === (q.route ?? 0);
         if (p.kind === "reader") {
-          if (matches) s.until = r.ticks + 20;
+          if (matches) {
+            s.until = r.ticks + 20;
+            let times = this.scans.get(body);
+            if (!times) this.scans.set(body, (times = new Map()));
+            times.set(i, r.ticks);
+          }
           return;
         }
         if (p.kind === "stamper") {
           if (c.active[i] && (q.route ?? 0) !== (p.route ?? 0)) {
             q.route = p.route ?? 0;
             this.stamped++;
+            if (q.route === 1) this.printed.add(body);
+            else this.printed.delete(body);
           }
           return;
         }
@@ -128,6 +144,9 @@ export class Factory {
             return;
           }
           this.rejected.delete(i);
+          this.labels[q.route ?? 0]++;
+          if (this.printed.has(body)) this.printedDiamonds++;
+          if (this.routed.has(body)) this.scannedDeliveries++;
           if (index === undefined) {
             this.remove(r, body);
           } else r.gone.add(index);
@@ -136,6 +155,21 @@ export class Factory {
           return;
         }
         if (!s.inside.has(body)) {
+          if (c.toggles.has(i)) this.manualRouting = true;
+          const scans = this.scans.get(body);
+          if (scans)
+            for (const reader of c.sources[i]) {
+              const at = scans.get(reader);
+              if (at === undefined) continue;
+              // The diverter samples the previous tick, including the 20-tick tail.
+              if (
+                r.ticks - at < 21 &&
+                c.active[i] !== (c.toggles.has(i) !== !!p.reverse)
+              ) {
+                this.routed.add(body);
+                this.late.delete(reader);
+              } else if (r.ticks - at >= 21) this.late.add(reader);
+            }
           const velocity = V.rotate(
             { x: c.active[i] ? 5 : -5, y: p.flip ? -2 : 2 },
             b.angle,

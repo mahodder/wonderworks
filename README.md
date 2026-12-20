@@ -303,7 +303,7 @@ Open **Example Machines → Balloon breakout** and press Play. One timer cuts th
 
 In Creative Workshop, open the magnifier and choose **Action**. Connect a balloon by rope to a fixed part below it. Move the scissors until the ring turns green, then tap them during Play or wire Battery → Toggle → Scissors. Flip a cage to release a load through its floor.
 
-Tap the boxing glove, toy cannon or popgun during Play, or send them wire pulses. The glove retracts automatically. The cannon and popgun make temporary bouncing toys. Search for “revolver” to find the popgun. Dynamite has a countdown in Properties. Remote TNT waits for a wire signal from a plunger or another source. Both produce a confetti burst.
+Tap the boxing glove, toy cannon or popgun during Play, or send them wire pulses. The glove retracts automatically. The cannon and popgun make temporary bouncing toys. Search for “revolver” to find the popgun. Dynamite has a countdown in Properties. Remote TNT pops at Play unless you wire it. Connect a plunger to make it wait for a signal. A nearby burst can also set it off. Both produce a confetti burst.
 
 Try firing a foam ball over a wall. Place an upward air jet a little below the ball’s path, between the cannon and the wall. If the ball falls short, slide the jet closer to the cannon and clear any blocks above the nozzle. Swap in a popgun to see how much farther the cork bends.
 
@@ -341,3 +341,9 @@ Start with **Example Machines → Millpond music**. Water falling on one side of
 ## Board details
 
 Turn on Snap to see mint diamonds where parts line up. Drag the rotation handle to reveal angle marks. In Play, try a pump above Water or drop a ball beside a raft to see ripples, spray and wakes. Choose a different workshop in Settings to change the background and its ambient motion. The system reduced-motion preference keeps the alignment guides and hides decorative effects.
+
+## How a puzzle counts a success
+
+Older and newer puzzles follow the same rules. For **Fill the bucket** and **Through the grate**, keep the stream aimed at the centre until the water reaches the rim. For **Wake every cat**, ring a bell nearby or give each cat a gentle bump. To pop balloons or break glass, make an actual pop or crack. A black hole simply removes the toy.
+
+For **Run the factory**, put a Blue diamond scanner just above the arrow and wire it to the diverter. Let the scanner do the work. If the light goes out too soon, slide it closer. Use Chimes for a sound each time. For **Pressure alarm**, connect the air supply and wait for the pressure to rise. In **Sky high**, place one loose block on another and keep the tower still for three seconds. The height starts at the bottom of the stack.

@@ -9,11 +9,9 @@ export function previewLight(parts: Part[], width: number, height: number) {
   if (key !== signature) {
     const r = new Run(parts, 1, undefined, { width, height });
     for (let i = 0; i < 3; i++) {
-      const prev = r.circuit.active;
-      r.circuit.tick(r.parts, r.gone, r.rings, r.sound);
-      r.power.tick(r, prev);
+      r.ticks++;
+      r.sampleControls();
     }
-    r.science.prepare(r);
     r.actions.light(r);
     preview = r;
     signature = key;

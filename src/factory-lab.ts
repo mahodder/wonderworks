@@ -31,7 +31,8 @@ const order = (r: Run, n: number) =>
       (p.batchSize ?? 3) === n &&
       r.circuit.count[i] === n &&
       r.circuit.active[i] &&
-      p.links?.some((l) => l.type === "wire" && r.circuit.wiredBells.has(l.to)),
+      r.circuit.deliveries.get(i) === n &&
+      r.circuit.rangFrom(i),
   );
 const line = () => [
   feed(500, 2, 6),
@@ -82,11 +83,11 @@ export const factoryPuzzles: Puzzle[] = [
   },
   {
     title: "Diamond delivery",
-    goal: "Catch the blue diamond parcel in a matching bin.",
+    goal: "Catch the blue diamond in a Blue diamond bin.",
     hint: "Place a bin below the box. In Properties set Parcel label to Blue diamond.",
     setup: [box(500, 1)],
     stock: { dispatch: 1 },
-    win: (r) => delivered(r, 1),
+    win: (r) => delivered(r, 1) && r.parts[1].route === 1,
     par: 1,
     bonus: 4,
   },
@@ -112,7 +113,7 @@ export const factoryPuzzles: Puzzle[] = [
   },
   {
     title: "Two addresses",
-    goal: "Deliver both parcels to matching bins.",
+    goal: "Deliver one parcel to a red circle bin and one to a blue diamond bin.",
     hint: "Put a red circle bin on the left and a blue diamond bin on the right.",
     setup: twins().slice(0, 2),
     stock: { dispatch: 2 },
@@ -168,7 +169,8 @@ export const factoryPuzzles: Puzzle[] = [
     stock: { reader: 1 },
     win: (r) =>
       sorted(r, 3) &&
-      r.circuit.sources[1].some((i) => r.parts[i].kind === "reader"),
+      !r.factory.manualRouting &&
+      r.factory.scannedDeliveries >= 3,
     par: 1,
     bonus: 9,
   },
@@ -178,7 +180,7 @@ export const factoryDiscoveries: Discovery[] = [
     id: "address",
     kind: "dispatch",
     title: "A matching pair",
-    goal: "Deliver the diamond parcel.",
+    goal: "Deliver the diamond to a Blue diamond bin.",
     hint: "Choose Blue diamond in the bin’s Properties.",
     why: "A bin checks the label shape. A mismatch falls through.",
     start: () => [box(500, 1), bin()],
@@ -193,13 +195,7 @@ export const factoryDiscoveries: Discovery[] = [
     why: "The label passing through the window sends a short signal.",
     start: () => [box(), scan(), bell(), bin()],
     solved: (r) =>
-      r.parts.some(
-        (p) =>
-          p.kind === "reader" &&
-          p.links?.some(
-            (l) => l.type === "wire" && r.circuit.wiredBells.has(l.to),
-          ),
-      ),
+      r.parts.some((p, i) => p.kind === "reader" && r.circuit.rangFrom(i)),
   },
   {
     id: "turnbox",
@@ -221,7 +217,7 @@ export const factoryDiscoveries: Discovery[] = [
     hint: "Change the label of the right parcel to Blue diamond.",
     why: "The two symbols tell the bins which boxes belong together.",
     start: () => [box(306), box(694), bin(306), bin(694, 1)],
-    solved: (r) => sorted(r),
+    solved: (r) => r.factory.labels.every((n) => n >= 1),
   },
   {
     id: "relabel",
@@ -231,9 +227,7 @@ export const factoryDiscoveries: Discovery[] = [
     hint: "Set the press to Blue diamond in Properties.",
     why: "The press writes a new label. The bin checks the latest label.",
     start: () => [feed(), p("stamper", 500, 277), bin(500, 1)],
-    solved: (r) =>
-      r.factory.stamped >= 3 &&
-      r.parts.some((p, i) => p.route === 1 && delivered(r, i, 3)),
+    solved: (r) => r.factory.printedDiamonds >= 3,
   },
   {
     id: "sortsix",
@@ -243,7 +237,7 @@ export const factoryDiscoveries: Discovery[] = [
     hint: "Choose Alternate on the feeder. Watch the scanner change the arrow.",
     why: "The scanner turns the arrow for a diamond. Between signals the arrow points left again.",
     start: () => [{ ...feed(500, 0, 6), delay: 0.55 }, ...line().slice(1)],
-    solved: (r) => sorted(r, 3),
+    solved: (r) => r.factory.labels.every((n) => n >= 3),
   },
   {
     id: "ordernow",

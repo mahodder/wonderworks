@@ -97,3 +97,7 @@ See the [part-by-part audit](interaction-audit.md) for discovery questions and f
 Drop a parcel on a pressure plate. Wire the plate and a battery to a bulb. Swap the parcel for a feeder. Both should light the bulb. Now try a loose plank, first flat and then upright. For two simultaneous deliveries, connect both bins to a single Batch counter and set Order size to 2.
 
 Connect an Air motor to a Generator with a belt. Add a bulb and feed the motor from a compressor. Wire a battery to the compressor and return the generator output to the battery. Watch the charge fall. Try a second motor on the belt and set its stop mode to Coast.
+
+**Goals and guides.** Fill the bucket and Through the grate now require a full bucket. A splash still satisfies a task that specifically asks you to catch a splash. A bell can wake Milo. Puzzles that ask you to deliver a particular toy still require a physical meeting. Popping a balloon or breaking glass requires that event, even in an older shared design. Swallowing a part in a black hole does not count.
+
+Try Battery → Button → Rechargeable battery. Hold and release the button to charge in bursts. Wire Battery → Resistor → Voltmeter → Light bulb. Compare the reading with and without the bulb. For a sound on every matching parcel use Chimes and leave a gap between boxes. A Bell remembers the first signal.

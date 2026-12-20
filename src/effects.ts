@@ -60,11 +60,6 @@ export class Fields {
         factor = (p.strength ?? 1) * (p.reverse ? -1 : 1),
         s = Math.sin(b.angle),
         c = Math.cos(b.angle);
-      if (k === "gate") {
-        b.isSensor = on[i];
-        b.collisionFilter.mask = on[i] ? 0 : 0xffffffff;
-        return;
-      }
       if (k === "lift" || k === "piston") {
         const origin = this.origins[i],
           lift = k === "lift";

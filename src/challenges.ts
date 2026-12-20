@@ -1,3 +1,4 @@
+import { Tower } from "./tower.ts";
 import type { Run } from "./physics.ts";
 import { part as p, type Part } from "./registry.ts";
 export const challenges: {
@@ -8,7 +9,7 @@ export const challenges: {
 }[] = [
   {
     title: "Sky high",
-    goal: "Stack movable blocks. Hold still for three seconds.",
+    goal: "Stack two or more loose blocks on top of each other. Hold still for three seconds.",
     unit: " units",
     setup: [],
   },
@@ -50,6 +51,7 @@ export const challenges: {
   },
 ];
 export class Score {
+  private tower = new Tower();
   best = 0;
   streak = 0;
   angles = new Map<number, number>();
@@ -62,20 +64,13 @@ export class Score {
         const stack = ps.flatMap((p, i) =>
           ["stone", "brick", "crate", "domino", "plank", "beam"].includes(
             p.kind,
-          ) && !p.fixed
+          ) && !p.fixed && !r.gone.has(i)
             ? [i]
             : [],
         );
-        if (
-          stack.length >= 2 &&
-          stack.every(
-            (i) => b[i].speed < 0.15 && Math.abs(b[i].angularVelocity) < 0.01,
-          )
-        )
-          this.streak++;
-        else this.streak = 0;
-        if (this.streak >= 360)
-          n = Math.max(...stack.map((i) => 600 - b[i].bounds.min.y));
+        const result = this.tower.measure(r, stack);
+        this.streak = result.streak;
+        n = result.score;
         break;
       }
       case 1:

@@ -330,6 +330,17 @@ export class Run {
     const hit = this.notes.get(i);
     return hit && this.ticks - hit.at < 24 ? hit.note : -1;
   }
+  // Preview uses the same inputs and barrier positions on its own frozen world.
+  sampleControls() {
+    const prev = this.circuit.active;
+    this.actions.sample(this);
+    this.circuit.tick(this.parts, this.gone, this.rings, this.sound, this);
+    this.waterControls.sample(this);
+    this.power.tick(this, prev);
+    this.air.step(this);
+    this.science.prepare(this);
+    return prev;
+  }
   step() {
     this.ticks++;
     this.sampleContacts();
@@ -345,15 +356,9 @@ export class Run {
       )
         this.circuit.spin.add(i);
     });
-    const prev = this.circuit.active;
-    this.actions.sample(this);
-    this.circuit.tick(parts, this.gone, this.rings, this.sound, this);
-    this.waterControls.sample(this);
-    this.power.tick(this, prev);
-    this.air.step(this);
+    const prev = this.sampleControls();
     this.factory.step(this);
     this.waterControls.record(this, prev);
-    this.science.prepare(this);
     this.actions.step(this);
     this.plumbing.step(this);
     this.hydraulics.step(this);

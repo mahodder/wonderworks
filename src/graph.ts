@@ -48,6 +48,16 @@ export function possible(p: Part, q: Part, type: LinkType) {
     return drives.includes(p.kind) && (!q.fixed || q.kind === "winch");
   return !p.fixed || !q.fixed;
 }
+// Keep legacy designs playable. Warn before editing an unsupported link.
+// Fluid port counts and directions have already been checked during decode.
+export function unsupportedLink(ps: Part[]) {
+  for (const from of ps)
+    for (const l of from.links ?? []) {
+      const to = ps[l.to];
+      if (!fluidLink(l.type) && !possible(from, to, l.type))
+        return { from, to };
+    }
+}
 export function targets(ps: Part[], p: Part, type: LinkType) {
   const used = fluidLink(type) ? occupied(ps, p) : undefined;
   return (q: Part) => p !== q && !used?.has(q) && possible(p, q, type);

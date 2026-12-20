@@ -168,10 +168,11 @@ export class Machines {
         p.kind === "fish" &&
         (pools.some((q) => inWater(q, p.x, p.y)) ||
           ps.some(
-            (q) =>
+            (q, j) =>
               q.kind === "pool" &&
-              Math.abs(p.x - q.x) < q.w / 2 &&
-              Math.abs(p.y - q.y) < q.h / 2,
+              on[j] &&
+              !gone.has(j) &&
+              inWater(q, p.x, p.y),
           ))
       ) {
         speed = 3 * Math.cos(tick * 0.023);

@@ -43,7 +43,8 @@ export function airArt(
     dot(0, 0, 31, enamel(-31, 62), 2);
     stroke("M-21 -7 Q-18 -19 -7 -21", "#fff8", 5);
     shape("M0 25L-7 33H7Z", gold, 1.5);
-    if (!on && value) stroke("M-6 -4L0 4L6 -4", cream, 3);
+    if (value) readout(0);
+    if (!on && value) stroke("M-6 14L0 21L6 14", cream, 3);
     return;
   }
   if (k === "airnozzle" || k === "airlauncher") {

@@ -23,6 +23,7 @@ export type Pose = {
 export class Living {
   poses = new Map<number, Pose>();
   music: number[] = [];
+  awakened = new Set<number>();
   pools: number[] = [];
   constructor(ps: Part[]) {
     ps.forEach((p, i) => {
@@ -65,6 +66,7 @@ export class Living {
       )
         a.listenUntil = r.ticks + 180;
       if ((a.listenUntil ?? 0) > r.ticks) r.circuit.active[i] = true;
+      if (r.circuit.active[i]) this.awakened.add(i);
       if (b.isStatic || r.ticks - (a.lastBat ?? -1000) < 90) continue;
       for (const { other } of r.contacts.get(b) ?? []) {
         const j = other.plugin.index;
@@ -139,8 +141,8 @@ export class Living {
             const q = r.parts[j];
             return (
               !r.gone.has(j) &&
-              Math.abs(p.x - q.x) < q.w / 2 &&
-              Math.abs(p.y - q.y) < (q.h + p.h) / 2
+              r.circuit.active[j] &&
+              (inWater(q, p.x, p.y) || inWater(q, p.x, p.y + p.h / 2))
             );
           });
         if (

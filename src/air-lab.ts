@@ -9,11 +9,28 @@ const hose = (q: Part, ...ends: number[]): Part => ({
 const source = (to = 1) => hose(p("compressor", 118, 282), to);
 const valve = (to: number) => hose(p("airvalve", 334, 282), to);
 const lift = () => [p("airpiston", 643, 452), p("crate", 643, 380)];
-const up = (r: Run, i: number) =>
-  (r.hydraulics.cylinders.get(i)?.travel ?? 0) > 120 &&
-  r.parts[i + 1]?.kind === "crate" &&
-  r.parts[i + 1].y < 270 &&
-  !r.gone.has(i + 1);
+const up = (r: Run, i: number, original?: Part[]) => {
+  const cylinder = r.hydraulics.cylinders.get(i);
+  return (
+    !!cylinder &&
+    cylinder.travel > 120 &&
+    !!r.contacts.get(cylinder.cap)?.some(({ other }) => {
+      const j = other.plugin.index,
+        crate = r.parts[j];
+      return (
+        crate?.kind === "crate" &&
+        !crate.fixed &&
+        !r.gone.has(j) &&
+        (original ? original[j].y - crate.y > 110 : crate.y < 270)
+      );
+    })
+  );
+};
+const alarm = (r: Run, to?: number) =>
+  r.parts.some(
+    (p, i) =>
+      p.kind === "pressureswitch" && !p.reverse && r.circuit.rangFrom(i, to),
+  );
 const spin = (r: Run, i: number) =>
   r.parts[i]?.kind === "airmotor" &&
   Math.abs(r.bodies[i].angularVelocity) > 0.03 &&
@@ -160,11 +177,11 @@ export const airPuzzles: Puzzle[] = [
   },
   {
     title: "Pressure alarm",
-    goal: "Ring the bell with a pressure signal.",
+    goal: "Ring the bell as pressure rises to the trigger.",
     hint: "Hose a compressor to a pressure switch and wire the switch to the bell.",
     setup: [p("bell", 821, 272)],
     stock: { pressureswitch: 1, compressor: 1 },
-    win: (r) => r.circuit.wiredBells.has(0),
+    win: (r) => alarm(r, 0),
     par: 2,
     bonus: 4,
   },
@@ -188,7 +205,8 @@ export const airDiscoveries: Discovery[] = [
     hint: "Connect the compressor to the piston with an Air hose.",
     why: "Pressure pushes on the plate. The crate rises when the push beats its weight.",
     start: () => [p("compressor", 118, 282), ...lift()],
-    solved: (r) => r.parts.some((p, i) => p.kind === "airpiston" && up(r, i)),
+    solved: (r, ps) =>
+      r.parts.some((p, i) => p.kind === "airpiston" && up(r, i, ps)),
   },
   {
     id: "reserve",
@@ -239,14 +257,20 @@ export const airDiscoveries: Discovery[] = [
         (q, i) =>
           q.kind === "airvalve" &&
           r.circuit.active[i] &&
-          q.links?.some((l) => l.type === "air" && spin(r, l.to)),
-      ) &&
-      r.parts.some(
-        (q, i) =>
-          q.kind === "generator" &&
           q.links?.some(
             (l) =>
-              r.parts[l.to].kind === "lamp" && r.power.carriesCurrent(i, l.to),
+              l.type === "air" &&
+              spin(r, l.to) &&
+              [...(r.motors.drives.get(l.to)?.keys() ?? [])].some(
+                (j) =>
+                  r.parts[j].kind === "generator" &&
+                  r.parts[j].links?.some(
+                    (w) =>
+                      w.type === "wire" &&
+                      r.parts[w.to].kind === "lamp" &&
+                      r.power.carriesCurrent(j, w.to),
+                  ),
+              ),
           ),
       ),
   },
@@ -255,16 +279,10 @@ export const airDiscoveries: Discovery[] = [
     kind: "inflatable",
     title: "Breathe out",
     goal: "Let the balloon grow past 40%, then vent it.",
-    hint: "Press Play. Once the balloon grows, tap its centre.",
+    hint: "Press Play. Wait for 41% or more, then tap the balloon.",
     why: "Air inside stretches the skin. Opening the vent lets air escape and the skin contracts.",
     start: () => [source(), p("inflatable", 641, 322)],
-    solved: (r) =>
-      r.parts.some(
-        (p, i) =>
-          p.kind === "inflatable" &&
-          r.circuit.toggles.has(i) &&
-          r.air.pressure(i) > 0.4,
-      ),
+    solved: (r) => r.air.ventedAboveTarget.size > 0,
   },
   {
     id: "quickshot",
@@ -304,15 +322,6 @@ export const airDiscoveries: Discovery[] = [
       delete ps[2].links;
       return ps;
     },
-    solved: (r) =>
-      r.parts.some(
-        (p, i) =>
-          p.kind === "pressureswitch" &&
-          r.circuit.active[i] &&
-          r.air.pressure(i) > 0.05 &&
-          p.links?.some(
-            (l) => l.type === "wire" && r.circuit.wiredBells.has(l.to),
-          ),
-      ),
+    solved: (r) => alarm(r),
   },
 ];

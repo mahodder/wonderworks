@@ -203,7 +203,7 @@ export const tips: Record<string, string> = {
     "Drop a ball or crate on the handle to press it. A resting load keeps the signal on. You can also tap it or wire a signal into it.",
   dynamite:
     "Starts a countdown on Play or when powered. Land a water drop on top to stop the confetti until Reset.",
-  tnt: "Wire a plunger here for a burst of confetti. A nearby burst can set it off too. Try a wall between them.",
+  tnt: "It pops at Play without a wire. Wire a plunger to make it wait. A nearby burst can set it off too.",
   rocket:
     "Flies nose first on Play. Wire a battery through a toggle to wait for launch.",
   candle:
@@ -274,12 +274,12 @@ export const tips: Record<string, string> = {
   airwhistle: "Supply air for a whistle. Watch for sound waves even when muted.",
   pressureswitch: "Connect an Air hose and send a signal when pressure reaches the trigger.",
   parcel: "Drop a parcel into a bin with the same label. Change the label in Properties.",
-  reader: "Place the glowing window across the parcel path. Only a matching label sends a signal.",
+  reader: "Put the window just above the arrow. A matching box turns the scanner green briefly. Move it closer if the signal ends too soon.",
   diverter: "Drop a parcel through the arrow. Tap during Play to swap directions or wire a scanner.",
   dispatch: "Match the parcel label to the bin. Each delivery sends one short signal.",
   feeder: "Drop three parcels automatically. Change the number or alternate labels in Properties.",
   stamper: "Pass a parcel through the press to change its label. A wire makes the press wait for a signal.",
-  batch: "Wire a bin to this counter. It sends a steady signal once enough deliveries arrive.",
+  batch: "Wire one or more bins here. Two bins can deliver at once. At the target the signal stays on.",
   watermotor:
     "Run a hose to the top and add a drive belt to a generator. Leave the axle unpinned. Catch the drops underneath.",
   gauge:

@@ -220,3 +220,11 @@ Run owns Air. The power pass feeds compressors. Air transfers between nodes befo
 Run owns Factory. The world supplies sensor bodies for reader, diverter, stamper and dispatch. Ordinary parcel parts participate in the editable graph. Feeders generate temporary bodies with run-only labels. Factory visits each station before physics, working in local coordinates. Circuit samples signals on the next tick. The existing wire graph and subset rules apply. Custom goal dispatch checks a positive delivery count at every original bin. factory-lab.ts appends puzzles 101–110 and examples 59–66.
 
 V1 and WW1 keep the existing profile, keys and limits. Optional route selects red circle (0) or blue diamond (1). Value 2 means alternate on a feeder or either on a bin. Optional batchSize is 1–20, default 3. Feeder delay defaults to one second. Reverse selects Start right or Stop on signal. No existing design needs migration. Reset clears generated parcels, counters and pulses. Replay includes diverter taps. Paused copies keep editable parts and exclude temporary bodies.
+
+## Interaction goals
+
+All built-in, saved and imported puzzles use the current goal checks. No compatibility flag or data conversion is needed. The original wonderworks.v1 storage, WW1 version, part keys, stocks, stars and earned Discovery IDs stay intact. An existing solution may need more water, a real impact or a different signal route. Import previews warn about unsupported non-fluid connection directions without deleting them.
+
+A Run records the input sources that first rang each bell, independent bin signals counted by a Batch counter, parcels scanned on their own route and deliveries of boxes actually changed by a press. The Air lift uses contact with the plate and displacement from a crate’s own start. Venting compares the balloon’s pressure just before the tap. Preview and Play sample controls, levels, pressure, doors and fields on separate runs. The preview does not move the construction.
+
+Sky high measures the span of stacked, movable blocks. A lower block must support the next one for three seconds. A shelf provides support without adding height. Independent stacks have independent hold times.

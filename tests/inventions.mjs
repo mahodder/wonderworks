@@ -1,5 +1,5 @@
 import { tablet, largeTablet } from "./viewports.mjs";
-import { decode } from "../src/share.ts";
+import { decode, encode } from "../src/share.ts";
 import { Run } from "../src/physics.ts";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
@@ -74,7 +74,9 @@ try {
   const obj = JSON.parse(Buffer.from(code.slice(4), "base64").toString());
   assert.equal(obj.title, title);
   assert.deepEqual(obj.cover, { ink: "Twilight", whole: true });
-  assert.equal(obj.parts.length, 4);
+  assert.equal(obj.parts.length, 5);
+  assert.equal(obj.parts[4].kind, "battery");
+  assert.equal(obj.parts[4].links[0].to, 0);
   assert.equal(obj.parts[0].links[0].to, 1);
   assert.equal((await profile()).saves.length, 0);
   await shot("share");
@@ -102,6 +104,11 @@ try {
   await page.fill("#pasteCode", code);
   await shot("tablet-import");
   assert.deepEqual(await profile(), before);
+  const older = structuredClone(obj);
+  older.parts[0].kind = "feeder";
+  await page.fill("#pasteCode", encode(older));
+  assert.match(await page.innerText("#incoming"), /cannot be rebuilt/);
+  assert.equal(await page.locator("[data-act=receive]").count(), 1);
   await page.fill("#pasteCode", "WW1-nope");
   assert.equal(await page.locator("[data-act=receive]").count(), 0);
   await page.locator("#incoming [role=alert]").waitFor();
@@ -142,7 +149,8 @@ try {
   await click("close");
   await click("kits");
   await click("insert:0");
-  assert.equal((await profile()).draft.parts[4].links[0].to, 5);
+  const added = (await profile()).draft.parts;
+  assert.equal(added[obj.parts.length].links[0].to, obj.parts.length + 1);
   await click("undo");
   assert.deepEqual((await profile()).draft, before.draft);
   await click("home");

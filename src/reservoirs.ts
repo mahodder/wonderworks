@@ -76,6 +76,8 @@ export class Reservoirs {
       };
       this.stores.set(i, s);
       this.load(r, i, s);
+      if (reservoir(p.kind) && s.amount)
+        this.pools.push(filledPool(p, s.amount / s.size));
     });
   }
 

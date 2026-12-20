@@ -1,6 +1,8 @@
 import { toy } from "./art.ts";
 import { cables } from "./advanced-art.ts";
 import { btn as b, icon, esc } from "./icons.ts";
+import { defs } from "./registry.ts";
+import { unsupportedLink } from "./graph.ts";
 import { objectives } from "./custom.ts";
 import {
   coverView,
@@ -162,8 +164,17 @@ export function bindImport(
     }
     try {
       const d = decode(raw);
+      const bad = unsupportedLink(d.parts);
+      const warning = bad
+        ? '<p role="status">This ' +
+          esc(defs[bad.from.kind].name) +
+          " → " +
+          esc(defs[bad.to.kind].name) +
+          " connection cannot be rebuilt with these settings. Keep the original before changing it.</p>"
+        : "";
       result.innerHTML =
         card(d) +
+        warning +
         b(
           "receive",
           d.puzzle ? "Puzzle" : "Play",

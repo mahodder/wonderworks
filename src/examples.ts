@@ -72,7 +72,7 @@ export const interactions: Record<string, [Example, Example]> = {
     ["steel", "Place a loose steel ball a little below the powered coil."],
   ],
   cell: [
-    ["timer", "Connect a timer to charge the cell in regular bursts."],
+    ["button", "Wire Battery → Button → Rechargeable battery. Hold to charge, then release."],
     ["lamp", "Wire a lamp to see how long the cell lasts between bursts."],
   ],
   capacitor: [
@@ -82,7 +82,7 @@ export const interactions: Record<string, [Example, Example]> = {
   resistor: [
     [
       "battery",
-      "Put this between a battery and a meter to turn 10 V into 5 V.",
+      "Wire Battery → Resistor → Voltmeter → Light bulb. Remove the bulb and compare 5 V with 10 V.",
     ],
     ["fuse", "Lower the current before it reaches a sensitive fuse."],
   ],
@@ -538,7 +538,7 @@ export const interactions: Record<string, [Example, Example]> = {
   airwhistle: [["airvalve", "Tap the valve to play a short note."], ["airsplit", "Run a motor and whistle together."]],
   pressureswitch: [["bell", "Wire the switch to ring the bell as a tank fills."], ["compressor", "Select Signal below trigger and wire to a battery-powered compressor."]],
   parcel: [["belt", "Carry the parcel to the edge of a belt."], ["reader", "Pass the label through the scanner to send a signal."]],
-  reader: [["diverter", "Wire the scanner to turn the arrow for matching parcels."], ["bell", "Wire a bell to hear each matching box pass."]],
+  reader: [["diverter", "Wire the scanner to turn the arrow for matching parcels."], ["chimes", "Wire the scanner to Chimes. Space the boxes out to hear each match."]],
   diverter: [["reader", "Place the scanner just above the arrow and connect a Signal wire."], ["dispatch", "Set a bin below and to the side of the arrow."]],
   dispatch: [["batch", "Wire the bin to count each arrival."], ["feeder", "Start with a feeder straight above the bin."]],
   feeder: [["dispatch", "Match the labels and keep the drop clear."], ["batch", "Wire the counter back and choose Stop on signal under Advanced."]],

@@ -22,6 +22,7 @@ export class Air {
   >();
   missing = new Set<number>();
   flow = new Set<Link>();
+  ventedAboveTarget = new Set<number>();
   shots = new Map<number, number>();
   private sounding = new Set<number>();
   private high = new Set<number>();
@@ -102,6 +103,7 @@ export class Air {
         c.active[i] = this.high.has(i) !== !!p.reverse;
       } else if (k === "inflatable") {
         c.active[i] = !c.toggles.has(i);
+        if (!c.active[i] && before > 0.4) this.ventedAboveTarget.add(i);
         if (!c.active[i]) n.amount = Math.max(0, n.amount - 1.6);
         const scale = (1 + 1.1 * this.pressure(i)) / (1 + 1.1 * before);
         if (Math.abs(scale - 1) > 1e-9) M.Body.scale(b, scale, scale);

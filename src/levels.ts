@@ -56,7 +56,7 @@ const initial: Puzzle[] = [
     stock: { ice: 2, magnet: 1, plank: 2 },
     par: 1,
     bonus: 1.6,
-    win: (r) => r.gone.has(1) && r.gone.has(2),
+    win: (r) => r.bursts.has(1) && r.bursts.has(2),
   },
   {
     title: "Duet",
@@ -147,13 +147,13 @@ initial.push(
 initial.push(
   {
     title: "Fill the bucket",
-    hint: "Point the pump outlet into the bucket.",
-    goal: "Place a water pump to land a drop inside the bucket.",
+    hint: "Aim the pump into the middle. Keep it running until water reaches the rim.",
+    goal: "Use a pump to fill the bucket to the top.",
     setup: [{ ...p("bucket", 750, 523), fixed: true }],
     stock: { pump: 1, pipe: 2, plank: 2 },
     par: 1,
-    bonus: 1.6,
-    win: (r) => r.machines.buckets.has(0),
+    bonus: 2.5,
+    win: (r) => r.reservoirs.level(0)===1,
   },
   {
     title: "Short cut",

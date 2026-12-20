@@ -87,3 +87,9 @@ Run node tests/air.mjs. Open Last breath and tap the valve twice. Check that the
 ## Factory Works
 
 Run node tests/factory.mjs. Check Six parcel sorter delivers three matching parcels to each bin. Tap the arrow to swap paths. Test a blocked feeder and a bin with the wrong label. Try Stop at three with a faster drop interval. Check the bell, the count and any boxes still in flight. Reset and confirm all counters clear. Reopen a custom delivery puzzle, deliver to every original bin and check the stock limits.
+
+## Interaction improvements
+
+Run tests/interaction-improvements.ts through npm test. Compare two bins feeding one counter with one bin receiving two boxes. Try the same parcel on a plate by hand and from a feeder. Turn a loose plank upright. Test return wires on one and two generators, then add a coasting motor to a separate powered drive. Compare a stored air supply with a live compressor.
+
+Test Fill the bucket and Through the grate to the rim. Import a v1 bucket puzzle. Stop one drop short, then finish. Repeat with a submerged candle and a rotated pool. Try a separate battery on the bell in A silent scanner, a disconnected low-pressure signal in Pressure alarm and manual steering in Run the factory. Check valid solutions, reset and seek. Verify unsupported wires show a warning before import. Compare two elevated platforms with a connected tower in Sky high.

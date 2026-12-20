@@ -218,10 +218,10 @@ puzzle(
 puzzle(
   "Through the grate",
   "Fill the bucket below the mesh.",
-  "Water drops fall through mesh.",
+  "Aim a pump through the mesh. Keep it running until water reaches the rim.",
   [{ ...p("bucket", 500, 515), fixed: true }, p("mesh", 500, 320)],
   { pump: 1, pipe: 1 },
-  (r) => r.machines.buckets.has(0),
+  (r) => r.reservoirs.level(0)===1,
 );
 puzzle(
   "Wind farm",
