@@ -269,10 +269,14 @@ During Play or Pause, choose **More → Trace connections** and tap a part or li
 
 Try **Discovery Book → Distant chime**. Tap the bell, tap **Select multiple** (layers), then tap the toggle. Choose **Connect pair → Wire**. The arrow shows which way the signal goes. Press Play and tap the toggle. Can you make the falling crate ring the bell instead?
 
-Select three different sizes of part and open **Arrange or repeat** (grid). Try **Line up bottoms**, then **Apply**. Open the grid again and try **Equal gaps across**. Compare it with spacing the centres evenly. The mint outlines show the parts that will move. **Turn & size** turns the set as one piece. **Repeat** copies the connections inside each set. Close the preview to cancel, or use Undo once after applying a change.
+Choose **Select multiple** (layers). Tap parts to add or remove them, or drag a box around their centres to add several. Drag any selected part to move the set. **Done** clears the selection. **Group** keeps the parts together for later. On a group, choose **Edit one part** to move a single piece, **Move together** to return to the group, or **Ungroup** to separate them.
+
+Try three different sizes of part. Open **Arrange**, choose **Bottom**, then choose **Equal gaps** under **Then space**. Tap **Apply** once. Compare the clear space with **Equal centre steps**. The first part sets the centre line. Groups keep their shape unless you check **Line up individual parts**. **Turn & size** turns the set as one piece.
+
+Choose **Repeat** on a board part or inside Arrange. Drag across the preview to aim the second set and change the spacing. The numbers include the original. Check the orange outlines before placing copies. Overlaps are allowed. Links inside the set travel with it. Links to other parts stay with the original. Close the preview to cancel or use Undo once after applying a change.
 
 - Press / or tap the magnifying glass for the illustrated parts library. Choose an illustrated category or type a name. Try hovering over the motor or using Tab to focus it for a silent preview. Tap **Info** to see what a part does. Star a part to put it first in the All tray for your player.
-- Choose a part, tap Repeat and place a row of dominoes. R rotates the preview. Use Done or Escape to stop placing. The tray also supports one-off dragging.
+- Choose a tray part, tap Repeat and place a row of dominoes. R rotates the preview. Use Done or Escape to stop placing. The tray also supports one-off dragging.
 - With Snap enabled, nearby edges and centers take priority over the grid. Hold Alt or Option while moving to bypass snapping. Dragging, rotating and resizing show coordinates, angle or width and height.
 - For small or overlapping connections, use Targets after choosing the type. You can select by name and coordinates with the keyboard.
 - Turn on Motion trails in Settings or choose **More → Show motion trails** while playing. The dots show the last 1.5 simulated seconds of rolling and bouncing objects. Pause to study them.
@@ -359,7 +363,7 @@ Start with **Example Machines → Millpond music**. Water falling on one side of
 - Choose a part, open Connect parts and select a connection. Drag from a gold socket to a green one, or tap a destination to keep the standard attachment. For a rope, spring, chain, rigid rod or hinge, open the source's Properties and expand Sockets to fine-tune the position on either part. Values run from −100 to 100 along the longest axis. Clear both fields to restore the defaults.
 - Select the source of a rope and drag its gold double arrow down to lengthen it or up to shorten it. Enable Flexible rope in Properties for swinging segments that can rest against scenery. Pulley and winch ropes use the length-controlled model. Use the damping control on springs to reduce oscillation.
 - Connect two pulleys with a rope and hang one movable load from each. Use a heavier load on one side. Try attaching a flywheel to a motor and changing torque and acceleration.
-- Use Layers → Arrange or repeat for group scale and rotation about the selection center. Snap suggests repeated spacing for matching parts. An overlap warning appears during placement. The up arrow collapses the parts tray for more workspace. Recent lists your last 18 distinct parts. Use the library stars to customize Favorites.
+- Use Layers → Arrange for group scale and rotation about the selection center. Snap suggests repeated spacing for matching parts. An overlap warning appears during placement. The up arrow collapses the parts tray for more workspace. Recent lists your last 18 distinct parts. Use the library stars to customize Favorites.
 - A paused simulation can display rotation rates, kinetic energy in game units, orange applied-force arrows and rope spans. These readings are for comparing designs. They are not calibrated engineering measurements.
 
 ## Board details

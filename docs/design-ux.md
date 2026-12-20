@@ -6,6 +6,8 @@ Let the child see the name and picture that will travel with the project. Defaul
 
 ## Building together
 
+In Select multiple, keep the count and Done visible. Tapping toggles a member. Dragging a selected part moves the whole selection. Draw a box only in this mode. In Repeat, keep the preview steady while steering the second copy. Number the sets from one, show intentional overlaps without blocking them and distinguish inside-wall counts from link warnings.
+
 When two parts are selected, offer **Connect pair** with named endpoints and show the direction of a wire or drive belt. Keep the original single-part socket controls. Show the whole board in **Arrange & repeat** with mint outlines around the selection. Let children switch tools without changing their machine. Explain how to fix an impossible layout before they press Apply. Space the edges or the centres independently. Show the preview beside the controls on short landscape screens.
 
 ## Discovery pages

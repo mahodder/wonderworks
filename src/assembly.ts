@@ -6,7 +6,7 @@ import {
   pipes,
   reservoir,
 } from "./water-links.ts";
-import { local } from "./builder.ts";
+import { local, partBounds } from "./builder.ts";
 import {
   defs,
   sendsPower,
@@ -272,7 +272,17 @@ export function members(ps: Part[], id: number) {
       ? [id]
       : [];
 }
+export function toggleMembers(ps: Part[], id: number) {
+  const block = members(ps, id);
+  if (block.some((i) => ps[i].locked || ps[i].frozen)) return;
+  const remove = selection.ids.has(id);
+  for (const i of block)
+    if (remove) selection.ids.delete(i);
+    else selection.ids.add(i);
+}
 export const selection = {
+  single: undefined as Part | undefined,
+  box: undefined as { x: number; y: number; w: number; h: number } | undefined,
   smart: undefined as Map<number, string> | undefined,
   preview: -1,
   replacing: "",
@@ -301,6 +311,8 @@ export function clearSelection() {
   selection.traceId = -1;
   selection.smart = undefined;
   selection.preview = -1;
+  selection.single = undefined;
+  selection.box = undefined;
   selection.adjust = undefined;
   selection.snapLabel = "";
   selection.gesture = undefined;
@@ -335,7 +347,26 @@ export function hints(
     c.stroke();
     c.setLineDash([]);
   }
-  const highlighted = multi ? ids : new Set(members(ps, sel));
+  const highlighted = multi
+    ? ids
+    : new Set(
+        selection.single && selection.single === ps[sel]
+          ? [sel]
+          : members(ps, sel),
+      );
+  if (highlighted.size > 1 && !link) {
+    const b = partBounds([...highlighted].map((i) => ps[i]));
+    c.save();
+    c.setLineDash([7 / z, 5 / z]);
+    c.strokeRect(b.x - 8 / z, b.y - 8 / z, b.w + 16 / z, b.h + 16 / z);
+    c.restore();
+  }
+  if (selection.box) {
+    const { x, y, w, h } = selection.box;
+    c.fillStyle = "#65ffd52b";
+    c.fillRect(x, y, w, h);
+    c.strokeRect(x, y, w, h);
+  }
   const accepts =
     link && !fluidLink(link) && ps[sel] && targets(ps, ps[sel], link);
   ps.forEach((p, i) => {

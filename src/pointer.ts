@@ -8,6 +8,7 @@ import { align } from "./placement.ts";
 import {
   selection as pick,
   clearSelection,
+  toggleMembers,
   members,
   hitList,
   hit,
@@ -60,6 +61,7 @@ export function bindPointer(
     connect,
     smart,
     chooseHits,
+    chooseMember,
     inspectLines,
     traceAt,
     place,
@@ -73,6 +75,7 @@ export function bindPointer(
     tray: HTMLElement;
     modal: HTMLDialogElement;
     held: Map<number, number>;
+    chooseMember: (hits: number[]) => void;
     parts: () => Part[];
     selected: () => Part;
     ids: () => number[];
@@ -121,6 +124,7 @@ export function bindPointer(
   });
   let previous: { x: number; y: number; rim: number } | undefined;
   let heightGrip = false;
+  let taps: number[] = [];
   let grab: Point,
     sides: number[] = [];
   function aligned(
@@ -220,6 +224,32 @@ export function bindPointer(
     const mode = drag;
     drag = "";
     pointer = -1;
+    const hits = taps;
+    taps = [];
+    const box = pick.box;
+    pick.box = undefined;
+    if (!cancel && !moved && hits.length) {
+      if (hits.length > 1) return chooseMember(hits);
+      toggleMembers(parts(), hits[0]);
+      state.sel = [...pick.ids][0] ?? -1;
+    }
+    if (!cancel && mode === "box" && box) {
+      const groups = new Set<number>();
+      parts().forEach((q, i) => {
+        if (
+          q.x < box.x ||
+          q.x > box.x + box.w ||
+          q.y < box.y ||
+          q.y > box.y + box.h ||
+          pick.ids.has(i)
+        )
+          return;
+        if (q.group && groups.has(q.group)) return;
+        if (q.group) groups.add(q.group);
+        toggleMembers(parts(), i);
+      });
+      state.sel = [...pick.ids][0] ?? -1;
+    }
     if (mode === "connect" && pick.cord) {
       const { x, y, from } = pick.cord;
       pick.cord = undefined;
@@ -413,24 +443,32 @@ export function bindPointer(
         return;
       }
     }
-    if (!state.run && !isPuzzle() && selected() && (pick.multi || e.shiftKey)) {
+    if (
+      !state.run &&
+      !state.kind &&
+      !isPuzzle() &&
+      (pick.multi || (selected() && !selected().frozen && e.shiftKey))
+    ) {
       if (!pick.multi) {
+        if (
+          members(parts(), state.sel).some(
+            (i) => parts()[i].locked || parts()[i].frozen,
+          )
+        )
+          return toast("Unlock the group before selecting it.");
         pick.multi = true;
+        pick.single = undefined;
         pick.ids = new Set(members(parts(), state.sel));
+        refresh();
       }
-      const id = hit(parts(), x, y, view.z, (q) => !q.locked && !q.frozen);
-      if (id < 0) {
-        clearSelection();
-        state.sel = -1;
-      } else {
-        const remove = pick.ids.has(id);
-        for (const i of members(parts(), id)) {
-          if (remove) pick.ids.delete(i);
-          else pick.ids.add(i);
-        }
-        state.sel = [...pick.ids][0] ?? -1;
-      }
-      refresh();
+      taps = partsHere(parts(), x, y, view.z).filter((i) => !parts()[i].frozen);
+      grab = { x, y };
+      if (!taps.length) drag = "box";
+      else if (taps.some((i) => pick.ids.has(i)) && selected()) {
+        drag = "move";
+        ox = selected().x - x;
+        oy = selected().y - y;
+      } else drag = "toggle";
       return;
     }
     if (!state.run && state.kind) {
@@ -547,6 +585,18 @@ export function bindPointer(
       }
     }
     moved = true;
+    if (drag === "box" || drag === "toggle") {
+      if (drag === "box") {
+        pick.box = {
+          x: Math.min(x, grab.x),
+          y: Math.min(y, grab.y),
+          w: Math.abs(x - grab.x),
+          h: Math.abs(y - grab.y),
+        };
+        state.dirty = true;
+      }
+      return;
+    }
     pick.loupe =
       e.pointerType === "touch" &&
       !state.run &&

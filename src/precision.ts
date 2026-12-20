@@ -1,11 +1,9 @@
 import { rad, defs, type Part } from "./registry.ts";
-import { bound, clamp, edges } from "./builder.ts";
+import { fitsBoard, clamp, edges } from "./builder.ts";
 import { subset } from "./graph.ts";
 type Board = { width: number; height: number };
 function fits(p: Part, b: Board) {
-  const q = { ...p };
-  bound(q, b);
-  return Math.hypot(q.x - p.x, q.y - p.y) < 0.001;
+  return fitsBoard([p], b);
 }
 export function pattern(
   ps: Part[],

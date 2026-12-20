@@ -119,6 +119,9 @@ Run node tests/connections.mjs. Connect a bulb starting from either end. Check d
 
 ## Board manipulation
 
+- Select a plank and a crate. Drag the crate, cancel, then drag again. Verify both move and one Undo restores both. Add a third part by drawing a box around its centre. Check tap removal, group scope and a dense stack’s chooser.
+- Line up bottoms and equal gaps in one Apply. Try multiple groups and confirm each keeps its shape. Preview a repeating plank at X 300 and crate at X 560. The horizontal spacing should start at 395 with default sizes. Enter 198 and check for a warning. Aim set 2 by dragging across the preview while warnings appear and disappear. Check internal links, external links, bends, walls and Undo.
+
 - In Adjust, hold an arrow and undo once. Lock a row horizontally, try Skip snap, then close Adjust and check that normal snapping returns. Hide the grid with Snap on. Verify that the magnet stays lit.
 - Pin the left end of a ramp. Change its thickness, set the width and turn 15°. Check the mint pin stays put. Try a group pivot by a wall, a circle diameter and a locked aspect ratio. Check a rejected value leaves the whole group unchanged.
 

@@ -70,6 +70,13 @@ try {
   };
   const tryMachine = async (puzzle = false) => {
     const before = await read();
+    assert.equal(await button("arrangeBoard").count(), puzzle ? 0 : 1);
+    assert.equal(await button("multi").count(), puzzle ? 0 : 1);
+    if (!puzzle) {
+      await tap("arrangeBoard");
+      await page.waitForSelector(".layoutStage img[src]");
+      await tap("close");
+    }
     await tap("adjust");
     await page.tap("[data-adjust=turn]");
     await page.tap("[data-adjust=done]");

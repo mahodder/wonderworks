@@ -1,0 +1,121 @@
+dialog:has(.layoutTools) {
+  width: min(96vw, 960px);
+  max-height: 95dvh;
+}
+dialog .layoutTools {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(346px, 1fr);
+  gap: 10px 20px;
+  align-items: start;
+}
+.layoutTabs {
+  grid-column: 1/-1;
+}
+.layoutStage {
+  grid-column: 1;
+  grid-row: span 3;
+  min-width: 0;
+}
+dialog .layoutStage img.layoutPreview {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5/3;
+  margin: 0;
+  box-sizing: border-box;
+}
+.layoutTools[data-mode="repeat"] .layoutPreview {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.layoutTools:not([data-mode="repeat"]) .dragHint {
+  display: none;
+}
+.layoutTools .layoutNotes {
+  color: #ffcead;
+  font-size: 15px;
+  max-height: 110px;
+  overflow: auto;
+}
+.layoutTools[data-mode="repeat"] .layoutNotes {
+  height: 76px;
+}
+.layoutTools[data-mode="repeat"] #fit {
+  min-height: 3em;
+}
+.layoutNotes div {
+  margin-top: 6px;
+}
+.layoutTools [data-pane],
+.layoutTools #fit,
+.layoutTools .wide {
+  grid-column: 2;
+}
+.lineChoices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+.lineChoices button {
+  padding: 4px;
+  font-size: 15px;
+}
+.lineChoices button[aria-pressed="true"] {
+  border-color: #ffd87d;
+  background: #256965;
+}
+.lineChoices svg {
+  width: 26px;
+  height: 26px;
+}
+.layoutTools .alsoSpace select {
+  width: auto;
+  font-size: 15px;
+}
+.layoutTools [hidden] {
+  display: none !important;
+}
+#game #tools:is(:has([data-act="arrangeBoard"]), :has(.setCount)) {
+  width: max-content;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 96%;
+}
+.setCount {
+  color: #9affdf;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  margin: 0 6px;
+}
+.spacingHelp {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.spacingHelp svg {
+  width: 96px;
+  flex: none;
+}
+@media (max-width: 900px) {
+  #game #tools:has([data-act="scope"]) [data-act="ungroup"] span {
+    display: inline;
+  }
+  dialog .layoutTools {
+    grid-template-columns: minmax(0, 1fr) minmax(332px, 1fr);
+    gap: 8px 12px;
+  }
+}
+@media (orientation: portrait) {
+  dialog:has(.layoutTools) {
+    width: min(94vw, 580px);
+  }
+  dialog .layoutTools {
+    display: block;
+  }
+  dialog .layoutStage {
+    margin: 12px auto;
+    width: min(100%, 45vh);
+  }
+}

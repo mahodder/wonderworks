@@ -34,6 +34,7 @@ import {
   selection as pick,
   clearSelection,
   members,
+  toggleMembers,
   linkName,
   linkMenu,
   names,
@@ -161,7 +162,11 @@ const held = new Map<number, number>();
 const guide = new HintView();
 const monitor = new ProgramMonitor();
 function ids() {
-  return pick.multi ? [...pick.ids] : members(parts(), editor.sel);
+  return pick.multi
+    ? [...pick.ids]
+    : pick.single && pick.single === selected()
+      ? [editor.sel]
+      : members(parts(), editor.sel);
 }
 function stamp(block: Part[], center = false) {
   if (!block.length) return;
@@ -533,7 +538,8 @@ function renderControls() {
   const p = selected(),
     l = level(),
     challenge = challenges[design.challenge ?? -1];
-  if (!p && !editor.run && !pick.smart) clearSelection();
+  if (pick.single !== p || pick.multi || editor.run) pick.single = undefined;
+  if (!p && !editor.run && !pick.smart && !pick.multi) clearSelection();
 
   const experiment = activeExperiment();
   const goal =
@@ -604,15 +610,18 @@ function renderControls() {
             b("ends", "Link", "Targets", "mint", true) +
             b("cancel", "X", "Cancel " + names[pick.link], "paper", true)
           : pick.multi
-            ? b("group", "Group", "Group", "mint", true) +
-              b("copy", "Copy", "Duplicate", "", true) +
-              b("layout", "Grid2x2", "Arrange", "", true) +
-              (pick.ids.size === 2
-                ? b("pair", "Cable", "Connect pair", "mint", true)
-                : "") +
-              b("kit", "Save", "Save component", "", true) +
-              b("delete", "Trash2", "Delete") +
-              b("deselect", "X", "Done")
+            ? (pick.ids.size
+                ? `<span class="setCount">${pick.ids.size} selected</span>` +
+                  b("group", "Group", "Group", "mint", true) +
+                  b("copy", "Copy", "Duplicate", "", true) +
+                  b("layout", "Grid2x2", "Arrange", "", true) +
+                  (pick.ids.size === 2
+                    ? b("pair", "Cable", "Connect pair", "mint", true)
+                    : "") +
+                  b("kit", "Save", "Save component", "", true) +
+                  b("delete", "Trash2", "Delete")
+                : "<span class=armed>Tap parts or drag a box</span>") +
+              b("deselect", "X", "Done", "paper", true)
             : p?.frozen
               ? b("unlock", "Unlock", "Unlock", "paper", true) +
                 b("deselect", "X", "Done")
@@ -634,7 +643,22 @@ function renderControls() {
                     : "") +
                   (!l
                     ? b("multi", "Layers", "Select multiple") +
-                      (p.group ? b("ungroup", "Ungroup", "Ungroup") : "")
+                      b(
+                        "arrangeBoard",
+                        p.group && !pick.single ? "Grid2x2" : "Repeat",
+                        p.group && !pick.single ? "Arrange" : "Repeat",
+                        "",
+                        true,
+                      ) +
+                      (p.group
+                        ? b(
+                            "scope",
+                            "Move",
+                            pick.single ? "Move together" : "Edit one part",
+                            "",
+                            true,
+                          ) + b("ungroup", "Ungroup", "Ungroup", "", true)
+                        : "")
                     : "") +
                   b("delete", "Trash2", "Delete") +
                   b("deselect", "X", "Done")
@@ -1875,21 +1899,35 @@ function act(key: string) {
       break;
     case "unlock":
       return change(() => (p.frozen = false));
+    case "toggleMember":
+      if (!pick.multi || !parts()[i]) return;
+      toggleMembers(parts(), i);
+      editor.sel = [...pick.ids][0] ?? -1;
+      break;
+    case "scope":
+      if (!p?.group || level() || editor.run) return;
+      pick.single = pick.single ? undefined : p;
+      break;
     case "multi":
       pick.multi = true;
       pick.ids = new Set(members(parts(), editor.sel));
-      toast("Tap another part to line up or connect");
+      if ([...pick.ids].some((j) => parts()[j].locked || parts()[j].frozen)) {
+        clearSelection();
+        return toast("Unlock the group before selecting it.");
+      }
+      toast("Tap parts or drag a box. Drag a selected part to move the set.");
       break;
     case "group":
       if (pick.ids.size < 2) return toast("Select at least two parts");
       return change(() => {
-        const g = Date.now();
+        let g = Date.now();
+        while (parts().some((q) => q.group === g)) g++;
         ids().forEach((id) => (parts()[id].group = g));
         clearSelection();
       });
     case "ungroup":
       return change(() => {
-        ids().forEach((id) => delete parts()[id].group);
+        members(parts(), editor.sel).forEach((id) => delete parts()[id].group);
         clearSelection();
       });
     case "kit": {
@@ -2151,7 +2189,7 @@ function act(key: string) {
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
           "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
-          `<p><b>Adjust</b> · Pick a part and tap Adjust. Hold an arrow to move it. Try Size, keep the left end still, then turn the ramp around that end. Guides help parts line up. Use Connect parts to add a wire or rope.</p><p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connect parts → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag ↻ to turn or ↔ to resize along the arrow. The handles switch sides near a wall. Press Escape or tap Cancel drag with another finger to go back. The gold pin holds the part still during Play.</p><p>3. Press Play or Space. Pause to step back or forward on the timeline. Resume keeps going. Reset returns to your build. Start over clears your puzzle attempt. Use Goal to check your task during Play. Open More for replays, motion trails and paused tools.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select either part, choose Connect parts, tap the other part and confirm Power wire. Tap a line to trace, move or disconnect it. During Play or Pause choose More → Trace connections, then tap a part. Close Trace before using switches. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Choose Find or press / to look up parts and connections. Turn on Details for short descriptions. Tap a selected part’s name for its guide or choose Try with for a partner. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
+          `<p><b>Adjust</b> · Pick a part and tap Adjust. Hold an arrow to move it. Try Size, keep the left end still, then turn the ramp around that end. Guides help parts line up. Use Connect parts to add a wire or rope.</p><p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connect parts → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag ↻ to turn or ↔ to resize along the arrow. The handles switch sides near a wall. Press Escape or tap Cancel drag with another finger to go back. The gold pin holds the part still during Play.</p><p>3. Press Play or Space. Pause to step back or forward on the timeline. Resume keeps going. Reset returns to your build. Start over clears your puzzle attempt. Use Goal to check your task during Play. Open More for replays, motion trails and paused tools.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select either part, choose Connect parts, tap the other part and confirm Power wire. Tap a line to trace, move or disconnect it. During Play or Pause choose More → Trace connections, then tap a part. Close Trace before using switches. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Choose Find or press / to look up parts and connections. Turn on Details for short descriptions. Tap a selected part’s name for its guide or choose Try with for a partner. Choose Repeat in the tray to place parts one at a time. Choose Repeat on a board part to preview a pattern. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple, then tap parts or drag a box around them. Drag a selected part to move the set. Hold Shift and press ] to add parts with the keyboard. Try Arrange to line up bottoms and match gaps together. Group keeps parts together after Done. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
           (game.hidden
             ? b(
                 "level:5",
@@ -2422,6 +2460,7 @@ function act(key: string) {
     case "delete":
       feedback("remove");
       return removeSelection();
+    case "arrangeBoard":
     case "layout": {
       const chosen = ids();
       if (!chosen.length || level() || editor.run) return;
@@ -2612,6 +2651,24 @@ const pointerInput = bindPointer(editor, {
   ids,
   isPuzzle: () => !!level(),
   connect,
+  chooseMember: (hits) =>
+    show(
+      "Choose a part",
+      hits
+        .map((j) =>
+          b(
+            "toggleMember:" + j,
+            "Layers",
+            (pick.ids.has(j) ? "Remove " : "Add ") +
+              defs[parts()[j].kind].name +
+              " · " +
+              (j + 1),
+            "wide",
+            true,
+          ),
+        )
+        .join(""),
+    ),
   inspectLines,
   traceAt,
   chooseHits,
@@ -2620,6 +2677,7 @@ const pointerInput = bindPointer(editor, {
   commit: commitEdit,
   restore: (ps) => {
     design.parts = ps;
+    if (pick.single) pick.single = selected();
     if (pick.adjust) pick.adjust.part = selected();
   },
   refresh,
@@ -2731,7 +2789,9 @@ window.addEventListener("keydown", (e) => {
   ) {
     e.preventDefault();
     const direction = k === "[" || e.code === "BracketLeft" ? -1 : 1;
-    const chosen = new Set(ids());
+    const chosen = new Set(pick.multi ? ids() : members(parts(), editor.sel));
+    if ([...chosen].some((i) => parts()[i].locked || parts()[i].frozen))
+      return toast("Unlock the group before selecting it.");
     const ps = parts();
     const start = [...chosen].at(-1) ?? editor.sel;
     for (let step = 1; step < ps.length; step++) {
