@@ -26,7 +26,12 @@ import { hints, selection } from "./assembly.ts";
 import { drawBeams, drawCaptures, toy } from "./art.ts";
 import { defs, labParts, manualControl, rad, type Part } from "./registry.ts";
 import { grips, screenPoint, type Box } from "./edit-geometry.ts";
-import { drawGrips, startingOutlines, editFeedback } from "./edit-overlay.ts";
+import {
+  adjustGuides,
+  drawGrips,
+  startingOutlines,
+  editFeedback,
+} from "./edit-overlay.ts";
 import { handle } from "./sockets.ts";
 import { clamp } from "./builder.ts";
 import type { Run } from "./physics.ts";
@@ -83,6 +88,7 @@ export function boardGrips(p: Part, ps: Part[], avoid: Box[] = toolBounds()) {
     canvas.clientHeight,
     obstacles,
     sides?.length ? sides : undefined,
+    selection.adjust,
   );
 }
 export function point(e: PointerEvent) {
@@ -538,7 +544,12 @@ export function draw(
     c.restore();
   }
   if (!run && selection.gesture) startingOutlines(c, selection.gesture, z);
-  if (!run && selection.loupe && !selection.gesture && cutter)
+  if (
+    !run &&
+    (selection.loupe || (ghost && selection.snapLabel)) &&
+    !selection.gesture &&
+    cutter
+  )
     editFeedback(
       c,
       view,
@@ -546,8 +557,8 @@ export function draw(
       cutter,
       [],
       undefined,
-      true,
-      selection.readout,
+      selection.loupe,
+      ghost ? selection.snapLabel : selection.readout,
       toolBounds(),
     );
   if (!run) {
@@ -560,14 +571,15 @@ export function draw(
         cutter,
         z,
         !!ghost,
-        selection.readout.endsWith("°"),
+        selection.gesture?.kind === "rotate" &&
+          selection.adjust?.mode !== "turn",
         selection.guideX,
         selection.guideY,
       );
     sockets(c, ps, sel, z, blue);
     if (
       cutter &&
-      (ghost || selection.readout) &&
+      (ghost || selection.readout || selection.adjust) &&
       overlaps(ghost ? [...ps, ghost] : ps, ghost ? ps.length : sel)
     ) {
       c.save();
@@ -613,6 +625,8 @@ export function draw(
         selection.readout,
         avoid,
       );
-    drawGrips(c, points, p, d);
+    if (selection.adjust)
+      adjustGuides(c, view, d, p, selection.adjust, ps, selection.gesture);
+    drawGrips(c, points, p, d, selection.adjust?.mode === "size");
   }
 }

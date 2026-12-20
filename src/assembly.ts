@@ -282,6 +282,8 @@ export const selection = {
   tracing: false,
   traceId: -1,
   ids: new Set<number>(),
+  adjust: undefined as import("./adjust.ts").Adjust | undefined,
+  snapLabel: "",
   gesture: undefined as import("./edit-geometry.ts").EditGesture | undefined,
   readout: "",
   multi: false,
@@ -299,6 +301,8 @@ export function clearSelection() {
   selection.traceId = -1;
   selection.smart = undefined;
   selection.preview = -1;
+  selection.adjust = undefined;
+  selection.snapLabel = "";
   selection.gesture = undefined;
   selection.readout = "";
   selection.ids.clear();

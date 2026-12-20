@@ -366,6 +366,14 @@ Start with **Example Machines → Millpond music**. Water falling on one side of
 
 Select a part and drag **↔** along its length to resize it. Drag **↻** to turn it. The handles can switch sides near a wall. On a tablet, watch the magnified edge and its measurement. The dashed outline marks where you started. Press Escape during a drag or tap **Cancel drag** with a second finger to put it back. A finished drag takes one Undo.
 
+For a finer change, select a part and tap **Adjust**.
+
+- **Move** with the arrows or enter X and Y and tap **Set**. Tap **1 unit** to switch to steps of 10. Hold an arrow to keep going. Choose **Horizontal** to keep a row straight. With Snap on, tap **Skip snap** to drag between grid lines. **Done** restores normal dragging.
+- **Size** a plank by choosing **Left end** under **Keep**. Pull the other end or enter a width. Try the second handle to change thickness. **Keep proportions** changes both dimensions together. A ball has one diameter.
+- **Turn** around the mint pin. Choose the centre or an end, try **+15°**, then **Level**. A group can turn around the selected part or the group centre. If a wall is in the way, move the machine inward or choose a different pivot.
+
+A snap label like **Ends meet** tells you where parts touch. Use **Connect parts** to create a wire, rope or belt.
+
 Try grouping two crates and turning them near a wall. The crates stay the same distance apart. If a turn won’t fit, try a smaller angle in **Properties → Advanced**. In **Arrange → Turn & size**, check the smallest size for the set before shrinking it.
 
 Turn on Snap to see mint diamonds where parts line up. Drag the rotation handle to reveal angle marks. In Play, try a pump above Water or drop a ball beside a raft to see ripples, spray and wakes. Choose a different workshop in Settings to change the background and its ambient motion. The system reduced-motion preference keeps the alignment guides and hides decorative effects.

@@ -21,7 +21,7 @@ import {
   type Part,
   type LinkType,
 } from "./registry.ts";
-import { bound, fitTogether } from "./builder.ts";
+import { bound, fitTogether, fitsBoard } from "./builder.ts";
 
 export function possible(p: Part, q: Part, type: LinkType) {
   if (type === "air")
@@ -287,10 +287,11 @@ export function translate(
 export function rotateGroup(
   ps: Part[],
   ids: number[],
-  p: Part,
+  p: { x: number; y: number },
   delta: number,
   board: { width: number; height: number },
   start?: Part[],
+  fixedPivot = false,
 ) {
   const a = (delta * Math.PI) / 180,
     s = Math.sin(a),
@@ -306,7 +307,8 @@ export function rotateGroup(
       a: (q.a + delta) % 360,
     };
   });
-  if (!fitTogether(proposed, board)) return false;
+  if (!(fixedPivot ? fitsBoard(proposed, board) : fitTogether(proposed, board)))
+    return false;
   proposed.forEach((q, i) => Object.assign(group[i], q));
   return true;
 }

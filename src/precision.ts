@@ -90,6 +90,8 @@ export function endSnap(
   ps: Part[],
   skip: Set<number>,
   range: number,
+  previous?: { x: number; y: number },
+  bonus = 0,
 ) {
   if (defs[p.kind].round || p.w < 2 * p.h) return;
   let best;
@@ -101,7 +103,9 @@ export function endSnap(
           ey = q.y + ((f * q.w) / 2) * Math.sin(rad(q.a));
         const tx = ex - ((g * p.w) / 2) * Math.cos(rad(p.a)),
           ty = ey - ((g * p.w) / 2) * Math.sin(rad(p.a)),
-          d = Math.hypot(x - tx, y - ty);
+          d =
+            Math.hypot(x - tx, y - ty) -
+            (previous?.x === tx && previous?.y === ty ? bonus : 0);
         if (d < range) {
           best = { x: tx, y: ty, ex, ey };
           range = d;

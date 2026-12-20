@@ -119,6 +119,9 @@ Run node tests/connections.mjs. Connect a bulb starting from either end. Check d
 
 ## Board manipulation
 
+- In Adjust, hold an arrow and undo once. Lock a row horizontally, try Skip snap, then close Adjust and check that normal snapping returns. Hide the grid with Snap on. Verify that the magnet stays lit.
+- Pin the left end of a ramp. Change its thickness, set the width and turn 15°. Check the mint pin stays put. Try a group pivot by a wall, a circle diameter and a locked aspect ratio. Check a rejected value leaves the whole group unchanged.
+
 - Drag a plank to the top wall in portrait and landscape. Reach the turn handle without moving the plank first. Check that a short turn starts smoothly. Resize a tilted plank along its arrow and then perpendicular to it. Only motion along the arrow changes the width.
 - On touch, check the starting outline, working edge and measurement. Tap Cancel drag with another finger. On desktop press Escape. Verify that Cancel leaves Redo available and one Undo reverses an entire completed drag.
 - Group two crates 800 units apart on a 1000 × 600 board and press R six times. The first two turns fit. Further 15° turns should leave the crates 800 units apart at 30°. Undo once to get 15°.

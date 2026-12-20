@@ -15,12 +15,15 @@ export function align(
   grid: number,
   z: number,
   board: Board,
+  previous?: { x: number; y: number; rim?: number },
 ) {
   const q = {
     ...p,
     x: Math.round(x / (grid || 1)) * (grid || 1),
     y: Math.round(y / (grid || 1)) * (grid || 1),
   };
+  let labelX = "",
+    labelY = "";
   let guideX = NaN,
     guideY = NaN;
   if (grid) {
@@ -35,17 +38,19 @@ export function align(
       const nearY = Math.abs(y - other.y) < h + v + range,
         nearX = Math.abs(x - other.x) < w + u + range;
       function checkX(target: number, line: number) {
-        const d = Math.abs(target - x);
+        const d = Math.abs(target - x) - (previous?.x === target ? 4 / z : 0);
         if (d < bestX) {
           q.x = target;
+          labelX = line === other.x ? "Centres aligned" : "Edges aligned";
           guideX = line;
           bestX = d;
         }
       }
       function checkY(target: number, line: number) {
-        const d = Math.abs(target - y);
+        const d = Math.abs(target - y) - (previous?.y === target ? 4 / z : 0);
         if (d < bestY) {
           q.y = target;
+          labelY = line === other.y ? "Centres aligned" : "Edges aligned";
           guideY = line;
           bestY = d;
         }
@@ -80,20 +85,29 @@ export function align(
           b = row[j][k];
         for (const target of [2 * a - b, (a + b) / 2, 2 * b - a])
           if (
-            Math.abs(target - (k === "x" ? x : y)) < Math.min(10, 6 / z) &&
+            Math.abs(target - (k === "x" ? x : y)) <
+              Math.min(10, 6 / z) + (previous?.[k] === target ? 4 / z : 0) &&
             Math.abs(target - a) > 2
           ) {
             q[k] = target;
-            if (k === "x") guideX = target;
-            else guideY = target;
+            if (k === "x") {
+              guideX = target;
+              labelX = "Equal spacing";
+            } else {
+              guideY = target;
+              labelY = "Equal spacing";
+            }
           }
       }
     }
   }
-  const end = grid && endSnap(p, x, y, ps, new Set(skip), clamp(12 / z, 6, 18));
+  const end =
+    grid &&
+    endSnap(p, x, y, ps, new Set(skip), clamp(12 / z, 6, 18), previous, 4 / z);
   if (end) {
     q.x = end.x;
     q.y = end.y;
+    labelX = labelY = "Ends meet";
     guideX = end.ex;
     guideY = end.ey;
   }
@@ -106,7 +120,7 @@ export function align(
         dy = y - other.y,
         d = Math.hypot(dx, dy),
         radius = (p.w + other.w) / 2;
-      const gap = Math.abs(d - radius);
+      const gap = Math.abs(d - radius) - (previous?.rim === i ? 4 / z : 0);
       if (!d || gap >= best) return;
       const trial = {
         ...q,
@@ -116,6 +130,7 @@ export function align(
       const { x: tx, y: ty } = trial;
       bound(trial, board);
       if (trial.x !== tx || trial.y !== ty) return;
+      labelX = labelY = "Gears touch";
       rim = i;
       best = gap;
       q.x = tx;
@@ -129,6 +144,8 @@ export function align(
   bound(q, board);
   return {
     part: q,
+    labelX: q.x === tx && (!end || q.y === ty) ? labelX : "",
+    labelY: q.y === ty && (!end || q.x === tx) ? labelY : "",
     rim,
     guideX: q.x === tx ? guideX : NaN,
     guideY: q.y === ty ? guideY : NaN,

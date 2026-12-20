@@ -1,3 +1,4 @@
+import type { Adjust } from "./adjust.ts";
 import { clamp, edges } from "./builder.ts";
 import { rad, defs, type Part } from "./registry.ts";
 import { vesselMinimum } from "./water-links.ts";
@@ -6,6 +7,7 @@ export type Point = { x: number; y: number };
 export type Grip = Point & { side: number; edge: Point };
 export type EditGesture = {
   kind: "move" | "size" | "rotate";
+  height?: boolean;
   origin: Part;
   start: Part[];
   ids: number[];
@@ -27,14 +29,18 @@ export function grips(
   height: number,
   obstacles: Box[],
   sides?: number[],
+  opt?: Adjust,
 ) {
   const center = screenPoint(p, view),
     a = rad(p.a);
   const points: Grip[] = [];
-  for (let i = 0; i < 2; i++) {
-    const ux = i ? Math.cos(a) : Math.sin(a),
-      uy = i ? Math.sin(a) : -Math.cos(a);
-    const half = ((i ? p.w : p.h) * view.z) / 2;
+  const sizing = opt?.mode === "size";
+  const count =
+    opt?.mode === "turn" ? 1 : sizing && !defs[p.kind].round ? 3 : 2;
+  for (let i = 0; i < count; i++) {
+    const ux = i === 1 ? Math.cos(a) : i === 2 ? -Math.sin(a) : Math.sin(a),
+      uy = i === 1 ? Math.sin(a) : i === 2 ? Math.cos(a) : -Math.cos(a);
+    const half = ((i === 1 ? p.w : p.h) * view.z) / 2;
     const along = (d: number) => ({
       x: center.x + ux * d,
       y: center.y + uy * d,
@@ -63,10 +69,36 @@ export function grips(
           q.y + gripRadius < b.top ||
           q.y - gripRadius > b.bottom,
       ) &&
-      points.every((o) => Math.hypot(o.x - q.x, o.y - q.y) >= 2 * gripRadius) &&
+      points.every(
+        (o, j) =>
+          (sizing && j === 0) ||
+          Math.hypot(o.x - q.x, o.y - q.y) >= 2 * gripRadius,
+      ) &&
       Math.hypot(q.x - center.x, q.y - center.y) >= 30;
-    const options = sides
-      ? candidates.filter((q) => q.side === sides[i])
+    const anchor = opt?.anchor;
+    const forced =
+      i === 1 && sizing
+        ? anchor === "left"
+          ? 1
+          : anchor === "right"
+            ? -1
+            : 0
+        : i === 2
+          ? anchor === "top"
+            ? 1
+            : anchor === "bottom"
+              ? -1
+              : 0
+          : i === 0 && opt?.mode === "turn"
+            ? anchor === "top"
+              ? -1
+              : anchor === "bottom"
+                ? 1
+                : 0
+            : 0;
+    const side = sides?.[i] || forced;
+    const options = side
+      ? candidates.filter((q) => q.side === side)
       : candidates.sort((a, b) => a.shift - b.shift);
     let best = options.find(clear);
     // A long or zoomed part may span both edges, or sit beside a rope control.
@@ -121,10 +153,16 @@ export function resizeWidth(
 }
 
 // Measure the turn from the grab point, including when the grip flipped below the part.
-export function turnDelta(p: Part, grab: Point, now: Point) {
-  const angle = (q: Point) => Math.atan2(q.y - p.y, q.x - p.x);
+export function turnDelta(
+  p: Part,
+  grab: Point,
+  now: Point,
+  centre: Point = p,
+  step = 5,
+) {
+  const angle = (q: Point) => Math.atan2(q.y - centre.y, q.x - centre.x);
   const change = ((angle(now) - angle(grab)) * 180) / Math.PI;
   const shortest = change - 360 * Math.round(change / 360);
-  if (Math.abs(shortest) < 2.5) return 0;
-  return Math.round((p.a + shortest) / 5) * 5 - p.a;
+  if (Math.abs(shortest) < step / 2) return 0;
+  return Math.round((p.a + shortest) / step) * step - p.a;
 }

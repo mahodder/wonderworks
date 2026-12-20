@@ -70,6 +70,10 @@ try {
   };
   const tryMachine = async (puzzle = false) => {
     const before = await read();
+    await tap("adjust");
+    await page.tap("[data-adjust=turn]");
+    await page.tap("[data-adjust=done]");
+    assert.deepEqual(await read(), before);
     await tap("props");
     assert.equal(await button("layout").count(), puzzle ? 0 : 1);
     await page.fill("#width", "68");

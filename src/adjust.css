@@ -1,0 +1,88 @@
+#game #tools.adjusting {
+  display: grid;
+  gap: 6px;
+  width: max-content;
+  max-width: 97%;
+  padding: 9px 12px 12px;
+  border: 2px solid #e9b865;
+  background: #123538;
+  overflow: visible;
+  top: 10px;
+  bottom: auto;
+  translate: none;
+}
+#game #tools.adjusting.low {
+  top: auto;
+  bottom: 10px;
+}
+.adjustRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+}
+.adjustRow label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffedc1;
+  font-size: 16px;
+}
+#game #tools.adjusting button,
+.adjustRow input,
+.adjustRow select {
+  font-size: 16px;
+  height: 44px;
+  padding: 0 10px;
+  touch-action: manipulation;
+}
+.adjustRow input,
+.adjustRow select {
+  background: #fff1ce;
+  border-radius: 10px;
+  color: #233737;
+  border: 2px solid #cc9958;
+  font-weight: 800;
+}
+.adjustRow input {
+  width: 92px;
+}
+.adjustRow input:disabled {
+  opacity: 0.56;
+}
+.adjustRow button[data-adjust] {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#game #tools.adjusting [aria-pressed="true"] {
+  color: #0e3833;
+  background: linear-gradient(#a6ffe6, #53d0ac);
+  border-color: #befee4;
+}
+#game #tools.adjusting [data-adjust="done"] {
+  margin-left: auto;
+  background: #ffe4a8;
+  color: #493011;
+}
+.adjustDivider {
+  width: 1px;
+  height: 30px;
+  background: #ffe89c66;
+  margin: 0 4px;
+}
+@media (max-width: 900px) {
+  .adjustRow {
+    gap: 4px;
+  }
+  #game #tools.adjusting button,
+  .adjustRow select {
+    padding: 0 7px;
+    font-size: 15px;
+  }
+  .adjustRow input {
+    width: 82px;
+    padding: 0 5px;
+  }
+}

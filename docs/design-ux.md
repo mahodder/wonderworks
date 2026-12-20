@@ -118,6 +118,8 @@ With separately wired coasting motors, dashed arrows preview the selected motor 
 
 ## Depth and feedback
 
+Keep Adjust in the selected part’s tools. Replace the row with Move, Size and Turn while the player is working. Keep Done visible, leave the board interactive and put the controls opposite the selected part. Show the pin in mint. A hold makes one Undo step. Use plain directions and name the snap match without promising a connection.
+
 Keep shadows behind the artwork and clear of transparent zones. A raised placement preview has corner marks. Mint diamonds identify alignment guides, and the rotate handle has a tick scale during rotation. A brief outline confirms a selection or placement. Deleted parts shrink away without delaying the edit. Blueprint and reduced motion omit these transient marks. Keep the handles and touch targets at the existing scale.
 
 Show where a reaction began. Leave scattered chips at the strike point as a ball rebounds. Keep gear arrows aligned with rotation and show tension marks on straight, tight ropes. Use the wire arrows for direction and the receiving flash for timing. Keep splash crowns and smoke brief enough to see what moves next.

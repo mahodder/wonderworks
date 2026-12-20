@@ -1,3 +1,4 @@
+import { adjustTurn, dragSize, pivot, angleDisplay } from "./adjust.ts";
 import { lineHits, type Edge } from "./link-path.ts";
 import { partsHere } from "./part-selection.ts";
 import { fluidLink } from "./water-links.ts";
@@ -118,6 +119,8 @@ export function bindPointer(
     e.preventDefault();
     end(true);
   });
+  let previous: { x: number; y: number; rim: number } | undefined;
+  let heightGrip = false;
   let grab: Point,
     sides: number[] = [];
   function aligned(
@@ -127,16 +130,58 @@ export function bindPointer(
     ignore: number[],
     bypass: boolean,
   ) {
+    const opt =
+      drag === "move" && pick.adjust?.mode === "move" ? pick.adjust : undefined;
+    const grid = data.snap && !bypass && !opt?.release ? data.grid || 20 : 0;
+    if (opt?.axis === "x") y = p.y;
+    if (opt?.axis === "y") x = p.x;
     const result = align(
       p,
       x,
       y,
       parts(),
       ignore,
-      data.snap && !bypass ? data.grid || 20 : 0,
+      grid,
       view.z,
       state.board,
+      previous,
     );
+    if (opt?.axis === "x" || opt?.axis === "y") {
+      const locked = opt.axis === "x" ? "y" : "x";
+      if (
+        result.part[locked] !== p[locked] &&
+        (result.rim >= 0 || result.labelX === "Ends meet")
+      ) {
+        result.part.x = x;
+        result.part.y = y;
+        result.rim = -1;
+        result.guideX = result.guideY = NaN;
+        result.labelX = result.labelY = "";
+      }
+      result.part[locked] = p[locked];
+      if (locked === "x") {
+        result.guideX = NaN;
+        result.labelX = "";
+      } else {
+        result.guideY = NaN;
+        result.labelY = "";
+      }
+    }
+    previous = grid
+      ? {
+          rim: result.rim,
+          x: result.labelX ? result.part.x : NaN,
+          y: result.labelY ? result.part.y : NaN,
+        }
+      : undefined;
+    pick.snapLabel =
+      result.labelX ||
+      result.labelY ||
+      (grid &&
+      ((opt?.axis !== "y" && result.part.x % grid === 0) ||
+        (opt?.axis !== "x" && result.part.y % grid === 0))
+        ? "Grid " + grid
+        : "");
     if (
       drag &&
       (result.rim === -1 || result.rim !== lastRim) &&
@@ -164,6 +209,8 @@ export function bindPointer(
     if (!drag) return;
     if (cancel) editorFx.clear();
     lastRim = -1;
+    previous = undefined;
+    pick.snapLabel = "";
     pick.guideX = pick.guideY = NaN;
     cancelButton.hidden = true;
     const warning = pick.gesture?.warning;
@@ -401,11 +448,13 @@ export function bindPointer(
     if (!state.run && selected() && !selected().frozen) {
       const handles = boardGrips(selected(), parts());
       const index = handles.findIndex(
-        (q) =>
+        (q, i) =>
+          (i !== 0 || pick.adjust?.mode !== "size") &&
           Math.hypot(q.x - (view.x + x * view.z), q.y - (view.y + y * view.z)) <
           gripRadius,
       );
       if (index >= 0) {
+        heightGrip = index === 2;
         sides = handles.map((q) => q.side);
         grab = { x, y };
         drag = index ? "size" : "rotate";
@@ -482,6 +531,7 @@ export function bindPointer(
       const group = ids();
       pick.gesture = {
         kind: drag,
+        height: heightGrip,
         origin: { ...p },
         start: group.map((i) => ({ ...parts()[i] })),
         ids: group,
@@ -550,6 +600,7 @@ export function bindPointer(
       if (Math.hypot(dx, dy) < 5) {
         g.ids.forEach((id, i) => Object.assign(parts()[id], g.start[i]));
         pick.guideX = pick.guideY = NaN;
+        pick.snapLabel = "";
       } else if (drag === "move") {
         const { x: tx, y: ty } = aligned(
           g.origin,
@@ -561,34 +612,84 @@ export function bindPointer(
         const proposal = g.start.map((q) => ({ ...q }));
         translate(proposal, tx - g.origin.x, ty - g.origin.y, state.board);
         g.ids.forEach((id, i) => Object.assign(parts()[id], proposal[i]));
+        if (Math.hypot(tx - p.x, ty - p.y) > 0.001) {
+          pick.snapLabel = "";
+          pick.guideX = pick.guideY = NaN;
+        }
       } else if (drag === "rotate") {
-        const delta = turnDelta(g.origin, grab, { x, y });
+        const opt = pick.adjust?.mode === "turn" ? pick.adjust : undefined;
+        const centre = opt ? pivot(g.origin, opt.anchor, g.start) : g.origin;
+        const delta = turnDelta(g.origin, grab, { x, y }, centre, opt ? 1 : 5);
         const old = p.a;
-        if (!rotateGroup(parts(), g.ids, g.origin, delta, state.board, g.start))
+        if (
+          !(opt
+            ? adjustTurn(
+                parts(),
+                g.ids,
+                g.origin,
+                delta,
+                opt,
+                state.board,
+                g.start,
+              )
+            : rotateGroup(
+                parts(),
+                g.ids,
+                g.origin,
+                delta,
+                state.board,
+                g.start,
+              ))
+        )
           g.warning = "No room. Try a smaller turn.";
         else if (p.a !== old) feedback("turn", 0.32);
       } else if (drag === "size") {
-        const next = resizeWidth(
-          g.origin,
-          x - grab.x,
-          y - grab.y,
-          g.sides[1],
-          state.board,
-        );
+        const next =
+          pick.adjust?.mode === "size"
+            ? dragSize(
+                g.origin,
+                g.height ? "h" : "w",
+                x - grab.x,
+                y - grab.y,
+                g.sides[g.height ? 2 : 1],
+                pick.adjust,
+                state.board,
+              )
+            : resizeWidth(
+                g.origin,
+                x - grab.x,
+                y - grab.y,
+                g.sides[1],
+                state.board,
+              );
         if (next) {
           bound(next, state.board);
           Object.assign(p, next);
         } else g.warning = "No room. Try a smaller size.";
       }
       const format = (v: number) => +v.toFixed(2);
+      const step = (v: number, pos: string, neg: string) =>
+        format(v) ? (v > 0 ? pos : neg) + " " + Math.abs(format(v)) : "";
+      const distance =
+        [
+          step(p.x - g.origin.x, "Right", "Left"),
+          step(p.y - g.origin.y, "Down", "Up"),
+        ]
+          .filter(Boolean)
+          .join(" · ") || "Start";
       pick.readout =
         drag === "rotate"
-          ? format(p.a) + "°"
+          ? angleDisplay(p.a) +
+            "°" +
+            (angleDisplay(p.a) === 0 ? " · Level" : "")
           : drag === "size"
             ? defs[p.kind].round
               ? "Diameter " + format(p.w)
               : format(p.w) + " × " + format(p.h)
-            : format(p.x) + ", " + format(p.y);
+            : (pick.adjust?.mode === "move"
+                ? distance
+                : format(p.x) + ", " + format(p.y)) +
+              (pick.snapLabel ? " · " + pick.snapLabel : "");
     }
   });
   for (const event of ["pointerup", "pointercancel"] as const)

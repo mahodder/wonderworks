@@ -69,7 +69,9 @@ program-view.ts edits a private draft. Apply records one history change. Editing
 
 ## Builder and solver polish
 
-catalogue.ts builds the search and favorites dialog. placement.ts computes preview and drag alignment from raw coordinates and scales oversized reusable components to fit the destination board. integration.ts handles the Matter time subdivisions and immersion. motion.ts captures and restores motion and records bounded trails for up to 32 round parts.
+catalogue.ts builds the search and favorites dialog. adjust-strip.ts binds the temporary controls to selection.adjust. adjust.ts calculates board-space pivots, constrained translations and anchored sizes. Anchors refer to the part’s local axes. Turn can also use the mean of group centres. Explicit pivots reject moves through walls. The quick turn still fits the group together. History records the whole hold on release. No profile or project migration is needed.
+
+placement.ts computes preview and drag alignment from raw coordinates and scales oversized reusable components to fit the destination board. integration.ts handles the Matter time subdivisions and immersion. motion.ts captures and restores motion and records bounded trails for up to 32 round parts.
 
 The same wonderworks.v1 keys remain in use. Older records receive empty favorites, an empty older-drafts list and disabled trails. The previous field remains the latest recovery copy, and older holds up to four others. Storage quota pressure discards the oldest extra backups first. Optional motion on a part stores x and y velocity and spin. Shared files validate finite motion values and clamp extreme velocities on import.
 

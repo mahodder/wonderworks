@@ -1,3 +1,4 @@
+import { pivot, type Adjust } from "./adjust.ts";
 import { clamp } from "./builder.ts";
 import { rad, defs, type Part } from "./registry.ts";
 import {
@@ -29,10 +30,17 @@ export function startingOutlines(c: C, gesture: EditGesture, z: number) {
   c.restore();
 }
 
-export function drawGrips(c: C, points: Grip[], p: Part, d: number) {
+export function drawGrips(
+  c: C,
+  points: Grip[],
+  p: Part,
+  d: number,
+  sizing = false,
+) {
   c.save();
   c.setTransform(d, 0, 0, d, 0, 0);
   points.forEach(({ x, y, edge }, i) => {
+    if (!i && sizing) return;
     c.strokeStyle = "#ffe26c";
     c.lineWidth = 2;
     c.beginPath();
@@ -52,7 +60,7 @@ export function drawGrips(c: C, points: Grip[], p: Part, d: number) {
     c.stroke();
     c.save();
     c.translate(x, y);
-    if (i) c.rotate(rad(p.a));
+    if (i) c.rotate(rad(p.a) + (i === 2 ? Math.PI / 2 : 0));
     c.fillStyle = "#342318";
     c.font = "bold 19px sans-serif";
     c.textAlign = "center";
@@ -80,7 +88,7 @@ export function editFeedback(
     h = c.canvas.height / d;
   const active =
     gesture?.kind === "size"
-      ? points[1]
+      ? points[gesture.height ? 2 : 1]
       : gesture?.kind === "rotate"
         ? points[0]
         : undefined;
@@ -165,6 +173,90 @@ export function editFeedback(
     c.textAlign = "center";
     c.textBaseline = "middle";
     c.fillText(text, cx, top + 16);
+  }
+  c.restore();
+}
+
+export function adjustGuides(
+  c: C,
+  view: Camera,
+  d: number,
+  p: Part,
+  opt: Adjust,
+  ps: Part[],
+  gesture?: EditGesture,
+) {
+  const at = screenPoint(p, view);
+  c.save();
+  c.setTransform(d, 0, 0, d, 0, 0);
+  if (opt.mode !== "move") {
+    const group =
+      opt.anchor === "group" && p.group
+        ? ps.filter((q) => q.group === p.group)
+        : [p];
+    const pin = screenPoint(pivot(p, opt.anchor, group), view);
+    if (opt.mode === "turn") {
+      c.save();
+      c.translate(pin.x, pin.y);
+      c.strokeStyle = "#fff3b9a8";
+      c.lineWidth = 1.5;
+      for (let i = 0; i < 24; i++) {
+        c.beginPath();
+        c.moveTo(0, -43);
+        c.lineTo(0, i % 6 ? -48 : -52);
+        c.stroke();
+        c.rotate(Math.PI / 12);
+      }
+      if (gesture?.kind === "rotate") {
+        const from = rad(gesture.origin.a) - Math.PI / 2;
+        const delta = rad(((p.a - gesture.origin.a + 900) % 360) - 180);
+        c.strokeStyle = "#80ffcc";
+        c.lineWidth = 4;
+        c.beginPath();
+        c.arc(0, 0, 40, from, from + delta, delta < 0);
+        c.stroke();
+      }
+      c.restore();
+    }
+    c.beginPath();
+    c.arc(pin.x, pin.y, 7, 0, Math.PI * 2);
+    c.fillStyle = "#133b3f";
+    c.fill();
+    c.lineWidth = 3;
+    c.strokeStyle = "#81ffcb";
+    c.stroke();
+  }
+  const direction: Record<string, number> = {
+    fan: p.reverse ? 90 : -90,
+    airnozzle: p.flip ? 90 : -90,
+    nozzle: p.flip ? -90 : 90,
+    belt: p.reverse ? 180 : 0,
+    ram: p.flip ? 90 : -90,
+    airpiston: p.flip ? 90 : -90,
+    hydrolift: p.flip ? 90 : -90,
+    laser: p.mirror ? 180 : 0,
+    flashlight: p.mirror ? 180 : 0,
+  };
+  if (Object.hasOwn(direction, p.kind)) {
+    const angle = direction[p.kind];
+    c.translate(at.x, at.y);
+    c.rotate(rad(p.a + angle));
+    const start = ((angle % 180 ? p.h : p.w) * view.z) / 2 + 5;
+    c.translate(start, -24);
+    c.beginPath();
+    c.moveTo(0, -3);
+    c.lineTo(30, -3);
+    c.lineTo(30, -9);
+    c.lineTo(44, 0);
+    c.lineTo(30, 9);
+    c.lineTo(30, 3);
+    c.lineTo(0, 3);
+    c.closePath();
+    c.fillStyle = "#83ffda";
+    c.strokeStyle = "#163636";
+    c.lineWidth = 2;
+    c.fill();
+    c.stroke();
   }
   c.restore();
 }

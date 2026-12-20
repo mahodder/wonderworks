@@ -1,3 +1,5 @@
+import { settings, adjustTurn } from "./adjust.ts";
+import { strip, bindAdjust } from "./adjust-strip.ts";
 import { fluidLink, port, lines } from "./water-links.ts";
 import { Theatre } from "./theatre.ts";
 import { menuMechanism } from "./title.ts";
@@ -625,6 +627,7 @@ function renderControls() {
                   (left(p.kind) > 0
                     ? b("copy", "Copy", "Duplicate", "", true)
                     : "") +
+                  b("adjust", "Move", "Adjust", "", true) +
                   b("props", "SlidersHorizontal", "Properties", "", true) +
                   (!l || design.level === -2 || design.level >= 5
                     ? b("connections", "Cable", "Connect parts", "mint", true)
@@ -684,6 +687,24 @@ function renderControls() {
           );
       }
     }
+  }
+  if (
+    pick.adjust &&
+    (!p ||
+      p !== pick.adjust.part ||
+      p.locked ||
+      p.frozen ||
+      editor.run ||
+      pick.multi ||
+      pick.link ||
+      editor.kind)
+  )
+    pick.adjust = undefined;
+  $("#tools").classList.toggle("adjusting", !!pick.adjust);
+  if (pick.adjust) {
+    $("#tools").classList.toggle("low", p.y < editor.board.height / 2);
+    $("#tools").setAttribute("aria-label", "Adjust " + defs[p.kind].name);
+    $("#tools").innerHTML = strip(pick.adjust, ids().length, data.snap);
   }
   const prompt = $("#hint");
   prompt.classList.toggle(
@@ -2130,7 +2151,7 @@ function act(key: string) {
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
           "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
-          `<p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connect parts → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag ↻ to turn or ↔ to resize along the arrow. The handles switch sides near a wall. Press Escape or tap Cancel drag with another finger to go back. The gold pin holds the part still during Play.</p><p>3. Press Play or Space. Pause to step back or forward on the timeline. Resume keeps going. Reset returns to your build. Start over clears your puzzle attempt. Use Goal to check your task during Play. Open More for replays, motion trails and paused tools.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select either part, choose Connect parts, tap the other part and confirm Power wire. Tap a line to trace, move or disconnect it. During Play or Pause choose More → Trace connections, then tap a part. Close Trace before using switches. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Choose Find or press / to look up parts and connections. Turn on Details for short descriptions. Tap a selected part’s name for its guide or choose Try with for a partner. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
+          `<p><b>Adjust</b> · Pick a part and tap Adjust. Hold an arrow to move it. Try Size, keep the left end still, then turn the ramp around that end. Guides help parts line up. Use Connect parts to add a wire or rope.</p><p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connect parts → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag ↻ to turn or ↔ to resize along the arrow. The handles switch sides near a wall. Press Escape or tap Cancel drag with another finger to go back. The gold pin holds the part still during Play.</p><p>3. Press Play or Space. Pause to step back or forward on the timeline. Resume keeps going. Reset returns to your build. Start over clears your puzzle attempt. Use Goal to check your task during Play. Open More for replays, motion trails and paused tools.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select either part, choose Connect parts, tap the other part and confirm Power wire. Tap a line to trace, move or disconnect it. During Play or Pause choose More → Trace connections, then tap a part. Close Trace before using switches. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Choose Find or press / to look up parts and connections. Turn on Details for short descriptions. Tap a selected part’s name for its guide or choose Try with for a partner. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
           (game.hidden
             ? b(
                 "level:5",
@@ -2324,6 +2345,8 @@ function act(key: string) {
     }
     case "grid":
       data.grid = data.grid ? 0 : 20;
+      if (!data.grid && data.snap)
+        toast("Grid hidden. Snap is still on. Tap the magnet to turn it off.");
       save();
       break;
     case "snap":
@@ -2365,9 +2388,27 @@ function act(key: string) {
       editor.sel = -1;
       stopPlacement(editor);
       break;
+    case "adjust":
+      if (
+        p &&
+        !p.locked &&
+        !p.frozen &&
+        !editor.run &&
+        !pick.multi &&
+        !pick.link
+      ) {
+        pick.adjust = settings(p);
+        refresh();
+        $("#tools [data-adjust=move]").focus({ preventScroll: true });
+      }
+      return;
     case "rotate":
       return change(() => {
-        if (!rotateGroup(parts(), ids(), p, 15, editor.board))
+        if (
+          !(pick.adjust?.mode === "turn"
+            ? adjustTurn(parts(), ids(), p, 15, pick.adjust, editor.board)
+            : rotateGroup(parts(), ids(), p, 15, editor.board))
+        )
           return toast(
             "That turn won't fit. Try a smaller angle in Properties.",
           );
@@ -2577,11 +2618,28 @@ const pointerInput = bindPointer(editor, {
   smart: (id) => act((pick.replacing || "smart:") + id),
   place,
   commit: commitEdit,
-  restore: (ps) => (design.parts = ps),
+  restore: (ps) => {
+    design.parts = ps;
+    if (pick.adjust) pick.adjust.part = selected();
+  },
   refresh,
   toast,
 });
+const adjustment = bindAdjust($("#tools"), {
+  parts,
+  ids,
+  board: () => editor.board,
+  commit: commitEdit,
+  refresh,
+  dirty: () => (editor.dirty = true),
+  toast,
+  busy: () => pointerInput.active || !!editor.run,
+});
 window.addEventListener("keydown", (e) => {
+  if (adjustment.active) {
+    if (e.key === "Escape") adjustment.cancel();
+    return;
+  }
   if (theatre) return theatre.key(e);
   if (document.querySelector(".partGuide[open]")) return;
   if (modal.open) {
@@ -2600,13 +2658,22 @@ window.addEventListener("keydown", (e) => {
     return;
   }
   if (e.key === "Escape" && closeBoardPanel(true)) return;
+  if (e.key === "Escape" && pick.adjust) {
+    pick.adjust = undefined;
+    refresh();
+    $("#tools [data-act=adjust]").focus({ preventScroll: true });
+    return;
+  }
   if (
     game.hidden ||
     pointerInput.active ||
     e.target instanceof HTMLInputElement
   )
     return;
-  if (e.target instanceof HTMLSelectElement && e.key.startsWith("Arrow"))
+  if (
+    e.target instanceof HTMLSelectElement &&
+    (e.target.closest(".adjustRow") || e.key.startsWith("Arrow"))
+  )
     return;
   if (
     e.target instanceof HTMLButtonElement &&
@@ -2716,6 +2783,13 @@ window.addEventListener("keydown", (e) => {
     if (k.startsWith("arrow"))
       change(() => {
         const d = e.shiftKey ? 10 : 1;
+        if (
+          pick.adjust?.mode === "move" &&
+          ((pick.adjust.axis === "x" && ["arrowup", "arrowdown"].includes(k)) ||
+            (pick.adjust.axis === "y" &&
+              ["arrowleft", "arrowright"].includes(k)))
+        )
+          return;
         translate(
           ids().map((i) => parts()[i]),
           k === "arrowright" ? d : k === "arrowleft" ? -d : 0,

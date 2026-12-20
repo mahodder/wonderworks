@@ -58,6 +58,7 @@ import {
   Plus,
   Pencil,
   Settings,
+  Move,
   SlidersHorizontal,
   Boxes,
   Rabbit,
@@ -65,6 +66,7 @@ import {
   BookOpen,
 } from "lucide";
 const icons = {
+  Move,
   Ellipsis,
   Eraser,
   StepBack,

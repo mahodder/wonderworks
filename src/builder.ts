@@ -110,6 +110,8 @@ export function fitsBoard(
   board: { width: number; height: number },
 ) {
   return parts.every((p) => {
+    const [w, h] = edges(p);
+    if (2 * w > board.width + 1e-7 || 2 * h > board.height + 1e-7) return false;
     const q = { ...p };
     bound(q, board);
     return Math.hypot(q.x - p.x, q.y - p.y) <= 0.01;
