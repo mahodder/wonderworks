@@ -26,7 +26,7 @@ Properties keeps Example or My machine beside a scrolling settings column. In po
 
 Show cause and effect in place. The laser’s arrows point toward the lens, including when mirrored. Keep the chosen beam colour visible with power off and show a white lens core when firing, even with reduced motion. The powered wire arrow moves from source to target, a taut rope brightens, a compressed spring widens and lines mark a motor under strain. Keep directional arrows still with reduced motion. In Rainbow mystery the live hint names the missing colour and points at its toggle.
 
-Warm wood and brass frame a teal work surface. Use shared illustrations for tray, ghosts and world. Large controls, direct manipulation and forgiving reset. Never use touch zoom.
+Warm wood and brass frame a teal work surface. Let the painted frame mark the walls without adding a tint or outline over the board. Use shared illustrations for tray, ghosts and world. Large controls, direct manipulation and forgiving reset. Never use touch zoom.
 
 Keep the rolling marble, robot gaze and wave aligned with the cover crop. A tap on the face lights the antenna. Use the edges of each workshop for local movement and keep the centre free for building. Scenery stays still in Edit and follows the machine in Play. Blueprint hides the added landmarks. With reduced motion the original menu and still workshop landmarks remain available.
 

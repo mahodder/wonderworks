@@ -58,6 +58,14 @@ try {
     assert.equal((await draft()).frame, frame);
   };
   await checkRails("editor");
+  const clearSurface = await canvas.evaluate((board) => {
+    const { width, height } = board;
+    const { data } = board
+      .getContext("2d")
+      .getImageData(width / 2 - 32, height / 2 - 32, 64, 64);
+    return data.some((value, i) => i % 4 === 3 && value === 0);
+  });
+  assert(clearSurface, "The empty board should show the untinted scenery");
   for (const fraction of [0.081, 0.919]) {
     await page.click("[data-kind=marble]");
     await page.mouse.click(

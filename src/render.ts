@@ -140,10 +140,6 @@ export function draw(
   c.translate(camera.x, camera.y);
   c.scale(z, z);
   c.lineWidth = 1 / z;
-  c.strokeStyle = "#fff4c950";
-  c.strokeRect(0, 0, W, H);
-  c.fillStyle = "#07313633";
-  c.fillRect(0, 0, W, H);
   const blue = data.blueprint && !run;
   if (blue) paper(c, W, H, z);
   else if (grid && !run) {
