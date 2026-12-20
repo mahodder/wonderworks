@@ -183,7 +183,11 @@ Tap the robot on the main menu to light its antenna. In a build, choose **Settin
 
 Every gameplay mode automatically fits the view when you open a machine or puzzle, rotate a tablet, resize the window or hide the tray. A new blank board can change shape with the tray open until you start building. After that, the walls, floor and parts stay in place. A wide machine on a tall screen can leave space above and below it. To change the actual boundaries in Creative, choose **Settings → Resize walls to fit**. Move any parts that would fall outside the new walls first. Undo restores the previous boundaries.
 
-During Pause, use **×** on the time slider to hide it. The **Show timeline** clock in the header brings it back. Each local player keeps their preference.
+**Reset** sits beside **Pause** and **Resume**. It takes you back to editing the machine you just tested. In Puzzle Workshop, choose **Goal** while the machine runs or pauses to check the task and bonus stars. **Start over** in the editor asks before it removes the parts you added. Choose **Keep building** to go back without losing anything.
+
+**Pause** to see the timeline. Tap the arrows on either side to go back or forward one step. Choose **×** to hide it and **More → Show timeline** to bring it back. While it’s hidden, both step buttons are under **More**. Each local player keeps their preference.
+
+Select a part to find **Duplicate**, **Properties** and **Connect parts** when available. Quick tips appear by the Home button. On a tall tablet the tools use the space above and below a wide machine.
 
 ## Phase 8 · Science Workshop
 
@@ -213,7 +217,7 @@ For your own machine, aim past the core but inside the dotted circle. A closer p
 
 ## Watch your machine like a movie
 
-Try **Example Machines → Crate cascade → Play**. After the bell rings, tap the clapperboard for **Cinematic replay**. You can also choose **Watch replay** after solving a puzzle. The movie starts at the beginning and plays to the farthest point you reached, including the switches you pressed.
+Try **Example Machines → Crate cascade → Play**. After the bell rings, choose **More → Cinematic replay**. You can also choose **Watch replay** after solving a puzzle. The movie starts at the beginning and plays to the farthest point you reached, including the switches you pressed.
 
 Turn off **Auto camera** to see the whole board or **Slow highlights** to watch at normal speed. Both start off if your device requests reduced motion. Tap the board to hide or show the controls. **Exit** takes you back to the paused machine or your puzzle result. Watching again keeps your score and parts intact.
 
@@ -241,7 +245,7 @@ Choose Example Machines → Domino express → Play. Press Reset, move the bowli
 
 Click or tap a part in the tray, then the board, as an alternative to dragging. Swipe across the tray or change category for more parts. Select a placed part to duplicate it, change dimensions and rotation, or remove it. Use the speed menu for slow motion. Step pauses and advances one tick. Press Reset to edit again.
 
-Space toggles play and pause. Escape resets or deselects. Arrow keys nudge a selection and Shift increases the distance. R turns by 15°. Delete removes. Use Command or Control with C, V, D, Z and Shift-Z for copy, paste, duplicate, undo and redo.
+Space toggles play and pause. Escape closes an open board panel first, then resets a run or deselects a part. Arrow keys nudge a selection and Shift increases the distance. R turns by 15°. Delete removes. Use Command or Control with C, V, D, Z and Shift-Z for copy, paste, duplicate, undo and redo.
 
 ## Faster building
 
@@ -253,7 +257,7 @@ Select three different sizes of part and open **Arrange or repeat** (grid). Try 
 - Choose a part, tap Repeat and place a row of dominoes. R rotates the preview. Use Done or Escape to stop placing. The tray also supports one-off dragging.
 - With Snap enabled, nearby edges and centers take priority over the grid. Hold Alt or Option while moving to bypass snapping. Dragging, rotating and resizing show coordinates, angle or width and height.
 - For small or overlapping connections, use Targets after choosing the type. You can select by name and coordinates with the keyboard.
-- Turn on Motion trails in Settings or use the route icon during play. The dots show the last 1.5 simulated seconds of rolling and bouncing objects. Pause to study them.
+- Turn on Motion trails in Settings or choose **More → Show motion trails** while playing. The dots show the last 1.5 simulated seconds of rolling and bouncing objects. Pause to study them.
 
 ## Keeping machines
 
@@ -276,7 +280,7 @@ Open Example Machines → Clockwork carnival to see a timer drive a motor, relea
 - To make a circuit, wire Battery → Toggle → Motor. Press Play and tap the toggle. Put gears against the motor rim to turn them. Buttons pass incoming power while held or briefly when struck.
 - Select Layers or Shift-click to select multiple parts. Tap more parts to change the selection. Group to move, rotate or duplicate them together. To reuse an assembly, press the disk in multi-select mode, name it, then open the tray's library button. Internal links come along.
 - Select a part and open Properties for numeric angles, dimensions, weight, friction, bounce, paint, lock and additional machine settings. The square bracket keys cycle through editable parts. Hold Shift with a bracket to add the next or previous part to the selection. Activating a tray button from the keyboard places the part in the center.
-- During a run, Replay starts over and reproduces recorded button and toggle events. In Creative Workshop, pause and press the pencil to edit a copy of the current arrangement. Save this copy if you want to keep it. Reset restores the pre-run original. Play from the copy preserves the captured linear and angular velocities. Select Start at rest in Properties to remove motion for a part. Circuit state, elapsed timers and emitted droplets restart.
+- During a run, **More → Replay** plays back your recorded button and toggle presses. In Creative Workshop, pause and choose **More → Edit a paused copy**. Test the copy and press **Reset** to keep editing it. Save the copy if you want to keep it, then choose **Restore original** to return to your first machine. Play from the copy preserves the captured linear and angular velocities. Select Start at rest in Properties to remove motion for a part. Circuit state, elapsed timers and emitted droplets restart.
 - Open Settings to switch environments or enable music and ambience. On the main menu, Settings also lets you add and switch local players. Each has separate drafts, saves, components, records and preferences. The original player keeps existing Phase 1 data. If a new player is saved but switching fails, select that name again when storage is available.
 
 ## Invention Challenges
@@ -316,8 +320,8 @@ Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and
 - For a curved domino run, place one domino and open **Properties → Build a domino run**. Set the total, spacing, direction and turn per copy. Review the preview and place the copies. One Undo removes the run. Other parts have **Arrange or repeat**. The grid button in Layers aligns and distributes selected pieces.
 - Turn Snap on to join angled rail ends. In Properties, check for overlaps or preview the first three seconds of a moving part. Gold dots show its path. Touch dragging shows a magnified detail at a fixed board scale.
 - Add a rope or spring and reopen Properties on the source. Leave Length blank for automatic sizing. Shorten a spring to pull a load, add slack to a rope, or reduce tension for a softer connection. Try running a rope from a winch. A Chain is a separate connection with moving weighted links.
-- Pause a machine and drag the timeline. Release to jump to a tick. The left arrow steps back and the header step button moves forward. Seeking rebuilds the simulation from the beginning, so longer runs take longer. Playback follows recorded inputs until it catches up.
-- Open the sliders beside the timeline for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. These clips include the workshop background. Use **Cinematic replay** to include sound.
+- Pause a machine and drag the timeline. Release to jump to a tick. The arrows beside the slider step back and forward. Seeking rebuilds the simulation from the beginning, so longer runs take longer. Playback follows recorded inputs until it catches up.
+- While paused choose **More → Motion analysis** for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. These clips include the workshop background. Use **Cinematic replay** to include sound.
 - Puzzle Workshop has 110 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
 
 ## Make a puzzle

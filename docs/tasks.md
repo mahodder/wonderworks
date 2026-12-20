@@ -35,5 +35,6 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 
 | Cinematic replay | cinema.ts, theatre.ts, render.ts draw, clips.ts | [Cinematic replay](architecture.md#cinematic-replay) | cinema.ts, cinema.mjs |
 | Sound | audio.ts sound, accents.ts, motion-audio.ts, score.ts, timbres.ts | [Audio](architecture.md#sound-and-illustration) | sound.ts, showcase.mjs |
+| Board controls | board-controls.ts, board-controls.css, main.ts, render.ts | [Controls](design-ux.md#board-controls) | board-controls.mjs, frame.mjs, browser.mjs, cinema.mjs |
 | Layout | board.ts boardLayout, render.ts draw and point, builder.ts fitsBoard | [Design](design-ux.md) | frame.ts, frame.mjs |
 | Packaging | package.mjs, vite.config.js, main.ts worker | [Distribution](../README.md#distribution) | browser.mjs, worlds.mjs, both ZIPs |

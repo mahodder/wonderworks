@@ -58,7 +58,8 @@ The Action category adds 13 toys and shares Balloon with Balls. Balloon breakout
 
 - Precision tools include angled endpoint snapping, alignment, distribution, repeated straight or curved assemblies with live preview, a domino tool, touch detail, overlap warnings and predicted paths.
 - Rope and spring controls, swinging chains, motor-driven winches with adjustable spools, travel limits and overload feedback, steam and wind power, polarity, animal pursuit, optical signals, water extinguishing flames, contact switches, musical circuits and animated feedback.
-- Pause for timeline seeking, backward stepping, vectors, comparison ghosts, camera following and browser video export. Replay is computed locally.
+- **Reset** and **Pause / Resume** stay together at the top. **Goal** shows the current task and puzzle star targets during Play and Pause. **Start over** asks before clearing a puzzle attempt.
+- **More** holds Replay, Cinematic replay and motion trails. Pause for the timeline, both step directions and **More → Motion analysis** with vectors, comparison ghosts, camera following and video export. Eligible boards also offer **Edit a paused copy**. Replay runs locally.
 - Twenty-one campaign chapters with hints and 110 tested solutions. A local editor supports eight goals, selectable supplies, star thresholds and portable puzzle codes. The gallery supports stars, folders and animated previews.
 
 ## Precision, physics and illustration

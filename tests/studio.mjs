@@ -74,6 +74,7 @@ try {
   await page.waitForTimeout(1750);
   await shot("mill");
   await click("play");
+  await click("more");
   await click("analysis");
   await click("diagnostics");
   await shot("stats");

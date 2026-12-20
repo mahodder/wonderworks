@@ -20,7 +20,7 @@ Run `node tests/electric.mjs`. Try Battery → Toggle → Button → Light bulb.
 
 ## Cinematic replay and Sound Design 2.0
 
-Run `node tests/cinema.mjs` and `node tests/showcase.mjs` after building. Watch Crate cascade through the clapperboard. Toggle the camera and slow motion independently, hide and restore the controls, then exit. Check the original tick and the puzzle result. Save a short clip and check the background, game mix and absence of controls. Verify that the timeline clip remains silent.
+Run `node tests/cinema.mjs` and `node tests/showcase.mjs` after building. Watch Crate cascade through More → Cinematic replay. Toggle the camera and slow motion independently, hide and restore the controls, then exit. Check the original tick and the puzzle result. Save a short clip and check the background, game mix and absence of controls. Verify that the timeline clip remains silent.
 
 Compare an empty and loaded winch, a cat waking to a bell and repeated landings. Try the 24 previews with Machine sounds muted and enabled. Check that the marimba phrase follows Music, workshop replies follow Ambience and tool clicks follow Interface sounds.
 
@@ -95,3 +95,9 @@ Run tests/interaction-improvements.ts through npm test. Compare two bins feeding
 Test Fill the bucket and Through the grate to the rim. Import a v1 bucket puzzle. Stop one drop short, then finish. Repeat with a submerged candle and a rotated pool. Try a separate battery on the bell in A silent scanner, a disconnected low-pressure signal in Pressure alarm and manual steering in Run the factory. Check valid solutions, reset and seek. Verify unsupported wires show a warning before import. Compare two elevated platforms with a connected tower in Sky high.
 
 Run node tests/interaction-improvements.mjs on the packaged file. In Sips and gulps compare both receiving tanks after one second, then after both lines empty. Close both taps mid-trip, then reopen them. Swap a shelf for mesh and try a mirrored teapot. In Beam breather turn off the optional vent, undo and replay. Check Milo’s ears with sound muted and try both baskets in Portal detour.
+
+## Board controls
+
+Run node tests/board-controls.mjs. Compare Reset and Pause on both tablets in both orientations, Chromebook and PC. Hide the timeline, step from More, then restore the slider. Check that a second keyboard step reaches the same control. Try More and Goal with Escape before resetting a run. Watch the header for tips, then rotate the tablet and check that the tools use the free margins.
+
+In a campaign and imported puzzle, add one part. Reset must preserve it. Cancel Start over and check stock. Confirm Start over to recover the original inventory. Try Discovery Book, an example, a saved machine and a challenge. Check that the score stays readable and puzzles and challenges cannot branch. Save a paused copy, run it and reset it before restoring the original.

@@ -28,6 +28,8 @@ import { clamp, handles } from "./builder.ts";
 import type { Run } from "./physics.ts";
 export const canvas = document.querySelector("canvas")!;
 const scenery = document.querySelector<HTMLElement>("#scenery")!;
+const field = canvas.parentElement!;
+let railSpace = 0;
 const c = canvas.getContext("2d")!;
 export const view = { z: 1, x: 0, y: 0, zoom: 1, dx: 0, dy: 0 };
 // Ease only the initial focus change. Tracking remains exact once acquired.
@@ -73,6 +75,12 @@ export function draw(
     sh = layout.height + "px";
   if (scenery.style.width !== sw) scenery.style.width = sw;
   if (scenery.style.height !== sh) scenery.style.height = sh;
+  const margin = Math.round((h - layout.height) / 2);
+  if (margin !== railSpace) {
+    railSpace = margin;
+    field.classList.toggle("roomy", margin >= 90);
+    field.style.setProperty("--rail-space", margin / 2 + "px");
+  }
   const z = layout.z * (shot?.zoom ?? view.zoom);
   const u = Math.max(0, (W * z - layout.innerWidth) / 2),
     v = Math.max(0, (H * z - layout.innerHeight) / 2);

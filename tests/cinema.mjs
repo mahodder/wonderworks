@@ -36,6 +36,7 @@ try {
     const t = await p.inputValue("#seek"),
       saved = await stored();
     assert(+t > 0);
+    await click("more");
     await click("watch");
     await p.waitForSelector("#cinema");
     assert(!(await p.locator("header").isVisible()));

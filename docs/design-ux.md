@@ -78,9 +78,17 @@ Use the oak plank and steel beam as references for timber grain, flanges and rec
 
 The remaining library uses the same illustrated materials. The water wheel has wooden paddles and the gear has exposed teeth. A bearing marks the spinner, a hinge marks the trapdoor and an upward arrow marks the elevator. Read the pressure plate at its tread, the counter at its digit windows and the xylophone at its C–B note labels. Keep force diagrams translucent and preserve the open sides of the bucket, pipe and basket. Fit individual tray images to the rotated part bounds so angled ramps and optics remain visible.
 
+## Board controls
+
+Keep Reset immediately beside Pause or Resume at the top right. Changes to the title, tip, goal, visible tools or timeline must leave both targets in place. Label these buttons in both tablet orientations. The separate Start over eraser asks before removing additions to a puzzle. Keep the safe choice first.
+
+Use header space for short tips and the wood outside a wide board for tools when space permits. Keep Duplicate, Properties and Connect parts labeled wherever allowed. The optional Goal panel shows the task without giving away hints. Puzzle goals also show both bonus targets.
+
+While paused show the Paused label and both step directions beside the time slider. Keep the strip clear of active program controls, scores and hints. When hidden, expose the timeline and step controls in More. Keep the same play area when opening and closing controls.
+
 ## Watching a run
 
-Keep the normal Replay button and manual camera available. Offer the clapperboard during a run and Watch replay on the result card. Start with the full board, ease into movement and hold briefly on the effect. Let children turn off tracking and slow motion separately. Start with both off for reduced motion. Keep pause, restart and exit within reach. Tap the board to restore hidden controls or press Escape.
+Keep the normal Replay button and manual camera available. Offer cinematic replay in More during a run and Watch replay on the result card. Start with the full board, ease into movement and hold briefly on the effect. Let children turn off tracking and slow motion separately. Start with both off for reduced motion. Keep pause, restart and exit within reach. Tap the board to restore hidden controls or press Escape.
 
 Use sound to make causes audible. A faster winch clicks faster and a strained rope creaks. Vary repeated impacts without changing musical notes. Keep the four-note chain response on the optional music slider and room replies on ambience. Preserve visible cues when muted.
 

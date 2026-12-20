@@ -88,8 +88,10 @@ try {
   await page.fill("#seek", "4");
   await page.waitForTimeout(200);
   assert.equal(await page.inputValue("#seek"), "4");
+  await click("more");
   await click("analysis");
   await click("vectors");
+  await click("more");
   await click("analysis");
   if (await btn("film").isVisible()) {
     const dl = page.waitForEvent("download", { timeout: 10000 });

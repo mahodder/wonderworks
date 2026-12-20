@@ -1,5 +1,9 @@
 import { workshopIcon } from "./workshop-icons.ts";
 import {
+  Ellipsis,
+  Eraser,
+  StepBack,
+  Target,
   Clapperboard,
   Hammer,
   Search,
@@ -61,6 +65,10 @@ import {
   BookOpen,
 } from "lucide";
 const icons = {
+  Ellipsis,
+  Eraser,
+  StepBack,
+  Target,
   Clapperboard,
   Hammer,
   Search,

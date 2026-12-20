@@ -155,6 +155,7 @@ try {
   assert(await advice.isVisible());
   await page.locator("#seek").press("Home");
   await hint.waitFor({ state: "hidden" });
+  await click("more");
   await click("replay");
   await hint.waitFor();
   assert(!(await advice.isVisible()));
@@ -198,6 +199,7 @@ try {
   await click("play");
   await hint.waitFor();
   await click("play");
+  await click("more");
   await click("branch");
   assert(!(await hint.isVisible()));
   await click("play");

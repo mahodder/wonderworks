@@ -106,8 +106,10 @@ try {
   await click("timeline");
   assert.equal(await page.locator("#tools").innerHTML(), "");
   await shot("paused");
+  await click("more");
   await click("step");
   assert(!(await page.locator("#seek").count()));
+  await click("more");
   await click("timeline");
   assert.equal(+(await page.inputValue("#seek")), +tick + 1);
   await click("reset");
@@ -140,6 +142,7 @@ try {
   await shot("small");
   await click("timeline");
   await shot("hidden");
+  await click("more");
   await click("timeline");
   assert(await page.locator("#seek").isVisible());
   await click("reset");

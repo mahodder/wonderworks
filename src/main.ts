@@ -66,6 +66,13 @@ import { Recording } from "./replay.ts";
 import "./style.css";
 import "./workshop.css";
 import "./awards.css";
+import "./board-controls.css";
+import {
+  boardHeader,
+  closeBoardPanel,
+  timeControls,
+  toggleBoardPanel,
+} from "./board-controls.ts";
 import { btn as b, icon, home, esc } from "./icons.ts";
 import {
   data,
@@ -102,6 +109,7 @@ const $ = (q: string) => document.querySelector<HTMLElement>(q)!;
 const menu = $("#menu"),
   game = $("#game"),
   modal = document.querySelector("dialog")!,
+  notice = $("#toast"),
   tray = $("footer");
 import { dimensions, frameRatio } from "./board.ts";
 const editor: PointerState = {
@@ -250,9 +258,9 @@ const level = () => (design.level === -2 ? userLevel! : levels[design.level]),
   parts = () => design.parts,
   selected = () => parts()[editor.sel];
 function toast(s: string) {
-  $("#toast").textContent = s;
+  notice.textContent = s;
   clearTimeout(timer);
-  timer = window.setTimeout(() => ($("#toast").textContent = ""), 2300);
+  timer = window.setTimeout(() => (notice.textContent = ""), 2300);
 }
 function commitLibrary(changes: Parameters<typeof writeLibrary>[0]) {
   const ok = writeLibrary(changes);
@@ -333,7 +341,7 @@ function start(
   analysisView.follow = -1;
   analysisView.diagnostics = false;
   analysisView.vectors = false;
-  $("#toast").textContent = "";
+  notice.textContent = "";
   finishScore();
   branch = undefined;
   clearSelection();
@@ -386,6 +394,7 @@ function start(
   draft();
 }
 function reset() {
+  notice.textContent = "";
   editorFx.clear();
   if (editor.run && !branch && !reduceMotion.matches) {
     editorFx.rewind(editor.run.parts, parts(), editor.run.gone);
@@ -396,7 +405,7 @@ function reset() {
   score = new Score();
   held.clear();
   clearSelection();
-  if (branch) {
+  if (branch && !editor.run) {
     design = branch;
     branch = undefined;
     history = originalHistory ?? new History();
@@ -451,7 +460,14 @@ function refresh() {
   game.classList.toggle("focusMode", collapsed && !editor.run);
   $("#scenery").dataset.scene = String(environments.indexOf(data.environment));
   editor.ghost = undefined;
+  // Rebuilding the toolbar should not interrupt a sequence of keyboard steps.
+  const focus = document.activeElement;
+  const keep = focus instanceof HTMLElement && focus.matches(":focus-visible");
+  const action = keep ? focus.dataset.act : undefined;
   renderControls();
+  if (keep && focus.id === "seek") $("#seek")?.focus({ preventScroll: true });
+  if (action === "step" || action === "backstep" || action === "play")
+    game.querySelector<HTMLElement>(`[data-act="${action}"]`)?.focus({ preventScroll: true });
 }
 let traySignature = "";
 function renderControls() {
@@ -467,60 +483,41 @@ function renderControls() {
     challenge = challenges[design.challenge ?? -1];
   if (!p) clearSelection();
 
-  $("header").innerHTML =
-    b("home", "House", "Main menu") +
-    (editor.run
-      ? ""
-      : b("undo", "Undo2", "Undo") +
-        b("redo", "Redo2", "Redo") +
-        (l
-          ? b("retry", "RotateCcw", "Start over")
-          : b("save", "Save", "Save creation") +
-            (branch ? b("reset", "RotateCcw", "Restore original") : ""))) +
-    "<strong>" +
-    esc(design.title) +
-    '</strong><div class="spacer"></div>' +
-    (!editor.run
-      ? b("blueprint", "Pencil", "Blueprint", data.blueprint ? "on" : "") +
-        b("grid", "Grid2x2", "Grid", data.grid ? "on" : "") +
-        b("snap", "Magnet", "Snap", data.snap ? "on" : "")
-      : "") +
-    b("config", "Settings", "Settings") +
-    `<select id="speed" aria-label="Speed">${options([0.1, 0.25, 0.5, 1, 1.5, 2, 3, 4], speed, "×")}</select>` +
-    (editor.run
-      ? b("trails", "Route", "Motion trails", data.trails ? "on" : "") +
-        b("reset", "RotateCcw", "Reset", "paper", true) +
-        b("step", "StepForward", "Step") +
-        (paused && data.timelineHidden
-          ? b("timeline", "Clock", "Show timeline", "paper", true)
-          : "") +
-        b("watch", "Clapperboard", "Cinematic replay") +
-        b("replay", "RefreshCw", "Replay") +
-        (paused && !l && !challenge && !branch
-          ? b("branch", "Pencil", "Edit a paused copy")
-          : "")
-      : "") +
-    b(
-      "play",
-      editor.run && !paused ? "Pause" : "Play",
-      editor.run && !paused ? "Pause" : "Play",
-      "mint",
-      true,
-    );
+  const experiment = activeExperiment();
+  const goal =
+    l?.goal ??
+    challenge?.goal ??
+    (!branch ? activeDiscovery?.goal : undefined) ??
+    experiment?.question;
+  $("header").innerHTML = boardHeader({
+    title: design.title,
+    goal,
+    puzzle: l,
+    running: !!editor.run,
+    paused,
+    copy: !!branch,
+    canCopy: !l && !challenge && !branch,
+    timelineHidden: !!data.timelineHidden,
+    trails: !!data.trails,
+    blueprint: !!data.blueprint,
+    grid: !!data.grid,
+    snap: !!data.snap,
+    speedOptions: options([0.1, 0.25, 0.5, 1, 1.5, 2, 3, 4], speed, "×"),
+  });
+  $(".boardName").append(notice);
   if (!editor.run) {
     ($("[data-act=undo]") as HTMLButtonElement).disabled = !history.back.length;
     ($("[data-act=redo]") as HTMLButtonElement).disabled =
       !history.forward.length;
   }
-  $("#tools").classList.toggle("low", !!p && p.y < 220);
+  $("#tools").classList.toggle("low", !editor.run && !!p && p.y < 220);
+  $("#tools").classList.toggle("timeBar", !!editor.run && paused);
+  $("#tools").setAttribute("aria-label", editor.run ? "Timeline" : "Part tools");
   $("#tools").innerHTML =
     editor.run && paused
       ? data.timelineHidden
         ? ""
-        : b("backstep", "ChevronLeft", "Back one step") +
-          `<input aria-label="Simulation time" type="range" id="seek" min="0" max="${furthest}" value="${editor.run.ticks}"><span id="clock">${(editor.run.ticks / 120).toFixed(2)}s</span>` +
-          b("analysis", "Route", "Motion analysis") +
-          b("timeline", "X", "Hide timeline")
+        : timeControls(editor.run.ticks, furthest)
       : editor.kind && !editor.run
         ? '<span class="armed">' +
           defs[editor.kind].name +
@@ -533,7 +530,7 @@ function renderControls() {
             b("cancel", "X", "Cancel " + names[pick.link], "paper", true)
           : pick.multi
             ? b("group", "Group", "Group", "mint", true) +
-              b("copy", "Copy", "Duplicate") +
+              b("copy", "Copy", "Duplicate", "", true) +
               b("layout", "Grid2x2", "Arrange or repeat") +
               (pick.ids.size === 2
                 ? b("pair", "Cable", "Connect pair", "mint")
@@ -552,10 +549,12 @@ function renderControls() {
                     p.fixed ? "Fixed • make movable" : "Movable • fix in place",
                     p.fixed ? "on" : "",
                   ) +
-                  (left(p.kind) > 0 ? b("copy", "Copy", "Duplicate") : "") +
-                  b("props", "SlidersHorizontal", "Properties") +
+                  (left(p.kind) > 0
+                    ? b("copy", "Copy", "Duplicate", "", true)
+                    : "") +
+                  b("props", "SlidersHorizontal", "Properties", "", true) +
                   (!l || design.level === -2 || design.level >= 5
-                    ? b("connections", "Cable", "Connect parts", "mint")
+                    ? b("connections", "Cable", "Connect parts", "mint", true)
                     : "") +
                   (!l
                     ? b("multi", "Layers", "Select multiple") +
@@ -579,7 +578,6 @@ function renderControls() {
     $("#tools").scrollLeft = 0;
   }
   const prompt = $("#hint");
-  const experiment = activeExperiment();
   prompt.classList.toggle(
     "experimentPrompt",
     !!experiment || !!activeDiscovery,
@@ -587,10 +585,7 @@ function renderControls() {
   prompt.textContent =
     p || editor.run || editor.kind
       ? ""
-      : (l?.goal ??
-        challenge?.goal ??
-        (!branch ? activeDiscovery?.goal : undefined) ??
-        experiment?.question ??
+      : (goal ??
         (parts().length
           ? ""
           : "Drag a part here or tap a part, then tap the board"));
@@ -608,7 +603,7 @@ function renderControls() {
   if (design.level === 5)
     $("#score").textContent = editor.run ? "" : lesson(parts(), p, !!pick.link);
   if (!editor.run && branch)
-    $("#score").textContent = "Paused copy · Reset restores original";
+    $("#score").textContent = "Paused copy · Save to keep this version";
   if (tray.hidden && !editor.run) revealTray();
   tray.hidden = !!editor.run;
   if (editor.run) {
@@ -833,7 +828,7 @@ function properties() {
   width.addEventListener("input", updateRatios);
   updateRatios();
 }
-function transition(el: HTMLElement, frames: Keyframe[], duration = 185) {
+function transition(el: Element, frames: Keyframe[], duration = 185) {
   if (reduceMotion.matches) return;
   for (const anim of el.getAnimations())
     if (anim.id === "workshop") anim.cancel();
@@ -889,16 +884,13 @@ function simulate() {
     paused = false;
   } else paused = !paused;
   refresh();
-  transition($("header [data-act=play]"), [
+  transition($("header [data-act=play] svg"), [
     { scale: ".9" },
     { scale: "1.045", offset: 0.7 },
     { scale: "1" },
   ]);
   if (paused && $("#seek"))
-    transition($("#tools"), [
-      { opacity: 0.25, translate: "0 -6px" },
-      { opacity: 1, translate: "0 0" },
-    ]);
+    transition($("#tools"), [{ opacity: 0.25 }, { opacity: 1 }]);
   else transition(canvas, [{ opacity: 0.76 }, { opacity: 1 }], 145);
 }
 function step() {
@@ -1036,6 +1028,8 @@ function act(key: string) {
   const [op, arg] = key.split(":"),
     i = Number(arg),
     p = selected();
+  if (op === "more" || op === "goal") return toggleBoardPanel(op);
+  closeBoardPanel();
   if (op === "info") {
     partGuide(
       arg,
@@ -1113,11 +1107,12 @@ function act(key: string) {
       return;
     case "home":
       analysisView.ghost = [];
-      $("#toast").textContent = "";
+      notice.textContent = "";
       finishScore();
       branch = undefined;
       score = new Score();
       clearSelection();
+      document.body.append(notice);
       $("header").innerHTML = "";
       tray.innerHTML = "";
       $("#tools").innerHTML = "";
@@ -1267,9 +1262,11 @@ function act(key: string) {
       data.timelineHidden = !data.timelineHidden;
       save();
       refresh();
-      document
-        .querySelector<HTMLButtonElement>('[data-act="timeline"]')
-        ?.focus({ preventScroll: true });
+      $(
+        data.timelineHidden
+          ? "header [data-act=more]"
+          : "#tools [data-act=timeline]",
+      ).focus({ preventScroll: true });
       return;
     case "trails":
       data.trails = !data.trails;
@@ -1481,6 +1478,17 @@ function act(key: string) {
         level: i,
       });
     case "retry":
+      if (!level() || editor.run) return;
+      return show(
+        "Start this puzzle over?",
+        "<p>This removes the parts you added and restores the starting board." +
+          (customStart ? "" : " You keep your stars.") +
+          "</p>" +
+          b("close", "ChevronLeft", "Keep building", "wide mint", true) +
+          b("startOver", "Eraser", "Start over", "wide", true),
+      );
+    case "startOver":
+      if (!level() || editor.run) return;
       if (customStart) return start(customStart);
       return act("level:" + design.level);
     case "example":
@@ -1644,7 +1652,7 @@ function act(key: string) {
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
           "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
-          `<p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connections → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step forward. Reset brings every part back.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Power wire and tap the bulb. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
+          `<p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connections → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag the top handle to rotate, the side handle to resize. The gold pin holds it still.</p><p>3. Press Play or Space. Pause to step back or forward on the timeline. Resume keeps going. Reset returns to your build. Start over clears your puzzle attempt. Use Goal to check your task during Play. Open More for replays, motion trails and paused tools.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select the battery, tap the cable, choose Power wire and tap the bulb. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Use the magnifier or / to find parts. Tap a part, then Repeat to place a row. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple or hold Shift and press ] to add parts. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
           (game.hidden
             ? b(
                 "level:5",
@@ -1657,6 +1665,14 @@ function act(key: string) {
           b("close", "ChevronRight", "Got it", "wide mint", true),
       );
     case "branch":
+      if (
+        !paused ||
+        !editor.run ||
+        level() ||
+        design.challenge !== undefined ||
+        branch
+      )
+        return;
       analysisView.follow = -1;
       originalHistory = history;
       branch = design;
@@ -1776,7 +1792,7 @@ function act(key: string) {
           if (award) {
             modal.innerHTML = award;
             modal.showModal();
-          } else $("header [data-act=watch]").focus();
+          } else $("header [data-act=more]").focus();
         },
       );
       return;
@@ -1958,6 +1974,12 @@ function act(key: string) {
   }
   refresh();
 }
+for (const name of ["pointerdown", "focusin"]) {
+  document.addEventListener(name, (event) => {
+    if (event.target instanceof Element && !event.target.closest(".boardDisclosure"))
+      closeBoardPanel();
+  });
+}
 document.addEventListener("click", (e) => {
   const el = (e.target as HTMLElement).closest<HTMLElement>("[data-act]");
   const item = (e.target as HTMLElement).closest<HTMLElement>("[data-kind]");
@@ -2126,6 +2148,7 @@ window.addEventListener("keydown", (e) => {
       act("store");
     return;
   }
+  if (e.key === "Escape" && closeBoardPanel(true)) return;
   if (
     game.hidden ||
     pointerInput.active ||

@@ -30,6 +30,7 @@ try {
   await page.waitForTimeout(2100);
   await page.screenshot({ path: "/private/tmp/ww-plunger.png" });
   await click("play");
+  await click("more");
   await click("branch");
   await click("save");
   await click("share");

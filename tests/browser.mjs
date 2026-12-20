@@ -80,9 +80,11 @@ try {
   await click("undo");
   await click("redo");
   await click("play");
+  await click("more");
   await click("trails");
   await shot("flight");
   await click("play");
+  await click("more");
   await click("branch");
   await click("save");
   await click("share");
@@ -142,6 +144,7 @@ try {
   await click("play");
   await shot("power");
   await click("play");
+  await click("more");
   await click("branch");
   await click("reset");
   await page.mouse.click(400, 335);
@@ -174,6 +177,7 @@ try {
   await click("close");
   await shot("carnival");
   await click("play");
+  await click("more");
   await click("replay");
   await click("reset");
   await click("config");

@@ -135,6 +135,12 @@ optics.ts traces bounded branches. Actions.rays supplies the renderer and target
 
 Version 1 designs keep the existing storage namespace. Optional band values 0–2 represent RGB and 3 is white for lasers and colour sensors. New lasers explicitly store band 3. A missing band still means red for legacy machines and default sensors. Channel is an integer 1–8 with default 1. Planet assist defaults to true. Lens reuses reverse. Imports validate these settings in share.ts. Existing graph endpoints, puzzle numbers and example indices are unchanged.
 
+## Board controls
+
+board-controls.ts builds the header and timeline for every editor. main.ts supplies the current goal, stock rules and paused copy permissions and owns Play, seek, history and restart. board-controls.css uses fixed widths for the two primary actions. render.ts reports the unused vertical margin of the fitted scenery. Toolbar placement never changes world coordinates or zoom.
+
+Reset ends a run and returns to the current construction, including an edited paused copy. Restore original exits the copy and restores its prior history. Start over asks before reopening the initial level or imported customStart. Opening More or Goal leaves the clock alone. Closing one with Escape consumes that key before reset handling. No changes to wonderworks.v1 or WW1 are needed.
+
 ## Fitted Creative boards
 
 Version 1 designs optionally store frame, the width/height ratio of the usable editor surface with the tray open, bounded to 0.4–2.5. Missing or invalid values use the original portrait and scale rules. No migration runs on load. The frame determines dimensions before the size multiplier. History keeps shape and scale changes separately. Use miniView for both thumbnail and path transforms. The timelineHidden preference belongs to the local profile and defaults to false.
