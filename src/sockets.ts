@@ -1,5 +1,11 @@
 import { rad, defs, type Part, type Link, type LinkType } from "./registry.ts";
-import { bound, local, clamp } from "./builder.ts";
+import {
+  fitsBoard,
+  fitTogether,
+  portableSize,
+  local,
+  clamp,
+} from "./builder.ts";
 export const adjustable = (type: LinkType) =>
   ["rope", "rod", "coil", "hinge", "chain"].includes(type);
 export function offset(p: Part, f = 0) {
@@ -39,6 +45,7 @@ export function transform(
   board: { width: number; height: number },
 ) {
   const group = ids.map((i) => ps[i]);
+  if (!group.length || !fitsBoard(group, board)) return false;
   const center = (k: "x" | "y") =>
     group.reduce((s, p) => s + p[k], 0) / group.length;
   const x = center("x"),
@@ -62,18 +69,8 @@ export function transform(
     return q;
   });
   if (
-    output.some((q) => {
-      const r = { ...q };
-      bound(r, board);
-      return (
-        q.frozen ||
-        q.locked ||
-        Math.min(q.w, q.h) < 12 ||
-        q.w > (defs[q.kind].round ? 200 : board.width) ||
-        q.h > board.height ||
-        Math.hypot(q.x - r.x, q.y - r.y) > 0.0001
-      );
-    })
+    output.some((q) => q.frozen || q.locked || !portableSize(q, board)) ||
+    !fitTogether(output, board)
   )
     return false;
   ids.forEach((id, i) => Object.assign(ps[id], output[i]));

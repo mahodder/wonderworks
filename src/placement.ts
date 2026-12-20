@@ -1,6 +1,6 @@
 import { meshPair } from "./drives.ts";
 import { endSnap } from "./precision.ts";
-import { bound, clamp, edges, partBounds } from "./builder.ts";
+import { bound, clamp, edges, partBounds, portableSize } from "./builder.ts";
 import { zones, type Part } from "./registry.ts";
 import { dimensions } from "./board.ts";
 type Board = ReturnType<typeof dimensions>;
@@ -138,6 +138,12 @@ export function fitGroup(ps: Part[], board: Board) {
   if (!ps.length) return;
   const { x, y, w, h } = partBounds(ps);
   const scale = Math.min(1, board.width / w, board.height / h);
+  if (
+    ps.some(
+      (p) => !portableSize({ ...p, w: p.w * scale, h: p.h * scale }, board),
+    )
+  )
+    return false;
   for (const p of ps) {
     p.x = (p.x - x - w / 2) * scale + board.width / 2;
     p.y = (p.y - y - h / 2) * scale + board.height / 2;
@@ -145,4 +151,5 @@ export function fitGroup(ps: Part[], board: Board) {
     p.w *= scale;
     p.h *= scale;
   }
+  return true;
 }

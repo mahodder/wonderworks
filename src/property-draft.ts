@@ -1,4 +1,4 @@
-import { bound, edges } from "./builder.ts";
+import { bound, edges, portableSize } from "./builder.ts";
 import { rotateGroup } from "./graph.ts";
 import { defs, type Part } from "./registry.ts";
 
@@ -17,8 +17,17 @@ export function proposeProperties(
   const { a, ...rest } = patch;
   Object.assign(p, rest);
   if (defs[p.kind].round && patch.w !== undefined) p.h = p.w;
-  if (a !== undefined && a !== p.a)
-    rotateGroup(parts, ids, p, (a % 360) - p.a, board);
+  if (
+    (patch.w !== undefined || patch.h !== undefined) &&
+    !portableSize(p, board)
+  )
+    return;
+  if (
+    a !== undefined &&
+    a !== p.a &&
+    !rotateGroup(parts, ids, p, (a % 360) - p.a, board)
+  )
+    return;
   if (p.fixed) delete p.motion;
   if (a === undefined && patch.w === undefined && patch.h === undefined)
     return parts;

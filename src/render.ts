@@ -25,7 +25,10 @@ import { cables } from "./advanced-art.ts";
 import { hints, selection } from "./assembly.ts";
 import { drawBeams, drawCaptures, toy } from "./art.ts";
 import { defs, labParts, manualControl, rad, type Part } from "./registry.ts";
-import { clamp, handles } from "./builder.ts";
+import { grips, screenPoint, type Box } from "./edit-geometry.ts";
+import { drawGrips, startingOutlines, editFeedback } from "./edit-overlay.ts";
+import { handle } from "./sockets.ts";
+import { clamp } from "./builder.ts";
 import type { Run } from "./physics.ts";
 export const canvas = document.querySelector("canvas")!;
 const scenery = document.querySelector<HTMLElement>("#scenery")!;
@@ -40,6 +43,47 @@ export function acquireFocus() {
 }
 export function focusing() {
   return !!focus;
+}
+function toolBounds() {
+  const rect = canvas.getBoundingClientRect();
+  return ["tools", "cancelDrag"].flatMap((id) => {
+    const el = document.getElementById(id)!;
+    if (el.hidden || (id === "tools" && selection.gesture && selection.loupe))
+      return [];
+    const b = el.getBoundingClientRect();
+    return b.width
+      ? [
+          {
+            left: b.left - rect.left,
+            right: b.right - rect.left,
+            top: b.top - rect.top,
+            bottom: b.bottom - rect.top,
+          },
+        ]
+      : [];
+  });
+}
+export function boardGrips(p: Part, ps: Part[], avoid: Box[] = toolBounds()) {
+  const obstacles = avoid.slice();
+  for (const l of p.links ?? [])
+    if (l.type === "rope") {
+      const { x, y } = screenPoint(handle(p, l, ps[l.to]), view);
+      obstacles.push({
+        left: x - 12,
+        right: x + 12,
+        top: y - 12,
+        bottom: y + 12,
+      });
+    }
+  const sides = selection.gesture?.sides;
+  return grips(
+    p,
+    view,
+    canvas.clientWidth,
+    canvas.clientHeight,
+    obstacles,
+    sides?.length ? sides : undefined,
+  );
 }
 export function point(e: PointerEvent) {
   const rect = canvas.getBoundingClientRect();
@@ -493,42 +537,19 @@ export function draw(
     c.stroke();
     c.restore();
   }
-  if (!run && selection.loupe && cutter) {
-    c.save();
-    c.setTransform(d, 0, 0, d, 0, 0);
-    const tx = view.x + cutter.x * z,
-      ty = view.y + cutter.y * z,
-      lx = clamp(tx, 50, w - 50),
-      ly = clamp(ty > 130 ? ty - 98 : ty + 98, 50, h - 50);
-    c.beginPath();
-    c.arc(lx, ly, 43, 0, 7);
-    c.fillStyle = "#113437";
-    c.fill();
-    c.strokeStyle = "#ffc95f";
-    c.lineWidth = 3;
-    c.stroke();
-    c.clip();
-    c.drawImage(
-      canvas,
-      (tx - 24) * d,
-      (ty - 24) * d,
-      48 * d,
-      48 * d,
-      lx - 44,
-      ly - 44,
-      88,
-      88,
+  if (!run && selection.gesture) startingOutlines(c, selection.gesture, z);
+  if (!run && selection.loupe && !selection.gesture && cutter)
+    editFeedback(
+      c,
+      view,
+      d,
+      cutter,
+      [],
+      undefined,
+      true,
+      selection.readout,
+      toolBounds(),
     );
-    c.strokeStyle = "#ffef9c";
-    c.lineWidth = 1;
-    c.beginPath();
-    c.moveTo(lx - 7, ly);
-    c.lineTo(lx + 7, ly);
-    c.moveTo(lx, ly - 7);
-    c.lineTo(lx, ly + 7);
-    c.stroke();
-    c.restore();
-  }
   if (!run) {
     if (cutter && !selection.link && !selection.multi)
       rotationArrows(c, shown, ghost ? ps.length : sel, z);
@@ -577,43 +598,21 @@ export function draw(
       5 / z,
     );
     c.stroke();
-    c.beginPath();
-    c.moveTo(0, -p.h / 2);
-    c.lineTo(0, -p.h / 2 - 32 / z);
-    c.moveTo(p.w / 2, 0);
-    c.lineTo(Math.max(32 / z, p.w / 2 + 12 / z), 0);
-    c.stroke();
     c.restore();
-    handles(p, z).forEach(([x, y], i) => {
-      c.beginPath();
-      c.arc(x, y, 12 / z, 0, 7);
-      const brass = c.createLinearGradient(x, y - 12 / z, x, y + 12 / z);
-      brass.addColorStop(0, "#fff8c2");
-      brass.addColorStop(0.45, "#ffdc69");
-      brass.addColorStop(1, "#d37b23");
-      c.fillStyle = brass;
-      c.fill();
-      c.strokeStyle = "#522810";
-      c.lineWidth = 1.6 / z;
-      c.stroke();
-      c.fillStyle = "#342318";
-      c.font = "bold " + 18 / z + "px sans-serif";
-      c.textAlign = "center";
-      c.textBaseline = "middle";
-      c.fillText(i ? "↔" : "↻", x, y);
-    });
-    if (selection.readout && !selection.loupe) {
-      c.setTransform(d, 0, 0, d, 0, 0);
-      const x = clamp(view.x + p.x * z, 62, w - 62),
-        y = view.y + p.y * z;
-      const top = clamp(y > 110 ? y - 86 : y + 54, 8, h - 40);
-      c.fillStyle = "#112c31f5";
-      c.beginPath();
-      c.roundRect(x - 54, top, 108, 32, 12);
-      c.fill();
-      c.font = "16px Nunito,sans-serif";
-      c.fillStyle = "#ffe084";
-      c.fillText(selection.readout, x, top + 16);
-    }
+    const avoid = toolBounds();
+    const points = boardGrips(p, ps, avoid);
+    if (selection.gesture || (selection.readout && !selection.loupe))
+      editFeedback(
+        c,
+        view,
+        d,
+        p,
+        points,
+        selection.gesture,
+        selection.loupe,
+        selection.readout,
+        avoid,
+      );
+    drawGrips(c, points, p, d);
   }
 }

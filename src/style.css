@@ -314,6 +314,14 @@ canvas {
   height: 100%;
   touch-action: none;
 }
+#cancelDrag {
+  position: absolute;
+  top: 10px;
+  min-height: 44px;
+  z-index: 5;
+  touch-action: none;
+}
+#field:has(#cancelDrag:not([hidden])) #tools { visibility: hidden; }
 #tools,
 #hint {
   position: absolute;

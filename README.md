@@ -364,6 +364,10 @@ Start with **Example Machines → Millpond music**. Water falling on one side of
 
 ## Board details
 
+Select a part and drag **↔** along its length to resize it. Drag **↻** to turn it. The handles can switch sides near a wall. On a tablet, watch the magnified edge and its measurement. The dashed outline marks where you started. Press Escape during a drag or tap **Cancel drag** with a second finger to put it back. A finished drag takes one Undo.
+
+Try grouping two crates and turning them near a wall. The crates stay the same distance apart. If a turn won’t fit, try a smaller angle in **Properties → Advanced**. In **Arrange → Turn & size**, check the smallest size for the set before shrinking it.
+
 Turn on Snap to see mint diamonds where parts line up. Drag the rotation handle to reveal angle marks. In Play, try a pump above Water or drop a ball beside a raft to see ripples, spray and wakes. Choose a different workshop in Settings to change the background and its ambient motion. The system reduced-motion preference keeps the alignment guides and hides decorative effects.
 
 ## How a puzzle counts a success

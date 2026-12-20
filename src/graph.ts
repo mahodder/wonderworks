@@ -21,7 +21,7 @@ import {
   type Part,
   type LinkType,
 } from "./registry.ts";
-import { bound } from "./builder.ts";
+import { bound, fitTogether } from "./builder.ts";
 
 export function possible(p: Part, q: Part, type: LinkType) {
   if (type === "air")
@@ -290,12 +290,13 @@ export function rotateGroup(
   p: Part,
   delta: number,
   board: { width: number; height: number },
+  start?: Part[],
 ) {
   const a = (delta * Math.PI) / 180,
     s = Math.sin(a),
     c = Math.cos(a);
   const group = ids.map((i) => ps[i]);
-  const proposed = group.map((q) => {
+  const proposed = (start ?? group).map((q) => {
     const dx = q.x - p.x,
       dy = q.y - p.y;
     return {
@@ -305,8 +306,9 @@ export function rotateGroup(
       a: (q.a + delta) % 360,
     };
   });
-  translate(proposed, 0, 0, board);
+  if (!fitTogether(proposed, board)) return false;
   proposed.forEach((q, i) => Object.assign(group[i], q));
+  return true;
 }
 
 // Test the proposed graph without freeing an actual port until the edit commits.

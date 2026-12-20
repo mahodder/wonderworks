@@ -77,6 +77,10 @@ try {
     await page.tap("[data-demo=step]");
     await page.tap("[data-cancel]");
     assert.deepEqual(await read(), before);
+    await tap("rotate");
+    assert(await button("undo").isEnabled());
+    await tap("undo");
+    assert.deepEqual((await read()).draft, before.draft);
   };
   await page.goto(pathToFileURL("WonderWorks.html").href);
   await tap("examples");

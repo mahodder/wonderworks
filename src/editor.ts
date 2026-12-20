@@ -1,4 +1,5 @@
 import { subset, translate } from "./graph.ts";
+import { fitsBoard, portableSize } from "./builder.ts";
 import { fitGroup } from "./placement.ts";
 import type { Part } from "./registry.ts";
 
@@ -41,13 +42,16 @@ export function stampBlock(
   );
   if (copy.length === 1) delete copy[0].group;
   else copy.forEach((p) => (p.group = group));
-  if (center) fitGroup(copy, board);
-  else
+  if (center) {
+    if (!fitGroup(copy, board)) return;
+  } else
     translate(
       copy,
       (copy[0].x > board.width * 0.65 ? -1 : 1) * Math.min(100, copy[0].w + 8),
       22,
       board,
     );
+  if (!fitsBoard(copy, board) || copy.some((p) => !portableSize(p, board)))
+    return;
   return { parts: parts.concat(copy), selection: parts.length };
 }

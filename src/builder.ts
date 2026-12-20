@@ -1,3 +1,4 @@
+import { vesselMinimum } from "./water-links.ts";
 import { defs, rad, type Part } from "./registry.ts";
 export const clamp = (v: number, l: number, h: number) =>
   Math.max(l, Math.min(h, v));
@@ -18,6 +19,35 @@ export function partBounds(ps: Part[]) {
     h = Math.max(...boxes.map((b) => b[3])) - y;
   return { x, y, w, h };
 }
+type Board = { width: number; height: number };
+
+// Validate the whole proposal before translating any member. A single
+// displacement keeps both distances and connection endpoints intact.
+export function fitTogether(proposal: Part[], board: Board) {
+  if (!proposal.length) return false;
+  const box = partBounds(proposal);
+  if (!(box.w <= board.width + 1e-7 && box.h <= board.height + 1e-7))
+    return false;
+  const dx = clamp(box.x, 0, board.width - box.w) - box.x;
+  const dy = clamp(box.y, 0, board.height - box.h) - box.y;
+  for (const p of proposal) {
+    p.x += dx;
+    p.y += dy;
+  }
+  return true;
+}
+
+export function portableSize(p: Part, board: Board) {
+  const min = vesselMinimum(p.kind);
+  return (
+    p.w >= min &&
+    p.h >= min &&
+    p.w <= board.width &&
+    p.h <= board.height &&
+    (!defs[p.kind].round || (p.w === p.h && p.w <= 200))
+  );
+}
+
 export function bound(p: Part, board: { width: number; height: number }) {
   const [w, h] = edges(p);
   p.x = clamp(p.x, w, board.width - w);
@@ -28,15 +58,6 @@ export function local(p: Part, x: number, y: number) {
     c = Math.cos(a),
     s = Math.sin(a);
   return [(x - p.x) * c + (y - p.y) * s, (y - p.y) * c - (x - p.x) * s];
-}
-export function handles(p: Part, z: number) {
-  const a = rad(p.a),
-    r = p.h / 2 + 32 / z,
-    u = Math.max(32 / z, p.w / 2 + 12 / z);
-  return [
-    [p.x + r * Math.sin(a), p.y - r * Math.cos(a)],
-    [p.x + u * Math.cos(a), p.y + u * Math.sin(a)],
-  ];
 }
 export class History {
   frame?: number;

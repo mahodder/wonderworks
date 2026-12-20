@@ -2,11 +2,21 @@ import { thumbnail } from "./art.ts";
 import { icon, btn } from "./icons.ts";
 import { arrange, pattern } from "./precision.ts";
 import { maxProjectParts } from "./share.ts";
+import { vesselMinimum } from "./water-links.ts";
+import { defs } from "./registry.ts";
 import { transform } from "./sockets.ts";
 import type { Design } from "./storage.ts";
 import type { Part } from "./registry.ts";
 
 type Board = { width: number; height: number };
+function minPercent(ps: Part[]) {
+  return Math.max(
+    10,
+    ...ps.map((p) =>
+      Math.ceil((100 * vesselMinimum(p.kind)) / Math.min(p.w, p.h)),
+    ),
+  );
+}
 const styles = {
   maxy: "Line up bottoms",
   miny: "Line up tops",
@@ -48,6 +58,7 @@ export function layoutControls(selection: Part[], board: Board) {
   <div data-pane="turn">
   <div class="layoutTurns"><button data-turn="-90" aria-label="Turn left 90 degrees">${icon("RotateCcw")}90° left</button><button data-turn="90" aria-label="Turn right 90 degrees">${icon("RotateCw")}90° right</button></div>
   <label>Turn °<input type="number" id="turn" value="0" step="any" required></label>
+  <small>Smallest whole size for these parts · ${minPercent(selection)}%</small>
   <label>Size %<input type="number" id="percent" value="100" min="10" max="400" step="any" required></label></div>`
       : ""
   }
@@ -117,9 +128,20 @@ export function proposeLayout(
       size = value("percent");
     if (!angle && size === 100)
       return { message: "Choose a turn or change the size." };
+    const small = selected.find(
+      (p) => Math.min(p.w, p.h) * (size / 100) < vesselMinimum(p.kind),
+    );
+    if (small)
+      return {
+        message:
+          defs[small.kind].name +
+          " would be too small. Try " +
+          minPercent(selected) +
+          "% or more.",
+      };
     if (!transform(parts, ids, size / 100, angle, board))
       return {
-        message: "Try a different size or move the parts away from the edge.",
+        message: "That won't fit. Try a smaller turn or size.",
       };
     return {
       parts,

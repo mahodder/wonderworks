@@ -42,7 +42,7 @@ example-view.ts leads with Robot patrol and One-tap band at indices 31 and 32, f
 
 machine-hints.ts reads one suggestion from the live Run. Motor states reference their drive group. The air jet records the part shielding the wick, and the basket records a nearby downward miss. A seek reconstructs these observations with the simulation. hint-view.ts checks at intervals of 12 ticks during playback and on paused updates. Changing the run or cause closes the suggestion. render.ts draws its marker in board coordinates while the panel is open. The winch shortcut resets before opening ordinary Properties and is unavailable for paused copies, puzzles, challenges and protected parts.
 
-pointer.ts captures an undo snapshot on the first editing movement beyond the drag threshold. Cancellation restores that snapshot. builder.ts checks fitsBoard without moving parts. graph.ts has no Matter dependency.
+pointer.ts captures an undo snapshot on the first editing movement beyond the drag threshold. Cancellation restores that snapshot. edit-geometry.ts computes grip positions in CSS pixels for both hit testing and drawing. edit-overlay.ts draws the starting outline and the measurement beside the touch loupe. Movement and rotation proposals use the original group pose. builder.ts checks fitsBoard without moving parts. graph.ts has no Matter dependency.
 
 ## Switched power
 
@@ -89,7 +89,7 @@ The default profile and portable version remain unchanged. The new optional fiel
 
 ## Precision workshop
 
-layout-view.ts uses the same proposal for the thumbnail and the edit. It keeps the original indices, works on copies of the selected pieces and commits through one history entry. builder.ts supplies the same rotated half extents for board bounds, placement, arrangement and thumbnail outlines. precision.ts spaces clear gaps inside the selected span. It rejects negative gaps, protected moves and off-board results as a whole. Repeated sets use subset() and one distinct group per copy. Repeat limits complete sets to the existing 5,000-part import ceiling.
+layout-view.ts uses the same proposal for the thumbnail and the edit. It keeps the original indices, works on copies of the selected pieces and commits through one history entry. builder.ts supplies the same rotated half extents for board bounds, placement, arrangement and thumbnail outlines. builder.ts fitTogether checks the entire proposed footprint and applies one shared offset, or rejects a turn that would distort the group. Group scaling and component insertion use portableSize with the same part minima and round limits as import. Existing saves need no migration. precision.ts spaces clear gaps inside the selected span. It rejects negative gaps, protected moves and off-board results as a whole. Repeated sets use subset() and one distinct group per copy. Repeat limits complete sets to the existing 5,000-part import ceiling.
 
 graph.ts pairOptions checks both connection directions through possible(). It starts a winding rope at the winch or pulley and suppresses duplicate links. assembly.ts labels the choices. Both the pair shortcut and socket controls use the existing connect operation. Keyboard selection extends by unlocked groups. Project keys and versions stay unchanged.
 

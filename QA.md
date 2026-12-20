@@ -116,3 +116,10 @@ Run node tests/connections.mjs. Connect a bulb starting from either end. Check d
 - Clear Diameter, try Apply and restore the field. Open Preview motion, Arrange and the guide. Check that returning keeps the draft. Check Escape, Cancel, unchanged Apply, Undo and Redo.
 - Trace two belts and change only the second from its receiver. Check that a locked source stays read-only. Compare Example and My machine with reduced motion. Step a paused copy with starting motion.
 - Try an editable supply and a protected starter in a puzzle, a custom import, a challenge, Discovery Book, an example and a reopened save. Check goals, stock, gravity and board size before and after preview.
+
+## Board manipulation
+
+- Drag a plank to the top wall in portrait and landscape. Reach the turn handle without moving the plank first. Check that a short turn starts smoothly. Resize a tilted plank along its arrow and then perpendicular to it. Only motion along the arrow changes the width.
+- On touch, check the starting outline, working edge and measurement. Tap Cancel drag with another finger. On desktop press Escape. Verify that Cancel leaves Redo available and one Undo reverses an entire completed drag.
+- Group two crates 800 units apart on a 1000 × 600 board and press R six times. The first two turns fit. Further 15° turns should leave the crates 800 units apart at 30°. Undo once to get 15°.
+- Scale a stock water tank and a crate to 40% in Arrange. Check the minimum size message, try 50%, and round-trip the result through sharing. Verify that components too small to keep their dimensions stay out of the board.

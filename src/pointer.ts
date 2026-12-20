@@ -1,6 +1,6 @@
 import { lineHits, type Edge } from "./link-path.ts";
 import { partsHere } from "./part-selection.ts";
-import { vesselMinimum, fluidLink } from "./water-links.ts";
+import { fluidLink } from "./water-links.ts";
 import { editorFx } from "./editor-fx.ts";
 import { snapSocket, handle } from "./sockets.ts";
 import { align } from "./placement.ts";
@@ -13,8 +13,14 @@ import {
 } from "./assembly.ts";
 import { blocked, translate, targets, rotateGroup } from "./graph.ts";
 import { tappable, defs, part, type Part } from "./registry.ts";
-import { bound, clamp, handles, local } from "./builder.ts";
-import { canvas, view, point } from "./render.ts";
+import { bound, clamp, local } from "./builder.ts";
+import {
+  gripRadius,
+  resizeWidth,
+  turnDelta,
+  type Point,
+} from "./edit-geometry.ts";
+import { canvas, view, point, boardGrips } from "./render.ts";
 import { unlock, feedback, placeSound } from "./audio.ts";
 import { data } from "./storage.ts";
 import type { Run } from "./physics.ts";
@@ -107,6 +113,13 @@ export function bindPointer(
     chosen = "",
     moved = false;
   const fingers = new Map<number, [number, number]>();
+  const cancelButton = $("#cancelDrag");
+  cancelButton.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    end(true);
+  });
+  let grab: Point,
+    sides: number[] = [];
   function aligned(
     p: Part,
     x: number,
@@ -152,6 +165,9 @@ export function bindPointer(
     if (cancel) editorFx.clear();
     lastRim = -1;
     pick.guideX = pick.guideY = NaN;
+    cancelButton.hidden = true;
+    const warning = pick.gesture?.warning;
+    pick.gesture = undefined;
     pick.loupe = false;
     pick.readout = "";
     const mode = drag;
@@ -185,6 +201,8 @@ export function bindPointer(
     ) {
       if (cancel && before) restore(JSON.parse(before));
       else if (moved) {
+        if (warning) toast(warning);
+        if (before === JSON.stringify(parts())) return refresh();
         if (mode === "move" && selected()) {
           placeSound(selected().kind);
           editorFx.signal("place", selected());
@@ -381,11 +399,15 @@ export function bindPointer(
       return;
     }
     if (!state.run && selected() && !selected().frozen) {
-      const index = handles(selected(), view.z).findIndex(
-        ([a, b]) => Math.hypot(a - x, b - y) * view.z < 17,
+      const handles = boardGrips(selected(), parts());
+      const index = handles.findIndex(
+        (q) =>
+          Math.hypot(q.x - (view.x + x * view.z), q.y - (view.y + y * view.z)) <
+          gripRadius,
       );
       if (index >= 0) {
-        ox = selected().w - 2 * Math.hypot(x - selected().x, y - selected().y);
+        sides = handles.map((q) => q.side);
+        grab = { x, y };
         drag = index ? "size" : "rotate";
         return;
       }
@@ -398,6 +420,7 @@ export function bindPointer(
     const picked = selected();
     state.hitPoint = picked ? { x, y, part: picked } : undefined;
     if (picked) {
+      grab = { x, y };
       ox = picked.x - x;
       oy = picked.y - y;
     } else if (
@@ -449,8 +472,30 @@ export function bindPointer(
       dy = e.clientY - sy,
       p = selected();
     if (!moved && Math.hypot(dx, dy) < 5) return;
-    if (!moved && ["length", "move", "rotate", "size"].includes(drag))
+    if (!moved && drag === "length") before = JSON.stringify(parts());
+    if (
+      !moved &&
+      p &&
+      (drag === "move" || drag === "rotate" || drag === "size")
+    ) {
       before = JSON.stringify(parts());
+      const group = ids();
+      pick.gesture = {
+        kind: drag,
+        origin: { ...p },
+        start: group.map((i) => ({ ...parts()[i] })),
+        ids: group,
+        sides: drag === "move" ? [] : sides,
+        pointer: { x, y },
+        warning: "",
+      };
+      if (e.pointerType === "touch") {
+        cancelButton.style.left = sx < canvas.clientWidth / 2 ? "auto" : "10px";
+        cancelButton.style.right =
+          sx < canvas.clientWidth / 2 ? "10px" : "auto";
+        cancelButton.hidden = false;
+      }
+    }
     moved = true;
     pick.loupe =
       e.pointerType === "touch" &&
@@ -498,40 +543,52 @@ export function bindPointer(
     } else if (drag === "pan") {
       view.dx = ox + dx;
       view.dy = oy + dy;
-    } else if (p) {
-      if (drag === "move") {
-        const group = ids(),
-          { x: tx, y: ty } = aligned(p, x + ox, y + oy, group, e.altKey);
-        translate(
-          group.map((i) => parts()[i]),
-          tx - p.x,
-          ty - p.y,
+    } else if (p && pick.gesture) {
+      const g = pick.gesture;
+      g.pointer = { x, y };
+      g.warning = "";
+      if (Math.hypot(dx, dy) < 5) {
+        g.ids.forEach((id, i) => Object.assign(parts()[id], g.start[i]));
+        pick.guideX = pick.guideY = NaN;
+      } else if (drag === "move") {
+        const { x: tx, y: ty } = aligned(
+          g.origin,
+          x + ox,
+          y + oy,
+          g.ids,
+          e.altKey,
+        );
+        const proposal = g.start.map((q) => ({ ...q }));
+        translate(proposal, tx - g.origin.x, ty - g.origin.y, state.board);
+        g.ids.forEach((id, i) => Object.assign(parts()[id], proposal[i]));
+      } else if (drag === "rotate") {
+        const delta = turnDelta(g.origin, grab, { x, y });
+        const old = p.a;
+        if (!rotateGroup(parts(), g.ids, g.origin, delta, state.board, g.start))
+          g.warning = "No room. Try a smaller turn.";
+        else if (p.a !== old) feedback("turn", 0.32);
+      } else if (drag === "size") {
+        const next = resizeWidth(
+          g.origin,
+          x - grab.x,
+          y - grab.y,
+          g.sides[1],
           state.board,
         );
+        if (next) {
+          bound(next, state.board);
+          Object.assign(p, next);
+        } else g.warning = "No room. Try a smaller size.";
       }
-      if (drag === "rotate") {
-        const next =
-          Math.round(
-            ((Math.atan2(y - p.y, x - p.x) * 180) / Math.PI + 90) / 5,
-          ) * 5;
-        if (next !== p.a) feedback("turn", 0.32);
-        rotateGroup(parts(), ids(), p, next - p.a, state.board);
-      }
-      if (drag === "size") {
-        p.w = clamp(
-          Math.round(ox + 2 * Math.hypot(x - p.x, y - p.y)),
-          vesselMinimum(p.kind),
-          defs[p.kind].round ? 200 : 500,
-        );
-        if (defs[p.kind].round) p.h = p.w;
-      }
-      bound(p, state.board);
+      const format = (v: number) => +v.toFixed(2);
       pick.readout =
         drag === "rotate"
-          ? Math.round(p.a) + "°"
+          ? format(p.a) + "°"
           : drag === "size"
-            ? Math.round(p.w) + " × " + Math.round(p.h)
-            : Math.round(p.x) + ", " + Math.round(p.y);
+            ? defs[p.kind].round
+              ? "Diameter " + format(p.w)
+              : format(p.w) + " × " + format(p.h)
+            : format(p.x) + ", " + format(p.y);
     }
   });
   for (const event of ["pointerup", "pointercancel"] as const)
