@@ -106,7 +106,55 @@ export const collections: Record<string, string[]> = {
     ),
 };
 export const allParts = Object.keys(defs);
-const normalize = (q: string) => q.trim().toLowerCase().replace(/[- ]+/g, " ");
+export const themes = Object.keys(collections);
+export const types = [...new Set(allParts.map((k) => defs[k].group))];
+export const quick = ["All", "Favorites", "Recent"];
+export const sections: [string, string[]][] = [
+  ["Collections", themes],
+  ["Part types", types],
+];
+export const categories = sections.flatMap(([, names]) => names);
+export const groups = [...quick, ...categories];
+
+const members = new Map<string, string[]>([
+  ...Object.entries(collections),
+  ...types.map(
+    (g) =>
+      [
+        g,
+        allParts.filter(
+          (k) => defs[k].group === g || (g === "Action" && k === "balloon"),
+        ),
+      ] as [string, string[]],
+  ),
+]);
+type Personal = { favorites: string[]; recent: string[] };
+export function categoryParts(group: string, personal?: Personal) {
+  if (group === "All") return allParts;
+  if (group === "Favorites") return personal?.favorites ?? [];
+  if (group === "Recent") return personal?.recent ?? [];
+  return members.get(group) ?? [];
+}
+const normalize = (q: string) =>
+  q
+    .toLowerCase()
+    .replace(/colour/g, "color")
+    .replace(/&|\band\b/g, " ")
+    .replace(/[-\s]+/g, " ")
+    .trim();
+const labels = new Map(categories.map((g) => [normalize(g), g]));
+labels.set("circuit", "Circuits");
+labels.set("factory", "Factory Works");
+export const namedCategory = (q: string) => labels.get(normalize(q));
+const related: Record<string, string> = {
+  "Water Works": "plumbing",
+  "Air Works": "pneumatics",
+  "Factory Works": "sorting production",
+  Circuits: "electricity circuit",
+  "Light & Colour": "optics",
+  "Sound & Music": "audio",
+  Robotics: "automation",
+};
 const index = new Map(
   allParts.map((k) => {
     const name = normalize(defs[k].name);
@@ -115,7 +163,16 @@ const index = new Map(
       {
         name,
         words: name.split(" "),
-        text: normalize([name, k, defs[k].group, aliases[k]].join(" ")),
+        text: normalize(
+          [
+            name,
+            k,
+            aliases[k],
+            ...categories
+              .filter((g) => categoryParts(g).includes(k))
+              .map((g) => g + " " + (related[g] ?? "")),
+          ].join(" "),
+        ),
       },
     ];
   }),
@@ -123,6 +180,11 @@ const index = new Map(
 export function searchParts(query: string, available = allParts) {
   const q = normalize(query);
   if (!q) return available;
+  const group = namedCategory(q);
+  if (group) {
+    const pool = new Set(available);
+    return categoryParts(group).filter((k) => pool.has(k));
+  }
   const terms = q.split(/\s+/);
   const rank = (k: string) => {
     const { name, words, text } = index.get(k)!;
@@ -138,6 +200,33 @@ export function searchParts(query: string, available = allParts) {
     .filter((r) => r.n < 5)
     .sort((a, b) => a.n - b.n)
     .map((r) => r.k);
+}
+// Only suggest spellings that lead to something this board offers.
+export function suggestion(query: string, available: string[]) {
+  const q = normalize(query);
+  if (q.length < 3 || q.length > 48) return;
+  const close = (label: string) => {
+    const word = normalize(label);
+    if (Math.abs(q.length - word.length) > 1) return false;
+    let i = 0;
+    while (i < q.length && q[i] === word[i]) i++;
+    if (q.length !== word.length) {
+      const [short, long] = q.length < word.length ? [q, word] : [word, q];
+      return short.slice(i) === long.slice(i + 1);
+    }
+    return (
+      q !== word &&
+      (q.slice(i + 1) === word.slice(i + 1) ||
+        (q[i] === word[i + 1] &&
+          q[i + 1] === word[i] &&
+          q.slice(i + 2) === word.slice(i + 2)))
+    );
+  };
+  const match = available.find((k) => close(defs[k].name) || close(k));
+  if (match) return defs[match].name;
+  return categories.find(
+    (g) => close(g) && categoryParts(g).some((k) => available.includes(k)),
+  );
 }
 const connections = new Map([
   [

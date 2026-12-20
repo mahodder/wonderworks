@@ -104,6 +104,8 @@ In a campaign and imported puzzle, add one part. Reset must preserve it. Cancel 
 
 ## Quick tray and selection
 
+Open Find from Water Works and check the 21 parts. Search for air tank and try the Air Works suggestion. Choose the tank and check that the tray follows. Change the tray category, reopen Find and check the search is clear. Search All for “battrey” and accept Battery. Compare each collection’s results with the tray and Part guides. Verify that restricted puzzle searches never offer unavailable parts and that clearing supply filters preserves quantities.
+
 Check portrait and landscape tablets, Chromebook and desktop. Search Machines for pump, recover to All and choose Water tank by keyboard. Toggle Details and reopen Find. Swipe while selecting two pieces and while starting a wire. Pick a marble under a crate without moving it. Try Water pump with Water tank, connect a tube and undo. Filter puzzle supplies by category, add stock and review Selected. Open a large imported kit and verify that Find respects stock, including after the last copy is placed.
 
 ## Smart Connect and Trace

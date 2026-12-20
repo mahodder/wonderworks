@@ -254,34 +254,75 @@ dialog .find {
   pointer-events: none;
 }
 dialog .filters {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   flex: none;
-  padding: 2px 0 15px;
-  gap: 6px;
+  gap: 7px;
+  padding: 0 0 14px;
   overflow: visible;
 }
-.filters button[data-filter] {
-  height: 72px;
-  gap: 3px;
-  flex-direction: column;
-  padding: 3px 0;
-  font-size: clamp(12px, 1.32vw, 14px);
-  border-radius: 12px;
+.filterRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filterRow strong {
+  flex: 0 0 98px;
+  font:
+    600 16px/1.1 Fredoka,
+    sans-serif;
+  color: #ffdc96;
+}
+.filterRow button[data-filter] {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: 29px auto;
+  justify-content: center;
+  justify-items: center;
+  align-content: center;
+  gap: 1px 5px;
   min-width: 0;
+  max-width: 144px;
+  height: 62px;
+  font-size: 14px;
+  line-height: 1.04;
+  padding: 2px;
+  border-radius: 12px;
+  white-space: normal;
 }
-.filters :is(img, svg) {
-  width: 100%;
-  height: 34px;
+.filterRow button span {
+  grid-row: 2;
+  grid-column: 1/-1;
+}
+.filterRow button::after {
+  content: attr(data-count);
+  color: #fff1ce;
+  background: #133233;
+  font:
+    600 13px/1.35 Fredoka,
+    sans-serif;
+  border-radius: 8px;
+  padding: 0 5px;
+  min-width: 18px;
+}
+.filterRow :is(img, svg) {
+  height: 28px;
+  width: 42px;
   object-fit: contain;
-  pointer-events: none;
 }
-.filters img {
-  max-width: 61px;
+.filterRow svg {
+  width: 22px;
+  height: 22px;
 }
-.filters svg {
-  width: 27px;
+.filterRow:first-child button[data-filter] {
+  display: flex;
+  gap: 8px;
+  height: 44px;
+}
+.filterRow:first-child {
+  padding-bottom: 9px;
+  border-bottom: 1px solid #ffda943d;
 }
 .filters [data-filter="Favorites"] svg {
   fill: #ffcb42;
@@ -385,30 +426,25 @@ dialog .filters {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 11px;
   }
-  .filters button[data-filter] {
-    font-size: 12px;
-  }
-  dialog .filters {
+  .filterRow {
     gap: 4px;
   }
-}
-@media (max-width: 810px) {
-  dialog .filters {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px;
+  .filterRow strong {
+    flex-basis: 78px;
+    font-size: 14px;
   }
-  .filters button[data-filter] {
-    flex-direction: row;
-    height: 46px;
-    gap: 4px;
+  .filterRow button[data-filter] {
+    font-size: 13px;
+    gap: 1px 2px;
+    height: 68px;
+    grid-template-rows: 27px 29px;
   }
-  .filters :is(img, svg) {
-    width: 31px;
-    height: 28px;
+  .filterRow :is(img, svg) {
+    width: 34px;
+    height: 26px;
   }
-  dialog .find {
-    width: 48%;
+  .filterRow svg {
+    width: 20px;
   }
 }
 @media (max-height: 740px) {

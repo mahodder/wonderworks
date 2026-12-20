@@ -235,7 +235,9 @@ Each player keeps all four levels. The main menu speaker mutes and restores the 
 
 ## Learn a part
 
-Use the Quick tray to switch between Favorites, Recent, themes such as Water Works and the regular categories. Swipe to browse without dropping your selection. Tap **Find** or press **/** in Creative Workshop. Try “slope” or “make a sound”. Use ↑ and ↓ to change the highlighted part and Enter to pick it. Search for “water tube” to learn how to connect parts. **Details** opens a drawer with short descriptions. Find remembers your search while you work on the board.
+Use the Quick tray to switch between Favorites, Recent, themes such as Water Works and the regular categories. Swipe to browse without dropping your selection. Tap **Find** or press **/** in Creative Workshop. Try “slope” or “make a sound”. Use ↑ and ↓ to change the highlighted part and Enter to pick it. Search for “water tube” to learn how to connect parts. **Details** opens a drawer with short descriptions. Find opens on your tray category. Pick a part from another collection to switch the tray to it. Changing the tray category clears the old search.
+
+Try typing **Factory Works** to see the full collection or **factory belt** to narrow it down. The numbers beside the filters count matching parts. A part can appear in several collections. If you search Water Works for “air tank”, tap **Try Air Works** or **Search all**. Part guides and the puzzle supply picker use the same collections. In puzzles, Find only searches the supplies for that puzzle.
 
 Try placing a Water pump. Select it, choose **Try with** and place a Water tank. Choose **Connect pair** and select **Water tube**. If two parts overlap, tap the overlap and choose **2 here** to pick one by name without moving the other.
 

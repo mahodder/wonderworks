@@ -9,6 +9,7 @@ import {
   desktop,
   chromebook,
 } from "./viewports.mjs";
+import { collections, groups, categoryParts } from "../src/part-search.ts";
 import { part } from "../src/registry.ts";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
@@ -95,11 +96,53 @@ try {
   await page.setViewportSize(tablet);
   await tap("browse");
   const input = q(".find input");
+  const listed = () =>
+    page
+      .locator("[data-sample]")
+      .evaluateAll((els) => els.map((e) => e.dataset.sample));
+  assert.deepEqual(
+    await page.locator("#group option").allTextContents(),
+    groups,
+  );
+  assert.deepEqual(
+    await page
+      .locator("[data-filter]")
+      .evaluateAll((els) => els.map((e) => e.dataset.filter)),
+    groups,
+  );
+  for (const [name, keys] of Object.entries(collections)) {
+    await input.fill(name);
+    assert.deepEqual(await listed(), keys);
+    assert.equal(
+      await page.getAttribute('[data-filter="' + name + '"]', "data-count"),
+      String(keys.length),
+    );
+  }
+  await input.fill("battrey");
+  await page.getByRole("button", { name: "Try Battery", exact: true }).tap();
+  assert.equal((await listed())[0], "battery");
+  await input.fill("Robotics");
+  await input.press("Enter");
+  assert.equal(await page.inputValue("#group"), "Robotics");
+  assert.equal(await page.innerText(".armed"), "Place Program board");
+  await tap("deselect");
+  await page.selectOption("#group", "Water Works");
+  await tap("browse");
+  assert.equal(await input.inputValue(), "");
+  assert.deepEqual(await listed(), collections["Water Works"]);
+  await input.fill("air tank");
+  await page.getByRole("button", { name: "Try Air Works", exact: true }).tap();
+  assert.deepEqual(await listed(), ["airtank"]);
+  await input.press("Enter");
+  assert.equal(await page.inputValue("#group"), "Air Works");
+  await tap("deselect");
+  await page.selectOption("#group", "All");
+  await tap("browse");
   await input.fill("wire");
   assert.match(await page.innerText(".findHelp"), /Power wire/);
   await page.tap("[data-filter=Machines]");
   await input.fill("pump");
-  await page.tap(".findHelp button");
+  await page.getByRole("button", { name: /Search all/ }).tap();
   await page.tap(".detailsToggle");
   await q(".shelf.described .tile small").first().waitFor();
   await shot("drawer");
@@ -160,6 +203,16 @@ try {
   assert.equal(await page.locator(".armed").count(), 0);
   await tap("save");
   await tap("makePuzzle");
+  await page.selectOption(".supplySearch select", "Factory Works");
+  assert.deepEqual(
+    await page
+      .locator(".supplyRow:visible input")
+      .evaluateAll((els) => els.map((e) => e.dataset.stock)),
+    categoryParts("Factory Works"),
+  );
+  await page.fill(".supplySearch input", "nothinghere");
+  await page.tap(".supplySummary button");
+  assert.equal(await page.inputValue("[data-stock=plank]"), "3");
   await page.selectOption(".supplySearch select", "Effects");
   assert.equal(await q("[data-stock=plank]").isVisible(), false);
   await page.fill(".supplySearch input", "water tank");
@@ -201,6 +254,17 @@ try {
   );
   await tap("receive");
   await tap("browse");
+  assert.equal(
+    await page
+      .locator(
+        '[data-filter="Air Works"],[data-filter=Recent],[data-filter=Favorites]',
+      )
+      .count(),
+    0,
+  );
+  await page.tap('[data-filter="Water Works"]');
+  assert.deepEqual(await listed(), ["pump", "tank", "drain"]);
+  await page.tap("[data-filter=All]");
   await input.fill("motor");
   assert.equal(await page.locator(".tile").count(), 0);
   await input.fill("water tank");

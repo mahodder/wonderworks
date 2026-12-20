@@ -103,6 +103,38 @@
 .findHelp button {
   margin-left: 8px;
 }
+.findHelp.noMatches:not(:empty) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow: auto;
+  gap: 14px;
+  margin: 0;
+  font-size: 18px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #235854, #102e31);
+  box-shadow: inset 0 2px 8px #061213a6;
+}
+.findHelp.noMatches img {
+  width: 126px;
+  min-height: 0;
+  object-fit: contain;
+}
+.findHelp.noMatches button {
+  margin: 0;
+  flex: none;
+  min-width: 210px;
+}
+.findHelp.noMatches button:first-of-type {
+  color: #113335;
+  background: linear-gradient(#c9ffee, #66d9bc);
+}
+.findHelp.noMatches + .shelf:empty {
+  display: none;
+}
 .tile .paper.firstMatch {
   box-shadow: inset 0 0 0 4px #158e81;
 }
@@ -282,13 +314,13 @@ dialog:has(.shelf) .find input {
   }
 }
 .supplySearch select {
-  width: 115px;
+  width: 152px;
   min-height: 44px;
 }
 dialog[open]:has(.shelf.described) {
   margin: auto auto 0;
   width: min(98vw, 1120px);
-  height: min(68dvh, 680px);
+  height: min(90dvh, 800px);
   padding: 16px;
   border-radius: 22px 22px 0 0;
 }

@@ -107,7 +107,7 @@ Run `node tests/interaction-improvements.mjs` after building. Check the two earl
 
 ## Tray checks
 
-Run npm run check, then node tests/quick-tray.mjs against the packaged game. tests/part-search.ts checks exact names, aliases, connection guidance and themes. Run the interface, guides, gestures and board-controls browser scripts when changing selection or placement.
+Run npm run check, then node tests/quick-tray.mjs against the packaged game. tests/part-search.ts checks exact names, aliases, category order, spelling suggestions and stock restrictions. Verify that Find, Part guides and the supply picker share the tray collections. Run the interface, guides, gestures and board-controls browser scripts when changing selection or placement.
 
 ## Connection checks
 

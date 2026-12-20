@@ -1,8 +1,13 @@
 import { defs } from "./registry.ts";
-import { allParts, searchParts } from "./part-search.ts";
+import {
+  allParts,
+  searchParts,
+  sections,
+  categoryParts,
+} from "./part-search.ts";
 
 export function supplies(images: Record<string, string>) {
-  return `<div class="supplySearch"><input type="search" aria-label="Find supplies" placeholder="Find supplies"><select aria-label="Supply category"><option value="">All parts</option>${[...new Set(allParts.map((k) => defs[k].group))].map((g) => `<option>${g}</option>`).join("")}</select><button type="button" aria-pressed="false">Selected supplies</button></div>
+  return `<div class="supplySearch"><input type="search" aria-label="Find supplies" placeholder="Find supplies"><select aria-label="Supply category"><option value="">All parts</option>${sections.map(([label, list]) => `<optgroup label="${label}">${list.map((g) => `<option>${g}</option>`).join("")}</optgroup>`).join("")}</select><button type="button" aria-pressed="false">Selected supplies</button></div>
 <div class="supplySummary" role="status"></div>
 <div class="stock">${[...allParts]
     .sort((a, b) => defs[a].name.localeCompare(defs[b].name))
@@ -40,10 +45,11 @@ export function bindSupplies(modal: HTMLDialogElement) {
       : "Choose supplies below";
     toggle.textContent = "Selected (" + chosen.length + ")";
     if (!filter) return;
-    const matches = searchParts(find.value, Array.from(rows.keys())).filter(
-      (k) =>
-        (!group.value || defs[k].group === group.value) &&
-        (!selected || rows.get(k)!.valueAsNumber > 0),
+    const pool = group.value
+      ? categoryParts(group.value)
+      : Array.from(rows.keys());
+    const matches = searchParts(find.value, pool).filter(
+      (k) => !selected || rows.get(k)!.valueAsNumber > 0,
     );
     for (const el of rows.values()) el.parentElement!.hidden = true;
     for (const k of matches) {
@@ -51,8 +57,20 @@ export function bindSupplies(modal: HTMLDialogElement) {
       row.hidden = false;
       stock.append(row);
     }
-    if (!matches.length)
-      summary.textContent = "No matches. Clear search or show all supplies.";
+    if (!matches.length) {
+      summary.textContent = "No matching supplies. ";
+      const clear = document.createElement("button");
+      clear.type = "button";
+      clear.textContent = "Show all supplies";
+      clear.onclick = () => {
+        selected = false;
+        toggle.setAttribute("aria-pressed", "false");
+        find.value = group.value = "";
+        update(true);
+        find.focus();
+      };
+      summary.append(clear);
+    }
     stock.scrollTop = 0;
   }
   stock.oninput = () => update();

@@ -1,21 +1,6 @@
 import { defs } from "./registry.ts";
-import { collections } from "./part-search.ts";
 import { btn as b } from "./icons.ts";
 
-export const groups = [
-  "All",
-  "Favorites",
-  "Recent",
-  ...Object.keys(collections),
-  "Balls",
-  "Build",
-  "Machines",
-  "Power",
-  "Effects",
-  "Toys",
-  "Action",
-  "Science",
-];
 export function trayItems(
   keys: string[],
   stock: number[] | undefined,

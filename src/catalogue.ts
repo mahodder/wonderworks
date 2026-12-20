@@ -1,4 +1,14 @@
-import { allParts, searchParts, connectionTip } from "./part-search.ts";
+import {
+  allParts,
+  searchParts,
+  connectionTip,
+  categoryParts,
+  quick,
+  themes,
+  sections,
+  suggestion,
+  namedCategory,
+} from "./part-search.ts";
 
 import { shelfPreview } from "./shelf-preview.ts";
 import { defs } from "./registry.ts";
@@ -18,6 +28,13 @@ export function toggleFavorite(k: string) {
   else data.favorites.push(k);
 }
 const specimens: Record<string, string> = {
+  "Water Works": "tank",
+  "Air Works": "compressor",
+  "Factory Works": "parcel",
+  Circuits: "battery",
+  "Light & Colour": "prism",
+  "Sound & Music": "drum",
+  Robotics: "robot",
   Balls: "marble",
   Build: "crate",
   Machines: "gear",
@@ -38,7 +55,7 @@ export function catalogue(
 ) {
   modal.insertAdjacentHTML(
     "beforeend",
-    `<div class="find">${icon("Search")}<input type="search" placeholder="Find a part…" aria-label="Search parts"></div><div class="filters"></div><div class="shelf"></div>`,
+    `<div class="find">${icon("Search")}<input type="search" placeholder="Part or collection…" aria-label="Search parts"></div><div class="filters"></div><div class="shelf"></div>`,
   );
   const find = modal.querySelector<HTMLElement>(".find")!;
   const input = find.querySelector("input")!;
@@ -83,73 +100,109 @@ export function catalogue(
     if (tile && (input.value.trim() || active))
       tile.classList.add("firstMatch");
   }
-  const groups = [
-    "All",
-    ...(allowed ? [] : ["Favorites"]),
-    ...(!allowed && data.recent.length ? ["Recent"] : []),
-    ...new Set((allowed ?? allParts).map((k) => defs[k].group)),
+  const pool = allowed ?? allParts;
+  const stock = new Set(pool);
+  const rows: [string, string[]][] = [
+    ["Quick access", allowed ? ["All"] : quick],
+    ...sections,
   ];
+  const inGroup = (g: string) =>
+    categoryParts(g, data).filter((k) => stock.has(k));
+  for (const [label, groups] of rows) {
+    const visible = groups.filter((g) => !allowed || inGroup(g).length);
+    if (!visible.length) continue;
+    const buttons = visible
+      .map((g) => {
+        const sample = specimens[g];
+        const picture = sample
+          ? `<img src="${images[stock.has(sample) ? sample : inGroup(g)[0]]}" alt="">`
+          : icon(
+              g === "Favorites" ? "Star" : g === "Recent" ? "Clock" : "Grid2x2",
+            );
+        return `<button data-filter="${g}">${picture}<span>${g}</span></button>`;
+      })
+      .join("");
+    filters.insertAdjacentHTML(
+      "beforeend",
+      `<div role="group" aria-label="${label}" class="filterRow"><strong>${label}</strong>${buttons}</div>`,
+    );
+  }
+  const buttons = Array.from(
+    filters.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+  );
+  if (!buttons.some((b) => b.dataset.filter === group)) group = "All";
   const draw = () => {
-    if (!filters.childElementCount)
-      filters.innerHTML = groups
-        .map(
-          (g) =>
-            `<button data-filter="${g}" aria-pressed="${group === g}" class="${group === g ? "on" : ""}">${specimens[g] ? `<img src="${images[specimens[g]]}" alt="">` : icon(g === "Favorites" ? "Star" : g === "Recent" ? "Clock" : "Grid2x2")}<span>${g}</span></button>`,
-        )
-        .join("");
-    for (const button of filters.querySelectorAll("button")) {
-      const selected = button.dataset.filter === group;
+    const q = input.value.trim();
+    const results = searchParts(q, pool);
+    const found = new Set(results);
+    for (const button of buttons) {
+      const name = button.dataset.filter!;
+      const selected = name === group;
+      const total = inGroup(name).filter((k) => found.has(k)).length;
       button.classList.toggle("on", selected);
       button.setAttribute("aria-pressed", String(selected));
+      button.dataset.count = String(total);
+      button.setAttribute(
+        "aria-label",
+        name + " · " + total + (total === 1 ? " part" : " parts"),
+      );
     }
     if (state.query !== input.value || state.group !== group) state.scroll = 0;
     state.group = group;
     state.query = input.value;
-    const pool = allowed ?? allParts;
-    const keys = searchParts(
-      input.value,
-      group === "Recent"
-        ? data.recent
-        : pool.filter((k) =>
-            group === "Favorites"
-              ? data.favorites.includes(k)
-              : group === "All" ||
-                group === defs[k].group ||
-                (group === "Action" && k === "balloon"),
-          ),
-    );
+    const keys = group === "All" ? results : searchParts(q, inGroup(group));
     const tip = allowed ? undefined : connectionTip(input.value);
     help.textContent = tip ? "Connection · " + tip : "";
-    const matches =
-      keys.length || !input.value.trim() ? [] : searchParts(input.value, pool);
-    if (matches.length && group !== "All") {
-      const recover = document.createElement("button");
-      recover.textContent = "Search all · " + defs[matches[0]].name;
-      recover.onclick = () => {
-        group = "All";
+    const offer = (label: string, next: string, query: string) => {
+      const button = document.createElement("button");
+      button.textContent = label;
+      button.onclick = () => {
+        group = next;
+        input.value = query;
         draw();
         shelf.scrollTop = 0;
         input.focus();
       };
-      help.append(recover);
+      help.append(button);
+    };
+    help.classList.toggle("noMatches", !keys.length && !tip);
+    if (!keys.length && !tip) {
+      if (!q) {
+        help.textContent =
+          group === "Favorites"
+            ? "Tap a star beside a part to keep it here."
+            : "Place a part to add it to Recent.";
+        offer("Browse all", "All", "");
+      } else if (results.length) {
+        help.textContent = "No matches in " + group + ".";
+        const picture = document.createElement("img");
+        picture.src = images[results[0]];
+        picture.alt = "";
+        help.prepend(picture);
+        offer("Search all · " + defs[results[0]].name, "All", q);
+        const best =
+          namedCategory(q) ??
+          themes.find((g) => categoryParts(g).includes(results[0])) ??
+          defs[results[0]].group;
+        offer("Try " + best, best, q);
+      } else {
+        const guess = suggestion(q, pool);
+        help.textContent = allowed
+          ? "No matches in these supplies."
+          : "No matches. Try a shorter name.";
+        if (guess) offer("Try " + guess, "All", guess);
+        offer("Clear search", group, "");
+      }
     }
     active = tip ? -1 : 0;
     count.textContent = keys.length + (keys.length === 1 ? " part" : " parts");
-    shelf.innerHTML =
-      keys
-        .map((k) => {
-          const d = defs[k],
-            star = data.favorites.includes(k);
-          return `<div class="tile"><button class="paper" data-sample="${k}" ${left(k) <= 0 ? "disabled" : ""} title="${tips[k] || d.name}" aria-label="${d.name}" data-act="${readOnly ? "info" : "choose"}:${k}"><span class="exhibit"><img draggable="false" src="${images[k]}" alt=""></span><span class="tileLabel">${d.name}${allowed ? " ×" + left(k) : ""}</span><small>${tips[k].split(/[.!?] /)[0]}</small></button><button class="tileInfo" data-act="info:${k}" aria-label="Info about ${d.name}">${icon("Info")} Info</button>${allowed ? "" : `<button data-fav="${k}" aria-pressed="${star}" aria-label="Favorite ${d.name}">${icon("Star")}</button>`}</div>`;
-        })
-        .join("") ||
-      (help.childNodes.length
-        ? ""
-        : "<p>" +
-          (group === "Favorites" && !data.favorites.length
-            ? "Tap the star beside a part to keep it here."
-            : "No parts found. Try another name or category.") +
-          "</p>");
+    shelf.innerHTML = keys
+      .map((k) => {
+        const d = defs[k],
+          star = data.favorites.includes(k);
+        return `<div class="tile"><button class="paper" data-sample="${k}" ${left(k) <= 0 ? "disabled" : ""} title="${tips[k] || d.name}" aria-label="${d.name}" data-act="${readOnly ? "info" : "choose"}:${k}"><span class="exhibit"><img draggable="false" src="${images[k]}" alt=""></span><span class="tileLabel">${d.name}${allowed ? " ×" + left(k) : ""}</span><small>${tips[k].split(/[.!?] /)[0]}</small></button><button class="tileInfo" data-act="info:${k}" aria-label="Info about ${d.name}">${icon("Info")} Info</button>${allowed ? "" : `<button data-fav="${k}" aria-pressed="${star}" aria-label="Favorite ${d.name}">${icon("Star")}</button>`}</div>`;
+      })
+      .join("");
     highlight();
   };
   filters.onclick = (e) => {
@@ -197,7 +250,8 @@ export function catalogue(
         help.scrollIntoView({ block: "nearest" });
         return;
       }
-      results[active]?.click();
+      if (!results.length) help.querySelector("button")?.focus();
+      else results[active]?.click();
     }
   };
   draw();

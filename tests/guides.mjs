@@ -81,6 +81,10 @@ try {
   await act("level:0");
   await act("help");
   await act("partBook");
+  await page.tap('[data-filter="Robotics"]');
+  assert.equal(await page.locator("[data-sample]").count(), 13);
+  assert.equal(await page.locator('[data-act^="choose:"]').count(), 0);
+  await page.tap('[data-filter="All"]');
   await page.fill("input[type=search]", "laser eye");
   await page.keyboard.press("Enter");
   assert.equal(await page.innerText("#guideName"), "Laser eye");

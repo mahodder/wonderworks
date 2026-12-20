@@ -243,7 +243,7 @@ The optional `heatVent` property is saved only for an inflatable balloon with th
 
 ## Part selection
 
-part-search.ts ranks candidates within the supplied keys and defines theme membership. catalogue.ts owns Find and quick-tray.ts handles paging. Keep search state, hit points and pending partner choices local to the editor. part-selection.ts supplies overlap and partner choices. Confirm links through the existing pair menu. supplies.ts filters the author’s stock rows without discarding hidden quantities.
+part-search.ts supplies category names, order and membership for the tray, Find, Part guides and puzzle supply picker. Match exact category names in tray order and rank other queries by name, aliases and collection keywords. Restrict results, counts and suggestions to the supplied keys. Opening Find uses the current tray category. Choosing a result updates the tray, while closing without choosing leaves the tray alone. No save changes are needed. catalogue.ts owns Find and quick-tray.ts handles paging. Keep search state, hit points and pending partner choices local to the editor. part-selection.ts supplies overlap and partner choices. Confirm links through the existing pair menu. supplies.ts filters the author’s stock rows without discarding hidden quantities.
 
 ## Connection editing
 

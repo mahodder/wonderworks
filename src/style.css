@@ -994,16 +994,6 @@ dialog:has(.shelf) {
   padding: 10px 14px;
   border-radius: 13px;
 }
-.filters {
-  display: flex;
-  gap: 6px;
-  padding: 12px 1px 15px;
-  overflow: auto;
-}
-.filters button {
-  font-size: 14px;
-  height: 36px;
-}
 .shelf {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
@@ -1119,9 +1109,6 @@ dialog:has(.shelf) {
     display: none;
   }
 }
-.filters button {
-  flex: none;
-}
 #group {
   max-width: 112px;
 }
@@ -1132,15 +1119,6 @@ dialog:has(.shelf) {
   cursor: grabbing;
 }
 @media (max-width: 620px) and (min-height: 520px) {
-  .filters {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .filters button {
-    padding: 0 1px;
-    font-size: clamp(10px, 3.15vw, 14px);
-  }
   .shelf {
     max-height: min(52dvh, calc(89dvh - 281px));
   }
@@ -1278,14 +1256,6 @@ details {
 }
 .focusMode footer button:not([data-act="collapse"]) {
   display: none;
-}
-@media (max-width: 620px) and (min-height: 520px) {
-  .filters:has([data-filter="Recent"]) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .filters:has([data-filter="Recent"]) + .shelf {
-    max-height: min(48dvh, calc(89dvh - 320px));
-  }
 }
 
 .soundBench summary {

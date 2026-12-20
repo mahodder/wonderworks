@@ -73,6 +73,16 @@ try {
     assert.equal(await button("arrangeBoard").count(), puzzle ? 0 : 1);
     assert.equal(await button("multi").count(), puzzle ? 0 : 1);
     if (!puzzle) {
+      await tap("browse");
+      await page.tap('[data-filter="Water Works"]');
+      assert.equal(await page.locator("[data-sample]").count(), 21);
+      await tap("close");
+      await tap("browse");
+      assert.equal(
+        await page.getAttribute(".filters .on", "data-filter"),
+        await page.inputValue("#group"),
+      );
+      await tap("close");
       await tap("arrangeBoard");
       await page.waitForSelector(".layoutStage img[src]");
       await tap("close");
