@@ -84,6 +84,9 @@ export function decode(raw: string): Design {
       if (Number.isFinite(p.area)) q.area = clamp(p.area!, 0.5, 3);
       if (Number.isFinite(p.stroke)) q.stroke = clamp(p.stroke!, 40, 320);
     }
+    if(["parcel","reader","stamper","feeder","dispatch"].includes(q.kind)&&Number.isInteger(p.route))
+      q.route=clamp(p.route!,0,q.kind==="feeder"||q.kind==="dispatch"?2:1);
+    if(["feeder","batch"].includes(q.kind)&&Number.isFinite(p.batchSize))q.batchSize=clamp(Math.round(p.batchSize!),1,20);
     if(q.kind==="airtank"&&Number.isFinite(p.initialAir))q.initialAir=clamp(p.initialAir!,0,100);
     if(["airlauncher","pressureswitch"].includes(q.kind)&&Number.isFinite(p.threshold))q.threshold=clamp(p.threshold!,10,90);
     if (q.kind === "pump") {

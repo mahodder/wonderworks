@@ -6,6 +6,16 @@ Explore the [current features](docs/features.md) or read the [roadmap](docs/road
 
 With Node 24 installed, run `npm ci` and then `npm run dev` to start Vite. Run `npm test` and `npm run build` to check the game and create the release files. Open the generated `WonderWorks.html` directly or serve the unpacked web archive over HTTPS and install from the browser after first load.
 
+## Factory Works
+
+Open **Example Machines → Six parcel sorter** and press Play. The scanner spots a blue diamond, turns the arrow to the right and then lets it spring back for the next red circle. Try changing the scanner label. Where do the boxes go?
+
+Start small in Creative. Search for **factory**. Place a **Parcel** above a **Delivery bin**. Both start with red circles. Change one **Parcel label** to a blue diamond. A wrong label falls through. Can you fix the delivery with a **Label press**?
+
+For automatic orders, place a **Parcel feeder** above a bin. Connect a Signal wire from the bin to a **Batch counter**, then another from the counter to a bell. Set the feeder to ten parcels and leave Order size at three. Wire the counter back to the feeder and check **Advanced → Stop on signal** on the feeder. Watch **Stop at three** for a working version. Slow the feeder down if another parcel has already left before the last one arrives.
+
+Play puzzles 101–110 in **Factory Works** and **Batch orders**, or explore eight new Discovery Book pages. To share a delivery challenge, add bins and choose **Save → Create a puzzle**. Choose the delivery goal and give the player suitable parts. Each bin needs a matching parcel.
+
 ## Air Works
 
 Try **Example Machines → Air cargo**. Press Play. Air flows through the violet hoses and lifts the crate. Tap the valve to close it. How far does the plate move before it starts coming down?
@@ -67,7 +77,7 @@ Open **Example Machines → Quack & Roll Remix** and press **Play**. Watch the f
 
 Try [Quack & Roll](docs/machines/Quack-and-Roll.wonderworks.json) from the source package. Open **My Creations → Import file or code**, choose the file and press **Play**. A rubber duck starts the band. What keeps it playing? Try dragging the xylophone near the floor after Reset. You can take the machine apart or use any of its pieces in your own build.
 
-Open the **Discovery Book** on the home screen. Choose any of twenty-nine experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
+Open the **Discovery Book** on the home screen. Choose any of thirty-seven experiments. **Distant chime** asks you to ring a bell with a wire. Try the toggle or let a crate land on the pressure plate. Use **How to play → Hint** for a clue. Tap a stamp to choose another page. Each player keeps their own stamps on this device. Use Save to keep a machine too.
 
 In **Example Machines → Crate cascade**, follow a bowling ball through a loose crate to the red plunger. Try putting a wall between two bursts. In **Splash or pop?**, tap the left toggle to stop the air. Can you land a drop on the countdown toy before the confetti flies?
 
@@ -308,7 +318,7 @@ Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and
 - Add a rope or spring and reopen Properties on the source. Leave Length blank for automatic sizing. Shorten a spring to pull a load, add slack to a rope, or reduce tension for a softer connection. Try running a rope from a winch. A Chain is a separate connection with moving weighted links.
 - Pause a machine and drag the timeline. Release to jump to a tick. The left arrow steps back and the header step button moves forward. Seeking rebuilds the simulation from the beginning, so longer runs take longer. Playback follows recorded inputs until it catches up.
 - Open the sliders beside the timeline for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. These clips include the workshop background. Use **Cinematic replay** to include sound.
-- Puzzle Workshop has 100 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
+- Puzzle Workshop has 110 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
 
 ## Make a puzzle
 

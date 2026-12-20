@@ -16,6 +16,30 @@ function solves(goal: Discovery, ps: Part[], tap = -1) {
   return false;
 }
 const solutions: Record<string, (ps: Part[]) => number | void> = {
+  address: (ps) => {
+    ps[1].route = 1;
+  },
+  readbox: (ps) => {
+    ps[1].links = [{ type: "wire", to: 2 }];
+  },
+  turnbox: (ps) => {
+    ps[1].reverse = true;
+  },
+  twobays: (ps) => {
+    ps[1].route = 1;
+  },
+  relabel: (ps) => {
+    ps[1].route = 1;
+  },
+  sortsix: (ps) => {
+    ps[0].route = 2;
+  },
+  ordernow: (ps) => {
+    ps[2].batchSize = 3;
+  },
+  stopline: (ps) => {
+    ps[2].links!.push({ type: "wire", to: 0 });
+  },
   airlift: (ps) => {
     ps[0].links = [{ type: "air", to: 1 }];
   },

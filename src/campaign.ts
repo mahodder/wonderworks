@@ -20,6 +20,8 @@ export const chapters: Record<number, string> = {
   85: "Hydraulic workshop",
   90: "Air Works",
   95: "Air inventions",
+  100: "Factory Works",
+  105: "Batch orders",
 };
 export const campaign: Puzzle[] = [];
 function puzzle(

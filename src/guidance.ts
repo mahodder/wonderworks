@@ -273,6 +273,13 @@ export const tips: Record<string, string> = {
   airlauncher: "Build pressure and fire a foam ball. Raise Trigger pressure in Advanced for higher shots.",
   airwhistle: "Supply air for a whistle. Watch for sound waves even when muted.",
   pressureswitch: "Connect an Air hose and send a signal when pressure reaches the trigger.",
+  parcel: "Drop a parcel into a bin with the same label. Change the label in Properties.",
+  reader: "Place the glowing window across the parcel path. Only a matching label sends a signal.",
+  diverter: "Drop a parcel through the arrow. Tap during Play to swap directions or wire a scanner.",
+  dispatch: "Match the parcel label to the bin. Each delivery sends one short signal.",
+  feeder: "Drop three parcels automatically. Change the number or alternate labels in Properties.",
+  stamper: "Pass a parcel through the press to change its label. A wire makes the press wait for a signal.",
+  batch: "Wire a bin to this counter. It sends a steady signal once enough deliveries arrive.",
   watermotor:
     "Run a hose to the top and add a drive belt to a generator. Leave the axle unpinned. Catch the drops underneath.",
   gauge:

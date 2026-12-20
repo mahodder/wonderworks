@@ -2,7 +2,7 @@
 
 **Give builders more ways to surprise themselves with the parts they already have.** Keep Creative Workshop open for free play. A drum can make music, act as a switch and send a ball bouncing into the next part of a machine.
 
-WonderWorks has 187 parts, 100 puzzles, 59 editable examples, twenty-nine Discovery Book challenges, seven Invention Challenges and ten workshops. Keep every tool available to builders aged 8–14.
+WonderWorks has 194 parts, 110 puzzles, 67 editable examples, thirty-seven Discovery Book challenges, seven Invention Challenges and ten workshops. Keep every tool available to builders aged 8–14.
 
 ## Next playtest
 
@@ -36,3 +36,5 @@ Real-device play remains open. Check tablet touch in portrait and landscape, Chr
 Use this page for priorities. When a change ships, move it into [features](features.md), update the relevant guide and leave one next experiment here. Use the [task index](tasks.md) for source and tests, [contributing](contributing.md) for commands and [QA](../QA.md) for release checks. Preserve local saves, stable IDs, replay, the standalone file and the installable offline build.
 
 Try Air cargo and Automatic air station. Can a builder tell when a hose has stopped flowing and explain how a tank keeps a motor running?
+
+Try Six parcel sorter, then Stop at three. Can a builder explain why a fast feeder can release one extra box before the last delivery is counted?

@@ -99,6 +99,15 @@ export class Circuit {
         case "tank":
         case "basin":
           return this.toggles.has(i) !== !!p.open;
+        case "reader":
+        case "dispatch": return false;
+        case "diverter":return (this.toggles.has(i)!==!!p.reverse)!==any;
+        case "feeder":return p.reverse?!any:free||any;
+        case "batch":{
+          if(any&&!this.high.has(i))this.count[i]++;
+          if(any)this.high.add(i);else this.high.delete(i);
+          return this.count[i]>=(p.batchSize??3);
+        }
         case "airvalve":
         case "tap":
           return this.toggles.has(i) === !!p.reverse;

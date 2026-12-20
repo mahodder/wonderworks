@@ -3,7 +3,7 @@ Use a fixed timestep for reproducibility. Never write simulation transforms back
 
 Run advances at 120 ticks per simulated second, using nine position and seven velocity iterations. The frame accumulator caps wall-clock catch-up at 80 ms. Stars use simulated ticks. The four perimeter walls are static. Puzzle gravity always uses the default value.
 
-[How parts interact](interactions.md) is the cross-reference for all 187 keys, tuning rules, experiments and future additions. Density and geometry set mass and inertia. Air drag varies with size and Weight. Axle centres remain fixed. Vehicles require support. Conveyors use top-face contact. Magnetic force tapers with distance and free bodies receive reaction forces. Air jets reach 260 units and check fixed blockers.
+[How parts interact](interactions.md) is the cross-reference for all 194 keys, tuning rules, experiments and future additions. Density and geometry set mass and inertia. Air drag varies with size and Weight. Axle centres remain fixed. Vehicles require support. Conveyors use top-face contact. Magnetic force tapers with distance and free bodies receive reaction forces. Air jets reach 260 units and check fixed blockers.
 
 Contact events use closing speed at the point of impact, including spin. Glass uses a mass-weighted threshold. Balloon and bubble skins use half-speed thresholds of 2.5 and 0.6 respectively. Removed parts remain in the design. Basket capture checks a body's centre in local coordinates. A goal latches on first success.
 
@@ -146,3 +146,7 @@ A water motor accelerates toward 0.06 times the square root of pressure in radia
 ## Air Works
 
 Air pressure is a relative game value from 0 to 100%. Each step reserves air from the previous state. Flow goes down a pressure difference in the direction of the arrow. One inlet accepts one hose. Two splitter branches share the transfer budget. Closing a valve keeps the upstream charge. A larger tank stores more at a given pressure. A motor, whistle, nozzle or piston continually exhausts air. Pistons share the plate load and travel model. The nozzle shares the jet’s line of sight. A balloon changes collision radius and vents on tap. A launch empties its chamber and shares the 64-ball limit. The switch resets five percentage points below its trigger to avoid rapid flicker. Signal wires gate a powered compressor. These are play units for comparing machines.
+
+## Factory Works
+
+The centre of a moving parcel must enter a station. A scanner holds a matching signal for 20 ticks after exit. Put the diverter just below the scanner. It pushes once on entry. A wire flips its current direction. A press changes the label while enabled. Bins let mismatches through and remove accepted boxes. A queue gives each arrival a ten-tick pulse with a low tick in between. Batch counters count rising edges and hold their output at the target. A feeder drops up to 20 boxes, waits at a blocked outlet and shares a limit of 64 loose generated parcels. Delivery feedback cannot stop a box that is already falling.

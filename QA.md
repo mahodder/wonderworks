@@ -83,3 +83,7 @@ Run node tests/hydraulics.mjs. In Freight elevator, close the tap and watch the 
 ## Air Works
 
 Run node tests/air.mjs. Open Last breath and tap the valve twice. Check that the motor coasts and restarts. Watch the battery-powered compressor cycle in Automatic air station. Tap the balloon in Balloon duet and listen for the whistle. Verify Reset restores the small size. Compare launcher heights at two trigger settings and replay the vent tap. Confirm that water inlets cannot take an Air hose.
+
+## Factory Works
+
+Run node tests/factory.mjs. Check Six parcel sorter delivers three matching parcels to each bin. Tap the arrow to swap paths. Test a blocked feeder and a bin with the wrong label. Try Stop at three with a faster drop interval. Check the bell, the count and any boxes still in flight. Reset and confirm all counters clear. Reopen a custom delivery puzzle, deliver to every original bin and check the stock limits.

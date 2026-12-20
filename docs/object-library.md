@@ -57,6 +57,13 @@ Sizes are logical units. Density, restitution and friction use Matter.js coeffic
 | Machines | Foam launcher | airlauncher | 76 × 84 | Yes | 0.002 | 0.1 | 0.4 |
 | Effects | Air whistle | airwhistle | 84 × 76 | Yes | 0.002 | 0.1 | 0.4 |
 | Power | Pressure switch | pressureswitch | 104 × 78 | Yes | 0.002 | 0.1 | 0.4 |
+| Build | Parcel | parcel | 44 × 42 | No | 0.001 | 0.08 | 0.54 |
+| Power | Parcel scanner | reader | 132 × 66 | Yes | 0.001 | 0.1 | 0.4 |
+| Machines | Parcel diverter | diverter | 136 × 62 | Yes | 0.002 | 0.1 | 0.4 |
+| Machines | Delivery bin | dispatch | 166 × 88 | Yes | 0.002 | 0.1 | 0.4 |
+| Machines | Parcel feeder | feeder | 126 × 82 | Yes | 0.002 | 0.1 | 0.4 |
+| Machines | Label press | stamper | 132 × 74 | Yes | 0.002 | 0.1 | 0.4 |
+| Power | Batch counter | batch | 116 × 76 | Yes | 0.002 | 0.1 | 0.4 |
 | Machines | Water motor | watermotor | 112 × 112 | No | 0.0008 | 0.06 | 0.5 |
 | Effects | Water pump | pump | 76 × 58 | Yes | 0.002 | 0.15 | 0.2 |
 | Effects | Water tank | tank | 174 × 154 | Yes | 0.001 | 0.08 | 0.4 |
@@ -231,3 +238,5 @@ Keep these experiments in the game. Connect Battery → Water contact → Light 
 Feed the left side of a Pressure gauge and connect the right side to a hydraulic machine. Keep the piston or lift base pinned. Change Travel and Piston area under Advanced. Rotate a piston to change push direction. A Water motor takes water at the top and discharges below. Leave the shaft unpinned and connect a drive belt or a touching gear. Choose Reverse rotation under Advanced to change direction.
 
 For Air Works search pneumatic. Start at the compressor or a charged air tank. Use a splitter to supply two paths. Feed an air motor and connect a drive belt to a generator. A pressure switch sends a signal. Add battery power as well for electrical loads.
+
+Search factory for all seven parts. Drop a parcel through a scanner and wire the scanner to a diverter. A bin sends one pulse per matching delivery. A Batch counter holds its signal once the order is complete.

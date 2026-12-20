@@ -93,6 +93,41 @@ export function controls(p: Part) {
   const check = (key: string, label: string, val = false) =>
     `<label>${label}<input type="checkbox" id="${key}" ${val ? "checked" : ""}></label>`;
   return (
+    (["parcel", "reader", "stamper", "feeder", "dispatch"].includes(p.kind)
+      ? '<label>Parcel label<select id="route">' +
+        [
+          "Red circle",
+          "Blue diamond",
+          ...(p.kind === "feeder"
+            ? ["Alternate"]
+            : p.kind === "dispatch"
+              ? ["Either label"]
+              : []),
+        ]
+          .map(
+            (s, i) =>
+              '<option value="' +
+              i +
+              '" ' +
+              ((p.route ?? 0) === i ? "selected" : "") +
+              ">" +
+              s +
+              "</option>",
+          )
+          .join("") +
+        "</select></label>"
+      : "") +
+    (p.kind === "diverter" ? check("reverse", "Start right", p.reverse) : "") +
+    (p.kind === "batch" || p.kind === "feeder"
+      ? slider(
+          "batchSize",
+          p.kind === "batch" ? "Order size" : "Parcels to drop",
+          p.batchSize ?? 3,
+          1,
+          20,
+          1,
+        )
+      : "") +
     (channels.includes(p.kind)
       ? '<label>Channel<select id="channel">' +
         Array.from(
@@ -254,6 +289,10 @@ export function controls(p: Part) {
     (p.kind === "cage" ? check("open", "Start open", p.open) : "") +
     check("fixed", "Fixed in place", p.fixed) +
     '<details id="advanced"><summary>Advanced</summary>' +
+    (p.kind === "feeder"
+      ? slider("delay", "Drop interval (s)", p.delay ?? 1, 0.3, 5, 0.1) +
+        check("reverse", "Stop on signal", p.reverse)
+      : "") +
     (cylinder(p.kind)
       ? slider("stroke", "Travel", strokeLimit(p), 40, 320, 10) +
         slider("area", "Piston area ×", p.area ?? 1, 0.5, 3, 0.1) +
@@ -374,6 +413,7 @@ export function update(p: Part) {
   const input = (key: string) =>
     document.getElementById(key) as HTMLInputElement;
   for (const k of [
+    "batchSize",
     "initialAir",
     "threshold",
     "initialWater",
@@ -420,6 +460,7 @@ export function update(p: Part) {
     p.stopMode = mode === "coast" || mode === "lock" ? mode : "brake";
   }
   if (input("channel")) p.channel = +input("channel").value;
+  if (input("route")) p.route = +input("route").value;
   if (input("band")) p.band = +input("band").value;
   if (input("powered")) p.powered = input("powered").checked;
   if (input("assist")) p.assist = input("assist").checked;

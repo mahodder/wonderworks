@@ -690,6 +690,7 @@ export const solarRecharge = {
   ],
 };
 import { waterMachines } from "./water-workshop.ts";
+import { factoryMachines } from "./factory-lab.ts";
 import { airMachines } from "./air-lab.ts";
 import { hydraulicMachines } from "./hydraulic-lab.ts";
 import { waterLabMachines } from "./water-lab.ts";
@@ -706,7 +707,7 @@ export const windPower = {
     {...p("battery",802,415,0,99,143),initialCharge:15, delay:8},
   ],
 };
-examples.push(windPower);
+examples.push(windPower, ...factoryMachines);
 
 export const experiments = [
   patrolExperiment,

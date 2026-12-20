@@ -104,6 +104,13 @@ export function catalogue(
               airlauncher: "air pneumatic pressure hose airlauncher",
               airwhistle: "air pneumatic pressure hose airwhistle",
               pressureswitch: "air pneumatic pressure hose pressureswitch",
+              parcel: "factory sorting parcel delivery conveyor parcel",
+              reader: "factory sorting parcel delivery conveyor reader",
+              diverter: "factory sorting parcel delivery conveyor diverter",
+              dispatch: "factory sorting parcel delivery conveyor dispatch",
+              feeder: "factory sorting parcel delivery conveyor feeder",
+              stamper: "factory sorting parcel delivery conveyor stamper",
+              batch: "factory sorting parcel delivery conveyor batch",
               watermotor:
                 "water turbine wheel hydraulic motor drive generator tube pressure",
               gauge: "water pressure meter hydraulic tube dial",

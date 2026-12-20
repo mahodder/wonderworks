@@ -321,6 +321,8 @@ export function machineHint(
   keepCandleLit = false,
 ): MachineHint | undefined {
   if (r.ticks < 30) return;
+  for(const target of r.factory.jams) return {target,title:"No room for a box",advice:"Clear a space under the feeder or slow it down with Drop interval in Advanced."};
+  for(const target of r.factory.rejected)return {target,title:"Wrong label",advice:"Match the shape in Parcel label or use a Label press before the bin."};
   if (r.ticks >= 120) {
     const power = powerHint(r);
     if (power) return power;

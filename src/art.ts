@@ -1,4 +1,5 @@
 import { hydraulicArt } from "./hydraulic-art.ts";
+import { factoryArt } from "./factory-art.ts";
 import { airArt } from "./air-art.ts";
 import { airPart,hydraulic } from "./water-links.ts";
 import { details, yieldAtContact } from "./motion-details.ts";
@@ -24,7 +25,7 @@ export function toy(
   c: C,
   p: Part,
   t = 0,
-  active = ((p.kind === "tank" || p.kind === "basin") && !!p.open) ||
+  active = (p.kind==="diverter"&&!!p.reverse)||((p.kind === "tank" || p.kind === "basin") && !!p.open) ||
     ((p.kind === "tap"||p.kind==="airvalve") && !p.reverse) ||
     p.kind === "planet" ||
     p.kind === "wormhole" ||
@@ -65,6 +66,7 @@ function paint(
     d = defs[k];
   c.save();
   c.scale(p.mirror ? -1 : 1, p.flip ? -1 : 1);
+  if(factoryArt(c,p,active,count)){c.restore();return;}
   if (airPart(k)&&k!=="airmotor"&&k!=="airpiston"){airArt(c,p,active,count);c.restore();return;}
   if (hydraulic(k)||k==="airmotor"||k==="airpiston") {
     hydraulicArt(c, p, count / 10, visual);

@@ -31,6 +31,8 @@ export type Part = {
   weight?: number;
   friction?: number;
   bounce?: number;
+  route?: number;
+  batchSize?: number;
   initialAir?: number;
   threshold?: number;
   strength?: number;
@@ -163,6 +165,13 @@ const catalog = {
   ram: define("Machines", "Hydraulic piston", 66, 106, "#e67929", 3, 0.02, 0.6, true),
   hydrolift: define("Machines", "Hydraulic lift", 174, 76, "#27a2aa", 3, 0.02, 0.8, true),
   watermotor: define("Machines", "Water motor", 112, 112, "#2987c1", 0.8, 0.06, 0.5, false, true),
+  parcel: define("Build","Parcel",44,42,"#de9241",1,.08,.54,false),
+  reader: define("Power","Parcel scanner",132,66,"#1c9f9c",1,.1,.4,true),
+  diverter: define("Machines","Parcel diverter",136,62,"#ee8a30",2,.1,.4,true),
+  dispatch: define("Machines","Delivery bin",166,88,"#228875",2,.1,.4,true),
+  feeder: define("Machines","Parcel feeder",126,82,"#18858a",2,.1,.4,true),
+  stamper: define("Machines","Label press",132,74,"#d19028",2,.1,.4,true),
+  batch: define("Power","Batch counter",116,76,"#247c80",2,.1,.4,true),
   compressor: define("Effects","Air compressor",108,78,"#9854ce",2,.1,.4,true),
   airtank: define("Effects","Air tank",156,96,"#8154cf",2,.1,.4,true),
   airvalve: define("Effects","Air valve",94,60,"#d65386",2,.1,.4,true),
@@ -373,6 +382,7 @@ export const drives: string[] = [
 export const tappable: string[] = [
   "tank",
   "basin",
+  "diverter",
   "airvalve", "inflatable",
   "tap",
   "switch",
@@ -423,6 +433,7 @@ export const electrical: string[] = [
   "copper",
 ] satisfies PartKey[];
 export const sendsPower: string[] = [
+  "reader", "dispatch", "batch",
   "pressureswitch",
   "battery",
   "controller",
@@ -513,6 +524,7 @@ export const takesPower: string[] = [
   "drag",
   "portal",
   "claw",
+  "diverter", "batch", "feeder", "stamper",
   "compressor",
   "pump",
   "train",

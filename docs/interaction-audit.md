@@ -151,6 +151,13 @@ We prioritised reactions that children can predict from the objects themselves a
 | Foam launcher (`airlauncher`) | Build pressure and fire a foam ball. Raise Trigger pressure in Advanced for higher shots. | Aim up at a bell to hear a hit. | Start with a full tank and count the shots. |
 | Air whistle (`airwhistle`) | Supply air for a whistle. Watch for sound waves even when muted. | Tap the valve to play a short note. | Run a motor and whistle together. |
 | Pressure switch (`pressureswitch`) | Connect an Air hose and send a signal when pressure reaches the trigger. | Wire the switch to ring the bell as a tank fills. | Select Signal below trigger and wire to a battery-powered compressor. |
+| Parcel (`parcel`) | Drop a parcel into a bin with the same label. Change the label in Properties. | Carry the parcel to the edge of a belt. | Pass the label through the scanner to send a signal. |
+| Parcel scanner (`reader`) | Place the glowing window across the parcel path. Only a matching label sends a signal. | Wire the scanner to turn the arrow for matching parcels. | Wire a bell to hear each matching box pass. |
+| Parcel diverter (`diverter`) | Drop a parcel through the arrow. Tap during Play to swap directions or wire a scanner. | Place the scanner just above the arrow and connect a Signal wire. | Set a bin below and to the side of the arrow. |
+| Delivery bin (`dispatch`) | Match the parcel label to the bin. Each delivery sends one short signal. | Wire the bin to count each arrival. | Start with a feeder straight above the bin. |
+| Parcel feeder (`feeder`) | Drop three parcels automatically. Change the number or alternate labels in Properties. | Match the labels and keep the drop clear. | Wire the counter back and choose Stop on signal under Advanced. |
+| Label press (`stamper`) | Pass a parcel through the press to change its label. A wire makes the press wait for a signal. | Turn a red circle into a blue diamond. | Choose the same label as the delivery bin. |
+| Batch counter (`batch`) | Wire a bin to this counter. It sends a steady signal once enough deliveries arrive. | Ring the bell when the order is ready. | Use Stop on signal on a feeder to end a batch. |
 | Water motor (`watermotor`) | Turn an axle with flowing water. | Can it power a bulb? | Belt it to a generator. |
 | Water tank (`tank`) | Connect a pump. Tap the tank during Play to drain it. | Can it fill with the drain open? | Compare two drain speeds. |
 | Fillable pool (`basin`) | Pump in water to raise a duck. | Does a wider pool rise more slowly? | Give both pools the same flow. |

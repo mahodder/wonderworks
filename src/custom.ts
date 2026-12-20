@@ -2,6 +2,7 @@ import { defs, type Part } from "./registry.ts";
 import type { Level } from "./levels.ts";
 import type { Design } from "./storage.ts";
 export const objectives = {
+  dispatch:"Deliver a matching parcel to every delivery bin",
   bell: "Ring every bell",
   lamp: "Light all bulbs together",
   balloon: "Pop all balloons",
@@ -54,7 +55,7 @@ export function custom(d: Design): Level {
     par,
     bonus,
     win: (r) =>
-      goal === "bin"
+      goal==="dispatch"?targets.every(i=>r.circuit.count[i]>0):goal === "bin"
         ? [...r.caught].some(
             (i) =>
               defs[r.parts[i].kind].round &&

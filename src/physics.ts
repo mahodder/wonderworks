@@ -1,3 +1,4 @@
+import { Factory } from "./factory.ts";
 import { Air } from "./air.ts";
 import { Hydraulics } from "./hydraulics.ts";
 import { WaterControls } from "./water-controls.ts";
@@ -56,6 +57,7 @@ export class Run {
   plumbing: Plumbing;
   reservoirs: Reservoirs;
   waterControls: WaterControls;
+  factory: Factory;
   air: Air;
   hydraulics: Hydraulics;
   fields: Fields;
@@ -118,6 +120,7 @@ export class Run {
     this.bodies = built.bodies;
     this.reservoirs = new Reservoirs(this);
     this.waterControls = new WaterControls(this.parts);
+    this.factory = new Factory(this.parts);
     this.air = new Air(this.parts);
     this.hydraulics = new Hydraulics(this);
     this.travelLimit = built.travelLimit;
@@ -345,6 +348,7 @@ export class Run {
     this.waterControls.sample(this);
     this.power.tick(this, prev);
     this.air.step(this);
+    this.factory.step(this);
     this.waterControls.record(this, prev);
     this.science.prepare(this);
     this.actions.step(this);

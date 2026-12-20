@@ -36,8 +36,8 @@ test("A chapter trophy appears once, including when solving out of order", () =>
     assert.equal(ratings[i], 3);
   }
   const html = puzzleShelf([3, 1, 2, 2, 3], {});
-  assert.match(html, /5 \/ 100 solved/);
-  assert.match(html, /11 \/ 300/);
+  assert.match(html, /5 \/ 110 solved/);
+  assert.match(html, /11 \/ 330/);
   assert.equal((html.match(/data-act="level:/g) || []).length, levels.length);
 });
 test("Custom titles stay text and custom wins have no campaign link or trophy", () => {

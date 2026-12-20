@@ -128,6 +128,16 @@ answers.push(
   [supply()],
   [supply(2), wired(p("pressureswitch", 426, 278), 0)],
   splitAir(),
+  [p("dispatch", 500, 506)],
+  [{ ...p("dispatch", 500, 506), route: 1 }],
+  [wired(p("reader", 500, 215), 1)],
+  [p("diverter", 500, 300)],
+  [p("dispatch", 306, 506), { ...p("dispatch", 694, 506), route: 1 }],
+  [p("feeder", 500, 82)],
+  [{ ...p("stamper", 500, 277), route: 1 }],
+  [wired(p("dispatch", 500, 506), 3), wired(p("batch", 758, 318), 1)],
+  [{ ...p("feeder", 500, 82), route: 2, batchSize: 6 }],
+  [{ ...wired(p("reader", 500, 215), 1), route: 1 }],
 );
 levels.forEach((l, i) =>
   test(l.title, () => {
@@ -202,6 +212,15 @@ examples.forEach((e, index) =>
           r.hydraulics.cylinders.get(2)!.travel === 0 &&
           r.plumbing.delivered.size === 2,
       );
+    else if (e.title === "Twin loading bays")
+      assert(r.circuit.count[2] === 1 && r.circuit.count[3] === 1);
+    else if (e.title === "Left or right") assert.equal(r.circuit.count[2], 1);
+    else if (e.title === "Diamond express") assert.equal(r.circuit.count[4], 1);
+    else if (e.title === "Six parcel sorter")
+      assert.deepEqual(r.circuit.count.slice(3), [3, 3]);
+    else if (e.title === "New labels") assert.equal(r.circuit.count[2], 3);
+    else if (e.title === "Stop at three")
+      assert(r.rings.size && r.circuit.count[0] === 3);
     else if (index === 50) assert(r.parts[3].y < 250);
     else if (index === 51) assert(r.air.pressure(0) < 0.1);
     else if (index === 52) assert(r.circuit.active[2] && r.circuit.active[3]);

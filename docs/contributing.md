@@ -12,7 +12,7 @@ Run node tests/construction.mjs after building. It opens the standalone file, wi
 
 Run `node tests/awards.mjs` after building to check chapter navigation, tablet card layouts, a three-star win, saved progress and challenge records. An optional path prefix saves screenshots. tests/awards.ts checks the scoring thresholds, chapter completion and custom puzzles.
 
-Run node tests/book.mjs for the twenty-nine pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
+Run node tests/book.mjs for the thirty-seven pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
 
 Run `node tests/discovery.mjs` after building for the air solution and the red and blue switches on desktop and tablet. An optional argument gives the screenshot path prefix. tests/experiments.ts checks portable copies, water, air, replay and restoring white light.
 
@@ -98,3 +98,5 @@ Run node tests/water-controls.mjs on the standalone build for tablet stamps, thr
 Run node tests/hydraulics.mjs after packaging for tablet controls, the locked lift puzzle, stamps, example machines and challenge search. Run node tests/drives.mjs for belt editing. tests/hydraulics.ts checks load and flow limits, replay, a tank emptying, motor direction, blocked travel, import, copies and a custom bulb puzzle.
 
 Run node tests/air.mjs after building for air hoses, touch, saved settings and pressure controls. tests/air.ts covers portable networks, power cycling and replay.
+
+Run node tests/factory.mjs after building. tests/factory.ts checks simultaneous arrivals, blocked outlets, live labels, replay, graph edits and custom orders.

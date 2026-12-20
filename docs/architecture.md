@@ -26,7 +26,7 @@ invention-view.ts draws the thumbnail from editable parts, cables and board dime
 
 ## Discovery Book
 
-discoveries.ts defines twenty-nine stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
+discoveries.ts defines thirty-seven stable page IDs, fresh starters and success tests. main.ts tracks the active page only during its session. Tests read the live run, including a bell first triggered by a wire or a recombined ray received at a white sensor. Discovery pages use normal gravity, leave the tray unrestricted and keep running after success. Rewind clears the on-screen message and preserves earned stamps.
 
 The optional discoveries array in the v1 profile stores only earned keys. Missing or malformed lists default to empty. A failed write leaves the published list untouched and shows an unsaved notice. Drafts, saved designs and WW1 exports have no progress or goal data. Resuming a draft opens free play. No manual migration is needed.
 
@@ -214,3 +214,9 @@ The stable keys are gauge, ram, hydrolift and watermotor. V1 and WW1 keep tube, 
 ## Air Works
 
 Run owns Air. The power pass feeds compressors. Air transfers between nodes before actions and shares mechanical plates and shafts with Hydraulics. Water links and air links use the same direction, cycle, socket and subset rules. Only water links enter Plumbing. The portable air link uses type `air`. V1 and WW1 keep existing keys and need no migration. Starting air uses initialAir (0–100, default 0). The launcher and pressure switch use threshold (10–90, default 60). Valve, motor and switch use reverse. Compressor speed uses strength. Reset and paused copies start with design settings. Recording replays valve and vent taps. air-lab.ts appends puzzles 91–100 and examples 50–57.
+
+## Factory Works
+
+Run owns Factory. The world supplies sensor bodies for reader, diverter, stamper and dispatch. Ordinary parcel parts participate in the editable graph. Feeders generate temporary bodies with run-only labels. Factory visits each station before physics, working in local coordinates. Circuit samples signals on the next tick. The existing wire graph and subset rules apply. Custom goal dispatch checks a positive delivery count at every original bin. factory-lab.ts appends puzzles 101–110 and examples 59–66.
+
+V1 and WW1 keep the existing profile, keys and limits. Optional route selects red circle (0) or blue diamond (1). Value 2 means alternate on a feeder or either on a bin. Optional batchSize is 1–20, default 3. Feeder delay defaults to one second. Reverse selects Start right or Stop on signal. No existing design needs migration. Reset clears generated parcels, counters and pulses. Replay includes diverter taps. Paused copies keep editable parts and exclude temporary bodies.

@@ -537,6 +537,13 @@ export const interactions: Record<string, [Example, Example]> = {
   airlauncher: [["bell", "Aim up at a bell to hear a hit."], ["airtank", "Start with a full tank and count the shots."]],
   airwhistle: [["airvalve", "Tap the valve to play a short note."], ["airsplit", "Run a motor and whistle together."]],
   pressureswitch: [["bell", "Wire the switch to ring the bell as a tank fills."], ["compressor", "Select Signal below trigger and wire to a battery-powered compressor."]],
+  parcel: [["belt", "Carry the parcel to the edge of a belt."], ["reader", "Pass the label through the scanner to send a signal."]],
+  reader: [["diverter", "Wire the scanner to turn the arrow for matching parcels."], ["bell", "Wire a bell to hear each matching box pass."]],
+  diverter: [["reader", "Place the scanner just above the arrow and connect a Signal wire."], ["dispatch", "Set a bin below and to the side of the arrow."]],
+  dispatch: [["batch", "Wire the bin to count each arrival."], ["feeder", "Start with a feeder straight above the bin."]],
+  feeder: [["dispatch", "Match the labels and keep the drop clear."], ["batch", "Wire the counter back and choose Stop on signal under Advanced."]],
+  stamper: [["parcel", "Turn a red circle into a blue diamond."], ["dispatch", "Choose the same label as the delivery bin."]],
+  batch: [["bell", "Ring the bell when the order is ready."], ["feeder", "Use Stop on signal on a feeder to end a batch."]],
   watermotor: [
     ["generator", "Belt the water motor to a generator. Wire a bulb to see the result."],
     ["drain", "Put a drain under the motor to catch the water leaving it."],

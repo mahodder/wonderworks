@@ -83,7 +83,7 @@ export function buildWorld(
     Body.setDensity(b, d.density * (p.weight ?? 1));
     if (
       zones.includes(kind) ||
-      ["scissors", "watercontact", "levelsensor"].includes(kind)
+      ["reader","dispatch","stamper","diverter","scissors", "watercontact", "levelsensor"].includes(kind)
     )
       b.isSensor = true;
     Body.setStatic(b, fixed);

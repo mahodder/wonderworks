@@ -233,7 +233,7 @@ export function draw(
                 p.kind === "candle" ||
                 ((p.kind === "tank" || p.kind === "basin") && p.open) ||
                 ((p.kind === "tap"||p.kind==="airvalve") && !p.reverse) ||
-                (p.kind === "switch" && p.reverse))),
+                ((p.kind === "switch"||p.kind==="diverter") && p.reverse))),
         run?.circuit.count[i],
         p.kind === "blackhole" && run
           ? Math.max(
@@ -334,6 +334,7 @@ export function draw(
     run.animation.impacts.draw(c, run.ticks);
     drawCaptures(c, run);
   }
+  if(run)for(const [body,parcel] of run.factory.loose)toy(c,{...parcel,x:body.position.x,y:body.position.y,a:body.angle*180/Math.PI});
   if (run)
     for (const { body: b } of run.actions.balls) {
       const { x, y } = b.position,

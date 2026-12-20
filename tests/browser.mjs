@@ -248,7 +248,7 @@ try {
   await click("reset");
   await click("home");
   await click("book");
-  assert.equal(await page.locator(".pageGoal").count(), 29);
+  assert.equal(await page.locator(".pageGoal").count(), 37);
   await click("discover:signal");
   assert.match(await page.innerText("#hint"), /wire/);
   await page.keyboard.press("]");

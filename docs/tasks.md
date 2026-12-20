@@ -8,6 +8,7 @@ Files below are relative to src and tests. Follow the relevant guide section. Ru
 
 | Task | Entry points | Guide | Focused tests |
 |---|---|---|---|
+| Factory sorting and batches | factory.ts, factory-art.ts, factory-lab.ts, logic.ts | [Factory Works](physics.md#factory-works) | factory.ts, factory.mjs |
 | Pneumatic machines and controls | air.ts, air-art.ts, air-lab.ts, water-links.ts | [Air Works](physics.md#air-works) | air.ts, air.mjs |
 | Hydraulic pistons, lifts, gauges and water motors | hydraulics.ts, hydraulic-art.ts, hydraulic-lab.ts, plumbing.ts, drives.ts | [Hydraulics](physics.md#hydraulics) | hydraulics.ts, hydraulics.mjs, drives.mjs |
 | Water contacts, level sensors and automatic pumps | water-controls.ts, electric.ts, physics.ts, water-lab.ts | [Water and wires](physics.md#water-and-wires) | water-controls.ts, water-controls.mjs, electric.ts |

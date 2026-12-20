@@ -41,7 +41,7 @@ try {
   await p.goto(pathToFileURL("WonderWorks.html").href);
   await snap("home");
   await click("book");
-  assert.equal(await p.locator(".pageGoal").count(), 29);
+  assert.equal(await p.locator(".pageGoal").count(), 37);
   for (const viewport of [tabletWide, tablet, largeTablet]) {
     await p.setViewportSize(viewport);
     assert(
