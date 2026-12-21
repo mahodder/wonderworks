@@ -20,7 +20,9 @@ The illustrated library keeps the category tabs and matching count visible while
 
 ## Part guides
 
-All 194 parts have illustrated instructions and two linked examples each. Follow the 388 examples in either the building library or the reference library in Help. Properties opens the same guide over the selected part. Only the building library offers placement. The guide needs no network access.
+All 194 guides work offline and share the tray’s partner ideas. Read about follows another guide. Back restores open instructions, focus, scroll and the paused experiment. Eight guides share three working examples. Drop a crate on a plate with or without a battery, fill a tank with the drain open or closed, or shine white or blue light through a prism. Look for a related Discovery Book page under the partner ideas.
+
+Find offers individual placement in unrestricted libraries. Creative builders can preview a complete example and add it as one group. Complete examples stay out of puzzles, challenges, Discovery Book and paused copies. A selected part shows its settings and connections and can suggest a missing partner. Help and Properties keep the underlying task intact.
 
 ## Build and run
 

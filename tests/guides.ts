@@ -19,3 +19,89 @@ test("Every registered part has instructions and two different illustrated inter
     }
   }
 });
+
+import { lessons, stage } from "../src/guide-scenes.ts";
+import { Run } from "../src/physics.ts";
+test("Guide experiments demonstrate both outcomes without changing their starting parts", () => {
+  for (const l of lessons)
+    for (const changed of [false, true]) {
+      const parts = l.parts(changed);
+      const run = new Run(parts, 1, undefined, stage);
+      for (let i = 0; i < 360; i++) run.step();
+      assert.deepEqual(parts, l.parts(changed));
+      switch (l.keys[0]) {
+        case "crate":
+          assert(run.circuit.active[1]);
+          assert.equal(run.circuit.active[2], !changed);
+          break;
+        case "pump":
+          assert(
+            changed
+              ? (run.reservoirs.level(1) ?? 1) < 0.1
+              : run.reservoirs.level(1) === 1,
+          );
+          break;
+        case "laser":
+          assert.deepEqual(
+            run.actions.rays.map((ray) => ray.band),
+            changed ? [2, 2] : [3, 0, 1, 2],
+          );
+          break;
+        default:
+          assert.fail(l.question);
+      }
+    }
+});
+
+import { onBoard, propose } from "../src/guide-board.ts";
+import { part } from "../src/registry.ts";
+test("Guide examples leave existing parts intact and carry working links onto both board shapes", () => {
+  for (const board of [
+    { width: 1000, height: 600 },
+    { width: 600, height: 1000 },
+  ])
+    for (const l of lessons) {
+      const existing = [part("marble", board.width / 2, board.height / 2)];
+      const block = l.parts(false),
+        ps = propose(existing, block, board)!;
+      assert.deepEqual(existing, [ps[0]]);
+      assert.equal(ps.length, 1 + block.length);
+      assert(ps[1].group && ps.slice(1).every((p) => p.group === ps[1].group));
+      for (const [i, p] of block.entries())
+        for (const [j, link] of (p.links ?? []).entries())
+          assert.equal(ps[i + 1].links![j].to, link.to + 1);
+      assert.equal(
+        propose(
+          [
+            part(
+              "plank",
+              board.width / 2,
+              board.height / 2,
+              0,
+              board.width,
+              board.height,
+            ),
+          ],
+          block,
+          board,
+        ),
+        undefined,
+      );
+    }
+});
+test("Board advice follows actual wires and suggests missing supplies", () => {
+  const unpowered = onBoard(lessons[0].parts(true), 2);
+  assert.equal(unpowered.next, "battery");
+  assert.match(unpowered.description.join(" "), /Signal wire.*gold power/);
+  assert.equal(
+    onBoard(
+      lessons[1]
+        .parts(false)
+        .slice(0, 1)
+        .map(({ links, ...p }) => p),
+      0,
+    ).next,
+    "tank",
+  );
+  assert.notEqual(onBoard(lessons[1].parts(false), 0).next, "tank");
+});

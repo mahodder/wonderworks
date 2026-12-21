@@ -243,7 +243,9 @@ Try placing a Water pump. Select it, choose **Try with** and place a Water tank.
 
 When making a puzzle, filter supplies by name or category, adjust quantities with − and +, then choose **Selected** to review the kit. Players can only place the parts you supply.
 
-Open **Find** again. Choose **Info** under any part to see how it works and two ideas to try. Tap an illustrated example to read about the other part. The back arrow retraces your steps. Close the guide to keep your search, or choose **Use** and tap the board to place the part.
+Open **Find** again and choose **Info** under Pressure plate. Predict what will happen, then choose **Drop crate**. Remove the battery and try again. Does the bulb light? Try the water pump and laser guides too. Each experiment runs separately from your machine. **Read about** opens a related guide. Back takes you to the same step.
+
+In Creative, **Place** picks up one part. **Preview full example** shows where the complete starting setup will fit. Choose **Add example** to put it on your board. Undo removes it in one go. Already have a pump? Tap its name on the board and choose **Try with Water tank** to place just the missing tank.
 
 For a part already on the board, select it and open **Properties → How to use & examples**. In a puzzle, open **How to play → Part guides** to look up any part without changing the puzzle inventory.
 

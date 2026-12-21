@@ -255,7 +255,10 @@ export const interactions: Record<string, [Example, Example]> = {
       "bowl",
       "Drop the bowling ball from high above a loose crate. Try a lower drop.",
     ],
-    ["plate", "Drop the box onto a plate wired to a light."],
+    [
+      "plate",
+      "Drop the box on the plate. Wire the plate and a battery to the same bulb.",
+    ],
   ],
   domino: [
     ["glove", "Tap the glove during Play to start the row."],
@@ -321,7 +324,7 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   motor: [
     ["gear", "Let the rims just touch to turn the gear backward."],
-    ["switch", "Wire the toggle to the motor to start it on cue."],
+    ["switch", "Wire Battery → Toggle → Motor. Tap the toggle in Play."],
   ],
   gear: [
     ["motor", "Touch the gear to the motor rim for power."],
@@ -359,7 +362,7 @@ export const interactions: Record<string, [Example, Example]> = {
   ],
   button: [
     ["battery", "Wire a battery into the button to supply power."],
-    ["fan", "Wire the button to the jet for a blast while you hold it."],
+    ["fan", "Wire Battery → Button → Fan. Hold the button for a blast."],
   ],
   plate: [
     ["crate", "Set the box above the plate to hold it down."],
@@ -388,7 +391,7 @@ export const interactions: Record<string, [Example, Example]> = {
     ["timer", "Add a timer to a battery-powered bulb to make a flashing beacon."],
   ],
   speaker: [
-    ["button", "Wire the button to the speaker for a doorbell."],
+    ["button", "Wire Battery → Button → Speaker for a doorbell."],
     ["timer", "Connect a timer and a battery for a repeating reminder."],
   ],
   counter: [

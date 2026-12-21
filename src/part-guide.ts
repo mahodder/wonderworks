@@ -1,4 +1,13 @@
-import { inlet, outlets, airInlet, airOutlets } from "./water-links.ts";
+import "./guide.css";
+import { demoMarkup, demo } from "./guide-demo.ts";
+import { lessonFor } from "./guide-scenes.ts";
+import {
+  inlet,
+  outlets,
+  airInlet,
+  airOutlets,
+  reservoir,
+} from "./water-links.ts";
 import {
   manualControl,
   carriesPower,
@@ -8,93 +17,250 @@ import {
   takesPower,
   drives,
 } from "./registry.ts";
-import { interactions } from "./examples.ts";
+import type { Part } from "./registry.ts";
+import { discoveries } from "./discoveries.ts";
+import { partners } from "./part-selection.ts";
 import { tips } from "./guidance.ts";
-import { icon } from "./icons.ts";
+import { icon, esc } from "./icons.ts";
 
-// A second native dialog keeps the original search, scroll and inspector intact.
+type Context = {
+  origin: string;
+  choose?: (k: string) => void;
+  board?: { description: string[]; next?: string };
+  partner?: (k: string) => void;
+  stock?: (k: string) => number;
+  preview?: (ps: Part[]) => { picture: string; apply: () => void } | undefined;
+};
+const related = new Map<string, string>();
+function discovery(k: string) {
+  if (!related.size) {
+    for (const d of discoveries) related.set(d.kind, d.title);
+    for (const d of discoveries)
+      for (const p of d.start())
+        if (!related.has(p.kind)) related.set(p.kind, d.title);
+  }
+  return related.get(k);
+}
+function connections(k: string) {
+  const cues: string[] = [];
+  if (airInlet(k))
+    cues.push("Connect an Air hose from a compressor to the inlet.");
+  if (airOutlets(k))
+    cues.push(
+      airOutlets(k) === 2
+        ? "Start one Air hose at each outlet."
+        : "Start an Air hose here and tap a green inlet.",
+    );
+  if (inlet(k)) cues.push("Start a Water tube at a pump and tap this inlet.");
+  if (reservoir(k))
+    cues.push(
+      "Drain lets water out when open. Overflow carries extra water when full.",
+    );
+  else if (outlets(k))
+    cues.push(
+      outlets(k) === 2
+        ? "Feed two tubes from the splitter."
+        : "Start a Water tube here and tap a green inlet.",
+    );
+  if (manualControl(k))
+    cues.push("Wire a battery here first. Then wire this control to a bulb.");
+  else if (electricLoad(k))
+    cues.push(
+      "A gold wire supplies power. To add a sensor, keep the power and add a blue signal wire.",
+    );
+  else if (k === "battery")
+    cues.push(
+      "To recharge, wire a spinning generator or a lit solar panel to the battery.",
+    );
+  else if (takesPower.includes(k))
+    cues.push(
+      carriesPower(k)
+        ? "Connect a power source to the input."
+        : "Start a wire at a control and tap this part.",
+    );
+  if (sendsPower.includes(k) && !manualControl(k))
+    cues.push(
+      carriesPower(k)
+        ? "Start a gold power wire here."
+        : "Start a blue signal wire here. A bulb also needs a battery.",
+    );
+  if (k === "winch" || drives.includes(k))
+    cues.push(
+      "Start a drive belt at the turning wheel and tap the wheel to turn.",
+    );
+  return cues;
+}
+const checks: Record<string, string> = {
+  levelsensor: "Lower the marker inside the tank so the water can reach it.",
+  airpiston:
+    "Pin the base and clear the plate’s path. Connect an Air hose from a compressor.",
+  compressor:
+    "Leave the compressor unwired for a first test. Check the Air hose at both ends.",
+  mirror:
+    "Aim from the left. Turn the mirror to 45° and place a laser eye below it.",
+  domino: "Move the next tile closer so the falling tile can reach it.",
+  gear: "Turn on Snap and bring the gear to the motor rim.",
+  plate: "Keep the plate face up and the crate loose.",
+  crate: "Unpin the crate so gravity can pull it down.",
+  lamp: "Connect a charged battery directly to the bulb. Check that any signal is on.",
+  pump: "Try an unwired pump first. Turn off Auto-fill to keep pumping.",
+  tank: "If the green drain arrow is showing, tap the tank in Play to close it.",
+  laser: "Aim through the centre of the prism. Choose white for three colours.",
+  prism: "Use a white beam from the left. A single colour only bends.",
+  motor:
+    "Move the gear until the rims just touch. Check the red label if the motor stops.",
+  battery: "Check starting charge in Properties. Try powering just one bulb.",
+};
+
 export function partGuide(
   first: string,
   images: Record<string, string>,
-  choose?: (kind: string) => void,
+  context: Context,
 ) {
   const dialog = document.createElement("dialog");
   dialog.className = "partGuide";
   dialog.setAttribute("aria-labelledby", "guideName");
-  const trail: string[] = [];
+  let state = { changed: false, ticks: 0 };
+  let stop: () => void = () => {};
+  const trail: {
+    state: typeof state;
+    kind: string;
+    top: number;
+    focus: string;
+    open: string[];
+  }[] = [];
   let current = first;
-  const draw = () => {
-    const d = defs[current];
-    const links = [
-      airInlet(current) ? "Air inlet" : "",
-      airOutlets(current) === 2
-        ? "Two air outlets"
-        : airOutlets(current)
-          ? "Air outlet"
-          : "",
-      inlet(current) ? "Water inlet" : "",
-      outlets(current)
-        ? outlets(current) === 2
-          ? "Two water outlets"
-          : "Water outlet"
-        : "",
-      sendsPower.includes(current)
-        ? carriesPower(current)
-          ? "Sends power"
-          : "Sends a signal"
-        : "",
-      takesPower.includes(current)
-        ? electricLoad(current) || carriesPower(current)
-          ? "Takes power"
-          : "Takes a signal"
-        : "",
-      current === "winch"
-        ? "Accepts a drive belt"
-        : drives.includes(current)
-          ? "Drives a belt"
-          : "",
-    ].filter(Boolean);
-    dialog.innerHTML = `
- <div class="row">
- ${trail.length ? '<button data-back aria-label="Previous part">' + icon("ChevronLeft") + "</button>" : icon("BookOpen")}
- <h2 id="guideName" tabindex="-1">${d.name}</h2>
+  const body = () => dialog.querySelector<HTMLElement>(".guideBody")!;
+  function draw() {
+    stop();
+    const lesson = lessonFor(current);
+    const d = defs[current],
+      ideas = partners(current),
+      cues = connections(current);
+    const read = ([k, text]: [string, string], i: number) =>
+      `<button class="${i < 2 ? "pairing" : "wide"}" data-related="${k}" aria-describedby="idea-${k}">${i < 2 ? `<img src="${images[k]}" alt="">` : ""}<span><strong>Read about ${defs[k].name}</strong><span id="idea-${k}">${esc(text)}${manualControl(k) && !manualControl(current) && !/battery/i.test(text) ? " Supply the control with a battery first." : ""}</span></span>${icon("ChevronRight")}</button>`;
+    const origin = context.origin,
+      book = discovery(current);
+    const board = current === first ? context.board : undefined;
+    const next = context.partner && board?.next;
+    const stock = context.stock?.(current);
+    const supply =
+      stock === undefined
+        ? ""
+        : stock > 0
+          ? stock + " left in this puzzle."
+          : "None left in supplies. Check the board for one you can use.";
+
+    dialog.innerHTML = `<div class="guideHead">${trail.length ? '<button data-back aria-label="Previous part">' + icon("ChevronLeft") + "</button>" : icon("BookOpen")}
+ <div><small>${origin !== "All" && origin !== d.group ? esc(origin) + " › " : ""}${d.group}</small><h2 id="guideName" tabindex="-1">${d.name}</h2></div>
  <button data-dismiss aria-label="Close guide">${icon("X")}</button></div>
- <div class="guideHero"><img src="${images[current]}" alt="">
- <div><strong>${d.group}</strong>${links.map((s) => "<span>" + s + "</span>").join("")}</div></div>
- <h3>How to use it</h3><p>${tips[current]}</p>
- ${!manualControl(current) && interactions[current].some(([k]) => manualControl(k)) ? "<p>Using a toggle or button? Wire a battery to it first.</p>" : ""}
- ${electricLoad(current) ? "<p>Using a sensor or a timer? Add a gold wire from a battery as well as the blue signal wire.</p>" : ""}
- <h3>Try it with</h3>
- ${interactions[current]
-   .map(
-     ([
-       k,
-       text,
-     ]) => `<button class="pairing" data-related="${k}" aria-label="Read about ${defs[k].name}" aria-describedby="idea-${k}">
- <img src="${images[k]}" alt=""><span><strong>${defs[k].name}</strong><span id="idea-${k}">${text}</span></span>${icon("ChevronRight")}</button>`,
-   )
-   .join("")}
- <details><summary>How do I connect parts?</summary><p>Place both parts. Select either part, choose Connect parts and tap its partner. Check the arrow and choose what to do. You can also start at the source, choose a link and tap a green target. Tap an existing line to trace or move it. For a drive belt, start at the turning wheel. For an Air hose, start at a compressor or a free air outlet and choose a green inlet. A splitter can feed two hoses. For a Water tube or Flexible hose, start at a pump, funnel or fitting with a free outlet.</p></details>
- ${choose ? '<button class="wide mint" data-place>' + icon("Plus") + "<span>Use " + d.name + "</span></button>" : ""}`;
-    dialog.scrollTop = 0;
+ <div class="guideBody"><div class="guideStory">
+ ${
+   lesson
+     ? demoMarkup(lesson)
+     : `<div class="guideStage"><img src="${images[current]}" alt=""><p>${esc(tips[current])}</p></div>
+ ${cues.length ? "<h3>Connect it</h3><p>" + cues[0] + "</p>" : ""}`
+ }
+ ${checks[current] ? "<h3>If it stalls</h3><p>" + checks[current] + "</p>" : ""}
+ ${
+   lesson || cues.length
+     ? `<details id="guideAdvanced"><summary>Advanced · ${cues.length ? "Connections" : "Position"} and tips</summary>
+ ${lesson ? "<p>" + esc(tips[current]) + "</p>" : ""}
+ ${
+   cues.length
+     ? "<p>Select the first part, choose Connect parts and tap the second. Check the arrow before joining.</p>" +
+       cues
+         .slice(lesson ? 0 : 1)
+         .map((c) => "<p>" + c + "</p>")
+         .join("")
+     : "<p>" + esc(ideas[1][1]) + "</p>"
+ }</details>`
+     : ""
+ }</div>
+ <div class="guideIdeas">
+ ${board ? `<h3>Your part</h3>${board.description.map((s) => "<p>" + esc(s) + "</p>").join("")}` : ""}
+ ${supply ? "<p>" + supply + "</p>" : ""}
+ <h3>Related guides</h3>${ideas.slice(0, 2).map(read).join("")}
+ ${
+   ideas.length > 2
+     ? `<details id="guideMore"><summary>More ideas</summary>${ideas
+         .slice(2)
+         .map((pair) => read(pair, 2))
+         .join("")}</details>`
+     : ""
+ }
+ ${book ? `<h3>Discovery Book</h3><p>Try “${esc(book)}” from the main menu.</p>` : ""}</div></div>
+ <div class="guideFoot">
+ ${context.preview && lesson ? "<button data-preview-kit>Preview full example</button>" : ""}
+ ${next ? `<button class="mint" data-partner="${next}">Try with ${defs[next].name}</button>` : ""}
+ ${context.choose ? `<button class="mint" data-place>${icon("Plus")}Place ${d.name}</button>` : "<button data-done>Done</button>"}</div>`;
+    if (lesson) stop = demo(dialog, lesson, state);
+    body().scrollTop = 0;
     if (dialog.open) dialog.querySelector("h2")!.focus({ preventScroll: true });
-  };
+  }
   dialog.onclick = (e) => {
     const button = (e.target as HTMLElement).closest("button");
     if (!button) return;
-    if (button.dataset.related) {
-      trail.push(current);
-      current = button.dataset.related;
+    const next = button.dataset.related;
+    if (button.hasAttribute("data-preview-kit")) {
+      stop();
+      const lesson = lessonFor(current)!;
+      const block = lesson.parts(false),
+        proposal = context.preview!(block);
+      const confirm = document.createElement("dialog");
+      confirm.className = "guideConfirm";
+      confirm.setAttribute("aria-label", "Preview full example");
+      confirm.innerHTML = `<h2>Add ${block.length} parts?</h2>
+ <p>Starting setup · ${block.map((p) => defs[p.kind].name).join(" + ")}</p>
+ ${lesson.keys.includes("laser") ? "<p>White beam aimed through the prism.</p>" : lesson.keys.includes("tank") ? "<p>Water tube from the pump to the tank. Drain closed.</p>" : "<p>Plate → bulb for the signal. Battery → bulb for power.</p>"}
+ ${proposal ? `<img src="${proposal.picture}" alt="New parts marked with dashed outlines"><p>${block.reduce((n, p) => n + (p.links?.length ?? 0), 0)} connections. The outlined parts will stay together. Undo removes the whole example.</p>` : "<p>No room here. Make space or try a new board.</p>"}
+ <div class="guideButtons"><button data-cancel>Cancel</button>${proposal ? '<button class="mint" data-add>Add example</button>' : ""}</div>`;
+      confirm.onclose = () => confirm.remove();
+      confirm.onclick = (e) => {
+        const b = (e.target as HTMLElement).closest("button");
+        if (!b) return;
+        confirm.close();
+        if (b.hasAttribute("data-add")) {
+          dialog.close();
+          proposal?.apply();
+        }
+      };
+      document.body.append(confirm);
+      confirm.showModal();
+    } else if (button.dataset.partner) {
+      dialog.close();
+      context.partner?.(button.dataset.partner);
+    } else if (next) {
+      trail.push({
+        state,
+        kind: current,
+        top: body().scrollTop,
+        focus: next,
+        open: Array.from(dialog.querySelectorAll("details[open]"), (x) => x.id),
+      });
+      state = { changed: false, ticks: 0 };
+      current = next;
       draw();
     } else if (button.hasAttribute("data-back")) {
-      current = trail.pop()!;
+      const last = trail.pop()!;
+      state = last.state;
+      current = last.kind;
       draw();
-    } else {
+      for (const id of last.open)
+        dialog.querySelector("#" + id)?.setAttribute("open", "");
+      body().scrollTop = last.top;
+      dialog
+        .querySelector<HTMLButtonElement>(`[data-related="${last.focus}"]`)
+        ?.focus({ preventScroll: true });
+    } else if (button.matches("[data-place],[data-dismiss],[data-done]")) {
       dialog.close();
-      if (button.hasAttribute("data-place")) choose?.(current);
+      if (button.hasAttribute("data-place")) context.choose?.(current);
     }
   };
-  dialog.onclose = () => dialog.remove();
+  dialog.onclose = () => {
+    stop();
+    dialog.remove();
+  };
   draw();
   document.body.append(dialog);
   dialog.showModal();

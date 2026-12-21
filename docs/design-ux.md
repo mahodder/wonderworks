@@ -56,7 +56,7 @@ Keep wheel centres and contact points legible at tray size. Use a shared steel, 
 
 Use enamel controls, brass details and warm paper consistently. Keep a dragged part centred on the pointer and use shadow and scale for lift. Light the socket that will receive the connection. Confirm both ends when it succeeds. Placement, history and reset effects must leave hit areas and saved geometry unchanged. Skip decorative motion for reduced motion users.
 
-Give each library tile separate placement, Info and favorite controls. Keep the player’s search, category, scroll and inspector edits intact while they follow examples. Put the selected part’s picture and instructions before the example buttons. Keep text wrapping on narrow displays. A guide opened through Help or Properties must never arm a new part.
+Give each library tile separate placement, Info and favorite controls. Keep the player’s search, category, scroll and inspector edits intact while they follow examples. Put the selected part’s picture and instructions before the example buttons. Keep text wrapping on narrow displays. A guide opened through Help or Properties must never arm a new part. Keep the name, close button and placement actions visible while instructions scroll. Start experiments still and restore them paused. Separate reading, partner placement and full example confirmation. Label signal and power by purpose as well as colour.
 
 Use a dotted circle to distinguish black hole reach from the bright central ring. A dim hole signals an inactive input. Animate captures briefly without changing the stored size of parts. Tie walking and waking to simulation state. Freeze decorative movement when reduced motion is requested and retain the functional position of moving mechanisms.
 

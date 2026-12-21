@@ -1,0 +1,137 @@
+dialog.partGuide[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(94vw, 940px);
+  padding: 16px 20px;
+  overflow: hidden;
+  gap: 12px;
+}
+.guideHead,
+.guideFoot,
+.guideButtons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.guideHead,
+.guideFoot {
+  flex: none;
+}
+.guideHead div {
+  flex: 1;
+}
+.guideHead small {
+  color: #9df4dc;
+}
+.guideFoot {
+  justify-content: end;
+  border-top: 1px solid #fff4;
+  padding-top: 10px;
+}
+.guideBody {
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 0 6px 8px;
+  overscroll-behavior: contain;
+}
+.guideStage {
+  border-radius: 18px;
+  background: linear-gradient(#fff8df, #f7d89e);
+  color: #412613;
+  padding: 12px;
+  text-align: center;
+  box-shadow: inset 0 -4px #9a663558;
+}
+.partGuide .guideStage img {
+  width: 155px;
+  max-width: 100%;
+}
+.partGuide .guideIdeas h3 {
+  margin-top: 0;
+}
+.partGuide button,
+.partGuide summary {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  line-height: 1.28;
+  padding: 9px 12px;
+}
+.partGuide button span {
+  overflow: visible;
+  min-width: 0;
+}
+.partGuide [data-related] {
+  margin: 6px 0 10px;
+  text-align: left;
+}
+.partGuide [data-related] strong {
+  display: block;
+  color: #9df4dc;
+}
+.partGuide summary {
+  padding-left: 0;
+}
+@media (max-width: 860px) {
+  .guideBody {
+    display: block;
+  }
+  .partGuide .guideIdeas h3 {
+    margin-top: 12px;
+  }
+}
+.guideStage canvas {
+  position: static;
+  pointer-events: none;
+  display: block;
+  max-width: 480px;
+  width: 100%;
+  height: auto;
+  margin: 4px auto;
+}
+.partGuide .guideStage p {
+  margin: 0;
+}
+.partGuide .guideStage [role="status"] {
+  min-height: 2.8em;
+}
+.guideButtons {
+  margin-top: 10px;
+  gap: 6px;
+}
+.partGuide .guideButtons button {
+  flex: auto;
+  padding: 8px;
+  font-size: 15px;
+}
+.partGuide li {
+  margin-bottom: 8px;
+}
+.guideConfirm img {
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 10px;
+}
+.guideConfirm button {
+  min-height: 44px;
+}
+.guideConfirm .guideButtons {
+  justify-content: end;
+}
+.guideLegend {
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 15px;
+  color: #9ce6ff;
+}
+.guideLegend span + span {
+  color: #ffdc8d;
+}

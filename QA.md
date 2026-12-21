@@ -131,3 +131,7 @@ Run node tests/connections.mjs. Connect a bulb starting from either end. Check d
 - On touch, check the starting outline, working edge and measurement. Tap Cancel drag with another finger. On desktop press Escape. Verify that Cancel leaves Redo available and one Undo reverses an entire completed drag.
 - Group two crates 800 units apart on a 1000 × 600 board and press R six times. The first two turns fit. Further 15° turns should leave the crates 800 units apart at 30°. Undo once to get 15°.
 - Scale a stock water tank and a crate to 40% in Arrange. Check the minimum size message, try 50%, and round-trip the result through sharing. Verify that components too small to keep their dimensions stay out of the board.
+
+## Part guides
+
+Open a Pressure plate guide. Drop the crate with and without a battery. Follow a related guide and return to the same paused frame with the build steps open. Check Step and Reset with reduced motion. Try the pump drain and laser colour. In Creative, cancel a full preview, then add one and Undo. Check blocked placement on a crowded board. Select an existing pump and add just a tank through Try with. Confirm Help and Properties preserve drafts and puzzle supplies. Run tests/guides.mjs and tests/board-controls.mjs across the shared tablet and keyboard sizes.

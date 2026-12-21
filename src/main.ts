@@ -6,6 +6,7 @@ import { menuMechanism } from "./title.ts";
 import { editGallery, type GalleryAction } from "./gallery.ts";
 import { galleryView, manageView, filterGallery } from "./gallery-view.ts";
 import { idleParts } from "./living.ts";
+import { onBoard, propose } from "./guide-board.ts";
 import { partGuide } from "./part-guide.ts";
 import { anchor, adjustable, snapSocket } from "./sockets.ts";
 import { previewRun } from "./preview.ts";
@@ -167,6 +168,44 @@ function ids() {
     : pick.single && pick.single === selected()
       ? [editor.sel]
       : members(parts(), editor.sel);
+}
+function previewExample(block: Part[]) {
+  const proposed = propose(parts(), block, editor.board);
+  if (!proposed) return;
+  const selection = parts().length;
+  const picture = thumbnail(
+    proposed,
+    false,
+    design.portrait,
+    undefined,
+    design.scale,
+    design.frame,
+    block.map((_, i) => selection + i),
+  );
+  return {
+    picture,
+    apply() {
+      if (
+        editor.run ||
+        level() ||
+        branch ||
+        activeDiscovery ||
+        design.challenge !== undefined ||
+        game.hidden
+      )
+        return;
+      modal.close();
+      pairing = undefined;
+      change(() => {
+        clearSelection();
+        stopPlacement(editor);
+        editor.sel = selection;
+        design.parts = proposed;
+        for (const item of proposed.slice(selection))
+          editorFx.signal("place", item);
+      });
+    },
+  };
 }
 function stamp(block: Part[], center = false) {
   if (!block.length) return;
@@ -1309,19 +1348,43 @@ function act(key: string) {
     act("close");
   if (op === "more" || op === "goal") return toggleBoardPanel(op);
   closeBoardPanel();
-  if (op === "guide") return partGuide(arg, images);
+  if (op === "guide" && p) {
+    const board = onBoard(parts(), editor.sel);
+    return partGuide(p.kind, images, {
+      origin: "On your board",
+      board,
+      stock: level() ? left : undefined,
+      partner:
+        !editor.run && !level() && !p.locked && !p.frozen
+          ? (k) => act("partner:" + k)
+          : undefined,
+    });
+  }
   if (op === "info") {
-    partGuide(
-      arg,
-      images,
+    const filter =
+      modal.querySelector<HTMLElement>(".filters .on")?.dataset.filter;
+    const origin =
+      filter === "All"
+        ? (namedCategory(
+            modal.querySelector<HTMLInputElement>(".find input")?.value ?? "",
+          ) ?? filter)
+        : filter;
+    const find =
       modal.querySelector(".canChoose") &&
-        !level() &&
-        !editor.run &&
-        !game.hidden
-        ? (k) => act("choose:" + k)
-        : undefined,
-    );
-    return;
+      !level() &&
+      !editor.run &&
+      !game.hidden;
+    return partGuide(arg, images, {
+      origin:
+        origin ??
+        (modal.querySelector(".shelf") ? "Part guides" : "Properties"),
+      stock: level() ? left : undefined,
+      choose: find ? (k) => act("choose:" + k) : undefined,
+      preview:
+        find && !branch && !activeDiscovery && design.challenge === undefined
+          ? previewExample
+          : undefined,
+    });
   }
   if (op === "code") {
     const area = modal.querySelector("textarea")!;

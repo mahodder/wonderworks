@@ -1286,33 +1286,8 @@ details {
   font-size: clamp(21px, 5vw, 28px);
   outline: none;
 }
-.partGuide .row {
-  margin-bottom: 12px;
-}
-.guideHero {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 14px;
-  background: linear-gradient(145deg, #fff7db, #edc88e);
-  color: #522d19;
-  border-radius: 16px;
-  box-shadow: inset 0 -4px #9a663558;
-}
-.guideHero img {
-  width: 46%;
-  max-width: 168px;
-}
-.guideHero strong,
-.guideHero span,
 .pairing strong {
   display: block;
-}
-.guideHero strong {
-  font: 20px Fredoka;
-}
-.guideHero span {
-  font-size: 14px;
 }
 .partGuide h3 {
   color: #ffdc8d;

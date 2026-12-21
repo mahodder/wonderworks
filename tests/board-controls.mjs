@@ -68,7 +68,7 @@ try {
     });
     assert.deepEqual(problems, []);
   };
-  const tryMachine = async (puzzle = false) => {
+  const tryMachine = async (puzzle = false, restricted = false) => {
     const before = await read();
     assert.equal(await button("arrangeBoard").count(), puzzle ? 0 : 1);
     assert.equal(await button("multi").count(), puzzle ? 0 : 1);
@@ -76,6 +76,14 @@ try {
       await tap("browse");
       await page.tap('[data-filter="Water Works"]');
       assert.equal(await page.locator("[data-sample]").count(), 21);
+      await tap("info:pump");
+      assert.match(await page.innerText(".guideHead"), /Water Works/);
+      assert.equal(
+        await page.locator("[data-preview-kit]").count(),
+        restricted ? 0 : 1,
+      );
+      await page.tap(".partGuide [data-step]");
+      await page.tap("[data-dismiss]");
       await tap("close");
       await tap("browse");
       assert.equal(
@@ -204,6 +212,12 @@ try {
   await tap("play");
   await tap("more");
   await tap("branch");
+  await tap("browse");
+  await page.tap('[data-filter="Water Works"]');
+  await tap("info:pump");
+  assert.equal(await page.locator("[data-preview-kit]").count(), 0);
+  await page.tap("[data-dismiss]");
+  await tap("close");
   await page.locator("[data-kind=marble]").press("Enter");
   await tap("play");
   await tap("reset");
@@ -220,6 +234,15 @@ try {
     await tile.press("Enter");
     const placed = await tile.innerText();
     assert.notEqual(original, placed);
+    await tap("guide:" + stock);
+    assert.equal(
+      await page
+        .locator("[data-preview-kit],[data-place],[data-partner]")
+        .count(),
+      0,
+    );
+    await page.tap(".partGuide [data-step]");
+    await page.tap("[data-dismiss]");
     await tryMachine(true);
     assert.equal(await tile.innerText(), placed);
     await tap("play");
@@ -267,7 +290,7 @@ try {
     await tap(item);
     const goal = await page.innerText("#hint");
     await page.locator("[data-kind=crate]").press("Enter");
-    await tryMachine();
+    await tryMachine(false, true);
     await tap("undo");
     await tap("play");
     await tap("play");
