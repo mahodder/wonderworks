@@ -215,6 +215,8 @@ The existing skate, cart, car and train keys use individual vehicle artwork. The
 
 Choose Info under a part in Find. Try the working examples from Crate, Pressure plate, Light bulb, Battery, Water pump, Water tank, Laser or Prism. Use Step for one instant, Pause to inspect and Reset to return to the start. With reduced motion on, start each change yourself. Open Build it step by step to try the experiment on your board. The plate’s blue signal and battery’s gold power wire both end at the bulb. On a tank, the drain releases water from below and overflow carries excess water away near the top.
 
+Follow the arrows in a wiring example from left to right. For Battery → Toggle → Light bulb, run one wire from the battery to the toggle. Run another from the toggle to the bulb. Open Advanced for more experiments and controls.
+
 Read about opens a related guide. Back returns to the same place. Place picks one part in Find. Preview full example shows the starting setup, including the battery, closed drain or white laser. Check the dashed outlines before adding it. If space is tight, move parts or start on a clear board. Use normal gravity for the falling crate. To keep a part you already placed, select its name and look for Try with. Small flywheel keeps the wheel key and Heavy flywheel keeps flywheel. Existing projects need no migration.
 
 Black hole is a Science part. Its power input follows the same rule as Wind tunnel. An unwired hole starts immediately. A wired one needs an active signal. Strength scales the pull and Diameter determines the radius shown during placement and selection. Gravity well remains available for attraction without removal. Try Cosmic cleanup to see the difference.

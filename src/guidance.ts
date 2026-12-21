@@ -1,254 +1,258 @@
 import type { Part, PartKey } from "./registry.ts";
 const instrumentTip =
-  "Drop a ball on it or send a wire pulse. Try a beat near the sleepy cat.";
+  "Drop a ball onto the instrument or wire a timer to it. Can you play a beat that wakes Milo?";
 export const tips: Record<string, string> = {
   concave:
-    "Aim at the hollow side from the left. Parallel beams converge. Raise Curvature to bring the focus nearer.",
+    "Aim two beams side by side at the hollow face. They meet at a point called the focus. Raise Curvature to bring the focus closer.",
   convex:
-    "The rounded face spreads parallel beams apart. Aim slightly away from its middle and adjust Curvature.",
+    "Aim two beams at the curved face. Watch them spread apart as they bounce back. What happens if you raise Curvature?",
   filter:
-    "Pick red, green or blue in Properties. The filter passes only that component of the incoming light.",
+    "Choose red, green or blue in Properties. Only that colour can pass through the filter.",
   combiner:
-    "Aim several beams into this mixer. Its right socket emits their combined colour. Rotate to steer the output.",
+    "Aim two lasers at the combiner. Their colours mix into one beam on the right. Turn the combiner to aim it.",
   grating:
-    "Splits light into a centre ray and two spectra. Red spreads furthest. Adjust Separation to change the spacing.",
+    "Shine white light through the grating. Look for a straight beam with a rainbow on each side. Red spreads out the most. Change Separation to move the rainbows apart.",
   fibre:
-    "Place two ends on one channel. Shine light into one centre. The partner sends it along its arrow. Rotate to aim and adjust Cable bend to shape the cord.",
+    "Set two fibre ends to the same channel. Shine a beam into one end. It comes out along the other end’s arrow. Turn that end to aim.",
   photocell:
-    "Connect this light switch and a battery to a bulb. The switch sends a signal when enough light reaches its lens.",
+    "Wire the light switch and a battery to the same bulb. Shine a beam at the lens. When the light is bright enough, the switch tells the bulb to glow.",
   glassblock:
-    "Light bends as it crosses glass. Rotate the block for a sideways shift. A parallel pair of faces restores the direction.",
+    "Aim a beam at the glass, then turn the block. The beam bends twice. It comes out pointing the same way, a little to one side.",
   polarizer:
-    "The first polarising filter halves the light. A second one passes most at matching angles and blocks at 90° apart. Set Polarisation or rotate the housing.",
+    "Shine a beam through two filters. The first cuts the light in half. Line up the filters for the brightest beam. Turn one by 90° to block it.",
   flashlight:
-    "Shines a fan of rays. Adjust the cone, light colour, intensity and beam width. Wire a battery through a toggle to switch the light on and off.",
+    "Aim the flashlight at a target. Widen the cone to light a larger area. Wire Battery → Toggle → Flashlight. Tap the toggle to switch the light on and off.",
   north:
-    "A north pole attracts a south pole and repels another north pole. Both poles pull steel. Unpin one part so it can move.",
+    "Unpin a magnet so it can move. A north pole pulls a south pole closer and pushes another north pole away. Both attract steel.",
   south:
-    "A south pole attracts a north pole and repels another south pole. Increase Strength to change the force.",
+    "Unpin a magnet so it can move. A south pole pulls a north pole closer and pushes another south pole away. Try changing Strength.",
   electro:
-    "Supply power by wire to pull steel. Stronger voltage means stronger pull. Reverse polarity to change the interaction with magnets.",
-  cell: "Starts empty. Wire a battery or generator into the cell to charge it. A bulb uses its reserve when the input stops. Disconnect the bulb to save charge.",
+    "Wire a battery to the electromagnet. It pulls steel closer. More voltage gives a stronger pull. Reverse the poles to see how another magnet reacts.",
+  cell: "Wire a battery or generator to charge this empty battery. Connect a bulb. When the power stops, the stored charge keeps the bulb lit.",
   capacitor:
-    "Charge it with a battery. Open the switch and watch the bulb fade. A second bulb uses the stored energy faster. Signals turn on at 5 V.",
+    "Wire Battery → Toggle → Capacitor → Light bulb. Turn the toggle on to store energy. Turn it off and watch the bulb fade. Add a second bulb. Does it fade faster?",
   resistor:
-    "A setting of 1 adds 10 ohms. Put it before one bulb to halve the voltage. Add another bulb after the resistor and watch both dim.",
-  fuse: "If the current exceeds the amp limit, this safety link opens until Reset. A broken link shows a red cross.",
+    "Wire Battery → Resistor → Light bulb. Set Resistance to 1. This adds 10 ohms of resistance and halves the voltage at the bulb. Add another bulb and watch both dim.",
+  fuse: "A fuse stops the flow of power if the current gets too high. Look for a red cross. Press Reset to try again.",
   transformer:
-    "Multiplies incoming voltage by its turns ratio. Try 2 for double or 0.5 for half. This toy circuit caps the result at 40 V.",
+    "Wire a battery to the transformer. Set Turns ratio to 2 to double the voltage or 0.5 to halve it. In this game, the voltage stops at 40 volts.",
   tesla:
-    "Wire it to power. The top sends short lightning pulses to the nearest conductor in reach. Change Reach in Properties.",
+    "Wire a battery to the lightning generator. Sparks jump to the nearest metal within reach. Change Reach in Properties to send sparks farther.",
   copper:
-    "A powered strip conducts through touching metal. Use a wire to feed the first contact and take a signal from the last.",
+    "Wire a battery to a copper strip. Power can travel through pieces of metal that touch. Wire the last piece to a bulb to test the path.",
   voltmeter:
-    "Tap a power wire into this meter to read volts. It takes no power. Try measuring both sides of a resistor feeding a bulb.",
+    "Connect this meter to a power wire to read the voltage. It uses no power. Compare readings on either side of a resistor connected to a bulb.",
   ammeter:
-    "Put this meter between the battery and a bulb. One bulb draws 1 A. Connect a second bulb to the meter to read their combined current.",
+    "Wire Battery → Ammeter → Light bulb. One bulb draws 1 amp of current. Add a second bulb to the meter. What does it read now?",
   mirror:
     "Rotate the silver strip to steer a laser. At 45° a beam coming from the left turns down. At −45° it turns up.",
   prism:
-    "White splits into red, green and blue. A single colour bends toward the base and stays the same colour. To get white back, invert a second prism of equal Strength and catch all three rays directly.",
-  lens: "Send a beam through the lens above or below centre. Raise Strength for a sharper turn, or choose Spread rays to bend outward.",
+    "Shine white light through the prism. It splits into red, green and blue. A single colour bends towards the base. To make white again, catch all three rays with a second prism. Turn it upside down and match Strength.",
+  lens: "Aim a beam just above or below the middle of the lens. Raise Strength to bend it more. Choose Spread rays to bend it away from the middle.",
   splitter:
-    "One beam keeps going straight. The second bounces like a mirror. Rotate the strip to aim the reflected beam. Set Reflected share to divide its intensity.",
+    "Aim a beam at the strip. Part goes straight through and part bounces off. Turn the strip to aim the second beam. Raise Reflected share to make that beam brighter.",
   colorsensor:
-    "Choose red, green, blue or white in Properties. A matching beam sends a signal. Choose white to test a pair of inverted prisms.",
+    "Choose a colour in Properties. Aim a matching beam at the sensor to send a signal. What happens if you change the colour of the beam?",
   solar:
     "Aim a laser straight at the panel and wire it to a motor. Try a dimmer beam or tilt the panel. Does the motor slow down?",
   whitehole:
-    "Choose the same channel as a black hole. Captured toys and light emerge along the arrow. Rotate to aim and raise Strength to launch faster. Only the first matching outlet is used.",
+    "Match the channel of a black hole. Toys and light come out along the white hole’s arrow. Turn it to aim. Raise Strength to launch toys faster. Only the first matching white hole works.",
   wormhole:
-    "Place two on one channel. Aim through the centre. Lasers keep their colour and direction. Moving toys keep their speed and spin. Add a third for a loop in placement order. Wire a switch to close one.",
+    "Set two wormholes to the same channel. Roll a toy into one. It keeps its speed and spin at the other end. Light keeps its colour and direction. Add a third wormhole to make a loop.",
   planet:
-    "Place a loose ball inside the dotted circle. Start in orbit gives still toys a sideways push at Play. Turn it off for a gravity well. Strength controls the pull.",
+    "Place a loose ball inside the dotted circle. Start in orbit gives it a sideways push when you press Play. Turn that off to see the planet pull it straight in. Raise Strength for a stronger pull.",
   forcefield:
-    "This bouncy barrier blocks toys and light. Wire a battery through a toggle. Turn it off so they pass through.",
+    "Drop a ball onto the glowing barrier. It bounces off. Wire Battery → Toggle → Force field. Turn the toggle off to let toys and light through.",
   blackhole:
-    "Pulls loose parts into its center and swallows them until Reset. Add a white hole on the same channel to send toys back out. Adjust Strength in Properties. Resize to change the dotted reach. Unpin it to drift with wind. Stronger holes bend nearby lasers more. A beam hitting the core exits a matching white hole or is absorbed if none matches.",
+    "Roll a marble into the dotted circle. The black hole pulls it in and keeps it until Reset. Raise Strength to bend nearby beams more. Add a white hole on the same channel to let toys and light out.",
   marble:
-    "Drop this small glass ball above a tilted surface. Adjust the slope to control where it lands.",
+    "Drop the marble onto a tilted plank. Change the slope. Where does the marble land now?",
   steel:
-    "This dense ball hits hard and responds to magnets. It can also carry a signal through copper contacts.",
+    "Drop a steel ball near a magnet. Watch its path bend. Steel also carries power when it touches copper.",
   rubber:
     "Drop it from a height for a big bounce. Lower Bounce in Properties for a shorter hop.",
   basket:
-    "This large ball needs a wide path. Drop it above a hard surface and watch its rebound.",
+    "Give the basketball a wide path. Drop it onto a hard surface. How high does it bounce?",
   tennis:
-    "Use this small, springy ball for short hops. Move its starting point to tune the landing.",
+    "Drop this springy ball onto a slope for a series of short hops. Move the starting point to change where it lands.",
   wood: "Roll this light ball down a slope for a gentle push. It floats in water.",
   bowl: "Give this heavy ball a clear downhill path. Its low bounce helps it keep pushing.",
   plank:
-    "Tilt this fixed board to make a slope. Drag its side handle to bridge a gap.",
-  beam: "Use this heavy bar as a fixed support. Unpin it to let it fall or swing. It conducts through touching copper or steel.",
+    "Raise one end of the plank to make a slope. Drag a side handle to stretch the plank across a gap.",
+  beam: "Pin the steel beam to hold up a platform. Unpin it to let it fall or swing. Power can flow through the beam when it touches copper or steel.",
   stone:
     "Stack these heavy blocks on a wide base. Pin a block if you need a solid stop.",
-  brick: "Stack bricks with staggered joints to build a wall that can tumble.",
+  brick:
+    "Build a wall one row at a time. Place each brick across the gap between two bricks below it. How tall can you build it?",
   crate:
-    "Carry a load on a rope or drop a bowling ball onto a loose crate to break it. Pinned and connected crates stay whole.",
+    "Hang the crate from a rope to lift it. To break it, drop a bowling ball onto a loose crate. A crate stays whole if you pin it or connect it to another part.",
   domino:
-    "Stand several upright, less than one tile height apart. Nudge the first near its top.",
+    "Stand the dominoes in a row. Keep each gap smaller than the height of a domino. Give the first one a push near the top.",
   glass:
-    "Use this clear panel as a fragile floor. It bends light. Heavy, direct impacts break it more easily than glancing blows.",
-  ice: "Tilt this slippery surface slightly. Loose objects slide with very little resistance.",
-  foam: "Drop a moving part on the rubber face for a rebound. Tilt the pad to steer it.",
+    "Use a glass panel as a floor. A heavy ball can break it. Try a straight drop, then a sideways hit. You can also shine a beam through glass to bend the light.",
+  ice: "Tilt the slide a little. Watch a loose crate slide down. Ice has very little friction, so it barely slows the crate.",
+  foam: "Drop a ball onto the rubber pad. Tilt the pad to change the direction of the bounce.",
   wall: "Use this upright barrier to stop moving parts. Rotate it to make a shelf.",
-  grip: "Land sliding objects on this rough strip. It works best when the moving part also has high Friction.",
+  grip: "Slide a crate onto the rough mat. For a stronger grip, raise Friction on the crate too.",
   spring:
-    "Tilt the top toward the landing spot. Bounces fade as energy is lost. Enable Powered trampoline in Properties for a repeating boost marked by a lightning bolt.",
-  belt: "Rest cargo on the top face. Slippery loads get less grip. Adjust Power for speed or use Reverse to change direction.",
+    "Drop a ball onto the trampoline. Each bounce gets a little lower. Turn on Powered trampoline in Properties to give each bounce a boost. Look for the lightning bolt.",
+  belt: "Put a crate on the conveyor. Change Speed to make the belt move faster or slower. Choose Reverse to change direction. Slippery loads can slide off.",
   pivot:
-    "This board balances on its center. Put a load farther from the middle for more leverage.",
+    "Put a weight on one end of the seesaw. Move it further from the middle. The same weight now tips the board more easily. That’s leverage.",
   wheel:
-    "This smaller wheel turns around a fixed center. Use a drive belt to pass rotation to another axle.",
-  fan: "Aim across a foam ball’s path to curve it. The jet can blow out a candle, scatter crate pieces or bend water. Walls block the air.",
-  bell: "Hit the bell or wire a signal into it. Once rung, its output stays on until Reset.",
-  bin: "Aim for the open top of this fixed container. Leave enough room for the falling part to fit.",
+    "Start a drive belt at a motor and connect it to the flywheel. Watch the wheel spin around its centre.",
+  fan: "Aim the air jet across a foam ball’s path. Watch the ball change course. The jet can also blow out a candle or bend a stream of water. Walls block the air.",
+  bell: "Hit the bell with a ball or send it a signal. Once it rings, the bell keeps sending a signal until you press Reset.",
+  bin: "Drop a ball through the open top. If it hits the rim, make the basket wider or move it sideways.",
   piston:
-    "Rotate to aim the stroke. Heavy loads slow it down and solid stops can block it.",
+    "Turn the piston to aim the push. Heavy loads slow it down. If the piston stops, check for a wall in its way.",
   speaker:
-    "Wire a battery and a timer to this speaker. Each new pulse plays a sound. Try it near Milo. Lower the voltage for a quieter sound.",
+    "Wire a battery and a timer to the speaker. Listen for a sound each time the timer switches on. Lower the voltage to make it quieter.",
   gravity:
-    "Inside this area, loose parts get an extra upward push. Rotate the zone to aim the force.",
-  drag: "Place this area across a fast route. Moving parts lose speed while they are inside.",
-  wind: "Place this area over a route to blow parts sideways. Rotate it to aim or use Reverse.",
+    "Place a loose part inside the zone. It gets an extra push upwards. Turn the zone to aim the push.",
+  drag: "Put the zone across a fast track. Watch a ball slow down as it travels through the zone.",
+  wind: "Put a wind tunnel across a toy’s path to blow it sideways. Turn the tunnel to aim the wind or choose Reverse to blow the other way.",
   duck: "Float this light toy in water. Leave room above the surface for it to bob.",
-  robot: "Give the bot a road to walk on. Can a magnet pull it backwards?",
-  car: "Give the car a road with grip. It coasts in the air. Wire a control to start it.",
-  bubble:
-    "This fragile bubble drifts upward and pops on a bump. Leave a clear path above it.",
+  robot: "Give the bot a flat road to walk on. Can a magnet pull it backwards?",
+  car: "Give the car a road with good grip. The wheels push against the road to move the car. In the air, the car keeps moving but the wheels can’t speed it up.",
+  bubble: "Give the bubble room to float up. A small bump can pop it.",
   curve:
     "Drop a ball near one raised end of this curved track. It rolls through the dip and up the other side.",
-  rail: "Line up these slippery strips with a slight downhill tilt for a smooth run.",
+  rail: "Tilt the rails slightly downhill. Line up the ends so a marble can roll from one rail to the next.",
   platform:
     "Use this wide, fixed base to hold a machine. Leave a gap where parts should fall.",
   ramp: "This slope starts tilted. Turn it to change which end is downhill.",
-  barrel: "Roll the barrel on its round side. Give it space to build momentum.",
+  barrel: "Put the barrel at the top of a ramp. Give it room to pick up speed.",
   skate:
-    "Set the deck parallel to a slope. Lower Friction to zero for a fast downhill run.",
-  cart: "Load small objects through the open top. Use a push or a slope to get the cart moving.",
+    "Tilt the skateboard to match the slope. Lower Friction to zero for a fast downhill ride.",
+  cart: "Drop a few small toys into the cart. Start it on a slope or give it a push.",
   bucket:
-    "Catch falling drops to add weight, or dip the rim in Water. Tip the bucket to pour the water out.",
-  pipe: "Line up the open ends with a moving part. Only objects narrower than the inside fit.",
+    "Catch drops in the bucket. It gets heavier as it fills. You can also dip the rim into water to fill it. Tip the bucket to pour the water out.",
+  pipe: "Tilt the pipe and roll a ball through it. If the ball gets stuck, try a smaller ball or a wider pipe.",
   cheese:
-    "Put this movable snack on the floor. Mice head toward the first piece you placed.",
+    "Place a piece of cheese on the floor to attract a mouse. If you add a second piece, the mouse still follows the first.",
   train:
-    "The engine needs a track or floor for traction. Set Power for speed or Reverse for the return trip.",
-  toy: "Leave space overhead. This wind-up toy hops forward for the first six seconds of a run when powered.",
+    "Put the train on a track or floor so the wheels can grip. Change Speed to make it go faster. Choose Reverse for the trip back.",
+  toy: "Give the toy room to jump. Press Play and watch it hop forwards for six seconds.",
   beach:
     "Use this large, light ball on wide paths. It bounces and floats high in water.",
-  golf: "Roll this tiny ball through narrow gaps. It bounces, so give it a backstop.",
+  golf: "Roll the ball through a narrow gap. Put a wall behind the gap to stop it bouncing away.",
   poolball:
-    "Send this smooth ball along a shallow slope. Aim through another ball’s center for a straight hit.",
-  cork: "This light ball floats easily. Drop it into deep water to see it rise back up.",
+    "Roll this smooth ball down a gentle slope. Aim at the centre of another ball for a straight hit.",
+  cork: "Drop the cork ball into deep water. It floats back to the surface.",
   baseball:
-    "Use this medium-sized ball for a bouncing target game. Tilt its landing surface to aim the next hop.",
+    "Drop the baseball onto a tilted plank. Change the angle to aim the next bounce.",
   yarn: "Roll this soft ball near Milo. Watch the cat chase it and bat it away.",
   counterweight:
-    "Hang this dense load from a rope. Adjust Weight to balance the other side.",
-  raft: "Lay this wide float flat on water. Keep cargo near the middle to avoid tipping.",
-  hay: "This light, rough block makes a low-bounce landing. Pin it to keep it in place.",
+    "Hang this weight from a rope. Change Weight in Properties until the two sides balance.",
+  raft: "Place the raft flat on water. Keep the load near the middle so the raft stays level.",
+  hay: "Drop a ball onto the hay bale for a soft landing. Pin the bale to keep it in place.",
   cube: "Set this slippery cube on a tilted surface. It slides easily even without wheels.",
 
   pulse:
-    "Turn a long press into one short signal. Set its length with Delay in Properties.",
+    "Hold a button down. Pulse sends just one short signal. Set Delay in Properties to change how long the signal lasts.",
   toggle:
-    "The first pulse switches the output on. The next switches it off. Release the input between pulses.",
-  nand: "Connect two or more controls. It sends a signal unless all of them are on together.",
-  nor: "Connect several controls. It sends a signal only when every control is off.",
+    "Send a short signal to switch the flip-flop on. Send another to switch it off. Let go of the button between taps.",
+  nand: "Connect two controls. The NAND gate sends a signal unless both are on. Add a third control. Can you stop the signal?",
+  nor: "Connect two controls. The NOR gate sends a signal only when both are off. Add more controls and they all need to be off.",
   waterwheel:
-    "Aim a pump at either side of the rim to turn it. Add a drive belt to a generator.",
+    "Aim a pump at one side of the wheel. Watch the water turn it. Try aiming at the other side.",
   winch:
-    "Start a rope here and attach a load. Connect a drive belt from a motor, or use the built-in drive. Reverse pays out rope. Set spool size and rope limits in Properties.",
-  swing: "Rocks from side to side. Adjust Power for speed.",
+    "Run a rope from the winch to a load. The winch has its own motor. Choose Reverse to let the rope out. Change the spool size and rope limits in Properties.",
+  swing:
+    "Place a ball on the rocker. Watch it roll as the board tips from side to side. Raise Speed to make the board rock faster.",
   bumper:
-    "Place this round bumper in a moving toy’s path. A hit gives the toy an extra push away from the center.",
+    "Roll a ball into the bumper. The bumper gives it an extra push away from the centre.",
   windturbine:
-    "Put the round hub inside a Wind tunnel. Wire the turbine straight to a bulb or a battery. The generator is built in. Watch the blades coast when the breeze stops.",
+    "Put the centre of the blades inside a wind tunnel. Wire the turbine to a bulb or battery. It has its own generator. Watch the blades keep spinning when the wind stops.",
   windmill:
-    "Point an air jet at it or place in a wind tunnel. Connect a drive belt.",
+    "Aim an air jet at the blades or put the windmill in a wind tunnel. Use a drive belt to turn another wheel.",
   flywheel:
-    "This larger, heavier wheel turns on a central axle and coasts with very little drag when free.",
-  mesh: "Lay this deck across an opening to support toys while water drops fall through.",
+    "Spin the heavy wheel with a drive belt. Once the wheel gets going, it keeps spinning for a long time on its own.",
+  mesh: "Place the deck over a gap. It holds up toys but lets water and steam pass through.",
   orbit:
-    "Place the well across a moving toy’s path. It pulls loose parts toward its center while they are inside.",
+    "Roll a ball past the gravity well. While the ball is inside the circle, the well pulls it towards the centre.",
   vortex:
-    "Start a loose toy to one side of the center. The whirlpool pushes it around as long as it stays inside.",
+    "Place a loose toy a little to one side of the centre. The whirlpool pushes it around in a circle while it stays inside.",
   repel:
-    "Place a toy just off-center inside this zone. It gets a push away from the middle.",
+    "Place a toy just inside the circle. The repulsor pushes it away from the centre.",
   float:
-    "Gravity stops pulling while a toy is inside. Moving toys keep drifting, so start one at rest to make it hover.",
+    "Place a loose toy inside the zone to make it hover. Gravity stops pulling while it’s inside. A moving toy keeps drifting.",
   receiver:
-    "Point a laser at this eye. Wire this eye and a battery to a bulb. The eye tells the bulb when to light.",
+    "Aim a laser at the eye. Wire the eye and a battery to the same bulb. The eye tells the bulb when to light.",
   turbine:
-    "Place above a steaming spout. Use a drive belt to spin a load, or wire it to a lamp.",
+    "Put the turbine above a steaming teapot. Wire it to a bulb to make light or use a drive belt to turn another wheel.",
   generator:
-    "Connect a drive belt from a spinning part. Wire this wheel to power another toy as it turns. Spin faster to raise the voltage. Adding bulbs makes the wheel harder to turn.",
+    "Connect a drive belt from a spinning wheel to the generator. Wire the generator to a bulb. Spin faster to raise the voltage. Adding more bulbs makes the wheel harder to turn.",
   ratchet:
-    "Transmits clockwise rotation only. Connect the output with a drive belt.",
+    "Use a drive belt to turn the ratchet. It passes the motion on in just one direction, clockwise. Try reversing the motor.",
   relay:
-    "Keep the input on for the delay in Properties. The signal ends as soon as the input goes off.",
-  latch: "A single pulse keeps the output on until Reset.",
-  xor: "Sends a signal when exactly one wire is active.",
+    "Send the relay a signal. It waits for the time you set with Delay before it switches on. When the signal stops, the relay switches off straight away.",
+  latch:
+    "Send one short signal to the latch. It stays on until you press Reset.",
+  xor: "Connect two controls. The XOR gate sends a signal when just one is on. Turn both on and the signal stops.",
   drum: instrumentTip,
   chimes: instrumentTip,
   snare: instrumentTip,
   gong: instrumentTip,
   cymbal: instrumentTip,
   balloon:
-    "Larger balloons lift more weight. Add a rope below to tether one. A slack rope allows it to rise.",
+    "Tie the balloon to a plank with a rope. Leave the rope loose so the balloon can rise. Try a bigger balloon to lift more weight.",
   scissors:
-    "Place the brass pivot over a rope. Tap during Play or send power to cut it.",
-  cage: "Place a balloon inside. Tap or send power to open the hatch. Flip to release from below.",
+    "Line up the brass screw on the scissors with a rope. Tap the scissors during Play to cut the rope. You can also send a signal.",
+  cage: "Place a balloon inside the cage. Tap the cage during Play or send a signal to open the hatch. Flip the cage to open it at the bottom.",
   plunger:
-    "Drop a ball or crate on the handle to press it. A resting load keeps the signal on. You can also tap it or wire a signal into it.",
+    "Drop a crate onto the red handle. The plunger sends a signal while the crate holds it down. You can also tap the handle or send it a signal.",
   dynamite:
-    "Starts a countdown on Play or when powered. Land a water drop on top to stop the confetti until Reset.",
-  tnt: "It pops at Play without a wire. Wire a plunger to make it wait. A nearby burst can set it off too.",
+    "Press Play to start the countdown. Add a wire to make it wait for a signal. Land a drop of water on top to stop the confetti until Reset.",
+  tnt: "Press Play and the toy pops straight away. Wire a plunger to it to choose when it pops. A nearby burst can set it off too.",
   rocket:
-    "Flies nose first on Play. Wire a battery through a toggle to wait for launch.",
+    "Turn the rocket to aim its nose. Press Play to launch it. Add a wire to make it wait for a signal.",
   candle:
-    "The flame pops balloons and bubbles. Water or an air jet puts it out until Reset.",
+    "Move a bubble or balloon over the flame to pop it. Water or an air jet puts the flame out until you press Reset.",
   cannon:
-    "Tap or send a pulse to launch a bouncing foam ball. Put an air jet under its path to lift it over a wall.",
+    "Tap the cannon during Play or send a signal to fire a foam ball. Put an air jet under the ball’s path to lift it over a wall.",
   popgun:
-    "Tap or send a pulse to fire a tiny bouncing cork. The same jet pushes a cork farther than a foam ball.",
+    "Tap the popgun during Play or send a signal to fire a bouncing cork. An air jet pushes the cork further than a foam ball.",
   glove:
-    "Tap or send a pulse to punch nearby toys. Leave space for the glove to extend.",
+    "Tap the glove during Play or send a signal to give a toy a push. Leave room for the glove to reach out.",
   mixer:
-    "A spinning paddle with limited torque. Give it enough room to turn or a wall will stop it.",
+    "Drop a ball beside the spinning paddle. Leave enough room for the paddle to turn. If it hits a wall, it stops.",
   laser:
-    "New lasers shine white. Adjust Intensity and Beam width in Properties. Aim through a prism to split the beam or pick a colour in Properties. A single colour bends without splitting. Pops bubbles and balloons. Aim past a black hole to bend the beam. Pair two wormholes or a black and white hole to send beams across the board. Wire to control it.",
-  teapot: "Steam lifts toys above the spout. Use a Mesh deck to let steam through. Solid shelves block it.",
+    "Aim the white beam through a prism. Look for three colours. Pick one colour in Properties and try again. Change Intensity to make the beam brighter or Beam width to make it wider.",
+  teapot:
+    "Put a light toy above the spout. Watch the steam lift it. Steam passes through a mesh deck but a solid shelf blocks it.",
   motor:
-    "Wire a battery through a switch and choose Brake, Coast or Lock in Properties. Snap a gear to the rim, drive a belt or turn a rigid rod on a crank. A red label explains why a powered motor stopped.",
-  gear: "Turn on Snap and bring the rim near a motor or gear. Arrows show direction. Smaller gears spin faster. A red cross warns of a conflict.",
+    "Turn on Snap and move a gear until it touches the motor. Watch the gear turn the other way. A red label tells you why a motor has stopped.",
+  gear: "Turn on Snap. Move a gear close to a motor or another gear. The arrows show which way each gear turns. If you see a red cross, move one gear away.",
   switch:
-    "Wire a battery to the toggle, then the toggle to a bulb. Tap during Play to open or close the path. Remove any direct wire from battery to bulb.",
+    "Wire Battery → Toggle → Light bulb. Tap the toggle during Play to turn the bulb on or off. If the bulb stays on, remove any wire straight from the battery to the bulb.",
   button:
-    "Wire a battery to the button, then the button to a device. Hold it during Play to let power through. Release to stop.",
+    "Wire Battery → Button → Light bulb. Hold the button during Play to light the bulb. Let go to turn it off.",
   battery:
-    "Starts full. Wire Battery → Toggle → Bulb. Each powered device uses charge. A spinning generator, turbine or lit solar panel can refill it. Change starting charge and run time in Properties. Find the current limit in Advanced.",
+    "Wire a battery to a bulb. A new battery starts full. Each part it powers uses some charge. Change the starting charge or run time in Properties.",
   sensor:
-    "Detects movable parts in front of the lens. Rotate the lens to change its view.",
+    "Move a toy past the front of the lens. The sensor sends a signal as the toy passes. Turn the lens to watch a different path.",
   plate:
-    "Place it face up on a route. A loose part resting on top keeps the signal on until it moves away.",
+    "Place the plate face up. Drop a loose crate on top. The plate sends a signal for as long as the crate presses down.",
   counter:
-    "Counts each change from off to on. Its output stays on after reaching the chosen count.",
+    "Send a signal to the counter. It counts each time the signal switches on. Once it reaches the target, it keeps its own signal on.",
   controller:
-    "Wire this board to a Wind-up bot or a battery-powered bulb. Tap Program to change the steps. For Until signal, wire a battery through a button to the board, or use a sensor.",
+    "Wire the board to a wind-up bot. Choose Program to change the steps. For Until signal, connect a sensor to the board. You can also use a button powered by a battery.",
   timer:
-    "Alternates between off and on. Delay sets the length of each half-cycle.",
-  and: "Connect at least two sources. All inputs must be on.",
-  or: "Turns on when any input is on.",
-  not: "Use this gate to reverse a signal. Turn the input off to turn the output on.",
-  lamp: "Wire a battery to the bulb. Add a blue wire from a timer to make it blink. Less voltage makes the bulb dimmer.",
-  gate: "Opens after a delay. If wired, opens only while powered.",
-  party: "Wire a battery through a toggle or connect a timer to fire confetti.",
+    "Wire the timer to a drum. The timer switches on and off again and again. Delay sets how long it stays on and how long it stays off.",
+  and: "Connect two controls. The AND gate sends a signal only when both are on. Add a third control and all three must be on.",
+  or: "Connect two controls. The OR gate sends a signal when either one is on. Try turning both on. What happens?",
+  not: "Wire a pressure plate to the NOT gate. The gate sends a signal while the plate is empty. Press the plate and the gate stops sending it.",
+  lamp: "Wire a battery to the bulb to make it glow. Add a blue signal wire from a timer to make it blink. Less voltage gives a dimmer glow.",
+  gate: "Rest a ball on the door. It opens after a short wait. Connect a wire to make it open only while the signal is on.",
+  party:
+    "Wire a timer to Confetti for a shower of colour. To choose when it starts, wire Battery → Toggle → Confetti.",
   pulley:
-    "Start two ropes here, one to each movable load. Or connect two pulleys by rope and hang a load from each. The heavier load pulls the lighter one up.",
+    "Hang a load from each side of the pulley. Start both ropes at the pulley. The heavier load pulls the lighter one up. Try joining two pulleys with a rope and hanging a load from each.",
   magnet:
-    "Pulls steel more strongly up close. Reverse to push instead. Unpin the magnet to see both move.",
-  tank: "Pump water into the top. Tap the tank in Play to drain it. Add an Overflow tube to send extra drops to a lower tank.",
+    "Put a magnet near a steel ball. The closer it gets, the harder it pulls. Choose Reverse to push the ball away. Unpin the magnet to see both parts move.",
+  tank: "Connect a water tube from the pump to the tank. Tap the tank during Play to open the drain. Tap again to close it.",
   basin:
     "Fill this pool with a pump. Float a duck inside and tap the pool to lower the water. A green arrow means the drain is open.",
   drain:
@@ -258,57 +262,99 @@ export const tips: Record<string, string> = {
   watercontact:
     "Wire a battery to the contact and the contact to a bulb. Aim drops between the copper pads to turn the bulb on. Try this only in the game.",
   levelsensor:
-    "Put the centre marker inside a tank. Wire it to a bell. Move it higher to make the bell ring later. Choose Signal when water is below the marker to refill instead.",
-  ram: "Connect a pump to the side port. The plate pushes right. Rotate the piston to aim it. Stop the flow to bring it back.",
+    "Put the centre mark inside a tank. Wire the sensor to a bell. Fill the tank. The bell rings when the water reaches the mark.",
+  ram: "Connect a water pump to the side of the piston. The plate pushes to the right. Turn the piston to aim it. Stop the water to pull the plate back.",
   hydrolift:
-    "Put a crate on top and connect a pump. If it sticks, try more pump pressure or a larger piston area in Advanced.",
-  compressor: "Choose Air hose and tap a green inlet to pump air. Add a power wire to control it.",
-  airtank: "Store air for later. A bigger tank fills slowly and runs a machine for longer.",
-  airvalve: "Tap during Play to open or close the air path.",
-  airsplit: "Attach two Air hoses to share one supply.",
-  airnozzle: "Use an Air hose to make a jet. Rotate it to aim at a light object.",
-  airpiston: "Pin the base and supply air to move its plate. Rotate to push sideways.",
-  airmotor: "Connect an Air hose to spin this axle. Leave the motor unpinned.",
-  inflatable: "Pump air in. Tap to vent and tap again to fill. In Properties, try venting near a flame or light beam.",
-  airlauncher: "Build pressure and fire a foam ball. Raise Trigger pressure in Properties for higher shots.",
-  airwhistle: "Supply air for a whistle. Place it near Milo to wake him, even when muted.",
-  pressureswitch: "Connect an Air hose and send a signal when pressure reaches the trigger.",
-  parcel: "Drop a parcel into a bin with the same label. Change the label in Properties.",
-  reader: "Put the window just above the arrow. A matching box turns the scanner green briefly. Move it closer if the signal ends too soon.",
-  diverter: "Drop a parcel through the arrow. Tap during Play to swap directions or wire a scanner.",
-  dispatch: "Match the parcel label to the bin. Each delivery sends one short signal.",
-  feeder: "Drop three parcels automatically. Change the number or alternate labels in Properties.",
-  stamper: "Pass a parcel through the press to change its label. A wire makes the press wait for a signal.",
-  batch: "Wire one or more bins here. Two bins can deliver at once. At the target the signal stays on.",
+    "Set a crate on the platform. Connect a water pump to lift it. If the lift sticks, raise the pump or increase Piston area in Advanced.",
+  compressor:
+    "Connect an Air hose from the compressor to a green inlet. Press Play to pump air. The compressor starts on its own.",
+  airtank:
+    "Fill the tank with a compressor. A larger tank takes longer to fill but can run a machine for longer.",
+  airvalve:
+    "Connect an Air hose to each side of the valve. Tap the valve during Play to let air through or stop it.",
+  airsplit:
+    "Connect a compressor to the splitter. Add two Air hoses to share the air between two machines.",
+  airnozzle:
+    "Connect an Air hose from the compressor to the nozzle. Turn the nozzle to aim the air at a light toy.",
+  airpiston:
+    "Pin the base. Connect an Air hose from a compressor to lift the plate. Turn the piston to push sideways.",
+  airmotor:
+    "Connect an Air hose from a compressor to spin the axle. Leave the motor unpinned.",
+  inflatable:
+    "Pump air into the balloon. Tap it during Play to let air out. Tap again to fill it. Try setting the balloon to let air out near a flame or a light beam.",
+  airlauncher:
+    "Connect a compressor and wait for the pressure to build. The launcher fires a foam ball. Raise Trigger pressure in Properties for a higher shot.",
+  airwhistle:
+    "Connect an Air hose to play a note. Place the whistle near Milo. It can wake him even when the game is muted.",
+  pressureswitch:
+    "Connect an Air hose to the switch. It sends a signal when the pressure reaches the level you set.",
+  parcel:
+    "Drop a parcel into a bin with the same label. Change the label in Properties.",
+  reader:
+    "Move a parcel past the scanner window. The scanner flashes green when the labels match. To sort parcels, put the window just above the diverter arrow.",
+  diverter:
+    "Drop a parcel through the arrow. Tap the diverter during Play to change where the parcel goes. Wire a scanner to do this for you.",
+  dispatch:
+    "Drop a parcel into a bin with the same label. The bin sends one short signal for each matching parcel.",
+  feeder:
+    "Press Play to drop three parcels, one at a time. In Properties, change the number of parcels or switch between two labels.",
+  stamper:
+    "Pass a parcel through the press to change its label. A wire makes the press wait for a signal.",
+  batch:
+    "Wire a delivery bin to the counter. It counts two parcels even if two bins get them at the same time. Once it reaches the target, the signal stays on.",
   watermotor:
-    "Run a hose to the top and add a drive belt to a generator. Leave the axle unpinned. Catch the drops underneath.",
+    "Connect a water pump to the top of the motor. Leave the axle unpinned so it can spin. Put a drain below it to catch the drops.",
   gauge:
-    "Connect the pump to the left and a water machine to the right. A higher source gives more pressure. Try moving the pump up.",
-  pump: "Sprays drops on its own. Connect a tube to a nozzle or tank. For a tank, try Auto-fill in Properties. A blue signal wire needs a gold power wire too.",
+    "Connect a water pump to the left side of the gauge. Connect a water machine to the right. Raise the pump and watch the needle show more pressure.",
+  pump: "Press Play and the pump sprays water on its own. Run a tube to a tank or nozzle. To control the pump with a sensor, wire both the sensor and a battery to the pump.",
   nozzle:
-    "Start a tube or hose at the pump and tap this nozzle. Rotate the narrow end to aim the jet. Try Jet speed in Properties.",
+    "Connect a water tube or hose from the pump to the nozzle. Turn the narrow end to aim the water. Try changing Jet speed in Properties.",
   funnel:
     "Catch falling drops in the wide end. Connect the funnel to a nozzle lower down. To go uphill, use a pump.",
-  tap: "Connect a pump to the tap, then the tap to a nozzle. Tap the red handle during Play. In line with the pipe means open. Try half flow in Properties to drain a tank more slowly.",
+  tap: "Run a tube from a pump to the tap and another to a nozzle. Tap the red handle during Play. When it lines up with the pipe, water flows.",
   junction:
-    "Connect one tube in and two out. Drops take turns going left and right. Connect the left branch first.",
+    "Connect a tube from the pump to the top. Add two tubes at the bottom, starting on the left. Drops take turns going left and right.",
   elbow:
-    "Connect a tube to the top. Water turns and comes out of the side. Add another tube there to steer the route.",
-  claw: "Grabs a loose load below it. Raise Grip strength for heavier cargo. Switch off to release.",
-  cat: "Wake Milo with a bump, music, a speaker or an air whistle nearby. Try a mouse or yarn for a chase.",
-  mouse: "Moves toward the first piece of cheese on the board.",
+    "Run a tube to the top of the joint. Water turns and comes out of the side. Add a second tube to carry it further.",
+  claw: "Put a loose crate below the claw. Raise Grip strength to hold heavier loads. Turn the claw off to let go.",
+  cat: "Ring a bell near Milo to wake him up. Try a bump, a tune or an air whistle too. Add a mouse or a ball of yarn for him to chase.",
+  mouse:
+    "Put cheese on the floor and watch the mouse run towards it. If you add more cheese, the mouse heads for the first piece you placed.",
   portal:
-    "Use at least two. Toys exit through the next open portal in placement order. A bar marks a switched-off portal.",
-  pool: "Light parts float and dense parts sink. A tilted raft can right itself. Dip a bucket rim to fill it.",
+    "Place two portals. Roll a toy into one and watch it come out of the other. Add a third to make a route in the order you placed them. A bar marks a closed portal.",
+  pool: "Drop a wooden ball and a steel ball into water. Which one floats? Try dipping the rim of a bucket below the surface to fill it.",
   keys: "Hit any of the seven bars to play a note. Mirror the instrument to reverse the order of the notes.",
-  paint: "Colors parts on contact. Choose its color in Properties.",
-  lift: "The elevator slows under load. Keep the path clear. Wire a battery through a toggle to pause it.",
+  paint:
+    "Choose a colour in Properties. Roll a ball through the paint pot to change its colour.",
+  lift: "Place a crate on the platform. More weight slows the elevator down. Keep the space above it clear.",
   rotor:
-    "Spins around its center. Adjust torque for heavy loads. A fixed obstruction stalls it.",
+    "Give the arms room to spin. A wall can stop them. Raise Torque for more turning force when you add a heavy load.",
   sticky:
-    "Lay this pad across the end of a route. A strong pull or heavy impact can overcome its grip.",
+    "Put the pad at the end of a track to catch a toy. A strong pull or a hard hit can knock the toy loose.",
   fish: "Place the fish inside water to make it swim. Outside the water it falls like a loose toy.",
 } satisfies Record<PartKey, string>;
+// Keep controls and follow-up experiments out of the first reading.
+export const moreTips: Partial<Record<PartKey, string>> = {
+  fibre:
+    "Change Cable bend in Properties to curve the cord between the two ends.",
+  polarizer:
+    "Turn the filter or change Polarisation in Properties. What angle lets half the remaining light through?",
+  flashlight:
+    "Try a different light colour. Change Intensity for a brighter beam or Beam width for a wider one.",
+  wormhole:
+    "Wire a battery to a toggle, then wire the toggle to one wormhole. Turn it off to close that end.",
+  blackhole:
+    "Resize the hole to change how far it pulls. Unpin it to let the wind move it. A beam that hits the centre disappears unless a white hole shares the channel.",
+  motor:
+    "Try a drive belt or use a rigid rod as a crank. In Properties, choose what happens when the power goes off. Brake slows the motor, Coast lets it spin and Lock holds it still.",
+  battery:
+    "Try powering two bulbs at once. Lower Maximum current in Advanced. What happens to the light?",
+  levelsensor:
+    "Choose Signal when water is below the marker. Wire the sensor and a battery to a pump to refill the tank.",
+  pump: "For a tank or pool, try Auto-fill in Properties. Set the levels where the pump starts and stops.",
+  laser:
+    "Aim the beam at a bubble or balloon to pop it. Try bending the beam with a black hole. To send light across the board, pair two wormholes or match a black hole with a white hole.",
+};
 export function lesson(ps: Part[], p: Part | undefined, link: boolean) {
   const feeds = ps.filter((q) =>
     q.links?.some((l) => l.type === "wire" && l.to === 0),
@@ -333,7 +379,7 @@ export function lesson(ps: Part[], p: Part | undefined, link: boolean) {
         : "")
     );
   if (link) return "2 of 3 · Tap the bulb’s green dot.";
-  if (p) return "2 of 3 · Tap the cable button and choose Power wire.";
+  if (p) return "2 of 3 · Choose Connect parts, then Power wire.";
   return ps.length === 1
     ? "1 of 3 · Place a battery."
     : "2 of 3 · Select your power source.";

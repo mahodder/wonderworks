@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { defs } from "../src/registry.ts";
 import { interactions } from "../src/examples.ts";
-import { tips } from "../src/guidance.ts";
+import { tips, moreTips } from "../src/guidance.ts";
 test("Every registered part has instructions and two different illustrated interactions", () => {
   const keys = Object.keys(defs).sort();
   assert.deepEqual(Object.keys(interactions).sort(), keys);
@@ -104,4 +104,42 @@ test("Board advice follows actual wires and suggests missing supplies", () => {
     "tank",
   );
   assert.notEqual(onBoard(lessons[1].parts(false), 0).next, "tank");
+});
+
+import { possible } from "../src/graph.ts";
+import { partners } from "../src/part-selection.ts";
+
+test("Wiring examples use part names children can find and connections they can make", () => {
+  const entries = Object.entries(defs);
+  for (const k of Object.keys(defs)) {
+    for (const [other, tip] of partners(k)) {
+      if (other === "button" || other === "switch")
+        assert.match(tip, /battery/i, k);
+    }
+    for (const text of [tips[k], ...partners(k).map(([, t]) => t)]) {
+      for (const match of text.matchAll(/wire ([^.?!]+→[^.?!]+)/gi)) {
+        const chain = match[1].split(" → ").map((name) => {
+          const key = entries.find(([, d]) => d.name === name)?.[0];
+          assert(key, name + " in " + text);
+          return part(key, 0, 0);
+        });
+        for (let j = 1; j < chain.length; j++)
+          assert(possible(chain[j - 1], chain[j], "wire"), text);
+      }
+    }
+  }
+});
+
+test("Guide copy keeps short sentences and shared spelling across tips and experiments", () => {
+  const copy = [
+    ...Object.values(tips),
+    ...Object.values(moreTips),
+    ...Object.keys(defs).flatMap((k) => partners(k).map(([, text]) => text)),
+    ...lessons.flatMap((l) => [l.question, ...l.steps]),
+  ];
+  for (const line of copy) {
+    assert.doesNotMatch(line, /\b(?:centers?|colors?|colored|click)\b/i);
+    for (const sentence of line.split(/[.?!] +/))
+      assert(sentence.split(/\s+/).length <= 20, sentence);
+  }
 });

@@ -7,17 +7,31 @@ import { local } from "./builder.ts";
 export function partners(k: string): [string, string][] {
   const extra: Record<string, [string, string][]> = {
     pump: [
-      ["tank", "Connect a Water tube to fill the tank."],
-      ["nozzle", "Connect a Water tube and turn the nozzle to aim the stream."],
-      ["tap", "Run a tube through a tap to control the flow."],
+      [
+        "tank",
+        "Run a water tube from the pump to the tank. Watch the water rise.",
+      ],
+      [
+        "nozzle",
+        "Connect the pump to the nozzle with a water tube. Turn the nozzle to aim the stream.",
+      ],
+      [
+        "tap",
+        "Run a tube from the pump to the tap. Tap the handle to stop the water.",
+      ],
     ],
     tank: [
       [
         "levelsensor",
-        "Place the sensor marker inside the tank to detect the water level.",
+        "Place the sensor’s mark inside the tank. It sends a signal when the water reaches the mark.",
       ],
     ],
-    battery: [["lamp", "Connect a Power wire to light the bulb."]],
+    battery: [
+      [
+        "lamp",
+        "Run a gold power wire from the battery to the bulb to make it glow.",
+      ],
+    ],
   };
   return [...(extra[k] ?? []), ...interactions[k]];
 }

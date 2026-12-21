@@ -9,6 +9,7 @@ import {
   reservoir,
 } from "./water-links.ts";
 import {
+  type PartKey,
   manualControl,
   carriesPower,
   electricLoad,
@@ -20,7 +21,7 @@ import {
 import type { Part } from "./registry.ts";
 import { discoveries } from "./discoveries.ts";
 import { partners } from "./part-selection.ts";
-import { tips } from "./guidance.ts";
+import { tips, moreTips } from "./guidance.ts";
 import { icon, esc } from "./icons.ts";
 
 type Context = {
@@ -54,7 +55,7 @@ function connections(k: string) {
   if (inlet(k)) cues.push("Start a Water tube at a pump and tap this inlet.");
   if (reservoir(k))
     cues.push(
-      "Drain lets water out when open. Overflow carries extra water when full.",
+      "Open the drain to let water out. When the tank or pool is full, extra water leaves through the overflow.",
     );
   else if (outlets(k))
     cues.push(
@@ -66,17 +67,17 @@ function connections(k: string) {
     cues.push("Wire a battery here first. Then wire this control to a bulb.");
   else if (electricLoad(k))
     cues.push(
-      "A gold wire supplies power. To add a sensor, keep the power and add a blue signal wire.",
+      "A gold wire supplies power. To add a sensor, keep the gold wire and add a blue signal wire.",
     );
   else if (k === "battery")
     cues.push(
-      "To recharge, wire a spinning generator or a lit solar panel to the battery.",
+      "To recharge the battery, start the wire at a generator, turbine or solar panel.",
     );
   else if (takesPower.includes(k))
     cues.push(
       carriesPower(k)
-        ? "Connect a power source to the input."
-        : "Start a wire at a control and tap this part.",
+        ? "Start a power wire at a battery and tap this part."
+        : "Start a wire at a sensor or timer and tap this part.",
     );
   if (sendsPower.includes(k) && !manualControl(k))
     cues.push(
@@ -86,7 +87,7 @@ function connections(k: string) {
     );
   if (k === "winch" || drives.includes(k))
     cues.push(
-      "Start a drive belt at the turning wheel and tap the wheel to turn.",
+      "Start a drive belt on the wheel that spins. Tap the part you want it to turn.",
     );
   return cues;
 }
@@ -95,15 +96,15 @@ const checks: Record<string, string> = {
   airpiston:
     "Pin the base and clear the plate’s path. Connect an Air hose from a compressor.",
   compressor:
-    "Leave the compressor unwired for a first test. Check the Air hose at both ends.",
+    "Try the compressor without wires first. Check both ends of the air hose.",
   mirror:
     "Aim from the left. Turn the mirror to 45° and place a laser eye below it.",
-  domino: "Move the next tile closer so the falling tile can reach it.",
+  domino: "Move the next domino closer so the first one can knock it over.",
   gear: "Turn on Snap and bring the gear to the motor rim.",
-  plate: "Keep the plate face up and the crate loose.",
+  plate: "Turn the plate face up. Make sure the crate can fall onto it.",
   crate: "Unpin the crate so gravity can pull it down.",
-  lamp: "Connect a charged battery directly to the bulb. Check that any signal is on.",
-  pump: "Try an unwired pump first. Turn off Auto-fill to keep pumping.",
+  lamp: "Wire a charged battery to the bulb. If you added a sensor, check that it’s sending a signal.",
+  pump: "Try the pump without wires first. Turn off Auto-fill to keep pumping.",
   tank: "If the green drain arrow is showing, tap the tank in Play to close it.",
   laser: "Aim through the centre of the prism. Choose white for three colours.",
   prism: "Use a white beam from the left. A single colour only bends.",
@@ -134,11 +135,12 @@ export function partGuide(
   function draw() {
     stop();
     const lesson = lessonFor(current);
+    const more = moreTips[current as PartKey];
     const d = defs[current],
       ideas = partners(current),
       cues = connections(current);
     const read = ([k, text]: [string, string], i: number) =>
-      `<button class="${i < 2 ? "pairing" : "wide"}" data-related="${k}" aria-describedby="idea-${k}">${i < 2 ? `<img src="${images[k]}" alt="">` : ""}<span><strong>Read about ${defs[k].name}</strong><span id="idea-${k}">${esc(text)}${manualControl(k) && !manualControl(current) && !/battery/i.test(text) ? " Supply the control with a battery first." : ""}</span></span>${icon("ChevronRight")}</button>`;
+      `<button class="${i < 2 ? "pairing" : "wide"}" data-related="${k}" aria-describedby="idea-${k}">${i < 2 ? `<img src="${images[k]}" alt="">` : ""}<span><strong>Read about ${defs[k].name}</strong><span id="idea-${k}">${esc(text)}</span></span>${icon("ChevronRight")}</button>`;
     const origin = context.origin,
       book = discovery(current);
     const board = current === first ? context.board : undefined;
@@ -149,7 +151,7 @@ export function partGuide(
         ? ""
         : stock > 0
           ? stock + " left in this puzzle."
-          : "None left in supplies. Check the board for one you can use.";
+          : "You have none left to place. Look for one on the board.";
 
     dialog.innerHTML = `<div class="guideHead">${trail.length ? '<button data-back aria-label="Previous part">' + icon("ChevronLeft") + "</button>" : icon("BookOpen")}
  <div><small>${origin !== "All" && origin !== d.group ? esc(origin) + " › " : ""}${d.group}</small><h2 id="guideName" tabindex="-1">${d.name}</h2></div>
@@ -161,19 +163,20 @@ export function partGuide(
      : `<div class="guideStage"><img src="${images[current]}" alt=""><p>${esc(tips[current])}</p></div>
  ${cues.length ? "<h3>Connect it</h3><p>" + cues[0] + "</p>" : ""}`
  }
- ${checks[current] ? "<h3>If it stalls</h3><p>" + checks[current] + "</p>" : ""}
+ ${checks[current] ? "<h3>If you get stuck</h3><p>" + checks[current] + "</p>" : ""}
  ${
-   lesson || cues.length
+   lesson || more || cues.length
      ? `<details id="guideAdvanced"><summary>Advanced · ${cues.length ? "Connections" : "Position"} and tips</summary>
  ${lesson ? "<p>" + esc(tips[current]) + "</p>" : ""}
+ ${more ? "<p>" + esc(more) + "</p>" : ""}
  ${
    cues.length
-     ? "<p>Select the first part, choose Connect parts and tap the second. Check the arrow before joining.</p>" +
+     ? "<p>Select the first part and choose Connect parts. Tap the second part. Check which way the arrow points.</p>" +
        cues
          .slice(lesson ? 0 : 1)
          .map((c) => "<p>" + c + "</p>")
          .join("")
-     : "<p>" + esc(ideas[1][1]) + "</p>"
+     : ""
  }</details>`
      : ""
  }</div>
@@ -212,8 +215,8 @@ export function partGuide(
       confirm.setAttribute("aria-label", "Preview full example");
       confirm.innerHTML = `<h2>Add ${block.length} parts?</h2>
  <p>Starting setup · ${block.map((p) => defs[p.kind].name).join(" + ")}</p>
- ${lesson.keys.includes("laser") ? "<p>White beam aimed through the prism.</p>" : lesson.keys.includes("tank") ? "<p>Water tube from the pump to the tank. Drain closed.</p>" : "<p>Plate → bulb for the signal. Battery → bulb for power.</p>"}
- ${proposal ? `<img src="${proposal.picture}" alt="New parts marked with dashed outlines"><p>${block.reduce((n, p) => n + (p.links?.length ?? 0), 0)} connections. The outlined parts will stay together. Undo removes the whole example.</p>` : "<p>No room here. Make space or try a new board.</p>"}
+ ${lesson.keys.includes("laser") ? "<p>The laser shines white light through the prism.</p>" : lesson.keys.includes("tank") ? "<p>A water tube connects the pump to the tank. The drain starts closed.</p>" : "<p>The plate sends the signal. The battery powers the bulb.</p>"}
+ ${proposal ? `<img src="${proposal.picture}" alt="New parts marked with dashed outlines"><p>${block.reduce((n, p) => n + (p.links?.length ?? 0), 0)} connections. The outlined parts will stay together. Undo removes the whole example.</p>` : "<p>This example needs more room. Move a few parts or try a new board.</p>"}
  <div class="guideButtons"><button data-cancel>Cancel</button>${proposal ? '<button class="mint" data-add>Add example</button>' : ""}</div>`;
       confirm.onclose = () => confirm.remove();
       confirm.onclick = (e) => {

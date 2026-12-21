@@ -32,13 +32,13 @@ export const lessons: Lesson[] = [
     ],
     result: (r) =>
       r.circuit.active[2]
-        ? "Light on! The plate says when. The battery supplies power."
+        ? "The bulb lights up! The plate tells it when to glow. The battery gives it power."
         : r.circuit.active[1]
-          ? "Plate pressed, light off. Add the battery for power."
+          ? "The plate is down, but the bulb is dark. Add the battery to give it power."
           : "Watch the plate as the crate lands.",
     steps: [
       "Put a loose crate above a pressure plate. Place a bulb to the right.",
-      "Select the plate, choose Connect parts and tap the bulb for a blue signal wire.",
+      "Select the plate and choose Connect parts. Tap the bulb and choose the blue signal wire.",
       "Connect a battery to the same bulb with a gold power wire. Press Play.",
     ],
   },
@@ -52,10 +52,10 @@ export const lessons: Lesson[] = [
       { ...p("tank", 306, 108), open, drainRate: 20 },
     ],
     result: (r) =>
-      `Tank ${Math.round((r.reservoirs.level(1) ?? 0) * 100)}% full. ${r.parts[1].open ? "Water can escape through the bottom." : "The pump runs on its own. The closed drain keeps water inside."}`,
+      `The tank is ${Math.round((r.reservoirs.level(1) ?? 0) * 100)}% full. ${r.parts[1].open ? "Water can escape through the bottom." : "The drain is closed, so the water stays inside."}`,
     steps: [
-      "Place a water pump and a water tank. Leave the pump unwired so it runs on its own.",
-      "Select the pump, choose Connect parts → Water tube and tap the tank inlet.",
+      "Place a pump and a tank. The pump runs on its own without wires.",
+      "Select the pump and choose Connect parts → Water tube. Tap the inlet at the top of the tank.",
       "Press Play. Tap the tank to open its drain and compare the level.",
     ],
   },
@@ -75,9 +75,9 @@ export const lessons: Lesson[] = [
           ? "White splits into red, green and blue."
           : "One blue ray bends and stays blue.",
     steps: [
-      "Aim a laser right. Leave it unwired.",
-      "Put the prism directly in its path, tip up. No wire joins these parts.",
-      "Press Play. Then reset and change the laser colour in Properties.",
+      "Aim the laser to the right. It shines without wires.",
+      "Put the prism in the beam’s path with the tip pointing up.",
+      "Press Play. Choose Reset, change the laser colour in Properties and try again.",
     ],
   },
 ];
