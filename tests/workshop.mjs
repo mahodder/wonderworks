@@ -2,6 +2,7 @@ import { checkFit, tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
+import { levels } from "../src/levels.ts";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({
@@ -109,7 +110,7 @@ try {
   await shot("finale");
   await click("help");
   await click("clue");
-  assert((await page.innerText("dialog")).includes("both eyes"));
+  assert((await page.innerText("dialog")).includes(levels[49].hint));
   await click("close");
   await click("home");
   await click("examples");

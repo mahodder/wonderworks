@@ -1,6 +1,7 @@
 import { creativeScale, tablet } from "./viewports.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { levels } from "../src/levels.ts";
 import { pathToFileURL } from "node:url";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
@@ -76,7 +77,7 @@ try {
   await click("level:69");
   await click("help");
   await click("clue");
-  assert((await page.innerText("dialog")).includes("wormholes"));
+  assert((await page.innerText("dialog")).includes(levels[69].hint));
   await click("close");
   await click("home");
   await click("creative");

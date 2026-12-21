@@ -350,11 +350,11 @@ Try **Example Machines → Steam orchestra**. Watch the steam turn a turbine and
 - Add a rope or spring and reopen Properties on the source. Leave Length blank for automatic sizing. Shorten a spring to pull a load, add slack to a rope, or reduce tension for a softer connection. Try running a rope from a winch. A Chain is a separate connection with moving weighted links.
 - Pause a machine and drag the timeline. Release to jump to a tick. The arrows beside the slider step back and forward. Seeking rebuilds the simulation from the beginning, so longer runs take longer. Playback follows recorded inputs until it catches up.
 - While paused choose **More → Motion analysis** for velocity arrows, camera following when zoomed in, a comparison ghost that survives Reset, or a silent video clip of up to six seconds in supported browsers. Pause to finish early. These clips include the workshop background. Use **Cinematic replay** to include sound.
-- Puzzle Workshop has 110 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. After you solve a puzzle, compare your parts and time with the two bonus targets. Choose **Improve it** to keep working on the same design or **Next puzzle** to move ahead. Use the question mark for an optional hint. The first 13 levels keep their original numbering.
+- Puzzle Workshop has 110 levels. Choose **Jump to chapter** to find a puzzle. The gold stars show your best run. Solve the puzzle for one star. Earn a second for staying within the parts target and another for finishing in time. You can earn either bonus on its own. Choose **Try again** to keep working on the same design or **Next puzzle** to move ahead. Open **How to play → Show me a hint** for a clue. The first 13 levels keep their original numbering.
 
 ## Make a puzzle
 
-Place a bell and a ball in Creative Workshop. Choose **Save → Create a puzzle**. Select a goal, star thresholds and quantities of available parts. A new puzzle starts with three planks in stock. **Save and test** locks the setup and opens the puzzle. Test that it can be solved before you share. You can also target bulbs, balloons, glass, cats, buckets or baskets.
+Place a bell and a ball in Creative Workshop. Choose **Save → Create a puzzle**. Choose the goal, how many parts players can add for a star and how many seconds they have for the time star. Then choose their supplies. A new puzzle starts with three planks in stock. **Save and test** locks the setup and opens the puzzle. Test that it can be solved before you share. You can also target bulbs, balloons, glass, cats, buckets or baskets.
 
 In **My Creations**, open a saved item's settings to star it, move it to a named folder, preview it or share a code or file. Choose **Remix a copy** to revise a saved puzzle. Save the revised setup as a new puzzle. Custom puzzle results are shown after success and stay separate from campaign stars.
 
@@ -388,7 +388,7 @@ Turn on Snap to see mint diamonds where parts line up. Drag the rotation handle 
 
 ## How a puzzle counts a success
 
-Older and newer puzzles follow the same rules. For **Fill the bucket** and **Through the grate**, keep the stream aimed at the centre until the water reaches the rim. For **Wake every cat**, ring a bell nearby or give each cat a gentle bump. To pop balloons or break glass, make an actual pop or crack. A black hole simply removes the toy.
+Older and newer puzzles follow the same rules. For **Fill the bucket** and **Through the grate**, keep the stream aimed at the centre until the water reaches the rim. For **Wake up every cat**, ring a bell nearby or give each cat a gentle bump. To pop balloons or break glass, make an actual pop or crack. A black hole simply removes the toy.
 
 For **Run the factory**, put a Blue diamond scanner just above the arrow and wire it to the diverter. Let the scanner do the work. If the light goes out too soon, slide it closer. Use Chimes for a sound each time. For **Pressure alarm**, connect the air supply and wait for the pressure to rise. In **Sky high**, place one loose block on another and keep the tower still for three seconds. The height starts at the bottom of the stack.
 

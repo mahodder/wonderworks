@@ -4,11 +4,11 @@ import type { Design } from "./storage.ts";
 export const objectives = {
   dispatch: "Deliver a matching parcel to every delivery bin",
   bell: "Ring every bell",
-  lamp: "Light all bulbs together",
+  lamp: "Light every bulb at the same time",
   balloon: "Pop all balloons",
   glass: "Break every glass panel",
-  cat: "Wake every cat",
-  bucket: "Fill all buckets with water",
+  cat: "Wake up every cat",
+  bucket: "Fill every bucket to the brim with water",
   bin: "Catch a ball in a basket",
 };
 export type Rules = {

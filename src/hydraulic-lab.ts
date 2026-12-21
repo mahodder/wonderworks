@@ -97,8 +97,8 @@ export const hydraulicMachines = [
 export const hydraulicPuzzles: Puzzle[] = [
   {
     title: "Move the needle",
-    goal: "Make the pressure gauge read 2.0 or more.",
-    hint: "Connect a pump to the gauge. Move the pump higher or turn up Pressure in Properties.",
+    goal: "Make the pressure gauge read at least 2.0.",
+    hint: "Connect a pump to the gauge. Move the pump higher. What happens if you also raise Pressure in Properties?",
     setup: [feed(p("gauge", 691, 382), 1), p("drain", 840, 522)],
     stock: { pump: 1 },
     par: 1,
@@ -107,8 +107,8 @@ export const hydraulicPuzzles: Puzzle[] = [
   },
   {
     title: "Up to the shelf",
-    goal: "Lift the crate above the shelf with water.",
-    hint: "Connect a Water pump to the hydraulic lift. Try a hose from the upper left.",
+    goal: "Use water to lift the crate higher than the shelf.",
+    hint: "Run a hose from a water pump to the hydraulic lift. If the lift stops short, move the pump higher.",
     setup: [...cargo(643), p("platform", 841, 300, 0, 160, 20)],
     stock: { pump: 1, tap: 1 },
     par: 1,
@@ -118,7 +118,7 @@ export const hydraulicPuzzles: Puzzle[] = [
   {
     title: "Special dispatch",
     goal: "Push the crate past the middle of the track with the hydraulic piston.",
-    hint: "Connect a pump to the orange piston. Keep the space on its right clear.",
+    hint: "Connect a water pump to the piston. Keep the track clear on the right so the crate can slide.",
     setup: track(),
     stock: { pump: 1, gauge: 1 },
     par: 1,
@@ -127,8 +127,8 @@ export const hydraulicPuzzles: Puzzle[] = [
   },
   {
     title: "Steel to the sky",
-    goal: "Lift the steel ball at least 120 units.",
-    hint: "Steel is heavy. Try Pressure × 3 on a pump or place the pump near the top of the board.",
+    goal: "Raise the steel ball more than 120 units with the lift.",
+    hint: "Connect a pump to the hydraulic lift. If the ball barely moves, set Pressure to 3 in the pump’s Properties.",
     setup: cargo(685, true),
     stock: { pump: 1, gauge: 1 },
     par: 1,
@@ -137,8 +137,8 @@ export const hydraulicPuzzles: Puzzle[] = [
   },
   {
     title: "From flow to glow",
-    goal: "Use a Water motor to power the bulb through the generator.",
-    hint: "Run a tube from a pump to a Water motor. Start a Drive belt at the motor and tap the generator.",
+    goal: "Use a water motor to turn the generator and light the bulb.",
+    hint: "Run a tube from a pump to the water motor. Start a drive belt at the motor and tap the generator.",
     setup: [generator(718, 304, 1), p("lamp", 871, 304), p("drain", 443, 501)],
     stock: { pump: 1, watermotor: 1 },
     par: 2,

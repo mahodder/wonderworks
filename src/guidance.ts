@@ -361,14 +361,14 @@ export function lesson(ps: Part[], p: Part | undefined, link: boolean) {
   );
   const control = feeds.find((q) => q.kind === "switch" || q.kind === "button");
   if (control && feeds.some((q) => q.kind === "battery"))
-    return "Select the control and use Connect parts to route the battery through it.";
+    return "Remove the wire from the battery to the bulb. Wire the battery to the control instead.";
   if (
     control &&
     !ps.some((q) =>
       q.links?.some((l) => l.type === "wire" && l.to === ps.indexOf(control)),
     )
   )
-    return "Wire the battery to your control first.";
+    return "Wire the battery to the button or toggle first.";
   if (feeds.length)
     return (
       "3 of 3 · Press Play." +
@@ -382,5 +382,5 @@ export function lesson(ps: Part[], p: Part | undefined, link: boolean) {
   if (p) return "2 of 3 · Choose Connect parts, then Power wire.";
   return ps.length === 1
     ? "1 of 3 · Place a battery."
-    : "2 of 3 · Select your power source.";
+    : "2 of 3 · Select the battery.";
 }

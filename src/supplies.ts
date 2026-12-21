@@ -42,7 +42,7 @@ export function bindSupplies(modal: HTMLDialogElement) {
           .map(([k, el]) => defs[k].name + " ×" + el.value)
           .join(" · ") +
         (chosen.length > 3 ? " +" + (chosen.length - 3) + " more" : "")
-      : "Choose supplies below";
+      : "Choose at least one part below.";
     toggle.textContent = "Selected (" + chosen.length + ")";
     if (!filter) return;
     const pool = group.value
@@ -58,7 +58,7 @@ export function bindSupplies(modal: HTMLDialogElement) {
       stock.append(row);
     }
     if (!matches.length) {
-      summary.textContent = "No matching supplies. ";
+      summary.textContent = "No parts match your search. ";
       const clear = document.createElement("button");
       clear.type = "button";
       clear.textContent = "Show all supplies";

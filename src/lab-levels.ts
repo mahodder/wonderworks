@@ -31,16 +31,16 @@ function lab(
 }
 lab(
   "Seeing red",
-  "Show only red to the sensor.",
-  "Put the red filter between the white source and the target.",
+  "Send only red light to the colour sensor.",
+  "Put a red filter in the white beam. Which colour comes out on the other side?",
   [light(100, 300), eye(870, 300, 0)],
   { filter: 1, mirror: 2 },
   powered(1),
 );
 lab(
   "Newton’s test",
-  "Bend the isolated blue ray again to light the blue sensor.",
-  "Place a second upright prism where the blue ray passes below the green target.",
+  "Bend the blue ray a second time to reach the blue sensor.",
+  "Follow the blue ray below the green sensor. Put a second prism in its path with the tip pointing up.",
   [
     light(82, 112),
     { ...p("prism", 224, 112), strength: 1.9 },
@@ -56,8 +56,8 @@ lab(
 );
 lab(
   "Three into one",
-  "Mix all three lasers into one white beam.",
-  "Centre the tall RGB combiner across all three parallel rays, arrow pointing right.",
+  "Mix all three laser beams to send white light to the sensor.",
+  "Place the RGB combiner across all three beams. Point its arrow towards the sensor.",
   [
     light(100, 245, 0),
     light(100, 300, 1),
@@ -69,8 +69,8 @@ lab(
 );
 lab(
   "Mirror maze",
-  "Route light around the wall to the eye.",
-  "Turn down before the wall. Turn right at the height of the eye.",
+  "Guide the beam around the wall to the laser eye.",
+  "Use one mirror to turn the beam down before the wall. Where should a second mirror turn it right?",
   [light(100, 130), p("wall", 520, 166, 0, 40, 330), p("receiver", 850, 456)],
   { mirror: 3, splitter: 1 },
   powered(2),
@@ -78,16 +78,16 @@ lab(
 );
 lab(
   "Twin spectra",
-  "Catch red above and below a white centre.",
-  "The grating makes a central beam and a rainbow on either side. Red bends the farthest.",
+  "Send red light to both outer sensors and white light to the middle one.",
+  "Put a diffraction grating in the beam. Look for a rainbow on each side. Which colour bends the most?",
   [light(90, 300), eye(810, 105, 0), eye(810, 300, 3), eye(810, 495, 0)],
   { grating: 1, prism: 2 },
   powered(1, 2, 3),
 );
 lab(
   "Through the wall",
-  "Carry blue light through the barrier to the blue target.",
-  "Put one fibre end across the beam. Place its partner just left of the eye.",
+  "Get blue light past the wall to the blue sensor.",
+  "Put one end of the optical fibre in the beam. Place the other just left of the sensor. Check which way its arrow points.",
   [light(100, 150, 2), p("wall", 500, 300, 0, 38, 600), eye(880, 414, 2)],
   { fibre: 2, lens: 1 },
   powered(2),
@@ -95,8 +95,8 @@ lab(
 );
 lab(
   "Dimmer dial",
-  "Feed the switch between 20% and 30% light.",
-  "Insert a second polariser. Set its polarisation to 45° relative to the first.",
+  "Send 20% to 30% of the laser’s light to the light switch.",
+  "Add a second polarising filter in the beam. In Properties, set its Polarisation to 45°. How much light gets through?",
   [
     light(100, 300),
     p("polarizer", 300, 300),
@@ -109,16 +109,16 @@ lab(
 );
 lab(
   "Return to sender",
-  "Bounce light back into the lower sensor.",
-  "Move the concave mirror slightly below the laser so the ray hits the top half.",
+  "Bounce the beam back to the laser eye below it.",
+  "Place a concave mirror on the right. Move it down a little so the beam hits the top half.",
   [light(145, 190), p("receiver", 365, 360)],
   { concave: 1, convex: 1 },
   powered(1),
 );
 lab(
   "Glass elevator",
-  "Shift the beam up through glass to the eye.",
-  "Rotate a glass block counterclockwise by 45° and centre it on the beam.",
+  "Use glass to shift the beam up to the laser eye.",
+  "Place a glass block in the beam. Turn it 45° anticlockwise. Watch where the beam leaves the glass.",
   [light(80, 330), p("receiver", 859, 282)],
   { glassblock: 2 },
   powered(1),
@@ -126,8 +126,8 @@ lab(
 );
 lab(
   "Floodlights",
-  "Light all three targets with a single torch.",
-  "Centre your flashlight at the left, facing right. Adjust cone width in Properties.",
+  "Light all three switches with one flashlight.",
+  "Place the flashlight on the left and aim it at the middle switch. Try changing Cone width in Properties.",
   [
     p("photocell", 805, 154),
     p("photocell", 805, 300),
@@ -138,8 +138,8 @@ lab(
 );
 lab(
   "Harvest the wind",
-  "Use the generator to turn the motor one full turn.",
-  "Link the windmill to the generator with a drive belt. Put an air jet beneath the blades.",
+  "Use wind power to spin the motor through a full turn.",
+  "Aim an air jet up at a windmill. Run a drive belt from the windmill to the generator. The generator is already wired to the motor.",
   [wire(p("generator", 535, 255), 1), p("motor", 800, 255)],
   { windmill: 1, wind: 1, fan: 1 },
   (r) => r.circuit.spin.has(0) && Math.abs(r.parts[1].a) > 360,
@@ -148,8 +148,8 @@ lab(
 );
 lab(
   "Stored spark",
-  "Charge the capacitor and ring the bell after a delay.",
-  "Wire the battery to the capacitor, then wire the capacitor to the bell.",
+  "Charge a capacitor to ring the bell.",
+  "Wire Battery → Capacitor → Bell. Watch the bars fill up. Why is there a delay before the bell rings?",
   [p("bell", 750, 275)],
   { battery: 1, capacitor: 1, resistor: 1 },
   (r) =>
@@ -164,8 +164,8 @@ lab(
 );
 lab(
   "Magnetic crane",
-  "Lift the steel ball above the striped platform.",
-  "Put an electromagnet directly above the ball, close enough to lift it. Wire power to the coil.",
+  "Use an electromagnet to lift the steel ball above the high platform.",
+  "Wire a battery to the electromagnet. Put it just above the ball. If the pull is too weak, move it closer.",
   [p("steel", 500, 424), p("platform", 500, 462), p("platform", 270, 295)],
   { electro: 1, battery: 1, cell: 1 },
   (r) =>
@@ -176,7 +176,7 @@ lab(
 lab(
   "Save the fuse",
   "Light the bulb without blowing the 0.6 A fuse.",
-  "A battery supplies 10 V. Use a resistor before the fuse to halve the current.",
+  "Run a wire from a battery to a resistor. Wire the resistor to the fuse. The resistor reduces the current.",
   [wire({ ...p("fuse", 572, 260), strength: 0.6 }, 1), p("lamp", 800, 260)],
   { battery: 1, resistor: 1, ammeter: 1 },
   (r) => r.circuit.active[1] && !r.power.blown.has(0) && r.power.volts[0] > 0,
@@ -184,8 +184,8 @@ lab(
 );
 lab(
   "Double voltage",
-  "Make the voltmeter read 20 V.",
-  "Feed a transformer from a battery and connect its output to the meter.",
+  "Make the voltmeter read 20 volts.",
+  "Wire Battery → Transformer → Voltmeter. A battery gives 10 volts. What setting for Turns ratio will double that?",
   [p("voltmeter", 807, 290)],
   { battery: 1, transformer: 1, resistor: 1 },
   (r) => Math.abs(r.power.volts[0] - 20) < 0.1,
@@ -193,8 +193,8 @@ lab(
 );
 lab(
   "Jump the gap",
-  "Send a lightning pulse into the copper strip to ring the bell.",
-  "Place the lightning generator near the strip and wire a battery to the generator.",
+  "Make a spark jump to the copper strip and ring the bell.",
+  "Wire a battery to the lightning generator. Move the generator close enough for a spark to reach the strip.",
   [wire(p("copper", 625, 315), 1), p("bell", 838, 315)],
   { battery: 1, tesla: 1 },
   (r) => r.rings.has(1) && r.power.arcs.size > 0,
@@ -202,8 +202,8 @@ lab(
 );
 lab(
   "Copper bridge",
-  "Light the bulb by joining the two copper contacts.",
-  "Bridge the gap with a horizontal strip that touches both ends. No extra wire needed.",
+  "Join the two copper strips to light the bulb.",
+  "Lay another strip across the gap. Make sure it touches both ends. Can you light the bulb without adding a wire?",
   [
     wire(p("battery", 112, 293), 1),
     p("copper", 330, 293),
@@ -215,8 +215,8 @@ lab(
 );
 lab(
   "Orbital holiday",
-  "Keep a marble in orbit for six seconds.",
-  "Put the marble about two planet widths from the centre. Keep Start in orbit enabled.",
+  "Keep a marble in orbit around the planet for six seconds.",
+  "Place the marble above the planet, about two planet widths from its centre. Try moving it closer or further away.",
   [p("planet", 500, 300)],
   { marble: 1 },
   (r) => r.ticks >= 720 && (r.science.orbitTicks.get(1) ?? 0) >= 720,
@@ -225,8 +225,8 @@ lab(
 );
 lab(
   "Escape velocity",
-  "Save the marble from the black hole and reach the far right.",
-  "Place a wormhole under the marble and its partner near the right edge.",
+  "Guide the marble past the black hole to the bottom right of the board.",
+  "Put a wormhole below the marble. Place its partner near the right edge, below the middle of the board.",
   [p("blackhole", 390, 316), p("marble", 390, 128)],
   { wormhole: 2, fan: 2, wind: 1 },
   (r) => !r.gone.has(1) && r.parts[1].x > 860 && r.parts[1].y > 300,
@@ -234,8 +234,8 @@ lab(
 );
 lab(
   "Endless encore",
-  "Pass the sensor eight times with one marble.",
-  "Loop the falling marble with wormholes above and below the sensor. The sensor looks to the right.",
+  "Send one marble past the sensor eight times to ring the bell.",
+  "The sensor looks to the right. Put a wormhole in the marble’s path below the sensor. Where should its partner go to start the next pass?",
   [
     p("marble", 500, 155),
     wire(p("sensor", 385, 315, 90), 2),

@@ -102,7 +102,7 @@ export const waterLabPuzzles: Puzzle[] = [
   {
     title: "Rain switch",
     goal: "Light the bulb with a splash on the copper pads.",
-    hint: "Aim the pump at the blue drop. Wire a battery to the Water contact. The pads already lead to the bulb.",
+    hint: "Only try this in the game. Wire a battery to the water contact. Aim the pump at the blue drop between the pads.",
     setup: [
       wire(p("watercontact", 500, 310), 1),
       lamp(815, 310),
@@ -116,7 +116,7 @@ export const waterLabPuzzles: Puzzle[] = [
   {
     title: "High tide",
     goal: "Ring the bell when the tank is at least half full.",
-    hint: "Place a Water level sensor just above the middle of the tank. Run a Signal wire to the bell.",
+    hint: "Place a water level sensor inside the tank. Put its mark just above the middle. Run a signal wire from the sensor to the bell.",
     setup: [feed(130, 107, 1), p("tank", 510, 315), bell(837, 205)],
     stock: { levelsensor: 1 },
     par: 1,
@@ -128,8 +128,8 @@ export const waterLabPuzzles: Puzzle[] = [
   },
   {
     title: "Leave some room",
-    goal: "Make an automatic pump stop with the tank 65–85% full.",
-    hint: "Connect a pump straight to the tank with a hose. Switch on Auto-fill in the pump’s Properties.",
+    goal: "Use Auto-fill to leave the tank 65% to 85% full.",
+    hint: "Run a hose straight from the pump to the tank. Turn on Auto-fill in the pump’s Properties. Watch the last few drops.",
     setup: [p("tank", 675, 335)],
     stock: { pump: 1 },
     par: 1,
@@ -138,8 +138,8 @@ export const waterLabPuzzles: Puzzle[] = [
   },
   {
     title: "Splash relay",
-    goal: "Use the first tank’s overflow to start the second pump and fill half the lower tank.",
-    hint: "Place a Water contact below the nozzle. Wire a battery to its pads and the pads to the second pump.",
+    goal: "Use the overflow to start the second pump. Fill the lower tank at least halfway.",
+    hint: "Place a water contact below the nozzle. Wire Battery → Water contact → Water pump. Choose the pump that feeds the lower tank. Only try this in the game.",
     setup: [
       feed(104, 83, 1),
       {
@@ -166,8 +166,8 @@ export const waterLabPuzzles: Puzzle[] = [
   },
   {
     title: "Keep it topped up",
-    goal: "Use a low-water signal to start the pump, then stop it as the pool fills.",
-    hint: "Place the sensor in the pool and choose Signal when water is below the marker. Wire it to the pump. Add a battery wire to the pump too.",
+    goal: "Use the sensor to start the pump when the water is low. Stop it as the pool fills.",
+    hint: "Put the sensor in the pool. In Properties, choose Signal when water is below the marker. Wire both the sensor and a battery to the pump.",
     setup: [feed(259, 140, 1), p("basin", 655, 342), p("drain", 655, 510)],
     stock: { levelsensor: 1, battery: 1 },
     par: 2,

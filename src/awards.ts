@@ -95,19 +95,20 @@ export function puzzleResult(
         : "Goal reached!";
   const row = (met: boolean, label: string, result: string, target: string) =>
     `<div class="targetRow ${met ? "met" : ""}">${icon("Star")}<strong>${label}</strong><span>${result}</span><small>${target}</small></div>`;
+  const partTarget = l.par + (l.par === 1 ? " part" : " parts");
   const next = section && id + 1 < levels.length ? id + 1 : undefined;
   const body = `<div class="award">
  <div class="awardCase">${stars(score, true)}<strong>${esc(l.title)}</strong><span>${icon("Trophy")}${banner}</span></div>
  <div class="targets">
  ${row(true, "Goal", "Solved", esc(l.goal))}
- ${row(parts, "Added parts", String(count), parts ? l.par + " or fewer" : "Try using " + l.par + " or fewer.")}
- ${row(fast, "Time", time.toFixed(2) + " s", fast ? l.bonus + " s or less" : "Try to finish in " + l.bonus + " s or less.")}
+ ${row(parts, "Parts added", String(count), parts ? "Up to " + partTarget : "Try using " + partTarget + (l.par === 1 ? "." : " or fewer."))}
+ ${row(fast, "Time in Play", time.toFixed(2) + " s", fast ? l.bonus + " s or less" : "Try to finish in " + l.bonus + " s or less.")}
  </div>
  ${previous > score ? `<p>Your best is still ${previous} stars.</p>` : ""}
  <div class="awardActions">
  ${next !== undefined ? btn("level:" + next, "ChevronRight", "Next puzzle", "mint", true) : ""}
  ${btn("watch", "Clapperboard", "Watch replay", "paper", true)}
- ${btn("reset", "RotateCcw", "Improve it", "", true)}
+ ${btn("reset", "RotateCcw", "Try again", "", true)}
  ${btn("puzzles", "Puzzle", "More puzzles", "", true)}
  </div></div>`;
   return { body, score, chapter };

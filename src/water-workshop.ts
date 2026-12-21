@@ -76,8 +76,8 @@ export const twoStreams = (r: Run) =>
 export const waterPuzzles: Puzzle[] = [
   {
     title: "Around the bend",
-    goal: "Connect a pump to the nozzle to put out the candle.",
-    hint: "Place a pump on the left. Choose Connect parts → Water tube and tap the nozzle.",
+    goal: "Send water through the nozzle to put out the candle.",
+    hint: "Place a pump on the left. Select the pump and choose Connect parts → Water tube. Tap the nozzle.",
     setup: [
       p("nozzle", 795, 150),
       p("wall", 515, 360, 0, 38, 480),
@@ -91,8 +91,8 @@ export const waterPuzzles: Puzzle[] = [
   },
   {
     title: "Open sesame",
-    goal: "Send water through the closed tap into the bucket.",
-    hint: "Connect a pump to the tap. Press Play and tap the red handle to open it.",
+    goal: "Open the tap to send water into the bucket.",
+    hint: "Run a water tube from a pump to the tap. Press Play and tap the red handle. Which way does it point when water flows?",
     setup: [
       feed({ ...p("tap", 480, 170), reverse: true }, 1, true),
       p("nozzle", 805, 265),
@@ -105,8 +105,8 @@ export const waterPuzzles: Puzzle[] = [
   },
   {
     title: "Catch the rain",
-    goal: "Catch drops in a funnel and send them to the nozzle.",
-    hint: "Place the wide mouth under the pump, above the nozzle. Connect a flexible hose from the funnel.",
+    goal: "Catch drops in a funnel and send them through the nozzle into the bucket.",
+    hint: "Put the funnel under the pump. Keep it higher than the nozzle. Run a tube from the funnel to the nozzle.",
     setup: [
       p("pump", 175, 72),
       p("nozzle", 805, 360),
@@ -120,8 +120,8 @@ export const waterPuzzles: Puzzle[] = [
   },
   {
     title: "Two thirsty buckets",
-    goal: "Split one pump stream between both nozzles and catch both jets.",
-    hint: "Add a T-junction. Connect it to each nozzle separately. Connect your pump to the junction.",
+    goal: "Use one pump to send water into both buckets.",
+    hint: "Run a tube from the pump to a T-junction. Connect each side of the junction to a different nozzle.",
     setup: [
       p("nozzle", 165, 305),
       p("nozzle", 835, 305),
@@ -136,8 +136,8 @@ export const waterPuzzles: Puzzle[] = [
   },
   {
     title: "Beat the splash clock",
-    goal: "Catch the stream, then wet both countdown toys before they pop.",
-    hint: "Put a funnel under the pump. Run a tube to a T-junction and a hose from each side to a nozzle.",
+    goal: "Get both countdown toys wet before they pop.",
+    hint: "Catch the drops in a funnel. Run a tube down to a T-junction. Connect each side to a different nozzle.",
     setup: [
       p("pump", 500, 55),
       p("nozzle", 180, 344),

@@ -83,8 +83,8 @@ export const storageMachines: { title: string; parts: Part[] }[] = [
 export const storagePuzzles: Puzzle[] = [
   {
     title: "Float the duck",
-    goal: "Raise the duck above the end of the platform.",
-    hint: "Fill the pool with a pump. Keep the drain closed. Try a tube if the duck gets in the way.",
+    goal: "Raise the duck above the platform as the pool fills.",
+    hint: "Aim a pump into the pool. If the duck blocks the drops, connect the pump to the pool with a tube.",
     setup: [
       p("basin", 500, 430, 0, 300, 190),
       p("duck", 535, 480),
@@ -101,7 +101,7 @@ export const storagePuzzles: Puzzle[] = [
   {
     title: "Plug the leak",
     goal: "Fill the leaking tank to the top.",
-    hint: "Aim a pump into the tank. Tap the tank in Play to turn the green arrow into a red stop.",
+    hint: "Connect a pump to the tank. Press Play. Tap the tank to close the drain. Look for the red stop sign.",
     setup: [
       line({ ...p("tank", 640, 275), open: true }, 1),
       p("drain", 640, 498),
@@ -113,8 +113,8 @@ export const storagePuzzles: Puzzle[] = [
   },
   {
     title: "Only the extra",
-    goal: "Send five extra drops down an Overflow tube to the drain.",
-    hint: "Place a tank below the pump. Choose Connect parts → Overflow tube on the tank, then tap the drain.",
+    goal: "Send at least five drops through an overflow tube to the drain.",
+    hint: "Put a tank under the pump. Select the tank and choose Connect parts → Overflow tube. Tap the drain. Watch what happens when the tank fills up.",
     setup: [p("pump", 245, 75), p("drain", 805, 488)],
     stock: { tank: 1, basin: 1 },
     par: 1,
@@ -131,8 +131,8 @@ export const storagePuzzles: Puzzle[] = [
   },
   {
     title: "Heavy water",
-    goal: "Use water in the hanging bucket to lift the crate by 30 units.",
-    hint: "Place a pump between the left pulley and the bucket. Aim it at the middle of the bucket.",
+    goal: "Fill the hanging bucket to lift the crate more than 30 units.",
+    hint: "Put a pump between the left pulley and the bucket. Aim for the middle of the bucket. Which side gets heavier?",
     setup: hoist(),
     stock: { pump: 1, nozzle: 1 },
     par: 1,
@@ -141,8 +141,8 @@ export const storagePuzzles: Puzzle[] = [
   },
   {
     title: "Double downpour",
-    goal: "Tip the orange bucket twice and catch a splash in the blue bucket.",
-    hint: "Connect a pump to the tipping bucket. Aim the hose at the inlet and wait for two pours.",
+    goal: "Tip the orange bucket twice and catch water in the blue bucket.",
+    hint: "Run a water tube from a pump to the tipping bucket. Watch it tip and swing back. Leave the pump running for another pour.",
     setup: [p("tipper", 416, 225), fixedBucket(555)],
     stock: { pump: 1, tank: 1 },
     par: 1,

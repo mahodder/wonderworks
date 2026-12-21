@@ -5,6 +5,8 @@ import {
   creativeScale,
   tablet,
   tabletWide,
+  largeTablet,
+  largeTabletWide,
   desktop,
   chromebook,
 } from "./viewports.mjs";
@@ -32,7 +34,15 @@ try {
   await click("puzzles");
   await shot("shelf");
   assert.equal(await p.locator(".prizeCard").count(), 110);
-  for (const viewport of [tablet, tabletWide, chromebook, desktop]) {
+  await p.evaluate(() => document.fonts.ready);
+  for (const viewport of [
+    tablet,
+    tabletWide,
+    largeTablet,
+    largeTabletWide,
+    chromebook,
+    desktop,
+  ]) {
     await p.setViewportSize(viewport);
     await p.waitForTimeout(100);
     assert(
@@ -41,8 +51,17 @@ try {
         .evaluate(
           (el) =>
             el.scrollWidth <= el.clientWidth + 1 &&
-            [...el.querySelectorAll("button")].every(
-              (b) => b.scrollWidth <= b.clientWidth + 1,
+            [...el.querySelectorAll("button")].every((b) =>
+              [
+                b,
+                ...b.querySelectorAll(
+                  ".prizeCopy,.prizeCopy strong,.prizeCopy span",
+                ),
+              ].every(
+                (el) =>
+                  el.scrollWidth <= el.clientWidth + 1 &&
+                  el.scrollHeight <= el.clientHeight + 1,
+              ),
             ),
         ),
     );
@@ -56,6 +75,11 @@ try {
   );
   await click("level:50");
   await shot("goal");
+  await click("help");
+  assert.match(await p.innerText("dialog"), /either bonus star or both/);
+  await click("clue");
+  assert.match(await p.innerText("dialog"), /red filter/);
+  await click("close");
   await p.tap("[data-kind=filter]");
   const box = await p.locator("#field canvas").boundingBox();
   await p.touchscreen.tap(

@@ -93,8 +93,8 @@ export const airMachines = [
 export const airPuzzles: Puzzle[] = [
   {
     title: "Bottle a breeze",
-    goal: "Fill the air tank to 80%.",
-    hint: "Add a compressor. Choose Connections → Air hose and tap the tank.",
+    goal: "Fill the air tank to at least 80%.",
+    hint: "Select the compressor and choose Connect parts → Air hose. Tap the tank. Watch the pressure rise.",
     setup: [p("airtank", 663, 291)],
     stock: { compressor: 1 },
     win: (r) => r.air.pressure(0) >= 0.8,
@@ -102,9 +102,9 @@ export const airPuzzles: Puzzle[] = [
     bonus: 4,
   },
   {
-    title: "Air mail",
-    goal: "Lift the crate above the shelf.",
-    hint: "Connect a compressor to the air piston with an Air hose.",
+    title: "Lift on air",
+    goal: "Use the air piston to lift the crate above the shelf.",
+    hint: "Run an air hose from the compressor to the piston. Watch the plate under the crate as the pressure builds.",
     setup: [...lift(), p("platform", 855, 303, 0, 150, 20)],
     stock: { compressor: 1 },
     win: (r) => up(r, 0),
@@ -113,8 +113,8 @@ export const airPuzzles: Puzzle[] = [
   },
   {
     title: "Double spin",
-    goal: "Spin both air motors at once.",
-    hint: "Add a splitter. Start one Air hose there for each motor. Feed it with a compressor.",
+    goal: "Spin both air motors at the same time.",
+    hint: "Run an air hose from the compressor to a splitter. Connect each outlet to a different motor.",
     setup: pair(),
     stock: { compressor: 1, airsplit: 1 },
     win: (r) => spin(r, 0) && spin(r, 1),
@@ -123,8 +123,8 @@ export const airPuzzles: Puzzle[] = [
   },
   {
     title: "Stored spin",
-    goal: "Spin the motor with stored air alone.",
-    hint: "Set Starting air to 100% in the air tank’s Properties. Connect its hose.",
+    goal: "Spin the motor using only air stored in a tank.",
+    hint: "Select the air tank and open Properties → Advanced. Set Starting air to 100%. Connect the tank to the motor with an air hose.",
     setup: [p("airmotor", 694, 300)],
     stock: { airtank: 1 },
     win: (r) => spin(r, 0),
@@ -133,8 +133,8 @@ export const airPuzzles: Puzzle[] = [
   },
   {
     title: "A floating marble",
-    goal: "Blow the marble above the shelf.",
-    hint: "Feed the nozzle with a compressor before the marble lands.",
+    goal: "Blow the marble higher than the shelf.",
+    hint: "Connect a compressor to the air nozzle before you press Play. Watch what happens when the marble reaches the jet.",
     setup: [
       p("airnozzle", 645, 482),
       p("marble", 645, 414),
@@ -147,8 +147,8 @@ export const airPuzzles: Puzzle[] = [
   },
   {
     title: "Balloon bloom",
-    goal: "Inflate the balloon to 90%.",
-    hint: "Start an Air hose at a compressor and tap the balloon.",
+    goal: "Fill the balloon to at least 90%.",
+    hint: "Run an air hose from a compressor to the balloon. Watch the number rise as the balloon grows.",
     setup: [p("inflatable", 666, 300)],
     stock: { compressor: 1 },
     win: (r) => r.air.pressure(0) >= 0.9,
@@ -156,9 +156,9 @@ export const airPuzzles: Puzzle[] = [
     bonus: 4,
   },
   {
-    title: "Closing time",
-    goal: "Make the whistle sound using a tank.",
-    hint: "Choose an air tank. Set Starting air in Properties and add an Air hose.",
+    title: "One tank, one tune",
+    goal: "Play a note on the whistle using air from a tank.",
+    hint: "Select the tank and open Properties → Advanced. Set Starting air to 100%. Run an air hose from the tank to the whistle.",
     setup: [p("airwhistle", 702, 345)],
     stock: { airtank: 1 },
     win: (r) => r.circuit.active[0],
@@ -167,8 +167,8 @@ export const airPuzzles: Puzzle[] = [
   },
   {
     title: "Foam festival",
-    goal: "Fire three foam balls.",
-    hint: "Hose a compressor to the launcher. A lower trigger fires more often.",
+    goal: "Launch three foam balls.",
+    hint: "Run an air hose from a compressor to the launcher. For faster shots, lower Trigger pressure in Properties → Advanced.",
     setup: [p("airlauncher", 685, 478)],
     stock: { compressor: 1 },
     win: (r) => (r.air.shots.get(0) ?? 0) >= 3,
@@ -177,8 +177,8 @@ export const airPuzzles: Puzzle[] = [
   },
   {
     title: "Pressure alarm",
-    goal: "Ring the bell as pressure rises to the trigger.",
-    hint: "Hose a compressor to a pressure switch and wire the switch to the bell.",
+    goal: "Use a pressure switch to ring the bell as the air pressure rises.",
+    hint: "Run an air hose from the compressor to the pressure switch. Run a signal wire from the switch to the bell.",
     setup: [p("bell", 821, 272)],
     stock: { pressureswitch: 1, compressor: 1 },
     win: (r) => alarm(r, 0),
@@ -187,8 +187,8 @@ export const airPuzzles: Puzzle[] = [
   },
   {
     title: "One breath band",
-    goal: "Whistle and inflate the balloon past 70% together.",
-    hint: "Connect a splitter to both parts and supply it with one compressor.",
+    goal: "Keep the whistle sounding as the balloon fills past 70%.",
+    hint: "Connect the compressor to an air splitter. Run one air hose to the whistle and another to the balloon.",
     setup: chorus().slice(2),
     stock: { airsplit: 1, compressor: 1 },
     win: (r) => r.circuit.active[0] && r.air.pressure(1) > 0.7,

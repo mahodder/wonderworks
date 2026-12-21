@@ -16,8 +16,8 @@ export type Puzzle = Level & { hint: string };
 const initial: Puzzle[] = [
   {
     title: "First chime",
-    hint: "Tilt the right end of a plank down so the marble rolls toward the bell.",
-    goal: "Guide the ruby marble into the bell.",
+    hint: "Put an oak plank below the marble. Tilt the right end down. Where does the marble leave the plank?",
+    goal: "Roll the ruby marble into the bell.",
     setup: [p("marble", 260, 80), p("bell", 530, 520)],
     stock: { plank: 3, foam: 1 },
     par: 1,
@@ -26,8 +26,8 @@ const initial: Puzzle[] = [
   },
   {
     title: "Special delivery",
-    hint: "Start a moving belt beneath the crate.",
-    goal: "Carry the crate into the basket.",
+    hint: "Place a conveyor under the crate. Tilt it down towards the basket. Watch where the crate drops off.",
+    goal: "Get the crate into the basket.",
     setup: [p("crate", 350, 100), p("bin", 603, 550, 0, 180)],
     stock: { belt: 2, ice: 2, beam: 1 },
     par: 1,
@@ -36,8 +36,8 @@ const initial: Puzzle[] = [
   },
   {
     title: "Up and away",
-    hint: "This puzzle supplies powered trampolines. Tilt one toward the high bell.",
-    goal: "Ring the high bell with the tennis ball.",
+    hint: "The trampolines in this puzzle give the ball an extra push. Tilt one towards the bell.",
+    goal: "Bounce the tennis ball up to the bell.",
     setup: [p("tennis", 270, 190), p("bell", 500, 110)],
     stock: { spring: 2, plank: 2 },
     par: 1,
@@ -46,7 +46,7 @@ const initial: Puzzle[] = [
   },
   {
     title: "Smashing through",
-    hint: "Try a slippery ramp under the steel ball.",
+    hint: "Put an ice slide below the ball. Tilt it towards the first panel. Can the ball keep going through the second?",
     goal: "Break both glass panels with the steel ball.",
     setup: [
       p("steel", 320, 50),
@@ -60,7 +60,7 @@ const initial: Puzzle[] = [
   },
   {
     title: "Duet",
-    hint: "Mirror a pair of ramps around the center.",
+    hint: "Put a plank under each ball. Tilt both planks down towards the middle.",
     goal: "Ring both bells in one run.",
     setup: [
       p("marble", 200, 70),
@@ -77,8 +77,8 @@ const initial: Puzzle[] = [
 initial.push(
   {
     title: "Bright idea",
-    hint: "Start the wire on the battery.",
-    goal: "Add a battery. Select its cable icon and wire it to the bulb.",
+    hint: "Select the battery and choose Connect parts → Power wire. Tap the bulb, then press Play.",
+    goal: "Use a battery to light the bulb.",
     setup: [p("lamp", 720, 260)],
     stock: { battery: 1, switch: 1, button: 1 },
     par: 1,
@@ -87,8 +87,8 @@ initial.push(
   },
   {
     title: "Wake up, Milo",
-    hint: "Place a slope between the ball and the cat.",
-    goal: "Guide the wood ball to the sleeping cat.",
+    hint: "Put a plank below the ball. Lower the end nearest Milo so the ball rolls towards him.",
+    goal: "Wake Milo with the wooden ball.",
     setup: [p("wood", 220, 75), p("cat", 510, 565)],
     stock: { plank: 2, ice: 1, foam: 1 },
     par: 1,
@@ -97,8 +97,8 @@ initial.push(
   },
   {
     title: "Under pressure",
-    hint: "Wire the battery and the plate separately to the bulb. The crate closes the plate.",
-    goal: "Use a battery and a pressure plate to light the bulb when the crate lands.",
+    hint: "Place the plate under the crate. Wire the plate and the battery to the same bulb. The plate sends the signal. The battery supplies power.",
+    goal: "Light the bulb when the crate lands on a pressure plate.",
     setup: [p("lamp", 735, 180), p("crate", 340, 75)],
     stock: { battery: 1, plate: 1, plank: 2, belt: 1 },
     par: 2,
@@ -111,8 +111,8 @@ initial.push(
   },
   {
     title: "Two keys",
-    hint: "Wire the battery to both the bulb and the AND gate. Wire a timer to the gate.",
-    goal: "Power the bulb with a battery. Control it with a two-input AND gate.",
+    hint: "Wire a battery and a timer to the gate. Connect the gate to the bulb. The bulb also needs its own wire from the battery.",
+    goal: "Light the bulb when both inputs to the AND gate are on.",
     setup: [p("lamp", 800, 300)],
     stock: { battery: 1, timer: 1, switch: 1, and: 1 },
     par: 3,
@@ -128,8 +128,8 @@ initial.push(
   },
   {
     title: "Third time lucky",
-    hint: "Use a short timer interval to reach the count sooner.",
-    goal: "Connect a timer to a counter, then the counter to the bell. Count three pulses.",
+    hint: "Wire Timer → Counter → Bell. Watch the count rise each time the timer switches on. Lower Delay on the timer for a faster beat.",
+    goal: "Make the counter ring the bell on the third pulse.",
     setup: [p("bell", 800, 240)],
     stock: { counter: 1, timer: 1, button: 1 },
     par: 2,
@@ -147,8 +147,8 @@ initial.push(
 initial.push(
   {
     title: "Fill the bucket",
-    hint: "Aim the pump into the middle. Keep it running until water reaches the rim.",
-    goal: "Use a pump to fill the bucket to the top.",
+    hint: "Place a pump above the bucket. Aim the stream at the middle of the opening.",
+    goal: "Fill the bucket to the brim with water.",
     setup: [{ ...p("bucket", 750, 523), fixed: true }],
     stock: { pump: 1, pipe: 2, plank: 2 },
     par: 1,
@@ -156,9 +156,9 @@ initial.push(
     win: (r) => r.reservoirs.level(0)===1,
   },
   {
-    title: "Short cut",
-    hint: "Place one portal on each side.",
-    goal: "Use two portals to send the ball to the far bell.",
+    title: "Shortcut",
+    hint: "Put one portal in the ball’s path. Place the other on the far side of the wall, above the bell.",
+    goal: "Send the steel ball through two portals to ring the bell.",
     setup: [
       p("steel", 160, 50),
       p("wall", 500, 300, 0, 35, 600),
@@ -171,8 +171,8 @@ initial.push(
   },
   {
     title: "Cat and mouse",
-    hint: "The mouse runs toward cheese even from far away.",
-    goal: "Lure the mouse into the cat with cheese.",
+    hint: "The mouse runs towards the cheese. Where could you put it so the mouse meets Milo on the way?",
+    goal: "Use cheese to lead the mouse to Milo.",
     setup: [p("mouse", 120, 574), p("cat", 805, 567)],
     stock: { cheese: 1, plank: 1 },
     par: 1,

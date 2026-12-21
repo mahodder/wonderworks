@@ -222,7 +222,7 @@ function stamp(block: Part[], center = false) {
   if (!result)
     return toast(
       level()
-        ? "No more of this part"
+        ? "You’ve used all of these. Move one or try Undo."
         : "These parts won’t fit. Try a larger board or a smaller set.",
     );
   change(() => {
@@ -2089,7 +2089,7 @@ function act(key: string) {
       if (!level() || editor.run) return;
       return show(
         "Start this puzzle over?",
-        "<p>This removes the parts you added and restores the starting board." +
+        "<p>You’ll go back to the starting board. The parts you added will go back in the tray." +
           (customStart ? "" : " You keep your stars.") +
           "</p>" +
           b("close", "ChevronLeft", "Keep building", "wide mint", true) +
@@ -2140,12 +2140,12 @@ function act(key: string) {
       if (!goals.length)
         return show(
           "Add a target",
-          "<p>Place a bell, lamp, balloon, glass panel, cat, bucket, basket or delivery bin first.</p>",
+          "<p>Give your puzzle a goal. Add a bell, light bulb, balloon, glass panel, cat, bucket, basket or delivery bin.</p>",
         );
       const { title, cover } = named(modal, design);
       show(
         "Create a puzzle",
-        `<input type="text" aria-label="Puzzle title" maxlength="50" id="puzzleTitle" value="${esc(title)}"><label>Goal<select id="objective">${goals.map((k) => '<option value="' + k + '">' + objectives[k] + "</option>").join("")}</select></label><label>Parts bonus<input type="number" id="par" value="3" min="1" max="100"></label><label>Seconds bonus<input type="number" id="bonus" value="10" min="1" max="120"></label><p>The board stays locked. Choose a supply for the player, then test your puzzle. Set quantities to zero to remove parts.</p>` +
+        `<input type="text" aria-label="Puzzle title" maxlength="50" id="puzzleTitle" value="${esc(title)}"><label>Goal<select id="objective">${goals.map((k) => '<option value="' + k + '">' + objectives[k] + "</option>").join("")}</select></label><label>Parts star · Most parts to add<input type="number" id="par" value="3" min="1" max="100"></label><label>Time star · Seconds to finish<input type="number" id="bonus" value="10" min="1" max="120"></label><p>The starting parts stay locked. Choose which parts players can add. Set a number to 0 to leave that part out. Can you earn both bonus stars?</p>` +
           supplies(images) +
           b("savePuzzle", "Puzzle", "Save and test", "wide mint", true),
       );
@@ -2175,7 +2175,7 @@ function act(key: string) {
         modal.querySelector("#ruleError")?.remove();
         modal.insertAdjacentHTML(
           "beforeend",
-          '<p id="ruleError" role="alert">Choose at least one supply. Use whole numbers within the limits.</p>',
+          '<p id="ruleError" role="alert">Choose at least one part. Use whole numbers only. Allow 1 to 100 parts of each kind. Set the parts star from 1 to 100 and the time star from 1 to 120 seconds.</p>',
         );
         modal.scrollTop = modal.scrollHeight;
         return;
@@ -2234,7 +2234,8 @@ function act(key: string) {
         "<p>" +
           level().goal +
           "</p><p>" +
-          (levels[design.level]?.hint ?? "Try a different arrangement.") +
+          (levels[design.level]?.hint ??
+            "Press Play and watch where the machine stops. Press Reset and try moving one part.") +
           "</p>" +
           b("close", "Lightbulb", "Try it", "wide mint", true),
       );
@@ -2247,10 +2248,10 @@ function act(key: string) {
               b("book", "BookOpen", "Discovery Book", "wide mint", true)
             : "") +
           (level() && !game.hidden
-            ? `<p>${level().goal} Earn bonus stars with ${level().par} or fewer added parts and a time of ${level().bonus} seconds or less.</p>`
+            ? `<p>${level().goal}</p><p>You earn one star for solving the puzzle. You can earn either bonus star or both.</p><p>Parts star · Add up to ${level().par} ${level().par === 1 ? "part" : "parts"}.<br>Time star · Finish within ${level().bonus} ${level().bonus === 1 ? "second" : "seconds"} of Play.</p><p>Press Reset to try again with your changes. Choose Start over to clear them.</p>`
             : "") +
           (level() && !game.hidden && design.level >= 0
-            ? b("clue", "Lightbulb", "Show a puzzle hint", "wide", true)
+            ? b("clue", "Lightbulb", "Show me a hint", "wide", true)
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
           "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +

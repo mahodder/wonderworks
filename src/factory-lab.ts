@@ -73,8 +73,8 @@ export const factoryMachines = [
 export const factoryPuzzles: Puzzle[] = [
   {
     title: "First shipment",
-    goal: "Deliver the red circle parcel.",
-    hint: "Put a delivery bin below the parcel, near the floor.",
+    goal: "Deliver the parcel with the red circle.",
+    hint: "Place a delivery bin near the floor. Line up the opening with the falling parcel.",
     setup: [box()],
     stock: { dispatch: 1 },
     win: (r) => delivered(r, 1),
@@ -83,8 +83,8 @@ export const factoryPuzzles: Puzzle[] = [
   },
   {
     title: "Diamond delivery",
-    goal: "Catch the blue diamond in a Blue diamond bin.",
-    hint: "Place a bin below the box. In Properties set Parcel label to Blue diamond.",
+    goal: "Deliver the blue diamond parcel to a matching bin.",
+    hint: "Put a delivery bin under the parcel. In the bin’s Properties, set Parcel label to Blue diamond.",
     setup: [box(500, 1)],
     stock: { dispatch: 1 },
     win: (r) => delivered(r, 1) && r.parts[1].route === 1,
@@ -93,8 +93,8 @@ export const factoryPuzzles: Puzzle[] = [
   },
   {
     title: "Read the label",
-    goal: "Scan the red parcel to ring the bell.",
-    hint: "Place a scanner under the parcel and wire it to the bell.",
+    goal: "Make the scanner ring the bell when the red parcel passes.",
+    hint: "Place the scanner below the parcel. Run a signal wire from the scanner to the bell. Watch for a green flash.",
     setup: [box(), bell(), bin()],
     stock: { reader: 1 },
     win: (r) => r.circuit.wiredBells.has(1),
@@ -104,7 +104,7 @@ export const factoryPuzzles: Puzzle[] = [
   {
     title: "Side entrance",
     goal: "Guide the parcel into the bin on the left.",
-    hint: "Drop a diverter halfway down, directly under the box. Point left.",
+    hint: "Place a diverter halfway between the parcel and the floor. Line it up with the parcel. Which way should the arrow point?",
     setup: [box(), bin(324)],
     stock: { diverter: 1 },
     win: (r) => delivered(r, 1),
@@ -113,8 +113,8 @@ export const factoryPuzzles: Puzzle[] = [
   },
   {
     title: "Two addresses",
-    goal: "Deliver one parcel to a red circle bin and one to a blue diamond bin.",
-    hint: "Put a red circle bin on the left and a blue diamond bin on the right.",
+    goal: "Deliver one red circle and one blue diamond to matching bins.",
+    hint: "Put a bin under each parcel. Check the labels. Which bin needs a blue diamond?",
     setup: twins().slice(0, 2),
     stock: { dispatch: 2 },
     win: (r) => sorted(r),
@@ -124,7 +124,7 @@ export const factoryPuzzles: Puzzle[] = [
   {
     title: "Stock the shop",
     goal: "Deliver three parcels to the bin.",
-    hint: "Place a feeder above the bin. Give boxes room to drop.",
+    hint: "Place a parcel feeder above the bin. Leave enough room for each parcel to fall into the opening.",
     setup: [bin()],
     stock: { feeder: 1 },
     win: (r) => delivered(r, 0, 3),
@@ -133,8 +133,8 @@ export const factoryPuzzles: Puzzle[] = [
   },
   {
     title: "Change of address",
-    goal: "Give the red parcels blue labels and deliver all three.",
-    hint: "Put a Label press in the falling path. Choose Blue diamond in Properties.",
+    goal: "Change three red circles to blue diamonds and deliver all three parcels.",
+    hint: "Put a label press between the feeder and the bin. In Properties, set Parcel label to Blue diamond.",
     setup: [feed(), bin(500, 1)],
     stock: { stamper: 1 },
     win: (r) => delivered(r, 1, 3),
@@ -143,8 +143,8 @@ export const factoryPuzzles: Puzzle[] = [
   },
   {
     title: "Count me in",
-    goal: "Signal the bell after three deliveries.",
-    hint: "Add a bin below the feeder and a Batch counter beside it. Wire bin to counter, then counter to bell.",
+    goal: "Make the batch counter ring the bell on the third delivery.",
+    hint: "Put a delivery bin below the feeder. Wire Delivery bin → Batch counter → Bell. Watch the count rise with each parcel.",
     setup: [feed(), bell()],
     stock: { batch: 1, dispatch: 1 },
     win: (r) => order(r, 3),
@@ -153,8 +153,8 @@ export const factoryPuzzles: Puzzle[] = [
   },
   {
     title: "Mixed mail",
-    goal: "Send three parcels of each label to the matching bins.",
-    hint: "Set a feeder above the scanner. Choose Alternate and drop six parcels.",
+    goal: "Deliver three parcels of each shape to the matching bins.",
+    hint: "Place a feeder above the scanner. In Properties, choose Alternate under Parcel label. Set Parcels to drop to 6.",
     setup: [wire(scan(1), 1), fork(), bin(324), bin(676, 1)],
     stock: { feeder: 1 },
     win: (r) => sorted(r, 3),
@@ -163,8 +163,8 @@ export const factoryPuzzles: Puzzle[] = [
   },
   {
     title: "Run the factory",
-    goal: "Sort all six parcels automatically with a scanner.",
-    hint: "Choose Blue diamond on a scanner just above the arrow. Wire it to the diverter.",
+    goal: "Use a scanner to sort all six parcels without tapping the diverter.",
+    hint: "Put the scanner just above the arrow. Set Parcel label to Blue diamond in Properties. Run a signal wire from the scanner to the diverter.",
     setup: [feed(500, 2, 6), fork(), bin(324), bin(676, 1)],
     stock: { reader: 1 },
     win: (r) =>

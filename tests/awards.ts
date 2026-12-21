@@ -2,6 +2,30 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chapterFor, puzzleResult, puzzleShelf } from "../src/awards.ts";
 import { levels } from "../src/levels.ts";
+import { defs, part } from "../src/registry.ts";
+import { possible } from "../src/graph.ts";
+
+test("Puzzle cards have distinct titles, short goals and hints that use available wiring", () => {
+  assert.equal(new Set(levels.map((l) => l.title)).size, levels.length);
+  for (const l of levels) {
+    for (const text of [l.goal, l.hint]) {
+      assert.match(text, /[.?]$/, l.title);
+      assert.doesNotMatch(text, /\b(?:centers?|colors?|colored|click)\b/i);
+      for (const sentence of text.split(/[.?!] +/))
+        assert(sentence.split(/\s+/).length <= 20, l.title + " · " + sentence);
+    }
+    const keys = [...l.setup.map((p) => p.kind), ...Object.keys(l.stock)];
+    for (const match of l.hint.matchAll(/Wire ([^.?!]+→[^.?!]+)/g)) {
+      const chain = match[1].split(" → ").map((name) => {
+        const key = keys.find((k) => defs[k].name === name);
+        assert(key, l.title + " · " + name);
+        return part(key, 0, 0);
+      });
+      for (let j = 1; j < chain.length; j++)
+        assert(possible(chain[j - 1], chain[j], "wire"), l.hint);
+    }
+  }
+});
 
 test("Stars use inclusive targets and show the missed bonus independently", () => {
   for (const [i, l] of levels.entries()) {
