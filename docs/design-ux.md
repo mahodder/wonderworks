@@ -14,6 +14,8 @@ When two parts are selected, offer **Connect pair** with named endpoints and sho
 
 Offer every page immediately. Give puzzle cards readable goals, accessible star counts and direct access to every chapter. Keep progress visible as cards scroll. On success, show which targets were met even when the player has reduced motion enabled. Give each one a concrete goal and an optional clue in How to play. A stamp explains what happened while the machine keeps running. Mark earned pages with words, colour and a star. Keep the book accessible from Home and Invention Challenges.
 
+In Invention Challenges, ask a short question about what the player can change or measure. Explain what counts towards the score in How to play. Keep the first experiment behind Show me a hint so players can try their own ideas first.
+
 ## Who plays
 
 WonderWorks is for gifted children aged 8–14 using tablets, Chromebooks or PCs. Keep touch, trackpad, mouse and keyboard paths available. Let players try a working toy right away, change one thing, observe the result and undo it. Keep accurate terminology alongside everyday language. Make precise controls available without requiring them for a first experiment. Never gate tools by age.

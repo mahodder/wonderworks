@@ -139,6 +139,32 @@ test("paint only changes the running copy", () => {
   assert.equal(r.parts[1].color, defs.paint.color);
   assert.equal(ps[1].color, undefined);
 });
+test("Challenge scores use the same units for each run and personal best", () => {
+  const score = new Score();
+  score.best = 1;
+  for (const [id, label] of [
+    "unit",
+    "part",
+    "unit",
+    "unit",
+    "s",
+    "point",
+    "turn",
+  ].entries()) {
+    assert.equal(
+      score.text(id, 2),
+      `1 ${label} · Best 2 ${label === "s" ? label : label + "s"}`,
+    );
+    for (const sentence of [
+      challenges[id].goal,
+      challenges[id].scoring,
+      challenges[id].hint,
+    ]
+      .join(" ")
+      .split(/[.?!] +/))
+      assert(sentence.split(/\s+/).length <= 20, sentence);
+  }
+});
 const solutions: Part[][] = [
   [p("crate", 500, 560), p("crate", 500, 490)],
   [p("crate", 135, 430)],
@@ -164,10 +190,7 @@ test("Sky high reports pinned blocks, settling and the live three-second hold co
   const s1 = new Score();
   allPinned.step();
   s1.step(0, allPinned);
-  assert.equal(
-    s1.text(0),
-    "All blocks are pinned · Reset, then unpin 2 · Best 0 units",
-  );
+  assert.equal(s1.text(0), "Press Reset and unpin two blocks · Best 0 units");
 
   const onePinned = new Run([
     p("brick", 500, 520),
@@ -178,7 +201,7 @@ test("Sky high reports pinned blocks, settling and the live three-second hold co
   s2.step(0, onePinned);
   assert.equal(
     s2.text(0, 120),
-    "Reset, then unpin one more block · Best 120 units",
+    "Press Reset and unpin one more block · Best 120 units",
   );
 
   const tooFew = new Run([p("brick", 500, 575)]);
@@ -187,7 +210,7 @@ test("Sky high reports pinned blocks, settling and the live three-second hold co
   s3.step(0, tooFew);
   assert.equal(
     s3.text(0),
-    "Stack at least 2 bricks, blocks or crates · Best 0 units",
+    "Press Reset and stack two unpinned bricks · Best 0 units",
   );
 
   const falling = new Run([p("brick", 500, 200), p("stone", 500, 300)]);
@@ -195,7 +218,10 @@ test("Sky high reports pinned blocks, settling and the live three-second hold co
   for (let t = 0; t < 20; t++) {
     falling.step();
     s4.step(0, falling);
-    assert.equal(s4.text(0), "Waiting to settle… · Best 0 units");
+    assert.equal(
+      s4.text(0),
+      "Waiting for the blocks to settle… · Best 0 units",
+    );
   }
 
   const stack = new Run([p("stone", 500, 574), p("brick", 500, 529)]);

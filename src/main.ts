@@ -2228,18 +2228,22 @@ function act(key: string) {
           : document.documentElement.requestFullscreen()
       ).catch(() => toast("Fullscreen unavailable"));
       return;
-    case "clue":
+    case "clue": {
+      const challenge = challenges[design.challenge ?? -1];
       return show(
         "Need a hint?",
         "<p>" +
-          level().goal +
+          (challenge?.goal ?? level().goal) +
           "</p><p>" +
-          (levels[design.level]?.hint ??
+          (challenge?.hint ??
+            levels[design.level]?.hint ??
             "Press Play and watch where the machine stops. Press Reset and try moving one part.") +
           "</p>" +
           b("close", "Lightbulb", "Try it", "wide mint", true),
       );
-    case "help":
+    }
+    case "help": {
+      const challenge = !game.hidden && challenges[design.challenge ?? -1];
       return show(
         "How to play",
         experimentHelp(activeExperiment()) +
@@ -2250,7 +2254,10 @@ function act(key: string) {
           (level() && !game.hidden
             ? `<p>${level().goal}</p><p>You earn one star for solving the puzzle. You can earn either bonus star or both.</p><p>Parts star · Add up to ${level().par} ${level().par === 1 ? "part" : "parts"}.<br>Time star · Finish within ${level().bonus} ${level().bonus === 1 ? "second" : "seconds"} of Play.</p><p>Press Reset to try again with your changes. Choose Start over to clear them.</p>`
             : "") +
-          (level() && !game.hidden && design.level >= 0
+          (challenge
+            ? `<p><b>${challenge.title}</b> · ${challenge.goal}</p><p>${challenge.scoring}</p><p>Press Reset to change your design and try again. You keep your best score.</p>`
+            : "") +
+          (challenge || (level() && !game.hidden && design.level >= 0)
             ? b("clue", "Lightbulb", "Show me a hint", "wide", true)
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
@@ -2267,6 +2274,7 @@ function act(key: string) {
             : "") +
           b("close", "ChevronRight", "Got it", "wide mint", true),
       );
+    }
     case "branch":
       if (
         !paused ||

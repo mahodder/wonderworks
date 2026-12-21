@@ -1,3 +1,4 @@
+import { challenges } from "../src/challenges.ts";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -102,6 +103,48 @@ try {
   await click("close");
   await click("challenges");
   await shot("challenges");
+  assert.equal(
+    await p.locator(".challengeShelf .prizeCard").count(),
+    challenges.length,
+  );
+  const sizes = [
+    tablet,
+    tabletWide,
+    largeTablet,
+    largeTabletWide,
+    chromebook,
+    desktop,
+  ];
+  for (const [id, challenge] of challenges.entries()) {
+    await p.setViewportSize(sizes[id % sizes.length]);
+    assert(
+      await p
+        .locator(".challengeShelf .prizeCard")
+        .evaluateAll((cards) =>
+          cards.every(
+            (el) =>
+              el.scrollWidth <= el.clientWidth + 1 &&
+              el.scrollHeight <= el.clientHeight + 1,
+          ),
+        ),
+    );
+    assert(
+      (await p.innerText('[data-act="challenge:' + id + '"]')).includes(
+        challenge.goal,
+      ),
+    );
+    await click("challenge:" + id);
+    await click("help");
+    const help = await p.innerText("dialog");
+    assert(help.includes(challenge.scoring));
+    assert(!help.includes(challenge.hint));
+    await click("clue");
+    assert((await p.innerText("dialog")).includes(challenge.hint));
+    await click("close");
+    await click("home");
+    await click("challenges");
+  }
+  await p.setViewportSize(desktop);
   await click("challenge:4");
   await click("play");
   await p.waitForSelector("#score.record");
@@ -129,7 +172,7 @@ try {
   await p.waitForFunction(() =>
     document
       .querySelector("#score")
-      ?.textContent?.includes("All blocks are pinned · Reset, then unpin 2"),
+      ?.textContent?.includes("Press Reset and unpin two blocks"),
   );
   assert(
     await p

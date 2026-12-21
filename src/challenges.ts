@@ -4,52 +4,80 @@ import { part as p, type Part } from "./registry.ts";
 export const challenges: {
   title: string;
   goal: string;
-  unit: string;
+  scoring: string;
+  hint: string;
+  unit: "units" | "parts" | "s" | "points" | "turns";
   setup: Part[];
 }[] = [
   {
     title: "Sky high",
-    goal: "Stack two or more loose blocks on top of each other. Hold still for three seconds.",
-    unit: " units",
+    goal: "Stack at least two unpinned blocks. Can your tower stay still for three seconds?",
+    scoring:
+      "Your score is the height of the tallest stack that stays still for three seconds. Bricks, stone blocks, crates, dominoes, oak planks and steel beams count. Pinned parts can support your tower, but they don’t add to its height.",
+    hint: "Place a stone block on the floor. Set a brick on top and press Play. Watch the timer. Can you add another brick?",
+    unit: "units",
     setup: [],
   },
   {
     title: "Chain reaction",
-    goal: "Make as many different movable parts collide as possible.",
-    unit: " parts",
+    goal: "How many parts can you get to bump into one another?",
+    scoring:
+      "Each unpinned part scores once when it bumps another part hard enough. A pinned part can take a hit, but it earns no points.",
+    hint: "Put a crate below the bowling ball. Press Play and watch the score when they hit. Where could you put a second crate?",
+    unit: "parts",
     setup: [p("bowl", 135, 75)],
   },
   {
     title: "Long haul",
-    goal: "Send the red marble as far to the right as possible.",
-    unit: " units",
+    goal: "How far to the right can you send the ruby marble?",
+    scoring:
+      "Your score shows how far the ruby marble travels to the right from the start. You keep its best distance even if it rolls back.",
+    hint: "Put a conveyor below the marble. Watch where the marble leaves the belt. Can a second conveyor carry it farther?",
+    unit: "units",
     setup: [p("marble", 75, 130)],
   },
   {
     title: "Going up",
-    goal: "Raise the crate as high as possible.",
-    unit: " units",
+    goal: "How high can you lift the crate?",
+    scoring:
+      "Your score is the distance from where the crate starts to its highest point. You keep that score if the crate falls.",
+    hint: "Put an elevator just below the crate. Press Play. If the crate tips off, move the elevator under its centre.",
+    unit: "units",
     setup: [p("crate", 500, 495)],
   },
   {
     title: "Endless motion",
-    goal: "Keep the tennis ball moving without stopping.",
-    unit: " s",
+    goal: "How long can you keep the tennis ball moving?",
+    scoring:
+      "Your score is the longest time the ball keeps moving in one go. If the ball slows too much, the timer starts again when it picks up speed.",
+    hint: "Put a trampoline below the tennis ball. Watch where the ball lands after the first bounce. Could another trampoline keep it going?",
+    unit: "s",
     setup: [p("tennis", 400, 105)],
   },
   {
     title: "Marble sprint",
-    goal: "Reach the bell quickly. Score 1000 divided by seconds.",
-    unit: " pts",
+    goal: "How fast can you ring the bell with the ruby marble?",
+    scoring:
+      "The sooner the marble rings the bell, the more points you earn. Divide 1,000 by the time in seconds and round down. A two-second run earns 500 points.",
+    hint: "Put one portal below the marble and another above the bell. Can you shorten the trip by moving the second portal?",
+    unit: "points",
     setup: [p("marble", 100, 70), p("bell", 895, 515)],
   },
   {
     title: "Ferris wheel",
-    goal: "Link a movable seat to a spinning part with a hinge. Complete turns.",
-    unit: " turns",
+    goal: "Hinge a seat to the motor. How many full turns can the seat make?",
+    scoring:
+      "Each full trip around the starting motor counts as one turn. Turning back undoes part of a turn. You keep the best score from any one seat.",
+    hint: "Place a crate to the right of the motor. Select the crate, choose Connect parts → Hinge and tap the motor. Leave the crate unpinned so it can swing.",
+    unit: "turns",
     setup: [p("motor", 500, 300)],
   },
 ];
+export function challengeScore(id: number, value: number) {
+  const { unit } = challenges[id];
+  const label = value === 1 && unit !== "s" ? unit.slice(0, -1) : unit;
+  return value + " " + label;
+}
 const stackable = new Set([
   "stone",
   "brick",
@@ -85,12 +113,12 @@ export class Score {
         n = result.score;
         if (stack.length < 2 && !this.best) {
           if (!pinned)
-            this.status = "Stack at least 2 bricks, blocks or crates";
+            this.status = "Press Reset and stack two unpinned bricks";
           else if (stack.length)
-            this.status = "Reset, then unpin one more block";
+            this.status = "Press Reset and unpin one more block";
           else if (pinned === 1)
-            this.status = "Reset, unpin the block, then add another";
-          else this.status = "All blocks are pinned · Reset, then unpin 2";
+            this.status = "Press Reset, unpin the block and add another";
+          else this.status = "Press Reset and unpin two blocks";
         } else if (
           this.streak >= 12 &&
           result.height > Math.max(n, this.best)
@@ -103,8 +131,8 @@ export class Score {
             r.ticks >= 120 &&
             !result.height &&
             stack.every((i) => b[i].speed < 0.15)
-              ? "Place one loose block on top of another"
-              : "Waiting to settle…";
+              ? "Press Reset and stack one block on another"
+              : "Waiting for the blocks to settle…";
         break;
       }
       case 1:
@@ -147,14 +175,12 @@ export class Score {
     this.best = Math.max(this.best, id === 4 ? n : Math.floor(n));
   }
   text(id: number, savedBest = 0, startingBest = savedBest) {
-    const unit = challenges[id].unit;
+    const current = challengeScore(id, this.best);
     const tail =
       this.best > startingBest
         ? "New best!"
-        : "Best " + Math.max(savedBest, this.best) + unit;
-    if (!this.status) return this.best + unit + " · " + tail;
-    return (
-      (this.best ? this.best + unit + " · " : "") + this.status + " · " + tail
-    );
+        : "Best " + challengeScore(id, Math.max(savedBest, this.best));
+    if (!this.status) return current + " · " + tail;
+    return (this.best ? current + " · " : "") + this.status + " · " + tail;
   }
 }

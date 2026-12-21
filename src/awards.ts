@@ -1,6 +1,6 @@
 import { defs } from "./registry.ts";
 import { chapters } from "./campaign.ts";
-import { challenges } from "./challenges.ts";
+import { challenges, challengeScore } from "./challenges.ts";
 import { levels, type Level } from "./levels.ts";
 import { btn, esc, icon } from "./icons.ts";
 
@@ -60,7 +60,7 @@ export function challengeShelf(best: number[], images: Record<string, string>) {
         ch,
         id,
       ) => `<button class="prizeCard" data-act="challenge:${id}">${illustration(images, ch.setup.at(-1)?.kind ?? "brick")}
- <span class="prizeCopy"><strong>${ch.title}</strong><span>${ch.goal}</span><small>${icon("Trophy")}${best[id] ? "Best " + Number(best[id]) + ch.unit : "Set your first score"}</small></span></button>`,
+ <span class="prizeCopy"><strong>${ch.title}</strong><span>${ch.goal}</span><small>${icon("Trophy")}${best[id] ? "Best " + challengeScore(id, Number(best[id])) : "Try for your first score"}</small></span></button>`,
     )
     .join("")}
  ${btn("book", "BookOpen", "Discovery Book", "paper", true)}</div></div>`;

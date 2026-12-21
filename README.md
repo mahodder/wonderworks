@@ -311,7 +311,9 @@ Open Example Machines → Clockwork carnival to see a timer drive a motor, relea
 
 ## Invention Challenges
 
-Seven challenges track personal bests as you build. Try Going up with an elevator under the crate, or Ferris wheel with a movable crate hinged to the center motor. The goal appears above the board and the score appears during play. Reset to improve a design.
+Choose one of seven challenges and see if you can beat your best score. Open **How to play** to see what counts. Choose **Show me a hint** for something to try. Press **Reset** to change your design and try again. You keep your best score.
+
+In **Going up**, put an elevator under the crate. In **Ferris wheel**, place a crate beside the motor. Select the crate and choose **Connect parts → Hinge**. Tap the motor and press Play. How many full turns can the crate make?
 
 In **Sky high**, stack a brick on a stone block and press Play. Once the tower settles, watch the timer count up to three seconds to earn your height score. If the blocks are pinned, press Reset, select each fixed block and tap its pin to make it movable.
 
