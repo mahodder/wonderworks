@@ -90,9 +90,11 @@ The remaining library uses the same illustrated materials. The water wheel has w
 
 ## Board controls
 
+On an empty Creative board, start How to play with a marble and a bell. Keep shared instructions in short topics that players can open one at a time. Lead with the current task in other modes. Keep free building and sharing instructions out of puzzles. Use the names printed on the controls, and give one change to try when a machine stalls.
+
 Keep Reset immediately beside Pause or Resume at the top right. Changes to the title, tip, goal, visible tools or timeline must leave both targets in place. Label these buttons in both tablet orientations. The separate Start over eraser asks before removing additions to a puzzle. Keep the safe choice first.
 
-Use header space for short tips and the wood outside a wide board for tools when space permits. Keep Duplicate, Properties and Connect parts labeled wherever allowed. The optional Goal panel shows the task without giving away hints. Puzzle goals also show both bonus targets.
+Name a control on the board in the Play tip. Keep the flow and sorting tips in guided machines and leave the other experiments free of extra prompts. Use header space for short tips and the wood outside a wide board for tools when space permits. Keep Duplicate, Properties and Connect parts labeled wherever allowed. The optional Goal panel shows the task without giving away hints. Puzzle goals also show both bonus targets.
 
 While paused show the Paused label and both step directions beside the time slider. Keep the strip clear of active program controls, scores and hints. When hidden, expose the timeline and step controls in More. Keep the same play area when opening and closing controls.
 

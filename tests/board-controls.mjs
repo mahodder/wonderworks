@@ -112,6 +112,22 @@ try {
     assert.deepEqual((await read()).draft, before.draft);
   };
   await page.goto(pathToFileURL("WonderWorks.html").href);
+  await tap("creative");
+  await tap("help");
+  assert.match(await page.innerText("dialog"), /Try ringing a bell/);
+  const topics = page.locator(".workshopTopic");
+  assert.equal(await page.locator(".workshopTopic[open]").count(), 0);
+  await topics
+    .filter({ hasText: "Connect parts" })
+    .first()
+    .locator("summary")
+    .tap();
+  assert.match(await page.innerText(".workshopTopic[open]"), /Power wire/);
+  await tap("close");
+  await tap("kits");
+  assert.match(await page.innerText("dialog"), /Select multiple/);
+  await tap("close");
+  await tap("home");
   await tap("examples");
   await tap("example:71");
   const draft = (await read()).draft;
@@ -129,6 +145,17 @@ try {
     desktop,
   ]) {
     await page.setViewportSize(size);
+    await tap("help");
+    assert.doesNotMatch(await page.innerText("dialog"), /Try ringing a bell/);
+    await topics.evaluateAll((rows) =>
+      rows.forEach((row) => (row.open = true)),
+    );
+    assert(
+      await page
+        .locator("dialog")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+    );
+    await tap("close");
     const play = await bounds("play");
     await tap("play");
     assert.equal(await button("play").innerText(), "Pause");

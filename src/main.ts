@@ -1,3 +1,4 @@
+import { playTip, workshopHelp } from "./workshop-help.ts";
 import { settings, adjustTurn } from "./adjust.ts";
 import { strip, bindAdjust } from "./adjust-strip.ts";
 import { fluidLink, port, lines } from "./water-links.ts";
@@ -55,7 +56,7 @@ import {
   routeThrough,
   rotateGroup,
 } from "./graph.ts";
-import { tappable, type LinkType } from "./registry.ts";
+import type { LinkType } from "./registry.ts";
 import { editProperties } from "./properties.ts";
 import { challenges, Score } from "./challenges.ts";
 import { player, profiles, current } from "./storage.ts";
@@ -210,7 +211,7 @@ function previewExample(block: Part[]) {
 function stamp(block: Part[], center = false) {
   if (!block.length) return;
   if (center && parts().length + block.length > maxProjectParts)
-    return toast("Not enough room. Try a smaller component or a new board.");
+    return toast("This set won’t fit. Try fewer parts or a larger board.");
   const result = stampBlock(
     parts(),
     block,
@@ -268,7 +269,7 @@ function storageError(message: string) {
   modal.querySelector("[role=alert]")?.remove();
   const alert = document.createElement("p");
   alert.role = "alert";
-  alert.textContent = message + " Storage is full or unavailable.";
+  alert.textContent = message + " Your browser can’t save right now. Keep this window open and try again.";
   modal.prepend(alert);
   modal.scrollTop = 0;
 }
@@ -282,7 +283,7 @@ function keepKit(d: Design) {
   if (!d.parts.length) return toast("Select at least one part");
   if (!commitLibrary({ kits: [...data.kits, d] }))
     return storageError("Component not saved.");
-  toast("Saved to components. Open the library in the parts tray to add it.");
+  toast("Open Saved components in the tray to use this set again.");
 }
 function components() {
   show(
@@ -297,7 +298,7 @@ function components() {
           "</div>",
       )
       .join("") ||
-      "<p>Select a part, tap Layers and choose more parts. Save the set with the disk button.</p>",
+      "<p>Choose a part on the board and tap Select multiple. Pick the parts you want to reuse. Tap Save component and give the set a name.</p>",
   );
 }
 function players() {
@@ -339,7 +340,7 @@ function commitLibrary(changes: Parameters<typeof writeLibrary>[0]) {
 }
 function save() {
   if (!commitLibrary({}))
-    toast("Storage unavailable or full. Keep this window open.");
+    toast("Your browser couldn’t save. Keep this window open.");
 }
 function gallery(index: number, action: GalleryAction) {
   const saves = editGallery(data.saves, index, action);
@@ -349,7 +350,7 @@ function gallery(index: number, action: GalleryAction) {
   if (!saved)
     modal.insertAdjacentHTML(
       "afterbegin",
-      '<p role="alert">Storage unavailable or full. Your gallery change was not saved.</p>',
+      '<p role="alert">Your browser couldn’t save this change. Check that you have room and try again.</p>',
     );
 }
 function draft() {
@@ -780,7 +781,7 @@ function renderControls() {
       : (goal ??
         (parts().length
           ? ""
-          : "Drag a part here or tap a part, then tap the board"));
+          : "Drag a part here. Or tap a part, then tap the board."));
   if (prompt.textContent && (l || challenge)) {
     const tag = document.createElement("strong");
     tag.className = "missionTag";
@@ -791,11 +792,11 @@ function renderControls() {
     prompt.prepend(tag);
   }
   if (pick.link && design.level !== 5)
-    toast(pick.link === "air" ? "Drag violet to green or tap an air part" : fluidLink(pick.link) ? "Drag blue to green or tap a fitting" : "Drag gold to green or tap a target");
+    toast(pick.link === "air" ? "Drag from violet to green or tap an air inlet." : fluidLink(pick.link) ? "Drag from blue to green or tap a water inlet." : "Drag from gold to green or tap a highlighted part.");
   if (design.level === 5)
     $("#score").textContent = editor.run ? "" : lesson(parts(), p, !!pick.link);
   if (!editor.run && branch)
-    $("#score").textContent = "Paused copy · Save to keep this version";
+    $("#score").textContent = "Paused copy · Save to keep your changes";
   if (tray.hidden && !editor.run) revealTray();
   tray.hidden = !!editor.run;
   if (editor.run) {
@@ -894,7 +895,7 @@ function updateTrace(r: Run) {
   const id = pick.traceId;
   traceBox.querySelector("p")!.textContent =
     id < 0
-      ? "Tap a part or line to follow it. Close Trace to use the machine."
+      ? "Tap a part or line to follow its connections. Close Trace to use the switches."
       : traceAdvice(r, id, pick.highlight);
   const list = traceBox.querySelector("section")!;
   const rows = pick.highlight
@@ -1065,7 +1066,7 @@ function config() {
     `<label>Workshop<select id="environment">${options(environments, data.environment)}</select></label>
  ${reduceMotion.matches ? "" : "<small>Put a marble above a bell. Press Play and watch the bottom edge for a visitor!</small>"}
  ${game.hidden ? b("players", "UserRound", esc(profiles[current]), "wide", true) : ""}
- ${!game.hidden && !editor.run && !level() && design.challenge === undefined && !branch ? `<label>Board size<select id="boardSize">${["Standard", "Large", "Extra large"].map((name, i) => '<option value="' + (1 + i * 0.5) + '" ' + ((design.scale ?? 1) === 1 + i * 0.5 ? "selected" : "") + ">" + name + "</option>").join("")}</select></label>${b("fitFrame", "Maximize", "Resize walls to fit", "wide", true)}<small>The view fits automatically. This moves the walls and floor. You can undo it.</small>` : ""}
+ ${!game.hidden && !editor.run && !level() && design.challenge === undefined && !branch ? `<label>Board size<select id="boardSize">${["Standard", "Large", "Extra large"].map((name, i) => '<option value="' + (1 + i * 0.5) + '" ' + ((design.scale ?? 1) === 1 + i * 0.5 ? "selected" : "") + ">" + name + "</option>").join("")}</select></label>${b("fitFrame", "Maximize", "Resize walls to fit", "wide", true)}<small>The view fits your screen automatically. This button moves the walls and floor. Undo puts them back.</small>` : ""}
  <label>Blueprint<input id="blueSetting" type="checkbox" ${data.blueprint ? "checked" : ""}></label>
  <label>Music<input type="range" id="music" min="0" max="1" step=".05" value="${data.music}"></label>
  <label>Ambience<input type="range" id="ambience" min="0" max="1" step=".05" value="${data.ambience}"></label>
@@ -1145,20 +1146,10 @@ function simulate() {
     clearSelection();
     notice.textContent = "";
     if (editor.record.playing) toast("Replaying your machine");
-    else if (parts().some((p) => p.kind === "tank" || p.kind === "basin"))
-      toast("Tap a tank or fillable pool to open or close its drain");
-    else if (parts().some((p) => p.kind === "diverter"))
-      toast("Tap a diverter to change the arrow. Match each parcel to its bin.");
-    else if (parts().some((p) => p.kind === "airvalve" || p.kind === "inflatable"))
-      toast("Tap a valve to change the flow or a balloon to vent it");
-    else if (parts().some((p) => p.kind === "tap"))
-      toast("Tap a water tap to start or stop its stream");
-    else if (
-      !activeDiscovery &&
-      activeExample === undefined &&
-      parts().some((p) => tappable.includes(p.kind))
-    )
-      toast("Tap action toys or switches, or hold a button");
+    else {
+      const tip = playTip(parts(), !!activeDiscovery || activeExample !== undefined);
+      if (tip) toast(tip);
+    }
 
     editor.sel = -1;
     stopPlacement(editor);
@@ -1396,7 +1387,7 @@ function act(key: string) {
     } else {
       area.insertAdjacentHTML(
         "beforebegin",
-        "<p>Copy the selected text with your keyboard or copy menu.</p>",
+        "<p>Copy the highlighted code. Press Ctrl + C or ⌘ + C, or choose Copy.</p>",
       );
       area.select();
     }
@@ -1578,7 +1569,7 @@ function act(key: string) {
       const d = data.saves[i];
       show(
         esc(d.title),
-        '<img class="layoutPreview" alt="Motion preview"><p>Five seconds of automatic motion.</p>' +
+        '<img class="layoutPreview" alt="Motion preview"><p>Watch the first five seconds of the machine.</p>' +
           b("manage:" + i, "ChevronLeft", "Back", "wide", true),
       );
       previewRun(
@@ -1786,7 +1777,7 @@ function act(key: string) {
         if (!replacements(ps, i, index, start).includes(id)) return;
         return change(() => {
           moveLink(ps, i, index, start, id);
-          toast("Connection moved · Undo to restore");
+          toast("Connection moved. Choose Undo to put it back.");
         });
       }
       if (can && (op === "moveStart" || op === "moveEnd")) {
@@ -1796,7 +1787,7 @@ function act(key: string) {
         pick.highlight = [{ source: i, index, link: l }];
         return panel(
           start ? "Move start" : "Move end",
-          "<p>Tap a highlighted part or pick one below. The old line stays until you choose.</p>" +
+          "<p>Tap a highlighted part or choose one below. The line stays in place until you choose.</p>" +
             (options
               .map((id) =>
                 targetButton(
@@ -1806,7 +1797,7 @@ function act(key: string) {
                 ),
               )
               .join("") ||
-              "<p>No other compatible part. Add one and try again.</p>") +
+              "<p>No other part fits this line. Add a matching part and try again.</p>") +
             b("inspect:" + code, "ChevronLeft", "Cancel", "wide paper", true),
           ps[start ? i : l.to],
           true,
@@ -1820,7 +1811,7 @@ function act(key: string) {
       if (op === "detach" && can)
         return change(() => {
           ps[i].links!.splice(index, 1);
-          toast(title + " removed · Undo to restore");
+          toast(title + " removed. Choose Undo to put it back.");
         });
       pick.highlight = [{ source: i, index, link: l }];
       return panel(
@@ -1930,7 +1921,7 @@ function act(key: string) {
         targetButton(parts(), id, "smart:" + id, caption),
       );
       const head =
-        "<p>Tap a partner on the board or choose a link below.</p>" +
+        "<p>Tap a part on the board or choose a connection below.</p>" +
         targets.slice(0, 3).join("") +
         (targets.length > 3
           ? "<details><summary>More partners (" +
@@ -1953,7 +1944,7 @@ function act(key: string) {
       return change(() => {
         if (!routeThrough(parts(),editor.sel,i)) return;
         feedback("wire");
-        toast("Power now runs through the control");
+        toast("The wire now goes through the control.");
       });
     case "link":
       pick.link = arg as LinkType;
@@ -1980,7 +1971,7 @@ function act(key: string) {
         clearSelection();
         return toast("Unlock the group before selecting it.");
       }
-      toast("Tap parts or drag a box. Drag a selected part to move the set.");
+      toast("Tap parts or drag a box around them. Drag one selected part to move the set.");
       break;
     case "group":
       if (pick.ids.size < 2) return toast("Select at least two parts");
@@ -2043,7 +2034,8 @@ function act(key: string) {
       if (data.draft?.parts.length)
         return show(
           "Creative Workshop",
-          b("resume", "Pencil", "Continue draft", "wide mint", true) +
+          "<p>Pick up where you left off or start with an empty board.</p>" +
+            b("resume", "Pencil", "Continue draft", "wide mint", true) +
             b("new", "Plus", "New creation", "wide paper", true) +
             b("examples", "Lightbulb", "Example Machines", "wide", true),
         );
@@ -2061,11 +2053,11 @@ function act(key: string) {
     case "recovery":
       return show(
         "Draft history",
-        "<p>Most recent first. Opening a draft keeps your current build in history.</p>" +
+        "<p>Your newest draft is at the top. Open an older one and your current build stays in this list.</p>" +
           [data.previous!, ...data.older]
             .map(
               (d, i) =>
-                `<button class="wide" data-act="restore:${i}"><img src="${thumbnail(d.parts, false, d.portrait, undefined, d.scale, d.frame)}"><span>${esc(d.title)} · ${d.parts.length} parts</span></button>`,
+                `<button class="wide" data-act="restore:${i}"><img src="${thumbnail(d.parts, false, d.portrait, undefined, d.scale, d.frame)}"><span>${esc(d.title)} · ${d.parts.length} ${d.parts.length === 1 ? "part" : "parts"}</span></button>`,
             )
             .join(""),
       );
@@ -2145,7 +2137,7 @@ function act(key: string) {
       const { title, cover } = named(modal, design);
       show(
         "Create a puzzle",
-        `<input type="text" aria-label="Puzzle title" maxlength="50" id="puzzleTitle" value="${esc(title)}"><label>Goal<select id="objective">${goals.map((k) => '<option value="' + k + '">' + objectives[k] + "</option>").join("")}</select></label><label>Parts star · Most parts to add<input type="number" id="par" value="3" min="1" max="100"></label><label>Time star · Seconds to finish<input type="number" id="bonus" value="10" min="1" max="120"></label><p>The starting parts stay locked. Choose which parts players can add. Set a number to 0 to leave that part out. Can you earn both bonus stars?</p>` +
+        `<input type="text" aria-label="Puzzle title" maxlength="50" id="puzzleTitle" value="${esc(title)}"><label>Goal<select id="objective">${goals.map((k) => '<option value="' + k + '">' + objectives[k] + "</option>").join("")}</select></label><label>Parts star · Maximum parts<input type="number" id="par" value="3" min="1" max="100"></label><label>Time star · Seconds to finish<input type="number" id="bonus" value="10" min="1" max="120"></label><p>The starting parts stay locked. Choose which parts players can add. Set a number to 0 to leave that part out. Can you earn both bonus stars?</p>` +
           supplies(images) +
           b("savePuzzle", "Puzzle", "Save and test", "wide mint", true),
       );
@@ -2210,7 +2202,8 @@ function act(key: string) {
     case "clear":
       return show(
         "Clear the board?",
-        b("empty", "Trash2", "Clear parts", "wide yellow", true) +
+        "<p>This removes every part and connection. Choose Undo to bring them back.</p>" +
+          b("empty", "Trash2", "Clear parts", "wide yellow", true) +
           b("close", "X", "Cancel", "wide", true),
       );
     case "empty":
@@ -2263,8 +2256,16 @@ function act(key: string) {
             ? b("clue", "Lightbulb", "Show me a hint", "wide", true)
             : "") +
           b("partBook", "BookOpen", "Part guides", "wide paper", true) +
-          "<p>If a Hint button appears during Play, tap it to see which part to try changing. Tap × or press Escape to hide the hint.</p>" +
-          `<p><b>Adjust</b> · Pick a part and tap Adjust. Hold an arrow to move it. Try Size, keep the left end still, then turn the ramp around that end. Guides help parts line up. Use Connect parts to add a wire or rope.</p><p><b>Factory Works</b> · Place a Parcel feeder above a Delivery bin and press Play. Match the label shapes. Connect the bin to a Batch counter with a Signal wire.</p><p><b>Air Works</b> · Add an Air compressor and an Inflatable balloon. Choose Connect parts → Air hose on the compressor, then tap the balloon. Press Play and tap the balloon to vent it.</p><p>1. Drag a part onto the board, or tap a part and then tap to place it. Swipe sideways to explore the tray.</p><p>2. Select a part. Drag ↻ to turn or ↔ to resize along the arrow. The handles switch sides near a wall. Press Escape or tap Cancel drag with another finger to go back. The gold pin holds the part still during Play.</p><p>3. Press Play or Space. Pause to step back or forward on the timeline. Resume keeps going. Reset returns to your build. Start over clears your puzzle attempt. Use Goal to check your task during Play. Open More for replays, motion trails and paused tools.</p><p>Try a marble above a tilted plank. Air jets blow upward, magnets pull steel, and fast impacts break glass.</p><p>4. Choose Power in the tray. Put down a battery and a bulb. Select either part, choose Connect parts, tap the other part and confirm Power wire. Tap a line to trace, move or disconnect it. During Play or Pause choose More → Trace connections, then tap a part. Close Trace before using switches. Add a blue Signal wire from a timer to make it blink. Press Play to see it glow. To control it, replace the direct wire with Battery → Toggle → Bulb. Hold a Button in the same position for a short burst. Connect a generator or solar panel to refill the battery.</p><p>Find water parts in Effects. Place a Water pump and Water nozzle. Select the pump, choose Connect parts → Water tube or Flexible hose, then tap the nozzle. Try a T-junction for two streams. Fill a Water tank from above and tap it in Play to drain it. Use Overflow tube to catch extra drops.</p><p>Try Refill station in Example Machines. Turn on Auto-fill in a pump’s Properties and run a hose straight to a tank. In Power, place a Water level sensor inside the tank and wire it to a bell. A Water contact lets battery power through when wet. Only try this in the game.</p><p>Try Freight elevator. Connect a Water pump to a Pressure gauge, then the gauge to a Hydraulic lift. Move the pump higher for more pressure. A larger Piston area under Advanced lifts more but travels more slowly. Stop the flow to lower the plate.</p><p>Try Blueprint in Settings to inspect sizes. Choose a link, then drag from gold to green to set the attachment points. Select the source and drag the gold handle vertically to change rope length. Properties also offers flexible ropes, spring damping and socket positions.</p><p>Choose Find or press / to look up parts, collections and connections. Try Robotics or Water Works. Each number counts matching parts. Choose All to search across categories. Turn on Details for short descriptions. Tap a selected part’s name for its guide or choose Try with for a partner. Choose Repeat in the tray to place parts one at a time. Choose Repeat on a board part to preview a pattern. R turns the preview. Hold Alt to bypass snapping.</p><p>Use Select multiple, then tap parts or drag a box around them. Drag a selected part to move the set. Hold Shift and press ] to add parts with the keyboard. Try Arrange to line up bottoms and match gaps together. Group keeps parts together after Done. Try Connect pair with two parts. Arrange or repeat shows you how a change will look. Save a selection as a component or share it with a friend. Find saved components with the library button. In My Creations, import a file or code and choose Keep original &amp; remix to experiment on a copy. Try touching gears to a motor or linking parts with a spring.</p><p>R rotates · Delete removes · Ctrl/⌘ Z undoes · Wheel zooms · Drag empty space to pan.</p>` +
+          workshopHelp(
+            !game.hidden &&
+              !level() &&
+              !challenge &&
+              !activeDiscovery &&
+              activeExample === undefined &&
+              !branch &&
+              !parts().length,
+            !!level() && !game.hidden,
+          ) +
           (game.hidden
             ? b(
                 "level:5",
@@ -2320,7 +2321,7 @@ function act(key: string) {
       const source = editor.run;
       paused = false;
       refresh();
-      toast("Recording up to six seconds · Pause to finish");
+      toast("Recording up to six seconds. Pause to finish early.");
       void clip(canvas, () => editor.run === source && !paused && !game.hidden)
         .catch(() => toast("Video unavailable in this browser"))
         .finally(() => (recording = false));
@@ -2362,7 +2363,7 @@ function act(key: string) {
             "wide",
             true,
           ) +
-          '<p>Physics readings show rotation, kinetic energy in game units, rope span and applied forces in orange.</p><label>Follow<select id="follow"><option value="-1">Free view</option>' +
+          '<p>Physics readings show how fast parts spin and the distance between rope ends. Kinetic energy tells you how much energy a moving part has. Compare the numbers in game units. Orange arrows show forces.</p><label>Follow<select id="follow"><option value="-1">Free view</option>' +
           editor
             .run!.parts.map((q, j) =>
               q.fixed || editor.run!.gone.has(j)
@@ -2370,7 +2371,7 @@ function act(key: string) {
                 : `<option value="${j}" ${analysisView.follow === j ? "selected" : ""}>${defs[q.kind].name} ${j + 1}</option>`,
             )
             .join("") +
-          "</select></label><p>Follow pans when zoomed in. The ghost stays through Reset so you can compare another run.</p>",
+          "</select></label><p>Choose a part to follow, then zoom in. Keep a ghost to mark where the parts were. Press Reset and try again. How far did they move this time?</p>",
       );
     case "vectors":
       analysisView.vectors = !analysisView.vectors;
@@ -2445,7 +2446,7 @@ function act(key: string) {
       const frame = editorFrame();
       const next = dimensions(design.portrait, design.scale, frame);
       if (!fitsBoard(parts(), next))
-        return toast("Move parts inside the new bounds first");
+        return toast("Move parts away from the edges and try resizing again.");
       history.fit(frame);
       design.frame = frame;
       editor.board = next;
@@ -2460,7 +2461,7 @@ function act(key: string) {
     case "grid":
       data.grid = data.grid ? 0 : 20;
       if (!data.grid && data.snap)
-        toast("Grid hidden. Snap is still on. Tap the magnet to turn it off.");
+        toast("The grid is hidden. Tap the magnet to turn off Snap too.");
       save();
       break;
     case "snap":
@@ -2681,7 +2682,7 @@ document.addEventListener("change", (e) => {
       if (category === "Recent" && !data.recent.length)
         toast("Place a part to add it to Recent");
       if (category === "Favorites" && !data.favorites.length)
-        toast("Star parts in the search library");
+        toast("Open Find and tap the star beside a part.");
       stopPlacement(editor);
       break;
     case "interfaceVolume":

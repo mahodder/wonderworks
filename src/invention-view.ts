@@ -59,7 +59,7 @@ export function nameEditor(d: Design, label = "Creation name") {
   <input type="text" id="inventionName" maxlength="50" aria-label="${label}" value="${esc(d.title)}">
   ${credit(d)}
   <div class="coverEditor">
-  <img alt="Invention thumbnail" src="${coverImage(d, cover)}">
+  <img alt="Picture of your machine" src="${coverImage(d, cover)}">
   <div>
     <strong>Picture</strong>
     <div class="inkChoices" role="group" aria-label="Picture colour">${Object.entries(
@@ -126,17 +126,17 @@ export function shareView(d: Design) {
   return `<section class="sharePanel">${card(d)}
   ${
     !ready
-      ? "<p>Too large to import again. Select a smaller group of parts and share it as a component.</p>"
-      : `<p>Give a friend the file or code. They can open it in <strong>My Creations → Import file or code</strong>.</p>
+      ? "<p>This machine is too big to open again from a file. Select fewer parts and share them as a component.</p>"
+      : `<p>Send a friend the file or code. They can open it in <strong>My Creations → Import file or code</strong>.</p>
     ${b("export", "Download", "Save file", "wide mint", true)}
     ${
       code.length <= maxProjectSize
         ? b("code", "Copy", "Copy code", "wide paper", true) +
           `<textarea aria-label="Creation code" readonly>${code}</textarea>`
-        : "<p>This machine is too big for a code. Use the file instead.</p>"
+        : "<p>This machine is too big for a code. Choose Save file to share it.</p>"
     }`
   }
-  <small>Only the creation is shared. Nothing is uploaded.</small></section>`;
+  <small>You choose who gets the file or code. WonderWorks doesn’t upload it.</small></section>`;
 }
 export function importView() {
   return `<section class="importPanel"><label for="file">Choose a WonderWorks file</label>
@@ -170,7 +170,7 @@ export function bindImport(
           esc(defs[bad.from.kind].name) +
           " → " +
           esc(defs[bad.to.kind].name) +
-          " connection cannot be rebuilt with these settings. Keep the original before changing it.</p>"
+          " connection cannot be rebuilt with these settings. Save the original before you change the copy.</p>"
         : "";
       result.innerHTML =
         card(d) +
@@ -186,11 +186,11 @@ export function bindImport(
         (d.parts.length
           ? b("keepKit", "Boxes", "Add to components", "wide", true)
           : "") +
-        "<small>Remix saves the original in My Creations and opens an editable copy.</small>";
+        "<small>Remix saves the original in My Creations. You can change the copy.</small>";
       select(d);
     } catch {
       result.innerHTML =
-        '<p role="alert">Choose a WonderWorks JSON file or paste a complete WW1 code.</p>';
+        '<p role="alert">Choose a WonderWorks file ending in .json or paste the whole code starting with WW1.</p>';
     }
   }
   code.oninput = () => {
@@ -214,7 +214,7 @@ export function bindImport(
     if (request !== revision || !modal.open || !file.isConnected) return;
     if (!raw.trim()) {
       result.innerHTML =
-        '<p role="alert">Could not read a creation. Try another file.</p>';
+        '<p role="alert">This file didn’t open. Try another WonderWorks file.</p>';
       return;
     }
     display(raw);

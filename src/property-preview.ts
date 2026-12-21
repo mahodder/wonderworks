@@ -232,7 +232,7 @@ export function propertyPreview(
   }
   function observation() {
     if (machine)
-      return "Your draft with board connections and starting motion.";
+      return "Watch your draft run with the parts and connections on your board.";
     const p = run.parts[0];
     const cylinder = run.hydraulics.cylinders.get(0);
     if (cylinder)
@@ -240,10 +240,10 @@ export function propertyPreview(
     switch (kind) {
       case "marble":
         if (balance)
-          return "Original on the left, draft on the right. Try increasing Weight.";
+          return "Your changes are on the right. Try increasing Weight. Which side tips down?";
         return landed.every(Boolean)
           ? `Bounce height · Original ${Math.round(highest[1])} · Draft ${Math.round(highest[0])}`
-          : "Original on the left, draft on the right. Which will bounce higher?";
+          : "Your changes are on the right. Which marble will bounce higher?";
       case "nozzle":
       case "airnozzle": {
         const up = (p.kind === "airnozzle") !== !!p.flip;
@@ -259,11 +259,11 @@ export function propertyPreview(
         return `Parcels released ${run.circuit.count[0]} of ${p.batchSize ?? 3}. One every ${p.delay ?? 1} s.`;
       case "airtank":
       case "compressor":
-        return `Air tank pressure ${Math.round(100 * run.air.pressure(kind === "compressor" ? 1 : 0))}%. Try changing the starting air or filling speed.`;
+        return `Air tank pressure ${Math.round(100 * run.air.pressure(kind === "compressor" ? 1 : 0))}%. Try changing ${kind === "compressor" ? "Filling speed" : "Starting air"} in How it works.`;
       case "motor":
         return run.ticks <= 155
           ? "Power on. Watch the axle."
-          : "Power off. Try another stopping mode.";
+          : "Power off. Try Brake, Coast or Lock.";
       case "battery":
         return `One bulb connected. Charge left ${Math.ceil(run.power.charge[0] * 100)}%.`;
     }

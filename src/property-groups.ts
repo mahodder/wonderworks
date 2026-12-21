@@ -86,7 +86,7 @@ export function groupSettings(panel: HTMLElement, ps: Part[], id: number) {
         "afterend",
         "<p class=advice>" +
           partLabel(ps, drive) +
-          " drives this winch. Change the driver's speed to change the lift. Built-in speed applies without the belt.</p>",
+          " turns this winch. Change its speed to lift faster or slower. Built-in speed works when you remove the belt.</p>",
       );
   }
   if (p.kind === "pump") {
@@ -97,14 +97,14 @@ export function groupSettings(panel: HTMLElement, ps: Part[], id: number) {
       '<p class="fillLimit advice">' +
         (tank
           ? "Auto-fill watches " + partLabel(ps, line.to) + "."
-          : "Connect a tube straight to a tank or fillable pool for auto-fill.") +
+          : "For Auto-fill, connect this pump straight to a tank or pool with a tube or hose.") +
         "</p>",
     );
   }
   if (p.kind === "laser" || p.kind === "flashlight")
     row("paint")!.insertAdjacentHTML(
       "afterend",
-      "<p>Paint changes the casing. Light colour changes the beam.</p>",
+      "<p>Paint changes the outside of the part. Light colour changes the beam.</p>",
     );
   if (!defs[p.kind].round)
     row("height")!.insertAdjacentHTML(
@@ -131,10 +131,10 @@ export function groupSettings(panel: HTMLElement, ps: Part[], id: number) {
   if (!materials.querySelector("input")) materials.remove();
   const info: Record<string, string> = {
     torque: "More torque helps the motor turn a heavier load.",
-    accel: "Higher acceleration reaches full speed sooner.",
-    rolling: "Higher drag slows rolling parts sooner.",
+    accel: "Increase acceleration to reach full speed sooner.",
+    rolling: "More drag makes rolling parts slow down sooner.",
     currentLimit:
-      "If a motor stalls, check whether enough current can reach it.",
+      "If a motor stops under a heavy load, try raising Maximum current.",
   };
   for (const [key, text] of Object.entries(info))
     row(key)?.insertAdjacentHTML("afterend", "<p>" + text + "</p>");

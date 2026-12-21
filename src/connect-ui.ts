@@ -48,9 +48,9 @@ export function purpose(ps: Part[], o: Option) {
 export function positionTip(p: Part, q: Part) {
   const has = (k: string) => [p.kind, q.kind].includes(k);
   if (has("levelsensor") && (reservoir(p.kind) || reservoir(q.kind)))
-    return "Put the sensor marker inside the water container. Wire the sensor to the part you want to control.";
+    return "Put the sensor’s mark inside a tank or pool. Wire the sensor to the part you want to control.";
   if (has("gear") && (p.kind === q.kind || has("motor")))
-    return "Touch the gear teeth to transfer spin without a belt.";
+    return "Move the parts until the gear teeth touch. One can turn the other without a belt.";
   if (has("laser") && (has("receiver") || has("mirror")))
     return "Aim the beam at the other part. No cable needed.";
   return "";
@@ -190,7 +190,7 @@ export function pairSheet(
         "</details>"
       : "") +
     (!already && !options.length && !tip
-      ? "<p>No available link. Try another part.</p>"
+      ? "<p>These parts can’t connect yet. Try another part.</p>"
       : "")
   );
 }

@@ -70,7 +70,7 @@ export function traceAdvice(r: Run, root: number, list: Edge[]) {
       inputs.length &&
       !inputs.some((e) => carriesPower(r.parts[e.source].kind))
     )
-      return "The signal tells it when. Add a battery wire for power.";
+      return "The signal tells this part when to run. Add a wire from a battery for power.";
     if (
       p.kind === "switch" &&
       !r.circuit.active[i] &&
@@ -88,5 +88,5 @@ export function traceAdvice(r: Run, root: number, list: Edge[]) {
   }
   return list.length
     ? "Choose a part to follow its connections."
-    : "No attached lines. Try a part with a wire, tube or rope.";
+    : "This part has no connections. Try a part with a wire, tube or rope.";
 }

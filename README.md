@@ -255,6 +255,8 @@ For a part already on the board, select it and open **Properties → How to use 
 
 ## First machine
 
+In **Creative Workshop**, open **How to play** on an empty board. Choose **Find** and search for a bell. Place it on the board, put a ruby marble above it and press **Play**. Can you make the marble ring the bell from the other side of the board? Open a help topic to try connections, change a part or save your build.
+
 Choose Example Machines → Domino express → Play. Press Reset, move the bowling ball and run it again. For a blank build choose Creative Workshop. Drag a plank onto the board, rotate it with the curved arrow, then put a marble above the high end. A gold pin means the piece stays put. Tap the pin to release it.
 
 Click or tap a part in the tray, then the board, as an alternative to dragging. Swipe across the tray or change category for more parts. Select a placed part to duplicate it, change dimensions and rotation, or remove it. Use the speed menu for slow motion. Step pauses and advances one tick. Press Reset to edit again.

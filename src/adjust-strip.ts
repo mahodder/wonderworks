@@ -165,7 +165,7 @@ export function bindAdjust(
       opt.mode === "move"
         ? "Try a point inside the board."
         : opt.mode === "size"
-          ? "Check the size or move away from the wall."
+          ? "Try a smaller size or move the part away from the wall."
           : "Try a smaller turn or another pivot.",
     );
   }

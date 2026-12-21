@@ -56,7 +56,7 @@ export function editProperties(
  </div>
  <div class="propScroll"><div class="partSettings">${form(source)}</div>
  <div class="propLinks">${connectionSettings(ps, id, allowed)}</div>
- <div class="resetPart"><button id="defaults">Reset part settings</button><p>Keep position, rotation, group and connections.</p></div></div>
+ <div class="resetPart"><button id="defaults">Reset part settings</button><p>The part stays where it is. It keeps its angle, group and connections.</p></div></div>
  </div>
  <div class="propFoot"><div class="propMessage" role="status"></div><button data-swap hidden>Swap limits</button><button data-cancel>Cancel</button>${b("apply", "SlidersHorizontal", "Apply", "mint", true)}</div>
  </section>`;
@@ -194,7 +194,7 @@ export function editProperties(
     get("[data-swap]").hidden = !crossed;
     if (crossed && !invalid) {
       invalid = setting("minRope");
-      issue = "Shortest rope must be shorter than the longest rope.";
+      issue = "Make Shortest rope smaller than Longest rope, or choose Swap limits.";
     }
     for (const row of panel.querySelectorAll<HTMLElement>(".fillLimit"))
       row.hidden =
@@ -228,7 +228,7 @@ export function editProperties(
     if (!issue) {
       const next = proposeProperties(ps, id, ids, board, patch);
       if (!next)
-        issue = "Too large for the board. Reduce the size or rotation.";
+        issue = "This won’t fit on the board. Try a smaller size or turn.";
       else {
         for (const [row, key, val] of linkEdits)
           applyLinkField(next, row, key, val);
@@ -240,7 +240,7 @@ export function editProperties(
       issue ||
       adjustment ||
       (ids.length > 1 && changed("angle")
-        ? "Rotation turns the entire group."
+        ? "Turning this part turns the whole group."
         : overlaps(proposed, id)
           ? "Parts overlap. They may jump apart during Play."
           : "");
@@ -328,7 +328,7 @@ export function editProperties(
       sync(key);
     }
     if (proportions) proportions.checked = false;
-    adjustment = "Part defaults ready. Apply to keep them.";
+    adjustment = "The starting settings are back. Choose Apply to keep them.";
     get(".propScroll").scrollTop = 0;
     calculate();
   };
@@ -357,7 +357,7 @@ export function editProperties(
             ids.map((i) => proposed[i]),
             board,
           )
-        : '<img class="layoutPreview" alt="Motion preview"><p>Gold dots show the proposed movement.</p>' +
+        : '<img class="layoutPreview" alt="Motion preview"><p>Follow the gold dots to see where the part will go.</p>' +
           b("props", "ChevronLeft", "Back", "wide", true));
     dialog.onclick = (e) => {
       const key = (e.target as HTMLElement).closest<HTMLElement>("[data-act]")

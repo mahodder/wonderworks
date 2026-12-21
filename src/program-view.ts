@@ -64,7 +64,7 @@ export function programEditor(
     list.length ? `<img src="${images[list[0].kind]}" alt="">` : "";
   root.innerHTML = `<div class="programBody">
  <div class="programFlow">${picture(inputs)}<span>${name(inputs, "No input")}</span>${icon("ChevronRight")}<img class="boardPicture" src="${images.controller}" alt="Program board">${icon("ChevronRight")}<span>${name(outputs, "No output")}</span>${picture(outputs)}</div>
- <p>Go and Back send power. Wait turns it off. A wired bot walks the other way on Back.</p>
+ <p>Go and Back send power. Wait turns it off. Back makes a connected bot walk the other way.</p>
  <div class="programRows"></div>
  <div class="programOptions"><button id="addStep">${icon("Plus")}Add step</button><label>${icon("Repeat")}Repeat<input type="checkbox" id="loop" ${draft.loop ? "checked" : ""}></label></div>
  <p id="signalNote"></p>
@@ -83,9 +83,9 @@ export function programEditor(
       ? "Connect a wire from the board to a bot or bulb."
       : draft.steps.some((s) => s.until === "signal")
         ? inputs.length
-          ? "Until signal waits for a new pulse from any input."
-          : "Wire a battery through a button to the board. You can also use a sensor or pick seconds."
-        : "The board starts on Play. Use Until signal to listen for an input.";
+          ? "With Until signal, the next step starts when a new signal arrives."
+          : "Wire Battery → Button → Program board. You can also use a sensor or set a time in seconds."
+        : "Press Play to start. Choose Until signal to wait for a button or sensor.";
   }
   function draw() {
     const rows = find(".programRows");

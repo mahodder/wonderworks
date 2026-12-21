@@ -105,7 +105,7 @@ export function blocked(ps: Part[], p: Part, q: Part, k: LinkType) {
     p.links?.some((l) => l.type === k && ps[l.to] === q) ||
     (!directed(k) && q.links?.some((l) => l.type === k && ps[l.to] === p))
   )
-    return "Already connected. Select either part to inspect the link.";
+    return "Already connected. Select either part to check the line.";
   if (fluidLink(k)) {
     const air = k === "air";
     if (!(air ? airInlet(q.kind) : inlet(q.kind)))
@@ -124,10 +124,10 @@ export function blocked(ps: Part[], p: Part, q: Part, k: LinkType) {
     if (occupied(ps, p).has(q))
       return air
         ? "Air cannot loop back upstream."
-        : "Catch a free stream in a funnel to return water.";
+        : "Let the water fall into a funnel to start a new stream.";
   }
   return k === "wire"
-    ? "Choose a highlighted receiver or open Targets."
+    ? "Tap a highlighted part or open Targets."
     : k === "drive"
       ? "Try a movable wheel or a winch."
       : "Choose a highlighted part or open Targets.";

@@ -40,7 +40,7 @@ function driveHint(r: Run): MachineHint | undefined {
       case "Jammed":
         return {
           target: kind("gear") ?? motor,
-          title: "These parts are fighting each other!",
+          title: "These parts won’t turn together",
           advice:
             kind("gear") !== undefined
               ? "Touching gears turn opposite ways. Try moving one gear out of the loop."
@@ -50,7 +50,7 @@ function driveHint(r: Run): MachineHint | undefined {
         return {
           target:
             train.find((i) => r.bodies[i].isStatic && !r.drums.has(i)) ?? motor,
-          title: "A part is pinned still",
+          title: "This part is pinned",
           advice: "Reset and tap the gold pin to let this part turn.",
         };
       case "Ratchet":
@@ -67,7 +67,7 @@ function driveHint(r: Run): MachineHint | undefined {
             ) ?? motor,
           title: "A motor is holding the belt still",
           advice:
-            "Try switching this motor on, or set it to coast when the power is off.",
+            "Switch this motor on or let it coast. In Properties, set Power off to Coast.",
         };
       case "Blocked": {
         const target = train.find(
@@ -153,7 +153,7 @@ function cargoHint(r: Run): MachineHint | undefined {
         target,
         title: "Too heavy for one balloon?",
         advice:
-          "Try making the cargo lighter or the balloon bigger. Watch what happens to the rope.",
+          "Try a lighter load or a bigger balloon. Watch the rope as the balloon rises.",
       };
   }
 }
@@ -172,7 +172,7 @@ function powerHint(r: Run): MachineHint | undefined {
         target: i,
         title: "The blades need a breeze",
         advice:
-          "Put the round hub inside a Wind tunnel or aim an Air jet at it. Keep the space between them clear.",
+          "Find the round hub at the centre of the blades. Put it in a wind tunnel or aim an air jet at it.",
       };
     if (r.waterControls.missing.has(i))
       return {
@@ -184,9 +184,9 @@ function powerHint(r: Run): MachineHint | undefined {
     if (k === "levelsensor" && !r.waterControls.inside.has(i))
       return {
         target: i,
-        title: "The marker is outside the water container",
+        title: "The sensor is outside the tank or pool",
         advice:
-          "Move the centre of the sensor inside the walls of a tank or pool.",
+          "Move the sensor’s centre mark inside the tank or pool.",
       };
     if (
       k === "watercontact" &&
@@ -201,7 +201,7 @@ function powerHint(r: Run): MachineHint | undefined {
     if (electricLoad(k) && r.power.missingSupply(i))
       return {
         target: i,
-        title: "A signal needs power too",
+        title: "This part needs power too",
         advice:
           "Keep the blue signal wire. Add a gold wire from a battery to this device.",
       };
@@ -210,7 +210,7 @@ function powerHint(r: Run): MachineHint | undefined {
         target: i,
         title: "Too much current",
         advice:
-          "Try one fewer device after this fuse or add a resistor. Reset to replace the fuse.",
+          "Press Reset to replace the fuse. Try adding a resistor or connecting fewer parts after the fuse.",
       };
     if (k === "battery" && !r.power.charge[i]) {
       const button = r.circuit.sources[i].find(
@@ -256,7 +256,7 @@ function powerHint(r: Run): MachineHint | undefined {
         advice:
           "Reset and select this " +
           name +
-          ". In Connect parts, route the battery through it. A direct wire keeps the " +
+          ". Choose Connect parts, then Route. The direct wire keeps the " +
           defs[r.parts[output.to].kind].name.toLowerCase() +
           " on.",
       };
@@ -281,7 +281,7 @@ function lampHint(r: Run): MachineHint | undefined {
         target: i,
         title: "Want this bulb to glow?",
         advice:
-          "It has no wire bringing power in. Reset and connect a wire from a battery to the bulb.",
+          "Press Reset. Connect a Power wire from a battery to the bulb.",
       };
     // A sensor, timer or puzzle sequence can be waiting for its cue.
     if (sources.length !== 1 || r.circuit.active[sources[0]]) continue;
@@ -291,7 +291,7 @@ function lampHint(r: Run): MachineHint | undefined {
         target,
         title: "The fuse blew",
         advice:
-          "Too much current stopped power reaching the bulb. Try adding a resistor before the fuse.",
+          "Press Reset to replace the fuse. Try a resistor before the fuse to reduce the current.",
       };
     if (
       r.parts[target].kind === "button" &&
@@ -321,9 +321,9 @@ export function machineHint(
   keepCandleLit = false,
 ): MachineHint | undefined {
   if (r.ticks < 30) return;
-  for(const target of r.factory.late)return {target,title:"The signal ended too soon",advice:"Move this scanner closer to the arrow. The box needs to reach it while the scanner is green."};
-  for(const target of r.factory.jams) return {target,title:"No room for a box",advice:"Clear a space under the feeder or slow it down with Drop interval in Properties."};
-  for(const target of r.factory.rejected)return {target,title:"Wrong label",advice:"Match the shape in Parcel label or use a Label press before the bin."};
+  for(const target of r.factory.late)return {target,title:"The signal ended too soon",advice:"Move the scanner closer to the arrow. The parcel needs to reach the arrow while the scanner is green."};
+  for(const target of r.factory.jams) return {target,title:"No room for a parcel",advice:"Clear the space under the feeder. To slow it down, increase Drop interval in Properties."};
+  for(const target of r.factory.rejected)return {target,title:"Wrong label",advice:"Match the parcel’s label to the bin. Try a label press before the bin."};
   if (r.ticks >= 120) {
     const power = powerHint(r);
     if (power) return power;
@@ -337,7 +337,7 @@ export function machineHint(
           advice:
             r.parts[target].kind === "airtank"
               ? "Connect a compressor or raise Starting air in Properties."
-              : "Choose Connections on a compressor, then Air hose and tap this part.",
+              : "Select a compressor. Choose Connect parts → Air hose and tap this part.",
         };
     }
     const target = r.parts.findIndex(
@@ -361,7 +361,7 @@ export function machineHint(
       return {
         target,
         title: "The base is loose",
-        advice: "Reset and pin the piston or lift base so its plate can move.",
+        advice: "Press Reset and pin the base. Now the plate can move.",
       };
     if ((p.kind === "watermotor" || p.kind === "airmotor") && p.fixed)
       return {
@@ -395,7 +395,7 @@ export function machineHint(
         title: "The outlet is too high",
         advice: r.hydraulics.pressure.has(target)
           ? "Move the pump higher or raise Pressure in the pump’s Properties. A tank needs to be above the machine."
-          : "Move this outlet lower than the water feeding it. A pump can push water uphill.",
+          : "Move the outlet below the water source. To send water uphill, try a pump.",
       };
   if (r.ticks >= 120) {
     for (const [target, p] of r.parts.entries())
@@ -439,7 +439,7 @@ export function machineHint(
           target,
           title: "This inlet needs water",
           advice:
-            "Reset, select a pump or a fitting with a free outlet, then choose Connect parts → Water tube and tap this part.",
+            "Press Reset. Select a pump or fitting with a free outlet. Choose Connect parts → Water tube and tap this part.",
         };
     for (const target of r.plumbing.funnels)
       if (!r.gone.has(target) && !r.plumbing.caught.has(target))
@@ -465,7 +465,7 @@ export function machineHint(
           target: i,
           title: "The board needs a signal",
           advice:
-            "Wire a button or sensor into the board. Connect a battery to the button first. You can also choose seconds in Program.",
+            "Wire a button or sensor to the board. A button needs a battery too. Or choose a time in Program.",
         };
       if (board.elapsed > 240) {
         const button = incoming.find((j) => r.parts[j].kind === "button");
@@ -512,7 +512,7 @@ export function machineHint(
     return {
       target,
       title: "Steam stops here",
-      advice: "Move this part to one side or swap it for a Mesh deck so the steam can reach higher.",
+      advice: "Move this part to one side. Try a mesh deck to let steam through.",
     };
   if (!keepCandleLit) {
     for (const [i, target] of r.actions.sheltered)
@@ -538,7 +538,7 @@ export function machineHint(
         target: bin,
         title: "Just missed the basket!",
         advice:
-          "Turn on motion trails to see the ball’s path. Try moving the basket or changing the ramp angle.",
+          "Choose More → Show motion trails to see the ball’s path. Try moving the basket under the ball.",
       };
   }
   for (const ray of r.actions.rays) {

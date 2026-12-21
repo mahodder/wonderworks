@@ -69,7 +69,7 @@ export function layoutControls(selection: Part[], board: Board) {
     <button data-tool="line">Line up</button><button data-tool="turn">Turn & size</button><button data-tool="repeat">Repeat</button></div>`
       : ""
   }
-  <div class="layoutStage"><img class="layoutPreview" draggable="false" alt="Board preview with selected parts outlined"><small class="dragHint">Drag across the preview to aim set 2 and change its distance.</small><div class="layoutNotes" role="status"></div></div>
+  <div class="layoutStage"><img class="layoutPreview" draggable="false" alt="Board preview with selected parts outlined"><small class="dragHint">Drag in the preview to move the second set. Watch the other copies follow.</small><div class="layoutNotes" role="status"></div></div>
   ${
     multi
       ? `<div data-pane="line">
@@ -87,7 +87,7 @@ export function layoutControls(selection: Part[], board: Board) {
       return `<button data-line="${key}" aria-label="${label}" title="${label}"><svg viewBox="0 0 32 32"><g transform="${vertical ? "matrix(0 1 1 0 0 0)" : ""}"><path d="M1 ${4 + 24 * offset}H31" stroke="#ffd679" stroke-width="2"/>${[12, 20, 8].map((h, i) => `<rect x="${4 + i * 9}" y="${4 + (24 - h) * offset}" width="6" height="${h}" rx="1" fill="#98f3de"/>`).join("")}</g></svg>${({ maxy: "Bottom", miny: "Top", minx: "Left", maxx: "Right", liney: "Row", linex: "Column" } as Record<string, string>)[key]}</button>`;
     })
     .join("")}</div>
-  ${selection.length >= 3 ? `<label class="alsoSpace">Then space<select id="distribution"><option value="">Keep positions</option><option value="gap">Equal gaps</option><option value="spread">Equal centre steps</option></select></label><small class="alsoSpace"><span class="spacingHelp"><svg viewBox="0 0 96 48" aria-hidden="true"><path stroke="#ffdb83" stroke-width="2" d="M14 10h18m30 0h18M9 38h72"/><g fill="#8ee8d1"><rect x="4" y="2" width="10" height="16"/><rect x="32" y="2" width="30" height="16"/><rect x="80" y="2" width="12" height="16"/><rect x="4" y="30" width="10" height="16"/><rect x="30" y="30" width="30" height="16"/><rect x="75" y="30" width="12" height="16"/></g><path stroke="#195048" stroke-width="2" d="M9 30v16M45 30v16M81 30v16"/></svg>Gaps match the empty space. Steps match the distance between centres.</span></small>` : ""}
+  ${selection.length >= 3 ? `<label class="alsoSpace">Then space<select id="distribution"><option value="">Keep positions</option><option value="gap">Equal gaps</option><option value="spread">Equal centre steps</option></select></label><small class="alsoSpace"><span class="spacingHelp"><svg viewBox="0 0 96 48" aria-hidden="true"><path stroke="#ffdb83" stroke-width="2" d="M14 10h18m30 0h18M9 38h72"/><g fill="#8ee8d1"><rect x="4" y="2" width="10" height="16"/><rect x="32" y="2" width="30" height="16"/><rect x="80" y="2" width="12" height="16"/><rect x="4" y="30" width="10" height="16"/><rect x="30" y="30" width="30" height="16"/><rect x="75" y="30" width="12" height="16"/></g><path stroke="#195048" stroke-width="2" d="M9 30v16M45 30v16M81 30v16"/></svg>Equal gaps leaves the same space between edges. Equal centre steps puts the centres the same distance apart.</span></small>` : ""}
   ${selection.length === 2 ? "<small>Select three or more parts to space them evenly.</small>" : ""}</div>
   <div data-pane="turn">
   <div class="layoutTurns"><button data-turn="-90" aria-label="Turn left 90 degrees">${icon("RotateCcw")}90° left</button><button data-turn="90" aria-label="Turn right 90 degrees">${icon("RotateCw")}90° right</button></div>
@@ -149,7 +149,7 @@ export function proposeLayout(
     if (!copies.length)
       return {
         message:
-          "Only the original fits. Try a smaller spacing or a new direction.",
+          "Only the original fits. Move the copies closer together or change direction.",
       };
     const sets = 1 + copies.length / ids.length;
     return {
@@ -185,7 +185,7 @@ export function proposeLayout(
       };
     if (!transform(parts, ids, size / 100, angle, board))
       return {
-        message: "That won't fit. Try a smaller turn or size.",
+        message: "That won’t fit. Try a smaller turn or shrink the parts.",
       };
     return {
       parts,
@@ -204,7 +204,7 @@ export function proposeLayout(
   if (count < 2)
     return {
       message:
-        "This group moves together. Choose individual parts to change its shape.",
+        "This group moves together. Pick one part at a time to change the shape.",
     };
   if (count < 3 && ops.some((op) => /^(gap|spread)/.test(op)))
     return {
@@ -238,7 +238,7 @@ export function proposeLayout(
       message:
         spacing === "gap"
           ? "Line up and match the empty gaps."
-          : "Line up and match centre steps.",
+          : "Line up the parts and space their centres evenly.",
     };
   if (how.startsWith("line"))
     return { parts, message: "The first part you picked stays in place." };

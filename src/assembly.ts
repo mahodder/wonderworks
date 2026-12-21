@@ -167,35 +167,35 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
   if (!groups.size && !linksAt(ps, ps.indexOf(p)).length)
     body =
       ps.length === 1
-        ? "<p>Add a second part first. Try a partner from Try with.</p>"
-        : "<p>No available ends. Choose a compatible part or check its connections.</p>";
+        ? "<p>Add another part. Choose Try with to find a partner.</p>"
+        : "<p>There’s nowhere to connect this part yet. Check the other parts or add a new one.</p>";
   if (!puzzle && airPart(p.kind))
     body +=
-      "<p>Start an Air hose at a compressor or air tank. Choose a green inlet. Use a splitter for two paths.</p>";
+      "<p>Start an Air hose at a compressor or air tank. Tap a green inlet. For two paths, add an air splitter.</p>";
   if (!puzzle && (outlets(p.kind) || inlet(p.kind))) {
     const tip =
       p.kind === "gauge"
-        ? "Connect a pump to the left side. Choose a tube or hose here to send the water to another part."
+        ? "Connect a pump on the left. Add a tube or hose on the right to carry water to the next part."
         : p.kind === "watermotor"
-          ? "Connect a pump to this motor. Choose Drive belt here to spin a generator."
+          ? "Connect a pump to this motor. Choose Drive belt and tap a generator to spin it."
           : p.kind === "hydrolift" || p.kind === "ram"
             ? "Start at a pump or a high tank. Choose Water tube or Flexible hose and tap this part."
             : reservoir(p.kind)
-              ? "Water tube and Flexible hose connect the bottom drain. Tap the tank or pool in Play to open it. Overflow tube carries extra drops when full."
+              ? "Use a Water tube or Flexible hose for the bottom drain. Tap the tank or pool during Play to open it. An Overflow tube carries away extra water when it fills up."
               : p.kind === "tipper" || p.kind === "drain"
-                ? "Connect a pump or a tank to this part, or aim falling drops into the top."
+                ? "Connect a pump or tank, or let water fall in from above."
                 : p.kind === "nozzle"
-                  ? "Start a tube or hose at a pump, funnel or fitting and choose this nozzle. Rotate it to aim."
+                  ? "Start a tube or hose at a pump, funnel or fitting. Tap this nozzle. Turn it to aim the stream."
                   : pipes(p).length >= outlets(p.kind)
                     ? "This outlet is in use. Choose the line above, then Move end."
                     : groups.has("Water")
-                      ? "Choose a clear tube or a curvy hose. Drag from blue to green, or tap the next part."
+                      ? "Choose Water tube or Flexible hose. Drag from blue to green or tap the next part."
                       : "Add a water nozzle or a fitting with a free inlet. To split a stream, connect a T-junction first.";
     body = "<p>" + tip + "</p>";
   }
   if (sendsPower.includes(p.kind) && !carriesPower(p.kind))
     body +=
-      "<p>A blue signal tells a device when to run. For a bulb or motor, also wire a battery to the device.</p>";
+      "<p>A blue wire carries a signal. It tells a part when to run. A bulb or motor also needs power from a battery.</p>";
   if (electricLoad(p.kind))
     body +=
       "<p>Gold wires supply power. Blue wires tell this part when to run. Connect both to use a sensor.</p>";
@@ -211,7 +211,7 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
   if (manualControl(p.kind)) {
     const options = routesThrough(ps, ps.indexOf(p));
     const note = options.length
-      ? "A direct wire goes around this control. Move that wire to the control so it can stop the power."
+      ? "A wire skips this control. Choose Route below to send power through it."
       : "Wire a battery to this control, then wire the control to the device.";
     routes =
       "<p>" +
@@ -240,7 +240,7 @@ export function linkMenu(p: Part, ps: Part[], puzzle: boolean) {
       body;
   } else if (p.kind === "battery") {
     body =
-      "<p>For on and off, wire Battery → Toggle → Bulb. To recharge, wire a spinning generator, turbine or lit solar panel to the battery.</p>" +
+      "<p>To switch a light on and off, wire Battery → Toggle → Light bulb. To recharge, wire a spinning generator or a lit solar panel to the battery.</p>" +
       body;
   }
   const cards = Array.from(

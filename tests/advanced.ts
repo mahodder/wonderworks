@@ -1,12 +1,38 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { part as p, defs, type Part } from "../src/registry.ts";
+import { part as p, defs, tappable, type Part } from "../src/registry.ts";
 import { Run } from "../src/physics.ts";
 import { wired } from "../src/levels.ts";
 import { Score, challenges } from "../src/challenges.ts";
 import { decode, encode, portable } from "../src/share.ts";
 import { subset } from "../src/graph.ts";
+import { playTip, workshopHelp } from "../src/workshop-help.ts";
 import { Recording } from "../src/replay.ts";
+test("Play tips name a control on the board and leave guided machines alone", () => {
+  for (const kind of tappable) assert(playTip([p(kind, 100, 100)], false), kind);
+  const cannon = p("cannon", 100, 100);
+  assert.match(playTip([cannon], false)!, /foam ball/);
+  assert.equal(playTip([cannon], true), undefined);
+  assert.equal(playTip([p("crate", 200, 100)], false), undefined);
+  assert.match(playTip([cannon, p("basin", 300, 300)], true)!, /pool/);
+});
+
+test("Workshop help starts with a working experiment and respects puzzle limits", () => {
+  const creative = workshopHelp(true, false);
+  assert.match(creative, /ruby marble above it/);
+  assert.match(creative, /Save component/);
+  for (const [, line] of creative.matchAll(/<p>(.*?)<\/p>/g)) {
+    for (const sentence of line.replace(/<[^>]+>/g, "").split(/[.?!] +/))
+      assert(sentence.split(/\s+/).length <= 20, sentence);
+  }
+  const r = new Run([p("bell", 500, 410), p("marble", 500, 140)]);
+  advance(r, 240);
+  assert(r.rings.has(0));
+  const puzzle = workshopHelp(false, true);
+  assert.match(puzzle, /Start over/);
+  assert.doesNotMatch(puzzle, /Save component|Try ringing a bell|Select multiple/);
+});
+
 function advance(r: Run, n = 120) {
   for (let i = 0; i < n; i++) r.step();
   return r;
