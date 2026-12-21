@@ -114,7 +114,7 @@ import {
   discoveryHelp,
   discoveryStamp,
 } from "./discovery-view.ts";
-import { exampleList, experimentHelp } from "./example-view.ts";
+import { exampleList, exampleHelp } from "./example-view.ts";
 import { fitsBoard, History, bound, clamp } from "./builder.ts";
 import { Run, dt } from "./physics.ts";
 import { canvas, view, draw, acquireFocus, focusing } from "./render.ts";
@@ -2102,7 +2102,7 @@ function act(key: string) {
     case "example":
       start({ ...examples[i], level: -1 }, { example: i });
       if (examples[i].title === "Construction crane")
-        toast("Play to lift · Top toggle reverses · Bottom toggle holds");
+        toast("Press Play to lift. The top toggle changes direction. The bottom one holds the crate.");
       return;
     case "load":
       return start(data.saves[i]);
@@ -2246,7 +2246,9 @@ function act(key: string) {
       const challenge = !game.hidden && challenges[design.challenge ?? -1];
       return show(
         "How to play",
-        experimentHelp(activeExperiment()) +
+        (!game.hidden && !branch && activeExample !== undefined
+          ? exampleHelp(activeExample, parts())
+          : "") +
           (activeDiscovery && !branch
             ? discoveryHelp(activeDiscovery) +
               b("book", "BookOpen", "Discovery Book", "wide mint", true)

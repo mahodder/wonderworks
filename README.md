@@ -61,6 +61,10 @@ In Creative, find **Water pump** and **Water nozzle** under Effects. Select the 
 
 Try **Catch and carry** to send falling drops through a funnel to a lower nozzle. Move the nozzle above the funnel and check Hint. In **River of sparks**, move the jet to the opposite side of the wheel. What happens to the generator? Find five puzzles in **Puzzle Workshop → Water Works** and three stamps in **Discovery Book** under **Up the hill**, **Borrow a waterfall** and **Take turns**.
 
+## Example Machines
+
+Choose any of the 74 **Example Machines** and open **How to play** for a short experiment. The first six machines also have a **Show me a hint** option. Press **Reset** to change one thing and try again. Your saved copy opens as a free build.
+
 ## Robotics and automation
 
 Open **Example Machines → Robot patrol** and press **Play**. Watch the right bulb when the bot reaches it. Tap the step display at the bottom, change the second step’s **Wait** to **3 s** and choose **Apply & restart**. Can you make the bot turn sooner, too? Reset and move the right sensor towards the middle of the platform.
@@ -89,9 +93,9 @@ Try **Example Machines → Candle rescue**. A falling crate starts an air jet an
 
 In **Rainbow mystery**, follow the colours between the prisms. Press Play and tap either toggle. Predict what will happen to the bulb before you tap it again.
 
-**Can you lift the big crate without more motor power?** Open **Example Machines → Heavy lifting** and press **Play** at 1× gravity. Watch the two crates. Which bell rings first? Tap **Hint** for a clue about the stalled winch. **Reset & edit winch** opens its settings. Change one thing, choose **Apply** and play again. Can you light both bulbs?
+**Can you lift the big crate with the same motor?** Open **Example Machines → Heavy lifting** and press **Play** at 1× gravity. Watch the two crates. Which bell rings first? Tap **Hint** for a clue about the stalled winch. **Reset & edit winch** opens its settings. Change one thing, choose **Apply** and play again. Can you light both bulbs?
 
-**Can you wake Milo and keep the candle lit?** Open **Example Machines → Milo’s wake-up call**. Press Play. Watch the lamp on the left and the candle on the right. Try 0.25× speed to catch what happens when the marble hits the bell. Press Reset, change one thing and play again. For a clue, open **How to play → Hint**. Reset keeps your changes. Undo takes back the last edit.
+**Can you wake Milo and keep the candle lit?** Open **Example Machines → Milo’s wake-up call**. Press Play. Watch the lamp on the left and the candle on the right. Try 0.25× speed to catch what happens when the marble hits the bell. Press Reset, change one thing and play again. For a clue, open **How to play → Show me a hint**. Reset keeps your changes. Undo takes back the last edit.
 
 WonderWorks is designed for gifted children aged 8–14. Select a toy and open **Properties**. Try changing a ball’s bounce or a motor’s speed. In **Example**, compare the original marble on the left with your changes on the right. Try **Seesaw** to test weight. Choose **My machine** to try the whole board with your connections. Use **Replay**, **Play** or **Step**. Open **Advanced** for friction or torque. The curved arrow restores one setting. **Reset part settings** keeps placement, angle and connections. Choose **Apply** to keep the changes or **Cancel** to discard them.
 

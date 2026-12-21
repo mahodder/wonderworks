@@ -22,7 +22,7 @@ WonderWorks is for gifted children aged 8–14 using tablets, Chromebooks or PCs
 
 Lead Example Machines with Robot patrol and One-tap band. Show the step number and action on the Program board. Pair each sensor with a lamp and a different sound so the turning point is visible with sound off. The running step display opens the program without losing the run on cancel. Keep the action, duration and Repeat controls in view before Advanced. Let the rows scroll between the title and Apply on short screens.
 
-Keep Hint closed until requested, including in How to play. Repeat the question in the idle editor and clear it during selection, placement and Play. The lamp signals that Milo woke even with sound muted. Matching hoists let players compare a working lift with a stalled one on the first run. Each has a bell and a bulb.
+Give every Example Machine a short observation or change to try in How to play. For the six featured machines, keep Show me a hint closed until requested. Repeat the question in the idle editor and clear it during selection, placement and Play. The lamp signals that Milo woke even with sound muted. Matching hoists let players compare a working lift with a stalled one on the first run. Each has a bell and a bulb.
 
 During Play, offer one optional hint when the simulation shows a likely obstacle. Let the player decide what counts as success. A windbreak is a good solution for Milo, and a sensor may be waiting for a crate. Keep the machine running and the board at the same scale when the hint opens. Use a steady gold pointer and outline, plain language and a concrete next try. A shortcut can open Properties, leaving the choice of value to the player.
 

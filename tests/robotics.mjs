@@ -4,6 +4,7 @@ import {
   tabletWide,
   largeTablet,
 } from "./viewports.mjs";
+import { collections } from "../src/part-search.ts";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -161,7 +162,14 @@ try {
   await click("new");
   await click("browse");
   await p.fill('input[type="search"]', "robotics");
-  assert.equal(await p.locator(".tile").count(), 2);
+  assert.deepEqual(
+    await p
+      .locator(".tile [data-sample]")
+      .evaluateAll((buttons) =>
+        buttons.map((button) => button.dataset.sample).sort(),
+      ),
+    [...collections.Robotics].sort(),
+  );
   await click("choose:controller");
   await p.locator("#field canvas").tap();
   await click("play");

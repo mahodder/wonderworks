@@ -436,9 +436,9 @@ examples.push(
 export const miloExperiment = {
   index: examples.length,
   question: "Can you wake Milo and keep the candle lit?",
-  hint: "Look where the air is blowing.",
+  hint: "Follow the air from the jet to the flame. Where could you put a wall to block the air?",
   instructions:
-    "Press Play and watch the lamp and candle. Try 0.25× for a closer look. Press Reset, change one thing and play again.",
+    "Press Play. The bulb lights up when Milo wakes. What happens to the flame? Press Reset and change one thing. Try again at 0.25× speed.",
   matches: (parts: Part[]) =>
     parts.some((p) => p.kind === "cat") &&
     parts.some((p) => p.kind === "candle"),
@@ -462,10 +462,10 @@ examples.push({
 
 export const liftingExperiment = {
   index: examples.length,
-  question: "Can you lift the big crate without more motor power?",
-  hint: "Look at the winch above the big crate. How much rope does its spool pull in with each turn?",
+  question: "Can you lift the big crate with the same motor?",
+  hint: "Select the winch above the big crate. In Properties, try a smaller setting for Spool diameter. How much rope does it pull in with each turn?",
   instructions:
-    "Press Play at 1× gravity. Both motors are equally strong. Watch which crate reaches its sensor and rings the bell. Reset, change one thing and try to ring both bells.",
+    "Press Play with gravity at 1×. Both motors are equally strong. Which crate reaches its sensor first? Can you get both bulbs to light up?",
   matches: (parts: Part[]) =>
     parts.some((p) => p.kind === "winch") &&
     parts.some((p) => p.kind === "crate"),
@@ -501,10 +501,10 @@ examples.push({ title: "Heavy lifting", parts: hoists });
 
 export const candleExperiment = {
   index: examples.length,
-  question: "Can the falling crate put out the candle without touching it?",
-  hint: "Follow the wires from the red plunger. What stops the air? Where does the water land?",
+  question: "Can the falling crate put out the flame without touching the candle?",
+  hint: "Follow the wires from the red plunger. What blocks the air jet? Where does the water land?",
   instructions:
-    "Press Play and watch the crate hit the plunger. Reset and move just one part to put out the flame. Can you find a second way?",
+    "Press Play and watch the crate hit the plunger. Press Reset and move one part to put out the flame. Can you find a second way?",
   matches: (parts: Part[]) =>
     parts.some((p) => p.kind === "candle") &&
     parts.some((p) => p.kind === "plunger"),
@@ -528,10 +528,10 @@ examples.push({
 
 export const rainbowExperiment = {
   index: examples.length,
-  question: "Can you split white light and bring it back together?",
-  hint: "The upside-down prism needs all three colours. Try turning off both force fields.",
+  question: "Can you turn three colours back into white light?",
+  hint: "The second prism needs all three colours. If a force field blocks one colour, tap its toggle to let the light through.",
   instructions:
-    "Press Play. Follow the white beam to the first prism. Tap a toggle to block one colour. Can you light the bulb again? Try moving just the second prism after Reset.",
+    "Press Play. Watch the first prism split the white beam. Tap a toggle to block one colour. What happens to the bulb? Can you light it again?",
   matches: (parts: Part[]) =>
     parts.some((p) => p.kind === "laser") &&
     parts.some((p) => p.kind === "prism"),
@@ -592,10 +592,10 @@ examples.push(
 
 export const patrolExperiment = {
   index: examples.length,
-  question: "Can you make the bot wait longer at the right light?",
-  hint: "The bot walks right first. During Play, tap the step display and change the wait in step 2. Try 3 seconds.",
+  question: "Can you make the bot wait longer at the bulb on the right?",
+  hint: "During Play, tap the step display. Set the wait in step 2 to 3 seconds. Choose Apply & restart. Which stop lasts longer now?",
   instructions:
-    "Press Play. A sensor sees the bot, lights a bulb and tells the board to move to the next step. Reset and select the green Program board to change the steps. Try moving a sensor closer.",
+    "Press Play and watch the bot walk to the right. When the sensor spots the bot, the bulb lights up. The Program board moves to the next step. What tells the bot to turn back?",
   matches: (parts: Part[]) =>
     parts.some((p) => p.kind === "controller") &&
     parts.some((p) => p.kind === "robot"),
@@ -631,10 +631,10 @@ examples.push({
 });
 export const signalExperiment = {
   index: examples.length,
-  question: "Tap the red button. Can you turn two beats into three?",
-  hint: "The first Wait listens for a signal. Add another Wait and Go at the end. Leave a short gap between beats.",
+  question: "Can one tap play three beats instead of two?",
+  hint: "During Play, tap the step display. Choose Add step twice to add a Wait and a Go. Choose Apply & restart and tap the red button again.",
   instructions:
-    "Tap the red button during Play. Go sends power to the drum and bulb. Wait switches it off. Try a longer gap before the second beat.",
+    "Press Play and tap the red button once. Count the flashes as the drum plays. Each Go starts a beat. Each Wait leaves a gap. Try a longer gap between beats.",
   matches: (ps: Part[]) =>
     ps.some((p) => p.kind === "controller") &&
     ps.some((p) => p.kind === "button"),

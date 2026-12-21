@@ -115,6 +115,7 @@ try {
   await click("resume");
   assert(!(await question.isVisible()), "A draft stays a free build");
   await click("help");
+  assert.equal(await page.locator(".experimentHelp").count(), 0);
   assert.equal(await page.locator(".experimentHint").count(), 0);
   await click("close");
   await click("home");
@@ -123,6 +124,9 @@ try {
   await click("example:4");
   assert.equal((await draft()).title, "The wake-up call");
   assert(!(await question.isVisible()));
+  await click("help");
+  assert.match(await page.innerText(".experimentHelp"), /pressure plate/);
+  await click("close");
   await click("home");
   await click("examples");
   const liftClue = page.getByText(liftingExperiment.hint, { exact: true });
@@ -215,6 +219,10 @@ try {
     .tap();
   assert.deepEqual(await draft(), { ...examples[33], level: -1 });
   assert(!(await question.isVisible()));
+  await click("help");
+  assert.equal(await page.innerText(".experimentHelp h3"), examples[33].title);
+  assert.match(await page.innerText(".experimentHelp"), /foam ball/);
+  await click("close");
   await click("play");
   await page.waitForTimeout(2100);
   await click("reset");

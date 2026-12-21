@@ -4,11 +4,40 @@ import { Run } from "../src/physics.ts";
 import { machineHint } from "../src/machine-hints.ts";
 import {
   examples,
+  experiments,
   candleExperiment,
   rainbowExperiment,
 } from "../src/machines-examples.ts";
 import { decode, encode } from "../src/share.ts";
 import { reconstruct } from "../src/timeline.ts";
+import { exampleHelp } from "../src/example-view.ts";
+import { examplePrompts } from "../src/example-prompts.ts";
+
+test("Every example has short, optional guidance for its own starting parts", () => {
+  assert.equal(new Set(examples.map((e) => e.title)).size, examples.length);
+  assert.equal(
+    Object.keys(examplePrompts).length + experiments.length,
+    examples.length,
+  );
+  for (const [index, { title, parts }] of examples.entries()) {
+    const featured = experiments.find((e) => e.index === index);
+    const text = featured
+      ? [featured.question, featured.instructions, featured.hint]
+      : [examplePrompts[title]];
+    for (const line of text) {
+      assert(line, title);
+      assert.match(line, /[.?]$/, title);
+      assert.doesNotMatch(line, /\b(?:centers?|colors?|colored|click)\b/i);
+      for (const sentence of line.split(/[.?!] +/))
+        assert(sentence.split(/\s+/).length <= 20, title + " · " + sentence);
+    }
+    const html = exampleHelp(index, parts);
+    assert(html.includes('class="experimentHelp"'), title);
+    assert.equal(html.includes("<details"), !!featured, title);
+    assert.equal(exampleHelp(index, []), "", title);
+  }
+});
+
 function advance(r: Run, ticks = 240) {
   while (ticks-- > 0) r.step();
   return r;

@@ -1,5 +1,6 @@
 import { thumbnail, toy } from "./art.ts";
-import { icon } from "./icons.ts";
+import { examplePrompts } from "./example-prompts.ts";
+import { esc, icon } from "./icons.ts";
 import {
   examples,
   experiments,
@@ -9,7 +10,7 @@ import {
   candleExperiment,
   rainbowExperiment,
 } from "./machines-examples.ts";
-import { part, spectrum } from "./registry.ts";
+import { part, spectrum, type Part } from "./registry.ts";
 
 type Experiment = (typeof experiments)[number];
 
@@ -74,15 +75,23 @@ function picture(experiment: Experiment) {
 }
 
 const hint = (experiment: Experiment) => `<details class="experimentHint">
-  <summary>${icon("Lightbulb")}Hint${icon("ChevronDown")}</summary>
-  <p>${experiment.hint}</p>
+  <summary>${icon("Lightbulb")}Show me a hint${icon("ChevronDown")}</summary>
+  <p>${esc(experiment.hint)}</p>
 </details>`;
 
-export function experimentHelp(experiment?: Experiment) {
-  if (!experiment) return "";
+export function exampleHelp(index: number, parts: Part[]) {
+  const example = examples[index];
+  const experiment = experiments.find((e) => e.index === index);
+  if (!experiment) {
+    const prompt = examplePrompts[example.title];
+    if (!prompt || !example.parts.every((p, i) => parts[i]?.kind === p.kind))
+      return "";
+    return `<div class="experimentHelp"><h3>${esc(example.title)}</h3><p>${esc(prompt)}</p></div>`;
+  }
+  if (!experiment.matches(parts)) return "";
   return `<div class="experimentHelp">
-    <h3>${experiment.question}</h3>
-    <p>${experiment.instructions}</p>
+    <h3>${esc(experiment.question)}</h3>
+    <p>${esc(experiment.instructions)}</p>
     ${hint(experiment)}
   </div>`;
 }
@@ -104,8 +113,8 @@ function featured(experiment: Experiment) {
   return `<section class="experiment ${theme}">
     <button data-act="example:${index}" aria-labelledby="experimentTitle${index}" aria-describedby="experimentGoal${index}">
       <img src="${picture(experiment)}" alt="">
-      <span><strong id="experimentTitle${index}">${examples[index].title}</strong>
-      <span id="experimentGoal${index}">${question}</span></span>
+      <span><strong id="experimentTitle${index}">${esc(examples[index].title)}</strong>
+      <span id="experimentGoal${index}">${esc(question)}</span></span>
       ${icon("ChevronRight")}
     </button>
     ${hint(experiment)}
@@ -119,7 +128,7 @@ export function exampleList() {
       .map((e, i) =>
         experiments.some(({ index }) => i === index)
           ? ""
-          : `<button class="wide" data-act="example:${i}"><img alt="" src="${thumbnail(e.parts)}">${e.title}</button>`,
+          : `<button class="wide" data-act="example:${i}"><img alt="" src="${thumbnail(e.parts)}">${esc(e.title)}</button>`,
       )
       .join("")
   );
