@@ -6,6 +6,31 @@ import { part as p, type Part } from "../src/registry.ts";
 import { read, commitLibrary, data } from "../src/storage.ts";
 import { decode, encode } from "../src/share.ts";
 
+import { discoveryHelp, discoveryStamp } from "../src/discovery-view.ts";
+test("Discovery pages have distinct names, concise instructions and clear stamp messages", () => {
+  assert.equal(
+    new Set(discoveries.map((d) => d.title)).size,
+    discoveries.length,
+  );
+  assert.equal(new Set(discoveries.map((d) => d.id)).size, discoveries.length);
+  for (const page of discoveries) {
+    for (const line of [page.goal, page.hint, page.why]) {
+      assert.match(line, /[.?]$/);
+      assert.doesNotMatch(line, /\b(?:centers?|colors?|colored|click)\b/i);
+      for (const sentence of line.split(/[.?!] +/))
+        assert(sentence.split(/\s+/).length <= 20, sentence);
+    }
+    const help = discoveryHelp(page);
+    assert(help.includes(page.goal) && help.includes(page.hint));
+    const saved = discoveryStamp(page, true);
+    const failed = discoveryStamp(page, false);
+    assert(saved.includes(page.why) && failed.includes(page.why));
+    assert.match(saved, /Stamp earned/);
+    assert.match(failed, /stamp didn’t save/);
+    assert.doesNotMatch(failed, /Stamp earned/);
+  }
+});
+
 function solves(goal: Discovery, ps: Part[], tap = -1) {
   const r = new Run(ps);
   for (let t = 0; t < 520; t++) {

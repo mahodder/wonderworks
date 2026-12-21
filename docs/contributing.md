@@ -12,7 +12,7 @@ Run `node tests/adjust.mjs`, `node tests/manipulation.mjs` and `node tests/gestu
 
 Run `node tests/awards.mjs` after building to check chapter navigation, tablet card layouts, a three-star win, saved progress and challenge records. An optional path prefix saves screenshots. tests/awards.ts checks the scoring thresholds, chapter completion and custom puzzles.
 
-Run node tests/book.mjs for the thirty-seven pages, touch interaction, a solved page, repeat attempts, reload and player isolation. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
+Run node tests/book.mjs for the thirty-seven pages at all six shared sizes, touch interaction, a solved page, repeat attempts, reload and player isolation. Follow the Part guide voice in goals, optional hints and stamp explanations. Keep titles unique and preserve each page ID when editing text. tests/discoveries.ts checks that starters wait for a change and that the outcome matches the displayed goal.
 
 Run `node tests/discovery.mjs` after building for the air solution and the red and blue switches on desktop and tablet. An optional argument gives the screenshot path prefix. tests/experiments.ts checks portable copies, water, air, replay and restoring white light.
 

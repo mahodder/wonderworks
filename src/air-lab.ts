@@ -201,9 +201,9 @@ export const airDiscoveries: Discovery[] = [
     id: "airlift",
     kind: "airpiston",
     title: "A spring of air",
-    goal: "Lift the crate with compressed air.",
-    hint: "Connect the compressor to the piston with an Air hose.",
-    why: "Pressure pushes on the plate. The crate rises when the push beats its weight.",
+    goal: "Use the air piston to lift the crate more than 110 units.",
+    hint: "Connect an Air hose from the compressor to the piston. Press Play and watch the plate under the crate.",
+    why: "The compressor squeezes air into a small space. The air pushes up on the plate hard enough to lift the crate.",
     start: () => [p("compressor", 118, 282), ...lift()],
     solved: (r, ps) =>
       r.parts.some((p, i) => p.kind === "airpiston" && up(r, i, ps)),
@@ -212,9 +212,9 @@ export const airDiscoveries: Discovery[] = [
     id: "reserve",
     kind: "airtank",
     title: "Save a breath",
-    goal: "Spin the motor without a compressor.",
-    hint: "In the tank’s Properties raise Starting air to 100%.",
-    why: "A tank stores compressed air. The motor slows down as the air escapes.",
+    goal: "Spin the air motor without a compressor.",
+    hint: "Select the air tank and open Properties → Advanced. Set Starting air to 100%. How long can the motor spin?",
+    why: "The tank stores compressed air. As the air flows out, the pressure drops and the motor slows down.",
     start: () => {
       const ps = reserve();
       ps[0].initialAir = 0;
@@ -228,9 +228,9 @@ export const airDiscoveries: Discovery[] = [
     id: "twins",
     kind: "airsplit",
     title: "Share the wind",
-    goal: "Spin both rotors at once.",
-    hint: "Add another Air hose from the splitter to the lower motor.",
-    why: "Air can travel along two paths. Both branches share the supply.",
+    goal: "Use one splitter to spin both air motors at once.",
+    hint: "The top motor already has a hose. Run another Air hose from the splitter to the lower motor.",
+    why: "The splitter gives air two paths to follow. Both motors share the air from one compressor.",
     start: () => [source(), hose(p("airsplit", 372, 282), 2), ...pair()],
     solved: (r) =>
       r.parts.some(
@@ -244,9 +244,9 @@ export const airDiscoveries: Discovery[] = [
     id: "airlight",
     kind: "airvalve",
     title: "A twist of light",
-    goal: "Open the valve to light the bulb.",
-    hint: "During Play tap the closed valve between the compressor and motor.",
-    why: "The air spins an axle. A belt spins the generator to make electricity.",
+    goal: "Open the air valve to light the bulb.",
+    hint: "Press Play. Tap the valve between the compressor and the motor. Which part does the belt turn?",
+    why: "Air spins the motor. The belt turns the generator, which powers the bulb. What happens if you close the valve?",
     start: () => {
       const ps = power();
       ps[1].reverse = true;
@@ -278,9 +278,9 @@ export const airDiscoveries: Discovery[] = [
     id: "exhale",
     kind: "inflatable",
     title: "Breathe out",
-    goal: "Let the balloon grow past 40%, then vent it.",
-    hint: "Press Play. Wait for 41% or more, then tap the balloon.",
-    why: "Air inside stretches the skin. Opening the vent lets air escape and the skin contracts.",
+    goal: "Fill the balloon past 40%, then let the air out.",
+    hint: "Press Play. Wait until the balloon shows at least 41%. Tap it to open the vent.",
+    why: "Air stretches the balloon as it fills. The vent lets air escape, so the balloon shrinks.",
     start: () => [source(), p("inflatable", 641, 322)],
     solved: (r) => r.air.ventedAboveTarget.size > 0,
   },
@@ -288,9 +288,9 @@ export const airDiscoveries: Discovery[] = [
     id: "quickshot",
     kind: "airlauncher",
     title: "Rapid fire",
-    goal: "Fire three foam balls in the first second.",
-    hint: "Lower Trigger pressure to 25% in Properties.",
-    why: "A lower trigger lets the launcher fire sooner. Each shot has less push.",
+    goal: "Launch three foam balls in the first second.",
+    hint: "Select the launcher and open Properties → Advanced. Try setting Trigger pressure to 25%. How high do the balls go?",
+    why: "The launcher needs less pressure before it fires. Each ball gets a smaller push, but the next one launches sooner.",
     start: pop,
     solved: (r) =>
       r.ticks <= 120 && [...r.air.shots.values()].some((n) => n >= 3),
@@ -299,9 +299,9 @@ export const airDiscoveries: Discovery[] = [
     id: "whistle",
     kind: "airwhistle",
     title: "Whistle stop",
-    goal: "Send air to the silent whistle.",
-    hint: "Start a second Air hose at the splitter and tap the whistle.",
-    why: "A stream of air makes the air inside the whistle vibrate. Those vibrations make sound.",
+    goal: "Send air through the whistle to play a note.",
+    hint: "Start a second Air hose at the splitter. Tap the whistle. Can you keep the balloon connected too?",
+    why: "Air flowing through the whistle makes the air inside it vibrate. Those tiny movements make the sound.",
     start: () => [
       source(),
       hose(p("airsplit", 358, 282), 3),
@@ -314,9 +314,9 @@ export const airDiscoveries: Discovery[] = [
     id: "ready",
     kind: "pressureswitch",
     title: "Ready to ring",
-    goal: "Use air pressure to signal the bell.",
-    hint: "Start a Signal wire at the pressure switch and tap the bell.",
-    why: "The switch waits until pressure reaches the trigger before sending a signal.",
+    goal: "Use the pressure switch to ring the bell.",
+    hint: "Run a signal wire from the pressure switch to the bell. Press Play and watch the tank fill.",
+    why: "The switch sends a signal when the air pressure reaches the level you set. What would make the bell ring sooner?",
     start: () => {
       const ps = signal();
       delete ps[2].links;

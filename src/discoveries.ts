@@ -33,9 +33,9 @@ export const discoveries: Discovery[] = [
     id: "signal",
     kind: "bell",
     title: "Distant chime",
-    goal: "Ring the bell with a wire.",
-    hint: "Select the toggle, choose Connect parts, pick Power wire and tap the bell. Or wire the pressure plate and let the crate do it.",
-    why: "A wire carries a signal from one part to another. The toggle passes battery power. A falling weight can also trigger a plate.",
+    goal: "Use a wire to ring the bell.",
+    hint: "Run a signal wire from the pressure plate to the bell. Press Play. What happens when the crate lands?",
+    why: "The wire carries the signal to the bell. Can you ring it with the pressure plate and then with the toggle?",
     start: () => [
       part("switch", 180, 230),
       part("bell", 794, 285),
@@ -49,9 +49,9 @@ export const discoveries: Discovery[] = [
     id: "flame",
     kind: "candle",
     title: "Lights out",
-    goal: "Put out the flame with air or water.",
-    hint: candleExperiment.hint,
-    why: "A wall can block moving air. A drop can reach the wick from above.",
+    goal: "Put out the candle with air or water.",
+    hint: "Press Play. What blocks the air jet? Where do the drops land? Press Reset and move the wall or the pump.",
+    why: "A wall can block the air jet. Water can reach the flame from above. Can you put it out both ways?",
     start: () => copy(candleExperiment.index),
     solved: (r) => r.actions.extinguished.size > 0,
   },
@@ -59,9 +59,9 @@ export const discoveries: Discovery[] = [
     id: "prism",
     kind: "prism",
     title: "Find the missing colour",
-    goal: "Bring three colours back together at the white sensor.",
-    hint: "Press Play. Trace each colour to the second prism. Try the toggles that control the little barriers.",
-    why: "The second prism bends the three colours back together when they all reach it.",
+    goal: "Mix three colours back into white light at the sensor.",
+    hint: "Press Play and follow the beams. Which of the two barriers blocks a colour? Tap its toggle.",
+    why: "The second prism bends the red, green and blue rays back together. The sensor sees white light again.",
     start: () => {
       const ps = copy(rainbowExperiment.index);
       ps[6].reverse = true;
@@ -83,9 +83,9 @@ export const discoveries: Discovery[] = [
     id: "wood",
     kind: "bowl",
     title: "Crack the crate",
-    goal: "Break a loose crate with a heavy ball.",
-    hint: "Reset and move the bowling ball higher. What changes when it falls farther?",
-    why: "A longer fall gives the ball more time to speed up. A heavy ball hits harder at the same speed.",
+    goal: "Break the loose crate with the bowling ball.",
+    hint: "Move the bowling ball higher above the crate. How far does it need to fall?",
+    why: "Gravity speeds up the ball as it falls. With a longer drop, it hits the crate harder.",
     start: () => {
       const ps = copy(29);
       ps[0].y = 221;
@@ -97,9 +97,9 @@ export const discoveries: Discovery[] = [
     id: "water",
     kind: "pump",
     title: "Beat the pop",
-    goal: "Get water onto the countdown toy before it pops.",
-    hint: "Watch the stream bend. Try switching off the air or moving the pump.",
-    why: "The jet pushes the drops sideways. A drop on the countdown toy stops the timer.",
+    goal: "Land a drop on the countdown toy before it pops.",
+    hint: "Press Play. Watch the air jet bend the stream. Can you turn the jet off in time?",
+    why: "The air jet pushes the drops sideways. When a drop lands on the toy, it stops the countdown.",
     start: () => copy(30),
     solved: (r) =>
       [...r.actions.wet].some((i) => r.parts[i].kind === "dynamite"),
@@ -108,9 +108,9 @@ export const discoveries: Discovery[] = [
     id: "lift",
     kind: "winch",
     title: "Double lift",
-    goal: "Lift two different crates with two winches.",
-    hint: "Check the winch over the bigger crate. What changes when you shrink its spool?",
-    why: "A smaller spool needs less turning force for the same load. It takes more turns to wind the rope.",
+    goal: "Use both winches to lift each crate at least 80 units.",
+    hint: "Select the winch on the right. In Properties, try a smaller Spool diameter. Can it lift the bigger crate now?",
+    why: "A smaller spool needs less turning force to lift the same load. It winds in less rope with each turn.",
     start: () => copy(liftingExperiment.index),
     solved: (r, ps) => {
       const raised = new Set<number>();
@@ -137,9 +137,9 @@ export const discoveries: Discovery[] = [
     id: "hose",
     kind: "nozzle",
     title: "Up the hill",
-    goal: "Make a pump send water up a hose to a higher nozzle.",
-    hint: "Select the low pump, choose Connect parts → Flexible hose and tap the nozzle.",
-    why: "A pump pushes water uphill. The nozzle turns that flow into a jet.",
+    goal: "Pump water uphill through a hose to the nozzle.",
+    hint: "Select the pump and choose Connect parts → Flexible hose. Tap the nozzle above it.",
+    why: "The pump pushes water uphill. The nozzle turns the stream into a jet. How high can you move it?",
     start: () => [
       part("pump", 155, 420),
       part("nozzle", 765, 142),
@@ -162,9 +162,9 @@ export const discoveries: Discovery[] = [
     id: "catch",
     kind: "funnel",
     title: "Borrow a waterfall",
-    goal: "Catch falling drops with a funnel and send them through a nozzle.",
-    hint: "Slide the funnel under the pump. Keep the nozzle below the wide mouth.",
-    why: "Gravity carries the collected water down to a lower outlet.",
+    goal: "Catch drops in the funnel and send them through the nozzle.",
+    hint: "Move the wide end of the funnel under the pump. Keep the nozzle lower than the funnel.",
+    why: "Gravity pulls the water down from the funnel. What happens if you raise the nozzle above it?",
     start: () => {
       const ps = structuredClone(waterMachines[1].parts);
       ps[1].x = 300;
@@ -176,9 +176,9 @@ export const discoveries: Discovery[] = [
     id: "fork",
     kind: "junction",
     title: "Take turns",
-    goal: "Get water through both outlets of one T-junction.",
-    hint: "Select the junction. Connect a hose to the tap on the right as well.",
-    why: "The junction sends drops down each branch in turn. Each side gets half as many drops.",
+    goal: "Send water through both sides of the T-junction.",
+    hint: "Follow the hose on the left. Now run a second hose from the junction to the tap on the right.",
+    why: "The junction sends one drop left, then one right. How many of the first ten drops go each way?",
     start: () => {
       const ps = structuredClone(waterMachines[0].parts);
       ps[1].links!.pop();

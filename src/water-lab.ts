@@ -196,9 +196,9 @@ export const waterLabDiscoveries: Discovery[] = [
     id: "rainlight",
     kind: "watercontact",
     title: "A drop of light",
-    goal: "Use falling water to light the bulb through the Water contact.",
-    hint: "Move the pump above the copper pads. Watch the blue drop.",
-    why: "Water joins the two pads in this toy switch. The battery supplies the energy. Only try this in the game.",
+    goal: "Use a drop on the water contact to light the bulb.",
+    hint: "Only try this in the game. Move the pump above the copper pads. Where does the first drop land?",
+    why: "A drop joins the two pads. Now power can flow from the battery to the bulb. Only try this in the game.",
     start: () => {
       const ps = rain();
       ps[3].x = 310;
@@ -210,9 +210,9 @@ export const waterLabDiscoveries: Discovery[] = [
     id: "watermark",
     kind: "levelsensor",
     title: "Mark the tide",
-    goal: "Ring a bell with a Water level sensor.",
-    hint: "Drag the sensor inside the tank. Try it again higher up.",
-    why: "The marker sends a signal when the rising water touches it. A higher mark takes longer to reach.",
+    goal: "Use the water level sensor to ring the bell.",
+    hint: "Drag the sensor’s centre mark inside the tank. Press Play. How high is the water when the bell rings?",
+    why: "The sensor sends a signal when the water reaches the mark. Move the mark higher. Does the bell ring later?",
     start: () => [
       feed(159, 105, 1),
       p("tank", 493, 327),
@@ -225,9 +225,9 @@ export const waterLabDiscoveries: Discovery[] = [
     id: "autofill",
     kind: "pump",
     title: "Stop at three quarters",
-    goal: "Make Auto-fill stop between 65% and 85%.",
-    hint: "Open the pump’s Properties and turn on Auto-fill. Leave the drain closed.",
-    why: "The pump counts drops travelling in the hose too. They finish filling the tank after the motor stops.",
+    goal: "Use Auto-fill to leave the tank 65% to 85% full.",
+    hint: "Turn on Auto-fill in the pump’s Properties. Keep the drain closed. Watch the drops after the pump stops.",
+    why: "The pump counts drops still in the hose. That’s why the water level keeps rising for a moment after the pump stops.",
     start: () => [feed(255, 142, 1), p("tank", 678, 340)],
     solved: filled,
   },
@@ -235,9 +235,9 @@ export const waterLabDiscoveries: Discovery[] = [
     id: "lowwater",
     kind: "levelsensor",
     title: "Thirsty duck",
-    goal: "Use a low-water signal to fill the duck’s pool and stop the pump.",
-    hint: "Open the sensor’s Properties. Choose Signal when water is below the marker.",
-    why: "When the water reaches the marker, the signal turns off. Open the drain to see the pump start again.",
+    goal: "Use the sensor to start and stop the pump as the duck’s pool fills.",
+    hint: "Open the sensor’s Properties. Choose Signal when water is below the marker. Watch the duck as the water rises.",
+    why: "The pump runs while the water is below the mark. When the water reaches it, the signal stops. Try opening the drain.",
     start: () => {
       const ps = low();
       ps[1].open = false;

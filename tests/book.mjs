@@ -3,6 +3,9 @@ import {
   tablet,
   tabletWide,
   largeTablet,
+  largeTabletWide,
+  chromebook,
+  desktop,
 } from "./viewports.mjs";
 import { chromium } from "playwright";
 import { pathToFileURL } from "node:url";
@@ -42,8 +45,31 @@ try {
   await snap("home");
   await click("book");
   assert.equal(await p.locator(".pageGoal").count(), 37);
-  for (const viewport of [tabletWide, tablet, largeTablet]) {
+  await p.evaluate(() => document.fonts.ready);
+  for (const viewport of [
+    desktop,
+    chromebook,
+    largeTabletWide,
+    tabletWide,
+    tablet,
+    largeTablet,
+  ]) {
     await p.setViewportSize(viewport);
+    const clipped = await p
+      .locator(".pageGoal")
+      .evaluateAll((cards) =>
+        cards
+          .filter((card) =>
+            [card, ...card.querySelectorAll("span,strong,small")].some(
+              (el) =>
+                el.clientWidth > 0 &&
+                (el.scrollWidth > el.clientWidth + 1 ||
+                  el.scrollHeight > el.clientHeight + 1),
+            ),
+          )
+          .map((card) => card.dataset.act),
+      );
+    assert.deepEqual(clipped, [], JSON.stringify(viewport));
     assert(
       await p
         .locator("dialog")
@@ -63,6 +89,12 @@ try {
   await tap(427, 122);
   await stamp.waitFor();
   assert.match(await stamp.innerText(), /Stamp earned/);
+  assert.match(await stamp.innerText(), /red, green and blue/);
+  assert(
+    await stamp
+      .locator(".paper span")
+      .evaluate((el) => el.scrollHeight <= el.clientHeight + 1),
+  );
   await snap("earned");
   await click("dismissStamp");
   await click("reset");

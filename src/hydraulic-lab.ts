@@ -152,9 +152,9 @@ export const hydraulicDiscoveries: Discovery[] = [
     id: "head",
     kind: "gauge",
     title: "Higher means stronger",
-    goal: "Reach 1.5 or more on the gauge with a draining tank.",
-    hint: "Move the full tank near the top. Watch the needle as it empties.",
-    why: "Water pushes harder when the surface is farther above the gauge. The pressure falls as the tank empties.",
+    goal: "Reach at least 1.5 on the pressure gauge as the tank drains.",
+    hint: "Move the full tank near the top of the board. Press Play and watch the needle as the water level falls.",
+    why: "A taller column of water puts more pressure on the gauge. Watch the pressure drop as the tank empties.",
     start: () => [
       feed({ ...p("tank", 225, 304), initialWater: 100, open: true }, 1),
       feed(p("gauge", 623, 404), 2),
@@ -176,9 +176,9 @@ export const hydraulicDiscoveries: Discovery[] = [
     id: "wideface",
     kind: "hydrolift",
     title: "Big push, small push",
-    goal: "Use a wider piston to lift the steel ball.",
-    hint: "Select the lift. Under Properties → Advanced, set Piston area to 2.5. Watch how slowly the ball rises.",
-    why: "Pressure pushes on the whole face. A bigger face can lift more weight, but it takes more water to travel the same distance.",
+    goal: "Use a wider piston to lift the steel ball more than 70 units.",
+    hint: "Select the lift and open Properties → Advanced. Try setting Piston area to 2.5. How fast does the ball rise?",
+    why: "At the same pressure, water pushes harder on a wider piston. It also takes more water to lift it the same distance.",
     start: () => [...cargo(645, true), pump(198, 409, 0)],
     solved: (r, ps) =>
       r.parts.some(
@@ -202,9 +202,9 @@ export const hydraulicDiscoveries: Discovery[] = [
     id: "push",
     kind: "ram",
     title: "A push through a pipe",
-    goal: "Open the tap to push the parcel along its track.",
-    hint: "Press Play, then tap the red handle. Close it again to bring the piston back.",
-    why: "Water entering the cylinder moves its plate. When the flow stops, the plate slides back.",
+    goal: "Open the tap. Push the crate more than 100 units to the right.",
+    hint: "Press Play and tap the red handle. Watch the piston. What happens when you close the tap again?",
+    why: "Water pushes the piston out. Its plate moves the crate along the track. Stop the flow and the plate slides back.",
     start: () => {
       const ps = shove();
       ps[5].reverse = true;
@@ -228,9 +228,9 @@ export const hydraulicDiscoveries: Discovery[] = [
     id: "hydro",
     kind: "watermotor",
     title: "Make a power station",
-    goal: "Spin a generator with water to light a bulb.",
-    hint: "Choose the blue motor, then Connect parts → Drive belt. Tap the generator.",
-    why: "The water spins the shaft. A belt carries the turn to a generator, which supplies electricity to the bulb.",
+    goal: "Use a water motor and a generator to light the bulb.",
+    hint: "Select the water motor and choose Connect parts → Drive belt. Tap the generator. Which part spins first?",
+    why: "Water spins the motor. The belt turns the generator, which makes electricity for the bulb.",
     start: () => {
       const ps = powerhouse();
       delete ps[2].links;
